@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني والأربعون: JSON</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-42">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني والأربعون: JSON</h1>
+      <p class="lead">
+        JSON (JavaScript Object Notation) صيغة نصية لتبادل البيانات. في هذا الدرس نتعلم
+        تحويل الكائنات والمصفوفات إلى JSON والعكس (<code>JSON.stringify</code> و<code>JSON.parse</code>)،
+        وكيف تُستخدم في APIs، والتخزين، والإعدادات. JSON أساس التواصل بين الواجهة والخادم.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هو JSON؟</h2>
+      <p>
+        JSON صيغة نصية لتمثيل البيانات (كائنات، مصفوفات، نصوص، أرقام، booleans، null).
+        تشبه JavaScript، لكنها أعمّ وأبسط:
+      </p>
+      <pre><code>{
+  "name": "ليلى",
+  "age": 20,
+  "isActive": true,
+  "hobbies": ["قراءة", "رسم"],
+  "address": {
+    "city": "القاهرة",
+    "country": "مصر"
+  }
+}</code></pre>
+      <p>
+        <strong>الفرق من كائن JavaScript:</strong>
+      </p>
+      <ul>
+        <li>المفاتيح دائمًا بين علامات تنصيص مزدوجة.</li>
+        <li>لا دوال ولا تعليقات.</li>
+        <li>النصوص بين علامات تنصيص مزدوجة.</li>
+        <li>القيم المسموحة: نص، رقم، boolean، null، كائن، مصفوفة.</li>
+        <li>لا undefined، لا NaN، لا Infinity.</li>
+      </ul>
+    </section>
+
+    <section id="stringify">
+      <h2>stringify: من كائن إلى JSON</h2>
+      <p>
+        <code>JSON.stringify(obj)</code> تحوّل الكائن/المصفوفة إلى نص JSON:
+      </p>
+      <pre><code>const user = { name: "ليلى", age: 20 };
+const json = JSON.stringify(user);
+console.log(json);
+// '{"name":"ليلى","age":20}'
+console.log(typeof json);   // string
+
+// تنسيق مع مسافات (indent):
+JSON.stringify(user, null, 2);
+/* {
+  "name": "ليلى",
+  "age": 20
+} */</code></pre>
+    </section>
+
+    <section id="parse">
+      <h2>parse: من JSON إلى كائن</h2>
+      <p>
+        <code>JSON.parse(str)</code> تحوّل نص JSON إلى كائن/مصفوفة:
+      </p>
+      <pre><code>const str = '{"name":"ليلى","age":20}';
+const user = JSON.parse(str);
+console.log(user.name);   // ليلى
+console.log(typeof user); // object</code></pre>
+      <p>
+        يمكن إعطاء <code dir="ltr">reviver</code> لدالة تُعالج القيم:
+      </p>
+      <pre><code>const withDate = '{"name":"ليلى","birth":"2005-05-15"}';
+const data = JSON.parse(withDate, (key, value) => {
+  if (key === "birth") return new Date(value);
+  return value;
+});</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح stringify وparse: كائن ↔ JSON"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="40" y="60" width="250" height="140" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">كائن JavaScript</text>
+          <text x="165" y="120" text-anchor="middle" font-size="11" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">{ name: "ليلى", age: 20 }</text>
+
+          <rect x="350" y="60" width="250" height="140" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">نص JSON</text>
+          <text x="475" y="120" text-anchor="middle" font-size="11" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">'{"name":"ليلى","age":20}'</text>
+
+          <line x1="290" y1="105" x2="350" y2="105" stroke="#475569" stroke-width="2"/>
+          <text x="320" y="98" text-anchor="middle" font-size="10" fill="#1e3a8a">stringify →</text>
+
+          <line x1="350" y1="155" x2="290" y2="155" stroke="#475569" stroke-width="2"/>
+          <text x="320" y="148" text-anchor="middle" font-size="10" fill="#166534">← parse</text>
+
+          <text x="320" y="240" text-anchor="middle" font-size="12" fill="#334155">JSON للتبادل والتخزين</text>
+        </svg>
+        <figcaption>stringify وparse بين الكائن والنص.</figcaption>
+      </figure>
+    </section>
+
+    <section id="use-cases">
+      <h2>حالات الاستخدام</h2>
+      <h3>APIs</h3>
+      <p>
+        عندما نطلب بيانات من خادم، تصل كـ JSON:
+      </p>
+      <pre><code>const response = await fetch("/api/data");
+const data = await response.json();
+console.log(data);</code></pre>
+      <p>
+        <code>response.json()</code> هي في الأساس <code>JSON.parse</code>.
+      </p>
+
+      <h3>localStorage</h3>
+      <pre><code>// حفظ
+const user = { name: "ليلى", age: 20 };
+localStorage.setItem("user", JSON.stringify(user));
+
+// استرجاع
+const saved = JSON.parse(localStorage.getItem("user"));
+console.log(saved.name);</code></pre>
+
+      <h3>إعدادات أو بيانات</h3>
+      <p>
+        ملفات .json تُستخدم لإعدادات المشاريع، والبيانات الثابتة، والترجمات.
+      </p>
+    </section>
+
+    <section id="limits">
+      <h2>ما لا يدعمه JSON</h2>
+      <ul>
+        <li><strong>الدوال:</strong> تختفي عند stringify.</li>
+        <li><strong>undefined:</strong> يختفي أو يتحول إلى null (في المصفوفات).</li>
+        <li><strong>الرموز (Symbol):</strong> لا تُسلسل.</li>
+        <li><strong>التواريخ:</strong> تتحول إلى نص ISO، وفقدان نوعها.</li>
+        <li><strong>الدوائر المرجعية (Cyclic):</strong> تسبب خطأ.</li>
+        <li><strong>class instances:</strong> تفقد طريقتها.</li>
+      </ul>
+      <pre><code>JSON.stringify({ f: () => 1, x: undefined });
+// '{}' (كل شيء اختفى)</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        ملفات الكويز في <code>quizzes/</code> هي ملفات JSON، تُقرأ من المتصفح مباشرة:
+      </p>
+      <pre><code>fetch("quizzes/html-1.json")
+  .then(res => res.json())
+  .then(questions => buildQuiz(questions));</code></pre>
+      <p>
+        وهذا يوضح فائدة JSON كصيغة بيانات بسيطة يفهمها المتصفح والسيرفر.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام parse على كائن جاهز:</strong> parse تحتاج نصًا.</li>
+        <li><strong>نسيان علامات التنصيص في المفاتيح:</strong> JSON لا يقبل <code dir="ltr">{ name: "..." }</code>.</li>
+        <li><strong>الاعتماد على JSON لنسخ كائنات تحتوي دوال:</strong> تفقد الدوال.</li>
+        <li><strong>عدم معالجة أخطاء parse:</strong> قد يرمي استثناءً. استخدم try-catch.</li>
+        <li><strong>استخدام JSON في حلقة مفرغة مع كائنات مترابطة:</strong> يسبب خطأ.</li>
+        <li><strong>الاعتماد على JSON فقط للأمان:</strong> ليست صيغة تشفير.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">JSON.stringify({ a: 1, b: [2, 3] })</code>.</li>
+        <li>جرّب <code dir="ltr">JSON.parse('{"a":1}')</code>.</li>
+        <li>جرّب <code dir="ltr">JSON.parse('{a:1}')</code> (خطأ).</li>
+        <li>جرّب <code dir="ltr">JSON.stringify({ f: () =&gt; 1 })</code>، لاحظ النتيجة.</li>
+        <li>جرّب حفظ كائن في localStorage واسترجاعه.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: حفظ بيانات</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>أنشئ كائن إعدادات: theme، lang، fontSize.</li>
+        <li>حوّله إلى JSON، واطبعه.</li>
+        <li>خزّنه في localStorage.</li>
+        <li>استرجعه وفكّه بـ parse، واطبع الخصائص.</li>
+        <li>جرّب stringify لكائن فيه دالة، ولاحظ النتيجة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const settings = { theme: "dark", lang: "ar", fontSize: 14 };
+const json = JSON.stringify(settings);
+console.log(json);
+
+localStorage.setItem("settings", json);
+
+const stored = JSON.parse(localStorage.getItem("settings"));
+console.log(stored.theme);   // dark
+
+console.log(JSON.stringify({ f: () => 1 }));   // "{}"</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>JSON صيغة نصية لتبادل البيانات، تشبه الكائنات لكن بسيطة.</li>
+        <li><code>JSON.stringify</code>: كائن → نص.</li>
+        <li><code>JSON.parse</code>: نص → كائن.</li>
+        <li>شائعة في APIs وlocalStorage.</li>
+        <li>لا تدعم الدوال، undefined، Symbol، ولا الدوائر المرجعية.</li>
+        <li>احذر أخطاء parse، استخدم try-catch.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-41.html">الدرس السابق: Spread وrest</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-43.html">الدرس التالي: keys وvalues وentries</a>
+    </nav>
+  </main>
+</body>
+</html>

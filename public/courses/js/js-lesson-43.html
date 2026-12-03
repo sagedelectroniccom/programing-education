@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثالث والأربعون: keys وvalues وentries</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-43">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثالث والأربعون: keys وvalues وentries</h1>
+      <p class="lead">
+        للتعامل مع الكائنات بفعالية، نحتاج أدوات لاستخراج مفاتيحها وقيمها وأزواجها. في هذا الدرس
+        نتعلم <code>Object.keys</code> و<code>Object.values</code> و<code>Object.entries</code>،
+        وكيف نستخدمها مع المصفوفات والدوال مثل map وfilter وreduce للتعامل مع الكائنات بكفاءة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="keys">
+      <h2>Object.keys</h2>
+      <p>
+        تُرجع مصفوفة بمفاتيح (أسماء خصائص) الكائن:
+      </p>
+      <pre><code>const user = { name: "ليلى", age: 20, city: "القاهرة" };
+
+Object.keys(user);
+// ["name", "age", "city"]</code></pre>
+      <p>
+        مفيدة للتحقق من عدد الخصائص: <code>Object.keys(user).length === 0</code> يعني الكائن فارغ.
+      </p>
+    </section>
+
+    <section id="values">
+      <h2>Object.values</h2>
+      <p>
+        تُرجع مصفوفة بالقيم:
+      </p>
+      <pre><code>Object.values(user);
+// ["ليلى", 20, "القاهرة"]</code></pre>
+      <p>
+        مفيدة لحساب مجموع أو معالجة القيم:
+      </p>
+      <pre><code>const scores = { math: 90, science: 85, english: 95 };
+const total = Object.values(scores).reduce((a, b) => a + b, 0);
+console.log(total);   // 270</code></pre>
+    </section>
+
+    <section id="entries">
+      <h2>Object.entries</h2>
+      <p>
+        تُرجع مصفوفة من الأزواج <code>[key, value]</code>:
+      </p>
+      <pre><code>Object.entries(user);
+// [["name","ليلى"], ["age",20], ["city","القاهرة"]]</code></pre>
+      <p>
+        مع <code dir="ltr">for...of</code>:
+      </p>
+      <pre><code>for (const [key, value] of Object.entries(user)) {
+  console.log(`${key}: ${value}`);
+}
+// name: ليلى
+// age: 20
+// city: القاهرة</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مقارنة بين keys وvalues وentries على كائن"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="40" y="20" width="560" height="40" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="320" y="46" text-anchor="middle" font-size="12" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">user = { name: "ليلى", age: 20, city: "القاهرة" }</text>
+
+          <rect x="20" y="86" width="180" height="130" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Object.keys</text>
+          <text x="110" y="140" text-anchor="middle" font-size="11" fill="#0f172a">["name",</text>
+          <text x="110" y="158" text-anchor="middle" font-size="11" fill="#0f172a"> "age",</text>
+          <text x="110" y="176" text-anchor="middle" font-size="11" fill="#0f172a"> "city"]</text>
+
+          <rect x="230" y="86" width="180" height="130" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Object.values</text>
+          <text x="320" y="140" text-anchor="middle" font-size="11" fill="#0f172a">["ليلى",</text>
+          <text x="320" y="158" text-anchor="middle" font-size="11" fill="#0f172a"> 20,</text>
+          <text x="320" y="176" text-anchor="middle" font-size="11" fill="#0f172a"> "القاهرة"]</text>
+
+          <rect x="440" y="86" width="180" height="130" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="530" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Object.entries</text>
+          <text x="530" y="140" text-anchor="middle" font-size="10" fill="#0f172a">[["name","ليلى"],</text>
+          <text x="530" y="158" text-anchor="middle" font-size="10" fill="#0f172a"> ["age",20],</text>
+          <text x="530" y="176" text-anchor="middle" font-size="10" fill="#0f172a"> ["city","القاهرة"]]</text>
+
+          <text x="320" y="244" text-anchor="middle" font-size="12" fill="#334155">ثلاث أدوات لتحويل كائن إلى مصفوفة</text>
+        </svg>
+        <figcaption>keys وvalues وentries.</figcaption>
+      </figure>
+    </section>
+
+    <section id="practical">
+      <h2>استخدامات عملية</h2>
+      <h3>المرور على كائن بـ map</h3>
+      <pre><code>const prices = { apple: 10, banana: 5, orange: 8 };
+
+const labels = Object.entries(prices).map(([fruit, price]) => `${fruit}: ${price}`);
+// ["apple: 10", "banana: 5", "orange: 8"]</code></pre>
+
+      <h3>تحويل كائن إلى كائن جديد</h3>
+      <pre><code>const doubled = Object.fromEntries(
+  Object.entries(prices).map(([k, v]) => [k, v * 2])
+);
+// { apple: 20, banana: 10, orange: 16 }</code></pre>
+
+      <h3>تصفية الكائن</h3>
+      <pre><code>const expensive = Object.fromEntries(
+  Object.entries(prices).filter(([k, v]) => v > 5)
+);
+// { apple: 10, orange: 8 }</code></pre>
+
+      <h3>عدد الخصائص</h3>
+      <pre><code>Object.keys(user).length;   // 3</code></pre>
+    </section>
+
+    <section id="order">
+      <h2>ترتيب المفاتيح</h2>
+      <p>
+        Object.keys تُرجع المفاتيح بترتيب: مفاتيح الأرقام أولًا (تصاعديًا)، ثم النصوص بترتيب الإضافة:
+      </p>
+      <pre><code>const obj = { b: 1, 2: "x", a: 3, 1: "y" };
+Object.keys(obj);   // ["1", "2", "b", "a"]</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> لا تعتمد على الترتيب، فهو يخص التعداد.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        قد نستخدمها لتحليل تقدم المستخدم:
+      </p>
+      <pre><code>const progress = { html: 5, css: 3, js: 2 };
+const total = Object.values(progress).reduce((a, b) => a + b, 0);
+
+const labels = Object.entries(progress).map(
+  ([track, count]) => `${track}: ${count} درسًا`
+);</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>توقع أن Object.keys تُرجع الأبناء فقط:</strong> تُرجع المفاتيح الخاصة، لا الوراثية.</li>
+        <li><strong>نسيان أن Object.entries تُرجع مصفوفة:</strong> يمكن map/filter عليها.</li>
+        <li><strong>استخدامها على مصفوفة:</strong> تُرجع مفاتيح الفهرس (0، 1، 2)، ليس القيم.</li>
+        <li><strong>الاعتماد على ترتيب مفاتيح الأرقام:</strong> يُرتّب تصاعديًا.</li>
+        <li><strong>الاعتماد على نسخة قديمة:</strong> Object.fromEntries حديثة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب Object.keys على كائن بـ 3 خصائص.</li>
+        <li>جرّب Object.values، ثم reduce للجمع.</li>
+        <li>جرّب Object.entries مع for...of.</li>
+        <li>جرّب Object.fromEntries لتحويل مصفوفة إلى كائن.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: إحصائيات الطلاب</h2>
+      <p>عرّف:</p>
+      <pre><code>const grades = { ali: 90, sara: 85, omar: 78, layla: 95 };</code></pre>
+      <ol>
+        <li>استخرج الأسماء (keys).</li>
+        <li>احسب مجموع الدرجات (values + reduce).</li>
+        <li>احسب المتوسط.</li>
+        <li>أنشئ مصفوفة جمل «اسم: درجة» (entries + map).</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const grades = { ali: 90, sara: 85, omar: 78, layla: 95 };
+
+const names = Object.keys(grades);
+const total = Object.values(grades).reduce((a, b) => a + b, 0);
+const avg = total / Object.keys(grades).length;
+const labels = Object.entries(grades).map(([n, g]) => `${n}: ${g}`);
+
+console.log(names);
+console.log(total);   // 348
+console.log(avg);     // 87
+console.log(labels);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>Object.keys</code>: مفاتيح.</li>
+        <li><code>Object.values</code>: قيم.</li>
+        <li><code>Object.entries</code>: أزواج [key, value].</li>
+        <li><code>Object.fromEntries</code>: عكس entries.</li>
+        <li>مع map وfilter وreduce، تحوّل الكائنات بسهولة.</li>
+        <li>ترتيب المفاتيح: أرقام أولًا تصاعديًا، ثم النصوص بترتيب الإضافة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-42.html">الدرس السابق: JSON</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-44.html">الدرس التالي: ما هو DOM؟</a>
+    </nav>
+  </main>
+</body>
+</html>

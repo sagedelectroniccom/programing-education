@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | الرئيسية</title>
+    <meta name="description" content="ابدأ رحلتك في تعلم البرمجة مع مسارات HTML وCSS وJavaScript، ودروس تفاعلية ومعمل أكواد ومساعد شخصي.">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="home.css">
+
+    <!-- Keep this order: lessons data, the sidebar, then the shared site script -->
+    <script src="lessons-data.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menu button (mobile only) -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar"
+        >
+            ☰ القائمة
+        </button>
+
+        <!-- Sidebar (built by sidebar.js) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Welcome -->
+            <header class="page-header">
+                <h1>مرحباً، <span id="username">صديقي</span>!</h1>
+                <p>جاهز تكمل رحلتك في تعلم البرمجة؟</p>
+            </header>
+
+            <!-- Progress Summary -->
+            <section class="progress-summary" aria-labelledby="progress-title">
+                <h2 id="progress-title">تقدمك</h2>
+
+                <div class="progress-stats">
+                    <p>نقاط الخبرة: <span id="xp-points">0</span> XP</p>
+                    <p>الدروس المكتملة: <span id="completed-lessons">0</span> من <span id="total-lessons">0</span></p>
+                </div>
+
+                <label for="overall-progress">التقدم الكلي</label>
+                <progress id="overall-progress" value="0" max="100">0%</progress>
+            </section>
+
+            <!-- Continue Learning (filled by site.js from the user's progress) -->
+            <section class="continue-learning" aria-labelledby="continue-title">
+                <h2 id="continue-title">كمّل من حيث توقفت</h2>
+
+                <article class="lesson-card">
+                    <h3 id="continue-lesson-title">جارٍ تحميل درسك التالي...</h3>
+                    <p id="continue-lesson-text">لحظات ونعرض لك الدرس المناسب.</p>
+                    <a id="continue-lesson-link" href="html-track.html">تصفّح مسار HTML</a>
+                </article>
+            </section>
+
+            <!-- Learning Tracks -->
+            <section class="tracks" aria-labelledby="tracks-title">
+                <h2 id="tracks-title">مسارات التعلم</h2>
+
+                <article class="track-card">
+                    <h3>HTML</h3>
+                    <p>أساس صفحات الويب: الهيكل والعناوين والنماذج.</p>
+                    <a href="html-track.html">ادخل المسار</a>
+                </article>
+
+                <article class="track-card">
+                    <h3>CSS</h3>
+                    <p>تصميم الصفحات: الألوان والتخطيطات والتجاوب مع الموبايل.</p>
+                    <a href="css-track.html">ادخل المسار</a>
+                </article>
+
+                <article class="track-card">
+                    <h3>JavaScript</h3>
+                    <p>اجعل صفحاتك تفاعلية: المتغيرات والدوال والأحداث.</p>
+                    <a href="js-track.html">ادخل المسار</a>
+                </article>
+            </section>
+
+            <!-- Code Lab -->
+            <section class="code-lab-preview" aria-labelledby="lab-title">
+                <h2 id="lab-title">معمل الأكواد</h2>
+                <p>اكتب كود HTML وCSS وJavaScript وشاهد النتيجة فوراً في نافذة المعاينة.</p>
+                <a href="code-lab.html">افتح المعمل</a>
+            </section>
+
+            <!-- Weekly Assessment -->
+            <section class="weekly-assessment" aria-labelledby="assessment-title">
+                <h2 id="assessment-title">التقييم الأسبوعي</h2>
+                <p>كل 7 دروس تفتح لك تقييماً من 10 أسئلة، وتكسب نقاط خبرة حسب درجتك.</p>
+                <a href="assessment.html">شاهد التقييمات</a>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Floating assistant button -->
+    <button type="button" id="assistant-fab" class="assistant-fab">
+        🤖 المساعد
+    </button>
+
+    <!-- Personal Assistant popup (hidden until opened) -->
+    <dialog id="assistant-dialog" class="assistant-dialog" aria-labelledby="assistant-title">
+        <div class="assistant-panel">
+
+            <div class="assistant-header">
+                <div>
+                    <h2 id="assistant-title">المساعد الشخصي</h2>
+                    <p>اختر اللغة والصق كودك، وسيفحصه المساعد ويشرح لك الأخطاء وطريقة حلها.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="assistant-close"
+                    class="assistant-close"
+                    aria-label="إغلاق المساعد"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="assistant-form">
+
+                <label for="assistant-language">اللغة</label>
+                <select id="assistant-language" name="assistant-language">
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+
+                <label for="assistant-code">الكود</label>
+                <textarea
+                    id="assistant-code"
+                    name="assistant-code"
+                    dir="ltr"
+                    rows="10"
+                    spellcheck="false"
+                    autocomplete="off"
+                    placeholder="Paste your code here..."
+                ></textarea>
+
+                <button type="button" id="assistant-check">افحص الكود</button>
+
+            </div>
+
+            <div id="assistant-output" aria-live="polite">
+                <p id="assistant-placeholder">اضغط على «افحص الكود» وسيظهر هنا تقرير المساعد.</p>
+                <ul id="assistant-issues"></ul>
+            </div>
+
+        </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #D7E6EF; color: #4A5568; font-size: 0.9rem; width: 100%;">
+        <p style="margin: 0 0 10px;">جميع الحقوق محفوظة &copy; 2026 Programming Education</p>
+        <p style="margin: 0;">
+            <a href="privacy.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">سياسة الخصوصية</a> |
+            <a href="terms.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">شروط الاستخدام</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

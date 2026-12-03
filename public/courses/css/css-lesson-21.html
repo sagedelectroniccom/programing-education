@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الحادي والعشرون: الحدود والزوايا المستديرة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-21">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الحادي والعشرون: الحدود والزوايا المستديرة</h1>
+      <p class="lead">
+        بعد المحتوى والحشو يأتي الإطار الذي يحيط بهما: <strong>الحدود (border)</strong>.
+        في هذا الدرس نتعلم كتابة الحدود وأنماطها وجهاتها، ثم نستدير زوايا العناصر بـ <code>border-radius</code>
+        لنصنع بطاقات وأزرارًا ودوائر، ونفرّق بين الحدود و<code>outline</code>. وبه ينتهي <strong>التقييم الأسبوعي الثالث</strong>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي -->
+    <section id="what">
+      <h2>ما هي الحدود؟</h2>
+      <p>
+        الحدود إطار مرئي يحيط بالحشو والمحتوى، وهي الطبقة الثالثة في نموذج الصندوق (بعد المحتوى والحشو وقبل الهوامش).
+        ولها ثلاث خصائص أساسية:
+      </p>
+      <dl>
+        <dt><code dir="ltr">border-width</code></dt>
+        <dd>السماكة: <code dir="ltr">1px</code> أو <code dir="ltr">2px</code>، أو الكلمات <code dir="ltr">thin</code> و<code dir="ltr">medium</code> و<code dir="ltr">thick</code>.</dd>
+
+        <dt><code dir="ltr">border-style</code></dt>
+        <dd>النمط: متصل أو متقطع أو منقط... <strong>وهي الخاصية الأهم</strong>، لأن قيمتها الافتراضية <code dir="ltr">none</code> فلا تظهر الحدود بدونها.</dd>
+
+        <dt><code dir="ltr">border-color</code></dt>
+        <dd>اللون. لو حذفته يأخذ لون نص العنصر (<code dir="ltr">currentcolor</code>).</dd>
+      </dl>
+      <p>والأفضل جمعها في الاختصار <code>border</code> بالترتيب: السماكة ثم النمط ثم اللون:</p>
+      <pre><code>.box {
+    border: 2px solid #2563eb;
+}
+
+/* نفس الشيء مفصّلًا */
+.box {
+    border-width: 2px;
+    border-style: solid;
+    border-color: #2563eb;
+}</code></pre>
+      <p>
+        <strong>تنبيه:</strong> لو كتبت <code dir="ltr">border: 2px #2563eb</code> بلا نمط، فلن تظهر أي حدود.
+        اكتب <code dir="ltr">solid</code> دائمًا.
+      </p>
+    </section>
+
+    <!-- الأنماط -->
+    <section id="styles">
+      <h2>أنماط الحدود</h2>
+      <pre><code>.a { border: 4px solid #2563eb; }    /* خط متصل */
+.b { border: 4px dashed #2563eb; }   /* شرطات */
+.c { border: 4px dotted #2563eb; }   /* نقاط */
+.d { border: 6px double #2563eb; }   /* خطان */
+.e { border: none; }                 /* بلا حدود */</code></pre>
+
+      <!-- صورة 1: أنماط الحدود -->
+      <figure>
+        <svg viewBox="0 0 640 200" role="img" aria-label="خمسة صناديق بأنماط حدود مختلفة: solid المتصل، وdashed المتقطع، وdotted المنقط، وdouble المزدوج، وnone بلا حدود"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="510" y="26" width="100" height="70" fill="#eff6ff" stroke="#2563eb" stroke-width="4"/>
+          <rect x="390" y="26" width="100" height="70" fill="#eff6ff" stroke="#2563eb" stroke-width="4" stroke-dasharray="12 7"/>
+          <rect x="270" y="26" width="100" height="70" fill="#eff6ff" stroke="#2563eb" stroke-width="4" stroke-dasharray="0 8" stroke-linecap="round"/>
+          <rect x="150" y="26" width="100" height="70" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <rect x="157" y="33" width="86" height="56" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <rect x="30" y="26" width="100" height="70" fill="#eff6ff"/>
+
+          <g font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="560" y="122">solid</text>
+            <text x="440" y="122">dashed</text>
+            <text x="320" y="122">dotted</text>
+            <text x="200" y="122">double</text>
+            <text x="80" y="122">none</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#334155">
+            <text x="560" y="144">خط متصل</text>
+            <text x="440" y="144">شرطات</text>
+            <text x="320" y="144">نقاط</text>
+            <text x="200" y="144">خطان</text>
+            <text x="80" y="144">بلا حدود</text>
+          </g>
+          <text x="320" y="182" text-anchor="middle" font-size="12" fill="#64748b">وهناك أنماط أخرى نادرة: groove وridge وinset وoutset</text>
+        </svg>
+        <figcaption>أشهر أنماط الحدود: solid ثم dashed.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الجهات -->
+    <section id="sides">
+      <h2>حدود لكل جهة</h2>
+      <p>يمكنك ضبط جهة واحدة فقط، فنكتب اسمها بعد <code>border</code>:</p>
+      <pre><code>.title {
+    border-bottom: 3px solid #2563eb;   /* خط تحت العنوان */
+}
+
+.card {
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #2563eb;      /* الجهة العليا بتنسيق مختلف */
+}
+
+/* الاختصار بقيم متعددة (مثل padding) */
+.box {
+    border-width: 1px 2px 3px 4px;      /* أعلى، يمين، أسفل، يسار */
+}</code></pre>
+
+      <h3>الجهات المنطقية</h3>
+      <p>
+        لإضافة شريط تمييز على جانب البداية (يمين في العربية، ويسار في الإنجليزية) استخدم الخصائص المنطقية:
+      </p>
+      <pre><code>.note {
+    border-inline-start: 4px solid #2563eb;   /* شريط على جهة البداية */
+    padding-inline-start: 12px;
+    background: #eff6ff;
+}</code></pre>
+      <p>
+        وهذا الشكل مستخدم كثيرًا للتنبيهات والاقتباسات، وهو يتكيف تلقائيًا مع اتجاه اللغة.
+      </p>
+    </section>
+
+    <!-- radius -->
+    <section id="radius">
+      <h2>الزوايا المستديرة: border-radius</h2>
+      <p>
+        تُستدير زوايا العنصر بالخاصية <code>border-radius</code>. قيمتها نصف قطر الدائرة التي تقطع الزاوية:
+      </p>
+      <pre><code>.card   { border-radius: 12px; }      /* زوايا ناعمة */
+.pill   { border-radius: 999px; }     /* كبسولة */
+.circle { border-radius: 50%; }       /* دائرة (مع عرض = ارتفاع) */</code></pre>
+
+      <!-- صورة 2: الزوايا -->
+      <figure>
+        <svg viewBox="0 0 640 230" role="img" aria-label="خمسة أشكال بقيم border-radius مختلفة: صفر لمربع، و12px لزوايا ناعمة، و50px لكبسولة، و50% لدائرة، و40px 0 لزاويتين متقابلتين مستديرتين"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="230" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <g fill="#dbeafe" stroke="#2563eb" stroke-width="3">
+            <rect x="500" y="46" width="90" height="90" rx="0"/>
+            <rect x="385" y="46" width="90" height="90" rx="12"/>
+            <rect x="260" y="66" width="120" height="50" rx="25"/>
+            <circle cx="205" cy="91" r="45"/>
+            <path d="M90 46 H140 V96 A40 40 0 0 1 100 136 H50 V86 A40 40 0 0 1 90 46 Z"/>
+          </g>
+
+          <g font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="545" y="166">0</text>
+            <text x="430" y="166">12px</text>
+            <text x="320" y="166">50px</text>
+            <text x="205" y="166">50%</text>
+            <text x="95" y="166">40px 0</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#334155">
+            <text x="545" y="188">مربع حاد</text>
+            <text x="430" y="188">زوايا ناعمة</text>
+            <text x="320" y="188">كبسولة</text>
+            <text x="205" y="188">دائرة</text>
+            <text x="95" y="188">زاويتان متقابلتان</text>
+          </g>
+          <text x="320" y="218" text-anchor="middle" font-size="12" fill="#64748b">الدائرة تحتاج عنصرًا مربعًا (عرض = ارتفاع)</text>
+        </svg>
+        <figcaption>أشكال مختلفة بتغيير قيمة border-radius فقط.</figcaption>
+      </figure>
+
+      <h3>قيم متعددة</h3>
+      <p>
+        تُكتب من 1 إلى 4 قيم، وترتيبها يبدأ من الزاوية <strong>العليا اليسرى</strong> باتجاه عقارب الساعة:
+        عليا يسرى، ثم عليا يمنى، ثم سفلى يمنى، ثم سفلى يسرى.
+      </p>
+      <pre><code>border-radius: 8px;               /* كل الزوايا */
+border-radius: 8px 24px;          /* عليا يسرى + سفلى يمنى = 8، والأخريان = 24 */
+border-radius: 8px 24px 4px;      /* عليا يسرى 8، عليا يمنى + سفلى يسرى 24، سفلى يمنى 4 */
+border-radius: 8px 24px 4px 16px; /* عليا يسرى، عليا يمنى، سفلى يمنى، سفلى يسرى */</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> زوايا <code>border-radius</code> فيزيائية (يمين ويسار حقيقيان) ولا تنعكس مع اتجاه اللغة،
+        فلا تتفاجأ لو بدا ترتيبها معكوسًا في الصفحات العربية.
+      </p>
+
+      <h3>زاوية بعينها</h3>
+      <pre><code>.tab {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    /* السفليتان تبقيان حادتين */
+}</code></pre>
+
+      <h3>نصف قطر بيضاوي</h3>
+      <p>
+        علامة <code dir="ltr">/</code> تفصل بين نصف القطر الأفقي والرأسي، فنحصل على زوايا بيضاوية:
+      </p>
+      <pre><code>.egg {
+    border-radius: 50% / 40%;   /* أفقي 50%، رأسي 40% */
+}</code></pre>
+
+      <h3>صورة دائرية</h3>
+      <pre><code>.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;   /* تملأ الدائرة دون تشوّه */
+}</code></pre>
+      <p>
+        تأكد أن العرض يساوي الارتفاع، وإلا حصلت على شكل بيضاوي بدل الدائرة.
+      </p>
+
+      <h3>قصّ المحتوى على الزوايا</h3>
+      <p>
+        الزوايا المستديرة تؤثر على حدود العنصر وخلفيته، لكن الأبناء (مثل الصور) قد تخرج من الزوايا.
+        الحل هو <code dir="ltr">overflow: hidden</code> على الأب:
+      </p>
+      <pre><code>.card {
+    border-radius: 16px;
+    overflow: hidden;   /* الصورة بداخله تُقصّ على شكل الزاوية */
+}</code></pre>
+    </section>
+
+    <!-- الحدود والحجم -->
+    <section id="layout">
+      <h2>الحدود وحجم العنصر</h2>
+      <ul>
+        <li>تذكّر من درس نموذج الصندوق: في <code dir="ltr">content-box</code> تُضاف الحدود إلى العرض والارتفاع، وفي <code dir="ltr">border-box</code> تدخل ضمنهما.</li>
+        <li>الحدود تغيّر حجم العنصر ومكانه، فإضافة حد عند التمرير بالفأرة تحرّك ما حوله.</li>
+      </ul>
+      <p>وحيلة تجنّب هذه القفزة: نترك مكان الحد من البداية بحد <strong>شفاف</strong>، ثم نلوّنه عند التمرير:</p>
+      <pre><code>.tab {
+    border-bottom: 3px solid transparent;   /* مكان محجوز بدون لون */
+}
+
+.tab:hover {
+    border-bottom-color: #2563eb;           /* نغيّر اللون فقط */
+}</code></pre>
+    </section>
+
+    <!-- outline -->
+    <section id="outline">
+      <h2>الفرق بين border وoutline</h2>
+      <p>
+        <code>outline</code> إطار آخر يشبه الحدود، لكنه يُرسم <strong>خارج</strong> العنصر ولا يدخل في حساب حجمه:
+      </p>
+      <table>
+        <caption>مقارنة بين border وoutline</caption>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">border</th>
+            <th scope="col">outline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">الحجم والتخطيط</th>
+            <td>يدخل في حجم العنصر ويحرّك ما حوله</td>
+            <td>لا يأخذ مساحة ولا يحرّك شيئًا</td>
+          </tr>
+          <tr>
+            <th scope="row">الجهات</th>
+            <td>يمكن ضبط كل جهة على حدة</td>
+            <td>كل الجهات معًا</td>
+          </tr>
+          <tr>
+            <th scope="row">الاستخدام الشائع</th>
+            <td>تصميم العنصر وإطاره</td>
+            <td>إبراز العنصر المحدّد بلوحة المفاتيح</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre><code>button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;   /* مسافة بين العنصر والإطار */
+}</code></pre>
+      <p>
+        <strong>تنبيه إتاحة:</strong> لا تكتب <code dir="ltr">outline: none</code> دون بديل واضح، فمن يتنقل بلوحة المفاتيح
+        يحتاج أن يرى أين هو الآن. وهذا الإطار هو ما يفعله المتصفح تلقائيًا عند الضغط على <kbd>Tab</kbd>.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم الحدود والزوايا:</p>
+      <pre><code>section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+header {
+    border-radius: 16px;
+}
+
+pre {
+    border-radius: 12px;
+}
+
+.copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+}
+
+.quiz-option.correct {
+    border: 2px solid var(--success);
+}</code></pre>
+      <ul>
+        <li><strong>حد رفيع (1px)</strong> يفصل الأقسام عن الخلفية دون ثقل.</li>
+        <li><strong>زوايا مستديرة</strong> بقيم متدرجة: 6px للزر الصغير، و12px لمربعات الأكواد، و16px للرأس.</li>
+        <li><strong>حد أسمك (2px)</strong> بلون النجاح لإبراز الإجابة الصحيحة.</li>
+        <li><strong>اللون شبه الشفاف</strong> <code dir="ltr">rgba(255,255,255,0.25)</code> لحد زر النسخ فوق الخلفية الداكنة (درس الشفافية).</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان نمط الحد:</strong> <code dir="ltr">border: 2px red</code> لا تُظهر شيئًا، فالنمط الافتراضي <code dir="ltr">none</code>.</li>
+        <li><strong>ترتيب خاطئ في الاختصار:</strong> الأفضل سماكة ثم نمط ثم لون.</li>
+        <li><strong>توقع أن <code dir="ltr">border-radius: 50%</code> تصنع دائرة من أي عنصر:</strong> تلزم أبعاد مربعة، وإلا ظهر شكل بيضاوي.</li>
+        <li><strong>خروج الصور من الزوايا المستديرة للأب:</strong> أضف <code dir="ltr">overflow: hidden</code> للأب.</li>
+        <li><strong>قفز التصميم عند إضافة حد جديد:</strong> احجز مكانه بحد شفاف، أو استخدم <code>outline</code> أو <code>box-shadow</code>.</li>
+        <li><strong>حذف الـ outline دون بديل:</strong> فيضيع مستخدم لوحة المفاتيح.</li>
+        <li><strong>نسيان أن الحدود تزيد الحجم في <code dir="ltr">content-box</code>:</strong> استخدم <code dir="ltr">border-box</code>.</li>
+        <li><strong>استخدام <code dir="ltr">border: 0</code> و<code dir="ltr">border: none</code> بلا فهم:</strong> كلاهما يزيل الحد، لكن اكتب واحدًا باستمرار.</li>
+        <li><strong>إفراط في الاستدارة:</strong> زوايا كبيرة جدًا على كل شيء تُفقد التصميم تماسكه، اختر قيمتين أو ثلاثًا واستخدمها دائمًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="box a"&gt;solid&lt;/div&gt;
+&lt;div class="box b"&gt;dashed&lt;/div&gt;
+&lt;div class="box c"&gt;دائرة&lt;/div&gt;
+&lt;div class="note"&gt;ملاحظة بشريط جانبي&lt;/div&gt;</code></pre>
+        </li>
+        <li>
+          في CSS:
+          <pre><code>.box { width: 120px; height: 120px; margin: 12px; padding: 12px; display: inline-block; background: #eff6ff; }
+.a { border: 3px solid #2563eb; }
+.b { border: 3px dashed #16a34a; border-radius: 16px; }
+.c { border: 4px solid #ea580c; border-radius: 50%; }
+.note { border-inline-start: 4px solid #2563eb; padding: 12px; background: #eff6ff; }</code></pre>
+        </li>
+        <li>احذف <code dir="ltr">solid</code> من <code>.a</code> (اكتب <code dir="ltr">border: 3px #2563eb</code>) وشوف أن الحد اختفى.</li>
+        <li>جرّب <code dir="ltr">border-radius: 40px 0</code> على <code>.b</code>، ثم <code dir="ltr">border-radius: 50% / 30%</code>.</li>
+        <li>اجعل <code>.c</code> بعرض 160px وارتفاع 100px، وشوف كيف صارت بيضاوية بدل الدائرة.</li>
+        <li>اضغط <kbd>Tab</kbd> على زر أو رابط في الصفحة وراقب الـ outline، ثم جرّب <code dir="ltr">outline: 3px solid #f59e0b; outline-offset: 3px;</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة تعريف</h2>
+      <p>اكتب بطاقة فيها:</p>
+      <ol>
+        <li><code>div</code> بـ <code dir="ltr">class="profile"</code> فيه صورة رمزية <code dir="ltr">class="avatar"</code> وعنوان <code>h2</code> وفقرة وزر.</li>
+        <li>البطاقة: عرض 320px، حدود <code dir="ltr">1px solid #cbd5e1</code>، زوايا <code dir="ltr">16px</code>، حشو <code dir="ltr">24px</code>، وشريط تمييز في جهة البداية <code dir="ltr">border-inline-start: 6px solid #2563eb</code>.</li>
+        <li>الصورة الرمزية: مربعة 96×96 وزواياها <code dir="ltr">50%</code> وحدها <code dir="ltr">4px solid #dbeafe</code>.</li>
+        <li>الزر على شكل كبسولة (<code dir="ltr">border-radius: 999px</code>) بلا حدود.</li>
+        <li>عند التمرير على الزر يظهر حد سفلي ملوّن دون أن يقفز الزر (استخدم الحد الشفاف).</li>
+        <li>أضف <code dir="ltr">:focus-visible</code> للزر بإطار outline واضح.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;div class="profile"&gt;
+  &lt;div class="avatar"&gt;&lt;/div&gt;
+  &lt;h2&gt;ليلى أحمد&lt;/h2&gt;
+  &lt;p&gt;أتعلم تطوير الويب.&lt;/p&gt;
+  &lt;button&gt;تابعني&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <pre><code>*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.profile {
+    width: 320px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-inline-start: 6px solid #2563eb;
+    border-radius: 16px;
+    font-family: Tahoma, sans-serif;
+}
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 12px;
+    background: #93c5fd;
+    border: 4px solid #dbeafe;
+    border-radius: 50%;
+}
+
+.profile h2 {
+    margin: 0 0 4px;
+}
+
+.profile button {
+    margin-top: 12px;
+    padding: 10px 24px;
+    color: #ffffff;
+    background: #2563eb;
+    border: 0;
+    border-bottom: 3px solid transparent;   /* مكان محجوز */
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.profile button:hover {
+    border-bottom-color: #1e3a8a;
+}
+
+.profile button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الحدود إطار بين الحشو والهوامش، بثلاث خصائص: <strong>سماكة ونمط ولون</strong>، والنمط هو الأساس لأن قيمته الافتراضية <code dir="ltr">none</code>.</li>
+        <li>الاختصار: <code dir="ltr">border: 2px solid #2563eb</code>.</li>
+        <li>أشهر الأنماط: <code dir="ltr">solid</code> و<code dir="ltr">dashed</code> و<code dir="ltr">dotted</code> و<code dir="ltr">double</code> و<code dir="ltr">none</code>.</li>
+        <li>لجهة واحدة: <code dir="ltr">border-top</code> و<code dir="ltr">border-bottom</code>، وللشريط الجانبي: <code dir="ltr">border-inline-start</code>.</li>
+        <li><code>border-radius</code> تستدير الزوايا: قيمة واحدة لكلها، أو من 2 إلى 4 قيم، و<code dir="ltr">50%</code> لدائرة (بأبعاد مربعة)، و<code dir="ltr">999px</code> لكبسولة.</li>
+        <li>للتقصّ على الزوايا المستديرة استخدم <code dir="ltr">overflow: hidden</code> على الأب.</li>
+        <li>الحدود تدخل في حجم العنصر، فاحجز مكانها بحد شفاف لتفادي القفز عند التمرير.</li>
+        <li><code>outline</code> إطار لا يأخذ مساحة، ويُستخدم لإبراز التركيز، ولا تحذفه دون بديل.</li>
+        <li>بهذا الدرس ينتهي <strong>التقييم الأسبوعي الثالث</strong> في CSS (الدروس 15 إلى 21).</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-20.html">الدرس السابق: الحشو</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="css-lesson-22.html">الدرس التالي: ظلال الصناديق</a>
+    </nav>
+  </main>
+
+</body>
+</html>

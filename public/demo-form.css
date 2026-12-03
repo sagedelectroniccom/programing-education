@@ -1,0 +1,126 @@
+/* نماذج التجربة داخل دروس النماذج (يُستخدم مع course.css) */
+
+.demo-form {
+  max-width: 460px;
+  margin: 16px 0;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.demo-form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.demo-form input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
+.demo-form select,
+.demo-form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.demo-form input:focus,
+.demo-form select:focus,
+.demo-form textarea:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.demo-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* البريد وكلمة المرور والروابط تُكتب من اليسار لليمين */
+.demo-form input[type="email"],
+.demo-form input[type="password"],
+.demo-form input[type="url"],
+.demo-form input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+}
+
+.demo-form input:disabled,
+.demo-form select:disabled,
+.demo-form textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.demo-form input[readonly] {
+  background: var(--inline-code-bg);
+}
+
+/* مربعات الاختيار وأزرار الراديو */
+.demo-form .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.demo-form .choice label {
+  margin: 0;
+  font-weight: normal;
+}
+
+.demo-form .group-title {
+  margin: 16px 0 4px;
+  font-weight: bold;
+}
+
+.demo-form fieldset {
+  margin: 16px 0;
+  padding: 6px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.demo-form legend {
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+.demo-form small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.demo-form button {
+  margin-top: 14px;
+  margin-inline-end: 8px;
+  padding: 10px 22px;
+  font: inherit;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--primary);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.demo-form button[type="reset"],
+.demo-form button[type="button"] {
+  color: var(--text);
+  background: var(--inline-code-bg);
+}
+
+.demo-result {
+  margin: 12px 0 0;
+  font-weight: bold;
+  color: var(--success);
+}
+
+.demo-result:empty {
+  display: none;
+}

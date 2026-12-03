@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الخامس: العناوين والفقرات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-5">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الخامس: العناوين والفقرات</h1>
+      <p class="lead">
+        في هذا الدرس نبدأ بتنظيم النصوص داخل <code>body</code>: نتعلم العناوين الستة من h1 إلى h6،
+        وكيف نرتبها بشكل صحيح، وكيف نكتب الفقرات، ولماذا يتجاهل المتصفح المسافات الزائدة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- العناوين -->
+    <section id="headings">
+      <h2>العناوين: من h1 إلى h6</h2>
+      <p>
+        في HTML ستة مستويات للعناوين، من <code>h1</code> (الأهم والأكبر) إلى <code>h6</code> (الأقل أهمية والأصغر).
+        الحرف h اختصار لكلمة Heading، أي «عنوان»:
+      </p>
+      <pre><code>&lt;h1&gt;المستوى الأول&lt;/h1&gt;
+&lt;h2&gt;المستوى الثاني&lt;/h2&gt;
+&lt;h3&gt;المستوى الثالث&lt;/h3&gt;
+&lt;h4&gt;المستوى الرابع&lt;/h4&gt;
+&lt;h5&gt;المستوى الخامس&lt;/h5&gt;
+&lt;h6&gt;المستوى السادس&lt;/h6&gt;</code></pre>
+
+      <!-- صورة 1: أحجام العناوين -->
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح العناوين الستة من h1 إلى h6، وكيف يتناقص حجمها بتناقص أهميتها"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- الشارات -->
+          <g font-weight="bold" text-anchor="start"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="24" y="50" font-size="18" fill="#1e3a8a">&lt;h1&gt;</text>
+            <text x="24" y="92" font-size="18" fill="#9a3412">&lt;h2&gt;</text>
+            <text x="24" y="127" font-size="18" fill="#166534">&lt;h3&gt;</text>
+            <text x="24" y="158" font-size="18" fill="#5b21b6">&lt;h4&gt;</text>
+            <text x="24" y="186" font-size="18" fill="#92400e">&lt;h5&gt;</text>
+            <text x="24" y="212" font-size="18" fill="#475569">&lt;h6&gt;</text>
+          </g>
+
+          <!-- النصوص بأحجام متدرجة -->
+          <g text-anchor="end" font-weight="bold" fill="#0f172a">
+            <text x="616" y="50" font-size="32">المستوى الأول: الأهم</text>
+            <text x="616" y="92" font-size="26">المستوى الثاني</text>
+            <text x="616" y="127" font-size="22">المستوى الثالث</text>
+            <text x="616" y="158" font-size="18">المستوى الرابع</text>
+            <text x="616" y="186" font-size="15">المستوى الخامس</text>
+            <text x="616" y="212" font-size="12">المستوى السادس: الأقل</text>
+          </g>
+
+          <!-- خطوط فاصلة -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="20" y1="64" x2="620" y2="64"/>
+            <line x1="20" y1="103" x2="620" y2="103"/>
+            <line x1="20" y1="137" x2="620" y2="137"/>
+            <line x1="20" y1="166" x2="620" y2="166"/>
+            <line x1="20" y1="194" x2="620" y2="194"/>
+          </g>
+        </svg>
+        <figcaption>كلما زاد رقم العنوان قلّت أهميته، ويصغر حجمه الافتراضي.</figcaption>
+      </figure>
+
+      <p>
+        هذه الأحجام هي الشكل الافتراضي الذي يعرضه المتصفح، ويمكن تغييرها لاحقًا بـ CSS.
+        لذلك <strong>لا تختر مستوى العنوان بحسب حجمه</strong>، بل بحسب أهميته ومعناه في الصفحة.
+      </p>
+    </section>
+
+    <!-- تسلسل العناوين -->
+    <section id="hierarchy">
+      <h2>ترتيب العناوين كفهرس الكتاب</h2>
+      <p>
+        العناوين ترتب الصفحة مثل فهرس الكتاب: عنوان رئيسي، تحته عناوين فرعية، وتحتها عناوين أصغر.
+        هذا مثال لصفحة عن الطبخ:
+      </p>
+      <pre><code>&lt;h1&gt;تعلّم الطبخ&lt;/h1&gt;
+
+&lt;h2&gt;المقادير&lt;/h2&gt;
+&lt;p&gt;نحتاج إلى بيض وطحين وحليب.&lt;/p&gt;
+
+&lt;h2&gt;الطريقة&lt;/h2&gt;
+  &lt;h3&gt;التحضير&lt;/h3&gt;
+  &lt;p&gt;نخلط المقادير في وعاء كبير.&lt;/p&gt;
+  &lt;h3&gt;الطهي&lt;/h3&gt;
+  &lt;p&gt;نسكب الخليط في مقلاة ساخنة.&lt;/p&gt;
+
+&lt;h2&gt;نصائح&lt;/h2&gt;
+&lt;p&gt;لا تنسَ تسخين المقلاة أولًا.&lt;/p&gt;</code></pre>
+
+      <!-- صورة 2: شجرة العناوين -->
+      <figure>
+        <svg viewBox="0 0 640 290" role="img" aria-label="شجرة عناوين صفحة عن الطبخ: عنوان رئيسي h1، تحته ثلاثة عناوين h2، وتحت الثاني عنوانان h3"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="290" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- خطوط الارتباط -->
+          <g stroke="#94a3b8" stroke-width="2" fill="none">
+            <path d="M600 52 V200 M600 78 H570 M600 118 H570 M600 220 H570"/>
+            <path d="M570 130 V170 M570 118 V160 M570 160 H540 M570 190 H540"/>
+          </g>
+
+          <!-- h1 -->
+          <rect x="580" y="28" width="40" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="600" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h1</text>
+          <text x="572" y="46" text-anchor="end" font-size="18" font-weight="bold" fill="#0f172a">تعلّم الطبخ</text>
+
+          <!-- h2: المقادير -->
+          <rect x="550" y="66" width="40" height="24" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="570" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h2</text>
+          <text x="542" y="84" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">المقادير</text>
+
+          <!-- h2: الطريقة -->
+          <rect x="550" y="106" width="40" height="24" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="570" y="123" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h2</text>
+          <text x="542" y="124" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">الطريقة</text>
+
+          <!-- h3: التحضير -->
+          <rect x="520" y="148" width="40" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="540" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h3</text>
+          <text x="512" y="166" text-anchor="end" font-size="15" font-weight="bold" fill="#0f172a">التحضير</text>
+
+          <!-- h3: الطهي -->
+          <rect x="520" y="178" width="40" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="540" y="195" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h3</text>
+          <text x="512" y="196" text-anchor="end" font-size="15" font-weight="bold" fill="#0f172a">الطهي</text>
+
+          <!-- h2: نصائح -->
+          <rect x="550" y="208" width="40" height="24" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="570" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h2</text>
+          <text x="542" y="226" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">نصائح</text>
+
+          <!-- ملاحظة -->
+          <text x="320" y="268" text-anchor="middle" font-size="14" fill="#334155">كل مستوى داخل الذي قبله مباشرة: h3 تحت h2، وh2 تحت h1.</text>
+        </svg>
+        <figcaption>تسلسل العناوين يرتّب الصفحة، مثل فهرس الكتاب.</figcaption>
+      </figure>
+
+      <h3>قواعد استخدام العناوين</h3>
+      <ul>
+        <li><strong>عنوان رئيسي واحد:</strong> في الصفحة <code>h1</code> واحد يصف موضوعها كلها.</li>
+        <li><strong>لا تقفز بين المستويات:</strong> بعد <code>h2</code> تأتي <code>h3</code> وليس <code>h5</code>.</li>
+        <li><strong>اختر بالمعنى لا بالحجم:</strong> لو تريد نصًا كبيرًا فقط فاستخدم CSS، لا العناوين.</li>
+        <li><strong>لا تستخدم العنوان لجعل النص عريضًا:</strong> للتأكيد على كلمة هناك وسم آخر سنتعلمه في الدرس التالي.</li>
+      </ul>
+      <p>
+        <strong>لماذا كل هذا الاهتمام بالترتيب؟</strong> لأن قارئات الشاشة تسمح للمستخدم بالتنقل بين العناوين
+        لفهم شكل الصفحة سريعًا، ولأن محركات البحث تستخدم العناوين لفهم موضوع صفحتك.
+      </p>
+    </section>
+
+    <!-- الفقرات -->
+    <section id="paragraphs">
+      <h2>الفقرات: الوسم p</h2>
+      <p>
+        الوسم <code>p</code> (من Paragraph) يصنع فقرة نصية. يترك المتصفح تلقائيًا مسافة فوق الفقرة وتحتها،
+        ويبدأ كل <code>p</code> في سطر جديد:
+      </p>
+      <pre><code>&lt;p&gt;هذه الفقرة الأولى. فيها فكرة واحدة.&lt;/p&gt;
+&lt;p&gt;وهذه فقرة ثانية، بينها وبين الأولى مسافة.&lt;/p&gt;</code></pre>
+      <ul>
+        <li>اجعل كل فقرة تتحدث عن <strong>فكرة واحدة</strong>.</li>
+        <li>الفقرة الجديدة = وسم <code>p</code> جديد، وليس ضغط Enter داخل نفس الفقرة.</li>
+        <li>لا تضع فقرة داخل فقرة، ولا عنوانًا داخل فقرة.</li>
+      </ul>
+    </section>
+
+    <!-- المسافات -->
+    <section id="whitespace">
+      <h2>لماذا يتجاهل المتصفح المسافات والأسطر؟</h2>
+      <p>
+        المتصفح يعامل أي عدد من المسافات أو الأسطر الجديدة المتتالية على أنها <strong>مسافة واحدة</strong> فقط.
+        فهذا الكود:
+      </p>
+      <pre><code>&lt;p&gt;
+  أنا     أتعلم
+
+
+  HTML      بالعربي.
+&lt;/p&gt;</code></pre>
+      <p>
+        يظهر في الصفحة هكذا: <strong>«أنا أتعلم HTML بالعربي.»</strong> بمسافة واحدة بين كل كلمتين.
+      </p>
+      <p>
+        وهذا مفيد: تقدر تنسّق الكود على شكل أسطر مرتبة لتقرأه بسهولة، من غير ما يتأثر شكل الصفحة.
+        ولو أردت كسر السطر داخل الفقرة فهناك وسم خاص نتعلمه في الدرس القادم.
+      </p>
+    </section>
+
+    <!-- مثال كامل -->
+    <section id="example">
+      <h2>مثال كامل</h2>
+      <p>صفحة بسيطة تجمع ما تعلمناه:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;عن القهوة&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;عن القهوة&lt;/h1&gt;
+
+    &lt;h2&gt;من أين جاءت؟&lt;/h2&gt;
+    &lt;p&gt;يقال إن القهوة اكتُشفت في بلاد الحبشة قديمًا.&lt;/p&gt;
+    &lt;p&gt;ثم انتشرت إلى اليمن ومنها إلى العالم.&lt;/p&gt;
+
+    &lt;h2&gt;أنواعها&lt;/h2&gt;
+    &lt;p&gt;من أشهرها الإسبريسو والقهوة التركية.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>أكثر من <code>h1</code> في الصفحة:</strong> الأفضل واحد فقط.</li>
+        <li><strong>القفز بين المستويات:</strong> مثل <code>h1</code> ثم <code>h4</code> مباشرة.</li>
+        <li><strong>اختيار العنوان لحجمه:</strong> مثل استخدام <code>h4</code> لأن حجمه يعجبك.</li>
+        <li><strong>الاعتماد على المسافات لتحريك النص:</strong> المتصفح يتجاهلها، والتحريك يكون بـ CSS.</li>
+        <li><strong>الضغط على Enter لعمل فقرة جديدة:</strong> لن يظهر السطر الجديد، استخدم <code>p</code> جديدًا.</li>
+        <li><strong>نسيان وسم إغلاق <code>h2</code> أو <code>p</code>:</strong> فيتأثر كل ما بعده.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener">معمل الأكواد</a> وامسح مربع HTML، واكتب العناوين الستة بالترتيب، وشوف أحجامها.</li>
+        <li>اكتب فقرة فيها مسافات كتير وأسطر فاضية بين الكلمات، وشغّل الكود، وشوف أن النتيجة مسافة واحدة.</li>
+        <li>غيّر <code>h2</code> لـ <code>h5</code> في مثال القهوة، وانتبه أن الشكل تغيّر لكن المعنى بقى غلط.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: صفحة عن موضوع تحبه</h2>
+      <p>اكتب صفحة كاملة عن موضوع تحبه (لعبة، رياضة، مكان...) فيها:</p>
+      <ol>
+        <li>عنوان رئيسي <code>h1</code> واحد.</li>
+        <li>عنوانان من المستوى الثاني <code>h2</code>.</li>
+        <li>تحت أحدهما عنوان من المستوى الثالث <code>h3</code>.</li>
+        <li>فقرتان على الأقل تحت كل عنوان.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;كرة القدم&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;كرة القدم&lt;/h1&gt;
+
+    &lt;h2&gt;قواعد اللعبة&lt;/h2&gt;
+    &lt;p&gt;يتكون الفريق من أحد عشر لاعبًا.&lt;/p&gt;
+    &lt;p&gt;ومدة المباراة تسعون دقيقة.&lt;/p&gt;
+
+    &lt;h2&gt;أشهر البطولات&lt;/h2&gt;
+    &lt;h3&gt;كأس العالم&lt;/h3&gt;
+    &lt;p&gt;تقام كل أربع سنوات.&lt;/p&gt;
+    &lt;p&gt;وتشارك فيها منتخبات من كل القارات.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>العناوين ستة مستويات من <code>h1</code> (الأهم) إلى <code>h6</code> (الأقل أهمية).</li>
+        <li>في الصفحة <code>h1</code> واحد، وترتيب العناوين بدون قفز مثل فهرس الكتاب.</li>
+        <li>نختار مستوى العنوان بحسب معناه وأهميته، لا بحسب حجمه.</li>
+        <li>الفقرة تُكتب بالوسم <code>p</code>، وكل فقرة فيها فكرة واحدة.</li>
+        <li>المتصفح يعامل المسافات والأسطر المتتالية كمسافة واحدة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-4.html">الدرس السابق: هيكل الصفحة</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-6.html">الدرس التالي: تنسيق النص</a>
+    </nav>
+  </main>
+
+</body>
+</html>

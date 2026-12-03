@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الخامس والأربعون: مشروع نهائي</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-45">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الخامس والأربعون: مشروع نهائي: صفحة بتصميم كامل</h1>
+      <p class="lead">
+        وصلنا إلى نهاية مسار CSS. في هذا الدرس نطبّق كل ما تعلمناه على صفحة كاملة:
+        متغيرات، Flexbox وGrid، تجاوب مع الموبايل، حركات خفيفة، ووضع داكن.
+        النتيجة صفحة احترافية جاهزة، تجمع الدروس الخمسة والأربعين في مشروع واحد.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="overview">
+      <h2>ما سنبنيه</h2>
+      <p>
+        صفحة هبوط (Landing Page) بسيطة، فيها:
+      </p>
+      <ul>
+        <li><strong>شريط علوي</strong> فيه شعار وروابط.</li>
+        <li><strong>هيرو</strong> بعنوان كبير وزر أساسي.</li>
+        <li><strong>قسم الميزات</strong>: ثلاث بطاقات بشبكة Grid.</li>
+        <li><strong>قسم الشهادات</strong>: بطاقات شخصية.</li>
+        <li><strong>قسم الاتصال</strong>: نموذج مبسّط.</li>
+        <li><strong>تذييل</strong> بروابط وحقوق.</li>
+      </ul>
+      <p>
+        الصفحة متجاوبة: عمود واحد في الموبايل، وأعمدة متعددة في الشاشات الكبيرة. وتدعم الوضع الداكن.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="هيكل صفحة الهبوط النهائية: هيدر، هيرو، ميزات، شهادات، اتصال، تذييل"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="20" y="16" width="600" height="368" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+
+          <rect x="30" y="26" width="580" height="44" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="320" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">شريط علوي (header)</text>
+
+          <rect x="30" y="80" width="580" height="80" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+          <text x="320" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">هيرو: عنوان + زر</text>
+
+          <rect x="30" y="170" width="580" height="90" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="320" y="196" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">الميزات (Grid)</text>
+          <g fill="#ffffff" stroke="#16a34a">
+            <rect x="50" y="210" width="170" height="40"/>
+            <rect x="235" y="210" width="170" height="40"/>
+            <rect x="420" y="210" width="170" height="40"/>
+          </g>
+
+          <rect x="30" y="270" width="580" height="60" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="306" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">شهادات (Flex)</text>
+
+          <rect x="30" y="340" width="580" height="34" rx="6" fill="#fce7f3" stroke="#db2777"/>
+          <text x="320" y="362" text-anchor="middle" font-size="13" font-weight="bold" fill="#9d174d">تذييل (footer)</text>
+        </svg>
+        <figcaption>الهيكل العام للصفحة النهائية.</figcaption>
+      </figure>
+    </section>
+
+    <section id="plan">
+      <h2>خطة العمل</h2>
+      <ol>
+        <li>نكتب HTML كامل بالعناصر الدلالية.</li>
+        <li>نعرّف متغيرات الألوان والمسافات في <code>:root</code>.</li>
+        <li>نضع تنسيقًا أساسيًا للصفحة (خلفية، خط، لون).</li>
+        <li>نبني الأقسام واحدًا واحدًا بـ Flexbox أو Grid.</li>
+        <li>نضيف الوضع الداكن.</li>
+        <li>نضيف media queries للتجاوب.</li>
+        <li>نضيف حركات خفيفة (transition).</li>
+        <li>نختبر الصفحة على أحجام شاشة متعددة، وبلوحة المفاتيح.</li>
+      </ol>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل (index.html)</h2>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;موقعي - خدماتي&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header class="site-header"&gt;
+    &lt;div class="container header-inner"&gt;
+      &lt;a href="#" class="logo"&gt;موقعي&lt;/a&gt;
+      &lt;nav&gt;
+        &lt;ul class="nav-list"&gt;
+          &lt;li&gt;&lt;a href="#features"&gt;الميزات&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#testimonials"&gt;الشهادات&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#contact"&gt;تواصل&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+
+    &lt;section class="hero"&gt;
+      &lt;div class="container"&gt;
+        &lt;h1&gt;نبني لك مواقع سريعة وجميلة&lt;/h1&gt;
+        &lt;p&gt;من الفكرة إلى الإطلاق، بجودة عالية.&lt;/p&gt;
+        &lt;a href="#contact" class="btn"&gt;اطلب خدمتك&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="features" class="features"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;لماذا نحن؟&lt;/h2&gt;
+        &lt;div class="cards"&gt;
+          &lt;article class="card"&gt;
+            &lt;h3&gt;سرعة&lt;/h3&gt;
+            &lt;p&gt;مواقع تفتح في أقل من ثانية.&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class="card"&gt;
+            &lt;h3&gt;تصميم متجاوب&lt;/h3&gt;
+            &lt;p&gt;تبدو رائعة على كل الأجهزة.&lt;/p&gt;
+          &lt;/article&gt;
+          &lt;article class="card"&gt;
+            &lt;h3&gt;إتاحة&lt;/h3&gt;
+            &lt;p&gt;صالحة للجميع، بلا استثناء.&lt;/p&gt;
+          &lt;/article&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="testimonials" class="testimonials"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;ماذا قال عملاؤنا؟&lt;/h2&gt;
+        &lt;div class="quotes"&gt;
+          &lt;blockquote&gt;
+            &lt;p&gt;احترافية وسرعة في التنفيذ.&lt;/p&gt;
+            &lt;cite&gt;— أحمد&lt;/cite&gt;
+          &lt;/blockquote&gt;
+          &lt;blockquote&gt;
+            &lt;p&gt;تصميم أنيق وسهل الاستخدام.&lt;/p&gt;
+            &lt;cite&gt;— سارة&lt;/cite&gt;
+          &lt;/blockquote&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact" class="contact"&gt;
+      &lt;div class="container"&gt;
+        &lt;h2&gt;تواصل معنا&lt;/h2&gt;
+        &lt;form class="contact-form"&gt;
+          &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+          &lt;input type="text" id="name" name="name" required&gt;
+
+          &lt;label for="email"&gt;البريد:&lt;/label&gt;
+          &lt;input type="email" id="email" name="email" required&gt;
+
+          &lt;label for="message"&gt;رسالتك:&lt;/label&gt;
+          &lt;textarea id="message" name="message" rows="4" required&gt;&lt;/textarea&gt;
+
+          &lt;button type="submit" class="btn"&gt;إرسال&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container"&gt;
+      &lt;p&gt;&amp;copy; 2026 موقعي. جميع الحقوق محفوظة.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق (css/style.css)</h2>
+      <pre><code>/* 1. المتغيرات */
+:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1e3a8a;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --container: 1100px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1220;
+        --card: #111c30;
+        --text: #e5eaf3;
+        --muted: #9fb0c8;
+        --primary: #60a5fa;
+        --primary-dark: #1e40af;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* 2. الأساسيات */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* 3. الهيدر */
+.site-header {
+    background: var(--card);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-list a:hover {
+    color: var(--primary);
+}
+
+/* 4. الهيرو */
+.hero {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #ffffff;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin: 0 0 16px;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin: 0 0 24px;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #ffffff;
+    color: var(--primary);
+    border: 0;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    outline: none;
+}
+
+/* 5. الأقسام */
+section {
+    padding: 60px 0;
+}
+
+section h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin: 0 0 32px;
+    text-align: center;
+}
+
+/* 6. الميزات: Grid متجاوب */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+/* 7. الشهادات */
+.quotes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+blockquote {
+    flex: 1 1 240px;
+    background: var(--card);
+    border-inline-start: 4px solid var(--primary);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin: 0;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    color: var(--muted);
+}
+
+/* 8. النموذج */
+.contact-form {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-color: var(--primary);
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* 9. التذييل */
+.site-footer {
+    background: var(--card);
+    padding: 24px 0;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 10. شاشات صغيرة */
+@media (max-width: 600px) {
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero {
+        padding: 60px 0;
+    }
+    section {
+        padding: 40px 0;
+    }
+}</code></pre>
+    </section>
+
+    <section id="checklist">
+      <h2>قائمة تحقق نهائية</h2>
+      <p>قبل أن تنهي مشروعك، تأكد من:</p>
+      <ul>
+        <li><strong>الإتاحة:</strong> كل صورة لها <code>alt</code>، وكل حقل له <code>label</code>، وتنقّل بلوحة المفاتيح يعمل.</li>
+        <li><strong>التباين:</strong> النصوص مقروءة في الوضعين (فاتح وداكن).</li>
+        <li><strong>التجاوب:</strong> الصفحة تعمل على الموبايل والتابلت والكمبيوتر.</li>
+        <li><strong>الأداء:</strong> الصور محسّنة، لا حركات ثقيلة.</li>
+        <li><strong>SEO:</strong> <code>title</code> واضح، <code dir="ltr">meta description</code>، هيكل عناوين سليم.</li>
+        <li><strong>الوضع الداكن:</strong> يعمل حسب إعدادات الجهاز.</li>
+        <li><strong>SEO:</strong> <code>viewport</code> مضبوط.</li>
+      </ul>
+    </section>
+
+    <section id="next">
+      <h2>ماذا بعد CSS؟</h2>
+      <p>
+        بهذا الدرس تنتهي رحلتك مع CSS في هذا المسار. أنت الآن تعرف:
+      </p>
+      <ul>
+        <li>كيف تكتب CSS: محددات، خصائص، قيم، أولوية، وراثة.</li>
+        <li>كيف تصنع تصميمًا: ألوان، خطوط، مسافات، صناديق، تخطيطات.</li>
+        <li>كيف تجعل الموقع متجاوبًا مع كل الأجهزة.</li>
+        <li>كيف تضيف حركات خفيفة وثيمات (فاتح وداكن).</li>
+        <li>كيف تستخدم متغيرات CSS لصيانة سهلة.</li>
+      </ul>
+      <p>
+        الخطوة القادمة: مسار JavaScript لتحويل صفحاتك إلى تجربة تفاعلية. أو ابدأ بمشاريع صغيرة،
+        وطبّق ما تعلمته على مواقع حقيقية. الممارسة هي الطريق الوحيد للإتقان.
+      </p>
+      <p>
+        شكرًا لأنك أكملت المسار. بالتوفيق في رحلتك! 🎉
+      </p>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-44.html">الدرس السابق: متغيرات CSS والوضع الداكن</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-track.html">أنهيت مسار CSS 🎉</a>
+    </nav>
+  </main>
+</body>
+</html>

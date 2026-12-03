@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | الحساب الشخصي</title>
+
+    <meta name="description" content="[حط الوصف المناسب هنا]">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="account.css">
+
+    <!-- Keep this order: the sidebar first, then the shared site script -->
+    <script src="sidebar.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="account.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menu button (mobile only) -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar"
+        >
+            ☰ القائمة
+        </button>
+
+        <!-- Sidebar (built by sidebar.js) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <header class="page-header">
+                <h1>الحساب الشخصي</h1>
+                <p>راجع بياناتك وعدّلها، وتابع تقدمك في التعلّم.</p>
+            </header>
+
+            <!-- My info -->
+            <section aria-labelledby="info-title">
+                <h2 id="info-title">بياناتي</h2>
+
+                <dl class="info-list">
+                    <div>
+                        <dt>اسم المستخدم</dt>
+                        <dd id="info-username">...</dd>
+                    </div>
+                    <div>
+                        <dt>البريد الإلكتروني</dt>
+                        <dd id="info-email" class="ltr-value">...</dd>
+                    </div>
+                    <div>
+                        <dt>تاريخ الانضمام</dt>
+                        <dd id="info-joined">...</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- My progress -->
+            <section aria-labelledby="progress-title">
+                <h2 id="progress-title">ملخص تقدمي</h2>
+
+                <div class="progress-stats">
+                    <p>المستوى: <span id="account-level">—</span></p>
+                    <p>نقاط الخبرة: <span id="account-xp">0</span> XP</p>
+                    <p>الدروس المكتملة: <span id="account-completed">0</span> من <span id="account-total">0</span></p>
+                </div>
+
+                <div class="track-progress">
+                    <label for="progress-html">
+                        مسار HTML
+                        <span id="progress-html-text">0 من 28</span>
+                    </label>
+                    <progress id="progress-html" value="0" max="28"></progress>
+                </div>
+
+                <div class="track-progress">
+                    <label for="progress-css">
+                        مسار CSS
+                        <span id="progress-css-text">0 من 45</span>
+                    </label>
+                    <progress id="progress-css" value="0" max="45"></progress>
+                </div>
+
+                <div class="track-progress">
+                    <label for="progress-js">
+                        مسار JavaScript
+                        <span id="progress-js-text">0 من 80</span>
+                    </label>
+                    <progress id="progress-js" value="0" max="80"></progress>
+                </div>
+            </section>
+
+            <!-- Edit username -->
+            <section aria-labelledby="username-title">
+                <h2 id="username-title">تعديل اسم المستخدم</h2>
+
+                <form id="username-form" class="account-form" novalidate>
+
+                    <div class="field">
+                        <label for="new-username">اسم المستخدم الجديد</label>
+                        <input
+                            type="text"
+                            id="new-username"
+                            name="username"
+                            autocomplete="username"
+                        >
+                        <p class="error" id="new-username-error" aria-live="polite"></p>
+                    </div>
+
+                    <button type="submit" class="btn-primary">حفظ الاسم</button>
+
+                    <p class="form-message" id="username-message" aria-live="polite"></p>
+
+                </form>
+            </section>
+
+            <!-- Change password -->
+            <section aria-labelledby="password-title">
+                <h2 id="password-title">تغيير كلمة المرور</h2>
+
+                <form id="password-form" class="account-form" novalidate>
+
+                    <div class="field">
+                        <label for="current-password">كلمة المرور الحالية</label>
+                        <input
+                            type="password"
+                            id="current-password"
+                            name="current-password"
+                            autocomplete="current-password"
+                        >
+                        <p class="error" id="current-password-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="new-password">كلمة المرور الجديدة</label>
+                        <input
+                            type="password"
+                            id="new-password"
+                            name="new-password"
+                            placeholder="8 أحرف على الأقل"
+                            autocomplete="new-password"
+                        >
+                        <p class="error" id="new-password-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm-password">تأكيد كلمة المرور الجديدة</label>
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirm-password"
+                            autocomplete="new-password"
+                        >
+                        <p class="error" id="confirm-password-error" aria-live="polite"></p>
+                    </div>
+
+                    <button type="submit" class="btn-primary">تغيير كلمة المرور</button>
+
+                    <p class="form-message" id="password-message" aria-live="polite"></p>
+
+                </form>
+            </section>
+
+            <!-- Logout -->
+            <section aria-labelledby="logout-title">
+                <h2 id="logout-title">تسجيل الخروج</h2>
+                <p>اخرج من حسابك على هذا الجهاز.</p>
+                <button type="button" id="account-logout" class="btn-secondary">تسجيل الخروج</button>
+            </section>
+
+            <!-- Danger zone -->
+            <section class="danger-zone" aria-labelledby="danger-title">
+                <h2 id="danger-title">منطقة الخطر</h2>
+                <p>حذف الحساب يمسح بياناتك وكل تقدمك في الدروس والتقييمات نهائياً، ولا يمكن التراجع عنه.</p>
+                <button type="button" id="delete-open" class="btn-danger">حذف حسابي</button>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Delete account confirmation -->
+    <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title">
+        <form id="delete-form" class="account-form confirm-panel" novalidate>
+
+            <h2 id="delete-dialog-title">تأكيد حذف الحساب</h2>
+
+            <p>
+                سيتم حذف حسابك وكل تقدمك نهائياً.
+                اكتب كلمة المرور للتأكيد.
+            </p>
+
+            <div class="field">
+                <label for="delete-password">كلمة المرور</label>
+                <input
+                    type="password"
+                    id="delete-password"
+                    name="delete-password"
+                    autocomplete="current-password"
+                >
+                <p class="error" id="delete-password-error" aria-live="polite"></p>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="submit" class="btn-danger">احذف حسابي نهائياً</button>
+                <button type="button" id="delete-cancel" class="btn-secondary">إلغاء</button>
+            </div>
+
+            <p class="form-message" id="delete-message" aria-live="polite"></p>
+
+        </form>
+    </dialog>
+
+   <!-- Footer -->
+<footer style="text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #D7E6EF; color: #4A5568; font-size: 0.9rem; width: 100%;">
+    <p style="margin: 0 0 10px;">جميع الحقوق محفوظة &copy; 2026 Programming Education</p>
+    <p style="margin: 0;">
+        <a href="privacy.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">سياسة الخصوصية</a> |
+        <a href="terms.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">شروط الاستخدام</a>
+    </p>
+</footer>
+
+</body>
+
+</html>

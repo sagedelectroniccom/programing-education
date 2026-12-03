@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني والستون: تنقيح الأخطاء (Debugging)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-62">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني والستون: تنقيح الأخطاء (Debugging)</h1>
+      <p class="lead">
+        الأخطاء لا تأتي من فراغ. في هذا الدرس نتعلم منهجية اكتشافها وإصلاحها بأدوات المتصفح:
+        Console، Breakpoints، Watch، Call Stack، Network. ونرى استراتيجيات عملية لتقليل وقت التصحيح.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="types">
+      <h2>أنواع الأخطاء</h2>
+      <ul>
+        <li><strong>SyntaxError:</strong> خطأ صياغة، الكود لا يعمل.</li>
+        <li><strong>ReferenceError:</strong> متغير غير معرّف.</li>
+        <li><strong>TypeError:</strong> قيمة بنوع خاطئ.</li>
+        <li><strong>RangeError:</strong> خارج النطاق.</li>
+        <li><strong>أخطاء منطقية:</strong> الكود يعمل لكن النتيجة خاطئة.</li>
+      </ul>
+      <p>
+        الثلاثة الأولى يظهرها Console فورًا. الأخيرة أصعب: لا خطأ، لكن سلوك غير صحيح.
+      </p>
+    </section>
+
+    <section id="console">
+      <h2>Console: الفحص السريع</h2>
+      <pre><code>console.log("قيمة:", value);
+console.table([{a: 1, b: 2}]);
+console.warn("تحذير");
+console.error("خطأ");
+console.time("loop");
+// ...
+console.timeEnd("loop");</code></pre>
+      <p>
+        <strong>نصيحة:</strong> استخدم رسائل واضحة: لا تطبع "x" بل "قيمة x قبل الحساب:".
+      </p>
+    </section>
+
+    <section id="breakpoints">
+      <h2>Breakpoints: توقف عند سطر</h2>
+      <p>
+        في تبويب Sources، اذهب إلى ملفك، وانقر على رقم السطر لوضع نقطة توقف.
+        عند تنفيذ الكود، سيتوقف المتصفح هناك.
+      </p>
+      <pre><code>function process(items) {
+  for (const item of items) {   // breakpoint هنا
+    console.log(item);
+  }
+}</code></pre>
+      <p>
+        أثناء التوقف، يمكنك:
+      </p>
+      <ul>
+        <li>رؤية قيم المتغيرات (Scope).</li>
+        <li>الخطوة للسطر التالي (F10).</li>
+        <li>الدخول في دالة (F11).</li>
+        <li>متابعة التنفيذ (F8).</li>
+      </ul>
+    </section>
+
+    <section id="debugger">
+      <h2>debugger: توقف برمجي</h2>
+      <pre><code>function calculate(a, b) {
+  debugger;   // يتوقف هنا إذا كانت الأدوات مفتوحة
+  return a + b;
+}</code></pre>
+      <p>
+        مفيد عند عدم رغبتك في البحث عن السطر.
+      </p>
+    </section>
+
+    <section id="watch">
+      <h2>Watch وCall Stack</h2>
+      <ul>
+        <li><strong>Watch:</strong> راقب قيمة تعبير أثناء التوقف.</li>
+        <li><strong>Call Stack:</strong> سلسلة الدوال التي أدت إلى السطر الحالي.</li>
+        <li><strong>Scope:</strong> المتغيرات في النطاق الحالي.</li>
+      </ul>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="لوحة Sources: breakpoint، متغيرات، call stack"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Sources</text>
+
+          <rect x="20" y="46" width="360" height="180" rx="6" fill="#0f172a"/>
+          <g font-size="10" fill="#e2e8f0" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="68" fill="#64748b">1</text>
+            <text x="56" y="68">function calculate(a, b) {</text>
+            <text x="36" y="88" fill="#64748b">2</text>
+            <text x="56" y="88" fill="#fbbf24">  debugger;</text>
+            <text x="36" y="108" fill="#64748b">3</text>
+            <text x="56" y="108">  return a + b;</text>
+            <text x="36" y="128" fill="#64748b">4</text>
+            <text x="56" y="128">}</text>
+          </g>
+          <circle cx="48" cy="85" r="4" fill="#dc2626"/>
+
+          <rect x="400" y="46" width="220" height="90" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="510" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Scope</text>
+          <text x="510" y="88" text-anchor="middle" font-size="10" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">a: 5</text>
+          <text x="510" y="106" text-anchor="middle" font-size="10" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">b: 3</text>
+          <text x="510" y="124" text-anchor="middle" font-size="10" fill="#475569">local</text>
+
+          <rect x="400" y="146" width="220" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="510" y="166" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Call Stack</text>
+          <text x="510" y="188" text-anchor="middle" font-size="10" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">calculate</text>
+          <text x="510" y="206" text-anchor="middle" font-size="10" fill="#475569">global</text>
+        </svg>
+        <figcaption>Breakpoints + Scope + Call Stack = تصحيح دقيق.</figcaption>
+      </figure>
+    </section>
+
+    <section id="network">
+      <h2>Network: مشاكل الطلبات</h2>
+      <p>
+        عند فشل fetch، افتح تبويب Network، واطلع على الطلبات:
+      </p>
+      <ul>
+        <li>الحالة (200، 404، 500).</li>
+        <li>الطلب (Headers، Body).</li>
+        <li>الاستجابة (Response).</li>
+        <li>الوقت (Timing).</li>
+      </ul>
+    </section>
+
+    <section id="strategies">
+      <h2>استراتيجيات التصحيح</h2>
+      <ol>
+        <li><strong>اقرأ الخطأ:</strong> النوع، الرسالة، السطر.</li>
+        <li><strong>أعِد إنتاج المشكلة:</strong> حدّد الخطوات.</li>
+        <li><strong>افحص المتغيرات:</strong> القيم قد لا تكون كما تتوقع.</li>
+        <li><strong>عزّل المشكلة:</strong> علّق أجزاء، اختبر.</li>
+        <li><strong>جرّب حلاً صغيرًا:</strong> لا تغيّر كل شيء.</li>
+        <li><strong>راجع الكود:</strong> قارن بما تعلمته.</li>
+        <li><strong>اطلب المساعدة:</strong> بوصف واضح، ومع الكود.</li>
+      </ol>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، عند فشل تحميل كويز:
+      </p>
+      <pre><code>setupQuiz().catch(e => console.error("فشل تحميل الكويز:", e));</code></pre>
+      <p>
+        الخطأ في Console، ثم في Network، ثم في السطر.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>عدم قراءة الخطأ:</strong> الخطأ يقول كل شيء.</li>
+        <li><strong>تجاهل Console:</strong> فيه معلومات ذهبية.</li>
+        <li><strong>تعديل عشوائي:</strong> بدون فهم.</li>
+        <li><strong>تغيير أشياء كثيرة مرة واحدة:</strong> لا تعرف أيها أصلح.</li>
+        <li><strong>عدم اختبار التغيير:</strong> قد يُدخل أخطاء جديدة.</li>
+        <li><strong>نسيان console.log بعد التصحيح:</strong> يترك فوضى.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>ضع breakpoint في صفحة، ونفّذ.</li>
+        <li>اطلع على Scope، Watch.</li>
+        <li>استخدم debugger في كود.</li>
+        <li>افحص Network لطلب ناجح.</li>
+        <li>جرّب console.time.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تصحيح كود</h2>
+      <p>هذا كود لا يعمل كما متوقع:</p>
+      <pre><code>function sum(a, b) {
+  return a + b;
+}
+
+console.log(sum("5", 3));   // النتيجة "53"، ليس 8
+
+function findEven(nums) {
+  for (var i = 0; i < nums.length; i++) {
+    if (nums[i] % 2 = 0) return nums[i];
+  }
+}</code></pre>
+      <p>استخدم Console وbreakpoints لإيجاد:</p>
+      <ol>
+        <li>مشكلة sum: نوع "5".</li>
+        <li>خطأ في findEven: <code dir="ltr">=</code> بدل <code dir="ltr">===</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض الحل</summary>
+        <pre><code>console.log(sum(Number("5"), 3));   // 8
+
+function findEven(nums) {
+  for (var i = 0; i < nums.length; i++) {
+    if (nums[i] % 2 === 0) return nums[i];
+  }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>أنواع الأخطاء: syntax، reference، type، منطقية.</li>
+        <li>Console للفحص السريع.</li>
+        <li>Breakpoints للتوقف والفحص.</li>
+        <li>Watch، Scope، Call Stack أدوات قوية.</li>
+        <li>Network لمشاكل الطلبات.</li>
+        <li>اقرأ الخطأ، أعد إنتاج المشكلة، عزل، ثم أصلح.</li>
+        <li>اختبر بعد كل تعديل.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-61.html">الدرس السابق: try وcatch</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-63.html">الدرس التالي: أخطاء شائعة وحلولها</a>
+    </nav>
+  </main>
+</body>
+</html>

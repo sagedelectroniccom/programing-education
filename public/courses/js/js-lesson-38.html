@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثامن والثلاثون: مقدمة الكائنات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-38">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثامن والثلاثون: مقدمة الكائنات</h1>
+      <p class="lead">
+        الكائنات (Objects) من أهم أنواع البيانات: تمثّل بيانات مسماة (خصائص وقيم). في هذا الدرس
+        نتعلم إنشاء الكائنات، الوصول إلى خصائصها، تعديلها، إضافتها وحذفها، والفرق بين الكائن
+        والمصفوفة. الكائنات أساس تمثيل أي بيانات واقعية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="create">
+      <h2>إنشاء كائن</h2>
+      <pre><code>const user = {
+  name: "ليلى",
+  age: 20,
+  city: "القاهرة",
+  isActive: true
+};
+
+const empty = {};
+const nested = { profile: { bio: "..." } };</code></pre>
+      <p>
+        الكائن مجموعة أزواج مفتاح-قيمة، بين <code dir="ltr">{ }</code>، مفصولة بفواصل.
+      </p>
+    </section>
+
+    <section id="access">
+      <h2>الوصول إلى الخصائص</h2>
+      <h3>بالتنقيط</h3>
+      <pre><code>user.name;      // "ليلى"
+user.age;       // 20
+user.isActive;  // true
+user.missing;   // undefined</code></pre>
+
+      <h3>بالأقواس المعقوفة</h3>
+      <pre><code>user["name"];      // "ليلى"
+
+const key = "age";
+user[key];         // 20 (مفيد للوصول الديناميكي)
+
+user["first-name"];   // عند وجود شُرط في الاسم</code></pre>
+
+      <p>
+        <strong>القاعدة:</strong> استخدم <code>user.name</code> دائمًا ما لم يكن المفتاح ديناميكيًا.
+      </p>
+    </section>
+
+    <section id="modify">
+      <h2>التعديل والإضافة والحذف</h2>
+      <pre><code>user.age = 21;                  // تعديل
+user.email = "l@example.com";   // إضافة
+delete user.city;                // حذف
+
+console.log(user);
+// { name: "ليلى", age: 21, isActive: true, email: "l@example.com" }</code></pre>
+
+      <h3>التحقق من وجود خاصية</h3>
+      <pre><code>"name" in user;      // true
+user.hasOwnProperty("name");   // true
+user.email !== undefined;      // true</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح كائنًا بخصائصه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">كائن</text>
+
+          <rect x="80" y="46" width="480" height="180" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">user</text>
+
+          <g font-size="13" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="120" y="112" fill="#2563eb">name</text>
+            <text x="250" y="112" fill="#334155">:</text>
+            <text x="270" y="112" fill="#166534">"ليلى"</text>
+
+            <text x="120" y="142" fill="#2563eb">age</text>
+            <text x="250" y="142" fill="#334155">:</text>
+            <text x="270" y="142" fill="#9a3412">20</text>
+
+            <text x="120" y="172" fill="#2563eb">city</text>
+            <text x="250" y="172" fill="#334155">:</text>
+            <text x="270" y="172" fill="#166534">"القاهرة"</text>
+
+            <text x="120" y="202" fill="#2563eb">isActive</text>
+            <text x="250" y="202" fill="#334155">:</text>
+            <text x="270" y="202" fill="#7c3aed">true</text>
+          </g>
+        </svg>
+        <figcaption>كائن: خصائص مفتاح-قيمة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="methods">
+      <h2>الدوال داخل الكائن (Methods)</h2>
+      <pre><code>const user = {
+  name: "ليلى",
+  greet: function() {
+    return "مرحبًا " + this.name;
+  }
+};
+
+user.greet();   // "مرحبًا ليلى"</code></pre>
+      <p>
+        <code>this</code> داخل الكائن يشير إليه. نفصّلها في الدرس القادم.
+      </p>
+      <p>
+        صيغة مختصرة للدوال (ES6):
+      </p>
+      <pre><code>const user = {
+  name: "ليلى",
+  greet() {
+    return "مرحبًا " + this.name;
+  }
+};</code></pre>
+    </section>
+
+    <section id="iterate">
+      <h2>المرور على الخصائص</h2>
+      <h3>for...in</h3>
+      <pre><code>for (const key in user) {
+  console.log(key, user[key]);
+}</code></pre>
+
+      <h3>Object.keys / values / entries</h3>
+      <pre><code>Object.keys(user);     // ["name", "age", "isActive"]
+Object.values(user);   // ["ليلى", 20, true]
+Object.entries(user);  // [["name","ليلى"],["age",20],["isActive",true]]</code></pre>
+      <p>
+        هذه الدوال أساسية، ونراها في الدرس ٤٣.
+      </p>
+    </section>
+
+    <section id="nested">
+      <h2>الكائنات المتداخلة</h2>
+      <pre><code>const person = {
+  name: "ليلى",
+  address: {
+    city: "القاهرة",
+    country: "مصر"
+  },
+  hobbies: ["قراءة", "رسم"]
+};
+
+console.log(person.address.city);   // القاهرة
+console.log(person.hobbies[0]);     // قراءة</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، كائنات البيانات شائعة:
+      </p>
+      <pre><code>const progress = {
+  completedLessons: ["html-1", "html-2"],
+  currentLesson: "html-3",
+  earnedXp: 120
+};
+
+console.log(progress.currentLesson);</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الوصول إلى خاصية غير موجودة:</strong> يعطي undefined، ليس خطأ.</li>
+        <li><strong>نسيان الفاصلة بين الخصائص:</strong> خطأ في الصياغة.</li>
+        <li><strong>استخدام <code>obj[0]</code> للوصول إلى خاصية:</strong> ليس فهرسًا مثل المصفوفة.</li>
+        <li><strong>نسيان أن <code>delete</code> لا يُستخدم في الكائنات الكبيرة:</strong> قد يبطئ الأداء.</li>
+        <li><strong>الاعتماد على for...in لخصائص الكائنات المرتبطة:</strong> قد يمرّر خصائص وراثية، استخدم Object.keys.</li>
+        <li><strong>نسيان أن الكائنات مراجع:</strong> = لا ينسخ.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>أنشئ كائنًا بأربع خصائص.</li>
+        <li>اطبع اسمك بـ <code>obj.name</code>، ثم <code>obj["name"]</code>.</li>
+        <li>عدّل خاصية، أضف خاصية، احذف خاصية.</li>
+        <li>أضف دالة، وجرّب استدعاءها.</li>
+        <li>جرّب <code>Object.keys</code> و<code>Object.values</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: كائن كتاب</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>أنشئ كائن <code dir="ltr">book</code> فيه: title، author، pages، year.</li>
+        <li>اطبع عنوان الكتاب.</li>
+        <li>غيّر عدد الصفحات.</li>
+        <li>أضف خاصية <code dir="ltr">genre</code>.</li>
+        <li>احذف <code dir="ltr">year</code>.</li>
+        <li>اطبع أسماء المفاتيح بـ Object.keys.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const book = {
+  title: "تعلّم JavaScript",
+  author: "ليلى",
+  pages: 250,
+  year: 2026
+};
+
+console.log(book.title);
+book.pages = 280;
+book.genre = "برمجة";
+delete book.year;
+console.log(Object.keys(book));</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الكائن مجموعة مفتاح-قيمة، يُنشأ بـ <code dir="ltr">{ }</code>.</li>
+        <li>الوصول بـ <code>obj.key</code> أو <code>obj["key"]</code>.</li>
+        <li>تعديل: <code dir="ltr">obj.key = value</code>. حذف: <code dir="ltr">delete obj.key</code>.</li>
+        <li>الدوال داخل الكائن تُسمى methods، وتستخدم <code>this</code>.</li>
+        <li>المرور: for...in، أو Object.keys/values/entries.</li>
+        <li>الكائنات مراجع، فلا تنسخ بـ =.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-37.html">الدرس السابق: النسخ وspread</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-39.html">الدرس التالي: الدوال وthis</a>
+    </nav>
+  </main>
+</body>
+</html>

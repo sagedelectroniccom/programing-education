@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني والخمسون: كائن الحدث وEvent Delegation</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-52">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني والخمسون: كائن الحدث وEvent Delegation</h1>
+      <p class="lead">
+        كل حدث يُنشئ كائنًا يحمل تفاصيله: ما هو العنصر، أي زر، أي مفتاح؟ في هذا الدرس نتعلم
+        كائن الحدث (Event Object)، خصائصه الهامة، <code>preventDefault</code> و<code>stopPropagation</code>،
+        ثم تقنية Event Delegation التي تحسّن الأداء وتُبسّط الكود.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="event-object">
+      <h2>كائن الحدث</h2>
+      <p>
+        عندما يُستدعى مستمع، يمرر له المتصفح كائن Event:
+      </p>
+      <pre><code>btn.addEventListener("click", function(event) {
+  console.log(event.type);      // "click"
+  console.log(event.target);    // العنصر المُستهدف
+  console.log(event.currentTarget); // العنصر الذي عليه المستمع
+});</code></pre>
+
+      <h3>خصائص شائعة</h3>
+      <ul>
+        <li><code>type</code>: نوع الحدث.</li>
+        <li><code>target</code>: العنصر الذي نشأ منه الحدث.</li>
+        <li><code>currentTarget</code>: العنصر الذي عليه المستمع الحالي.</li>
+        <li><code>clientX/Y</code>، <code>pageX/Y</code>: إحداثيات الفأرة.</li>
+        <li><code>key</code>، <code>code</code>: المفتاح المضغوط.</li>
+        <li><code>timeStamp</code>: وقت الحدث.</li>
+      </ul>
+    </section>
+
+    <section id="prevent">
+      <h2>preventDefault</h2>
+      <p>
+        يمنع السلوك الافتراضي للحدث:
+      </p>
+      <pre><code>// منع إرسال النموذج
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  // معالجة يدوية
+});
+
+// منع فتح الرابط
+link.addEventListener("click", e => {
+  e.preventDefault();
+  console.log("تم النقر، لكن بدون فتح الرابط");
+});</code></pre>
+    </section>
+
+    <section id="stop">
+      <h2>stopPropagation</h2>
+      <p>
+        يمنع الحدث من الانتشار (bubbling) إلى الآباء:
+      </p>
+      <pre><code>child.addEventListener("click", e => {
+  e.stopPropagation();
+  console.log("لم يصل إلى الأب");
+});
+
+parent.addEventListener("click", () => {
+  console.log("لن يُنفَّذ إذا أوقفنا الانتشار");
+});</code></pre>
+      <p>
+        <strong>استخدم بحذر:</strong> قد يعطل سلوكًا متوقعًا.
+      </p>
+    </section>
+
+    <section id="bubbling">
+      <h2>Bubbling وCapturing</h2>
+      <p>
+        الحدث يمر بمرحلتين:
+      </p>
+      <ol>
+        <li><strong>Capturing:</strong> من أعلى الشجرة إلى العنصر الهدف.</li>
+        <li><strong>Target:</strong> عند العنصر نفسه.</li>
+        <li><strong>Bubbling:</strong> من الهدف إلى أعلى الشجرة.</li>
+      </ol>
+      <p>
+        افتراضيًا، المستمعون يعملون في مرحلة Bubbling. لتغيير ذلك:
+      </p>
+      <pre><code>parent.addEventListener("click", handler, true);   // capture
+// أو:
+parent.addEventListener("click", handler, { capture: true });</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح propagation: capture من أعلى لأسفل، ثم bubbling من الهدف لأعلى"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Event Flow</text>
+
+          <rect x="180" y="50" width="280" height="40" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="76" text-anchor="middle" font-size="12" fill="#854d0e">document</text>
+
+          <rect x="210" y="104" width="220" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="320" y="130" text-anchor="middle" font-size="12" fill="#1e3a8a">parent</text>
+
+          <rect x="240" y="158" width="160" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="320" y="184" text-anchor="middle" font-size="12" fill="#166534">target</text>
+
+          <line x1="200" y1="70" x2="240" y2="120" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="240,120 230,112 240,112" fill="#2563eb"/>
+
+          <line x1="300" y1="144" x2="300" y2="160" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="300,160 294,152 306,152" fill="#2563eb"/>
+
+          <line x1="340" y1="158" x2="340" y2="144" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+
+          <text x="180" y="106" text-anchor="end" font-size="10" fill="#2563eb">capture ↓</text>
+          <text x="460" y="106" text-anchor="start" font-size="10" fill="#dc2626">bubbling ↑</text>
+
+          <text x="320" y="236" text-anchor="middle" font-size="11" fill="#334155">الحدث يمر من الأعلى للأسفل (capture)، ثم من الهدف للأعلى (bubbling)</text>
+        </svg>
+        <figcaption>Event flow: capture ثم target ثم bubbling.</figcaption>
+      </figure>
+    </section>
+
+    <section id="delegation">
+      <h2>Event Delegation</h2>
+      <p>
+        بدلًا من إضافة مستمع لكل ابن، أضفه إلى الأب واستفد من bubbling:
+      </p>
+      <pre><code>const list = document.querySelector("ul");
+
+list.addEventListener("click", e => {
+  if (e.target.matches("li")) {
+    console.log("نقر على:", e.target.textContent);
+  }
+});</code></pre>
+      <ul>
+        <li>مستمع واحد بدل عشرات.</li>
+        <li>يعمل مع العناصر المضافة لاحقًا.</li>
+        <li>أداء أفضل وذاكرة أقل.</li>
+      </ul>
+      <p>
+        استخدام <code>closest</code> مفيد عندما يكون الهدف داخل الابن:
+      </p>
+      <pre><code>list.addEventListener("click", e => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  li.classList.toggle("done");
+});</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم Event Delegation في الكويز:
+      </p>
+      <pre><code>optionsContainer.addEventListener("click", e => {
+  const option = e.target.closest(".quiz-option");
+  if (!option || option.disabled) return;
+  // معالجة النقر
+});</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام stopPropagation بكثرة:</strong> يعطل سلوكًا متوقعًا.</li>
+        <li><strong>نسيان preventDefault في submit:</strong> الصفحة تُعاد تحميلها.</li>
+        <li><strong>الاعتماد على e.target بدل closest في Delegation:</strong> قد يكون العنصر الداخلي.</li>
+        <li><strong>إضافة مستمعين لكل عنصر بدل Delegation:</strong> أداء أقل.</li>
+        <li><strong>نسيان أن <code dir="ltr">this</code> ليست target:</strong> مختلفة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>اطبع e.target في مستمع click.</li>
+        <li>جرّب preventDefault على رابط.</li>
+        <li>جرّب stopPropagation على ابن وأب.</li>
+        <li>جرّب Event Delegation على قائمة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: قائمة مهام بـ Delegation</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>أنشئ قائمة <code>ul</code> فيها 3 مهام.</li>
+        <li>أضف مستمعًا واحدًا على <code>ul</code>.</li>
+        <li>عند النقر على li، بدّل class "done".</li>
+        <li>استخدم closest للوصول إلى li.</li>
+        <li>أضف مهمة رابعة بعد الإضافة، وتأكد أن المستمع يعمل عليها.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const ul = document.createElement("ul");
+["مهمة 1", "مهمة 2", "مهمة 3"].forEach(t => {
+  const li = document.createElement("li");
+  li.textContent = t;
+  ul.appendChild(li);
+});
+document.body.appendChild(ul);
+
+ul.addEventListener("click", e => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  li.classList.toggle("done");
+});
+
+// مهمة جديدة:
+const newLi = document.createElement("li");
+newLi.textContent = "مهمة 4";
+ul.appendChild(newLi);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>كل حدث يُنشئ Event Object بخصائص مفيدة (target، type، key...).</li>
+        <li><code>preventDefault</code>: يمنع السلوك الافتراضي.</li>
+        <li><code>stopPropagation</code>: يمنع الانتشار.</li>
+        <li>الحدث يمر بمراحل: capture → target → bubbling.</li>
+        <li>Event Delegation: مستمع واحد على الأب بدل مستمعين لكل ابن.</li>
+        <li>استخدم closest داخل Delegation للوصول للعنصر الصحيح.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-51.html">الدرس السابق: الأحداث الأساسية</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-53.html">الدرس التالي: قراءة قيم النماذج</a>
+    </nav>
+  </main>
+</body>
+</html>

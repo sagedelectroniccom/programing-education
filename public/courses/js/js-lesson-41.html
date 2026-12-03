@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الحادي والأربعون: Spread وrest</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-41">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الحادي والأربعون: Spread وrest</h1>
+      <p class="lead">
+        في الدرس السابق استخدمنا <code dir="ltr">...</code> في تفكيك المصفوفات والكائنات. هنا
+        نفهم الفرق بين <strong>Spread</strong> (يفتح العناصر) و<strong>Rest</strong> (يجمعها).
+        نراهما معًا في المصفوفات، الكائنات، والدوال، وكيف يبسطان الكود.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="spread">
+      <h2>Spread: فتح العناصر</h2>
+      <p>
+        <code dir="ltr">...</code> يفتح مصفوفة أو كائنًا في سياق جديد:
+      </p>
+      <pre><code>const a = [1, 2, 3];
+const b = [...a, 4];   // [1, 2, 3, 4]
+
+const obj = { x: 1 };
+const merged = { ...obj, y: 2 };   // { x: 1, y: 2 }</code></pre>
+      <p>
+        Spread مفيد في:
+      </p>
+      <ul>
+        <li>نسخ المصفوفات/الكائنات.</li>
+        <li>دمجها.</li>
+        <li>إضافة عناصر.</li>
+        <li>تحويل iterables إلى مصفوفات.</li>
+        <li>تمرير مصفوفة كوسائط لدالة: <code dir="ltr">Math.max(...nums)</code>.</li>
+      </ul>
+    </section>
+
+    <section id="rest">
+      <h2>Rest: تجميع العناصر</h2>
+      <p>
+        في سياق التعريف (تفكيك أو معاملات دالة)، يجمع العناصر في مصفوفة:
+      </p>
+      <pre><code>// في تفكيك المصفوفة:
+const [a, ...rest] = [1, 2, 3, 4];
+console.log(rest);   // [2, 3, 4]
+
+// في معاملات الدالة:
+function sum(...nums) {
+  return nums.reduce((s, n) => s + n, 0);
+}
+sum(1, 2, 3, 4);   // 10
+
+// في تفكيك الكائن:
+const user = { name: "ليلى", age: 20, city: "القاهرة" };
+const { name, ...others } = user;
+console.log(others);   // { age: 20, city: "القاهرة" }</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح Spread (فتح عناصر) وRest (تجميع عناصر)"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- Spread -->
+          <text x="475" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Spread</text>
+          <rect x="330" y="40" width="290" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="475" y="76" text-anchor="middle" font-size="13" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">[...a, 4]</text>
+          <text x="475" y="126" text-anchor="middle" font-size="12" fill="#475569">↓</text>
+          <text x="475" y="150" text-anchor="middle" font-size="12" fill="#334155">فتح العناصر</text>
+          <rect x="370" y="170" width="210" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="475" y="196" text-anchor="middle" font-size="13" fill="#166534">[1, 2, 3, 4]</text>
+
+          <!-- Rest -->
+          <text x="165" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Rest</text>
+          <rect x="20" y="40" width="290" height="60" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="165" y="76" text-anchor="middle" font-size="13" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">[a, ...rest]</text>
+          <text x="165" y="126" text-anchor="middle" font-size="12" fill="#475569">↓</text>
+          <text x="165" y="150" text-anchor="middle" font-size="12" fill="#334155">جمع الباقي</text>
+          <rect x="60" y="170" width="210" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="165" y="196" text-anchor="middle" font-size="13" fill="#166534">rest = [2, 3, 4]</text>
+
+          <text x="320" y="244" text-anchor="middle" font-size="11" fill="#334155">Spread يفتح — Rest يجمع. حسب السياق.</text>
+        </svg>
+        <figcaption>spread وrest: نفس الرمز، سياق مختلف.</figcaption>
+      </figure>
+    </section>
+
+    <section id="examples">
+      <h2>أمثلة عملية</h2>
+      <h3>نسخ مصفوفة</h3>
+      <pre><code>const copy = [...arr];</code></pre>
+
+      <h3>دمج مصفوفات</h3>
+      <pre><code>const combined = [...a, ...b, ...c];</code></pre>
+
+      <h3>تمرير مصفوفة كوسائط</h3>
+      <pre><code>const nums = [5, 2, 9];
+Math.max(...nums);   // 9
+Math.min(...nums);   // 2
+
+// بدل:
+Math.max.apply(null, nums);</code></pre>
+
+      <h3>نسخ كائن وتعديله</h3>
+      <pre><code>const updated = { ...original, title: "جديد" };
+// خصائص original ثم title (يستبدل)</code></pre>
+
+      <h3>استخدام في دالة</h3>
+      <pre><code>function log(...args) {
+  console.log(args);
+}
+log(1, 2, 3);   // [1, 2, 3]</code></pre>
+    </section>
+
+    <section id="limits">
+      <h2>حدود</h2>
+      <ul>
+        <li>Rest يجب أن يكون الأخير: <code dir="ltr">(...rest, last)</code> خطأ.</li>
+        <li>Spread يستخدم مرة واحدة لكل مصفوفة في السياق.</li>
+        <li>نسخ spread سطحي، لا عميق.</li>
+        <li>في الدوال، spread يفتح مصفوفة كوسائط، rest يجمع الوسائط في مصفوفة.</li>
+      </ul>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، spread وrest مفيدان في معالجة البيانات:
+      </p>
+      <pre><code>const allLessons = [...htmlLessons, ...cssLessons];
+const copy = { ...lessonData };
+
+function setup(...elements) {
+  elements.forEach(el => el.classList.add('initialized'));
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>وضع rest في غير آخر موضع:</strong> خطأ نحوي.</li>
+        <li><strong>توقع نسخ عميق من spread:</strong> سطحي فقط.</li>
+        <li><strong>استخدام spread لكائن في سياق مصفوفة:</strong> غير صحيح.</li>
+        <li><strong>الاعتماد على spread بدل تمرير مصفوفة:</strong> قد يربك في بعض الحالات.</li>
+        <li><strong>نسيان ترتيب spread في الكائن:</strong> آخر واحد يفوز في تكرار المفاتيح.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">[1, 2, ...[3, 4]]</code>.</li>
+        <li>جرّب <code dir="ltr">const { a, ...rest } = obj</code>.</li>
+        <li>جرّب <code dir="ltr">sum(...nums)</code> مع <code dir="ltr">function sum(...nums)</code>.</li>
+        <li>جرّب <code dir="ltr">{ ...a, ...b }</code>.</li>
+        <li>جرّب <code dir="ltr">Math.max(...[5, 2, 9])</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: دمج إعدادات</h2>
+      <p>عرّف:</p>
+      <pre><code>const defaults = { theme: "light", lang: "ar", fontSize: 14 };
+const userPrefs = { theme: "dark", fontSize: 16 };</code></pre>
+      <ol>
+        <li>دمجهما في كائن جديد (userPrefs يغلب defaults).</li>
+        <li>اطبع النتيجة.</li>
+        <li>أنشئ دالة <code dir="ltr">sumAll(...nums)</code> تجمع كل الأرقام.</li>
+        <li>استدعها بـ 1، 2، 3، 4، واطبع الناتج.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const defaults = { theme: "light", lang: "ar", fontSize: 14 };
+const userPrefs = { theme: "dark", fontSize: 16 };
+
+const settings = { ...defaults, ...userPrefs };
+console.log(settings);
+// { theme: "dark", lang: "ar", fontSize: 16 }
+
+function sumAll(...nums) {
+  return nums.reduce((s, n) => s + n, 0);
+}
+console.log(sumAll(1, 2, 3, 4));   // 10</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Spread يفتح العناصر (نسخ، دمج، تمرير كوسائط).</li>
+        <li>Rest يجمع العناصر (تفكيك، معاملات دوال).</li>
+        <li>يجب أن يكون rest في آخر موضع.</li>
+        <li>النُسخ الناتجة سطحية، ليست عميقة.</li>
+        <li>أخير spread في الكائن يفوز عند تكرار المفتاح.</li>
+        <li>استخدام مفيد: Math.max(...nums)، دمج إعدادات، دوال variadic.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-40.html">الدرس السابق: Destructuring</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-42.html">الدرس التالي: JSON</a>
+    </nav>
+  </main>
+</body>
+</html>

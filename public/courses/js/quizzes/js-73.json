@@ -1,0 +1,28 @@
+[
+  {
+    "q": "ما وظيفة extends؟",
+    "options": [
+      "إنشاء كائن",
+      "وراثة class من class آخر",
+      "حذف class"
+    ],
+    "answer": 1,
+    "explain": "extends تجعل class يرث من آخر. يحصل على خصائصه ومethode، ويمكنه إضافة أو تعديل."
+  },
+  {
+    "q": "ما وظيفة super في constructor؟",
+    "options": [
+      "تجاهل الأب",
+      "استدعاء constructor الأب",
+      "حذف الأب"
+    ],
+    "answer": 1,
+    "explain": "super() تستدعي constructor الأب. ضرورية قبل this في class الابن. super.method() تستدعي method الأب."
+  },
+  {
+    "q": "ما الذي يعيده: new Dog() instanceof Animal إذا Dog extends Animal؟",
+    "options": ["true", "false", "خطأ"],
+    "answer": 0,
+    "explain": "instanceof يعيد true إذا كان الكائن سليل الـ class. كل Dog هو Animal."
+  }
+]

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الرابع: أدوات المطوّر وأخطاء المبتدئين</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-4">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الرابع: أدوات المطوّر وأخطاء المبتدئين</h1>
+      <p class="lead">
+        أهم مهارة في CSS ليست حفظ الخصائص، بل <strong>معرفة كيف تكتشف الخطأ وتصلحه</strong>.
+        في هذا الدرس نتعلم استخدام أدوات المطوّر في المتصفح (DevTools): كيف نفحص عنصرًا، ونرى قواعده،
+        ونعدّلها مباشرة، ونكتشف لماذا لا يعمل تنسيقنا. ثم نستعرض أشهر أخطاء المبتدئين وطرق حلّها.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- لماذا -->
+    <section id="why">
+      <h2>لماذا أدوات المطوّر؟</h2>
+      <p>
+        CSS لا تعطيك رسائل خطأ واضحة. لو كتبت خاصية خطأ، المتصفح <strong>يتجاهلها بصمت</strong>
+        ولا يخبرك. ولهذا تحتاج أدوات تفحص بها الصفحة وتعرف:
+      </p>
+      <ul>
+        <li>أي قواعد CSS تنطبق على هذا العنصر فعلًا.</li>
+        <li>أي قاعدة تم تجاهلها أو تجاوزها.</li>
+        <li>أي ملفات CSS حمّلها المتصفح، وأيها فشل في التحميل.</li>
+        <li>الألوان والمسافات والأبعاد الحقيقية لكل عنصر.</li>
+      </ul>
+      <p>
+        أدوات المطوّر مدمجة في كل المتصفحات الحديثة، وتُفتح بمفتاح <kbd>F12</kbd> أو
+        <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>، أو بالنقر بزر الفأرة الأيمن على أي عنصر واختيار
+        «فحص» (Inspect).
+      </p>
+    </section>
+
+    <!-- فتح الأدوات -->
+    <section id="opening">
+      <h2>فتح الأدوات</h2>
+      <p>ثلاث طرق لفتحها في Chrome وEdge وFirefox:</p>
+      <ol>
+        <li>اضغط <kbd>F12</kbd>.</li>
+        <li>اضغط <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> (أو <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> على ماك).</li>
+        <li>انقر بزر الفأرة الأيمن على أي عنصر في الصفحة واختر «فحص» (Inspect).</li>
+      </ol>
+      <p>
+        الأدوات تظهر عادة أسفل الصفحة أو على يمينها. ويمكنك سحبها لأي مكان، أو فصلها في نافذة مستقلة
+        بالنقر على زر <kbd>⋮</kbd> واختيار «Dock side».
+      </p>
+      <p>
+        <strong>لا تقلق:</strong> لا يمكنك أن تُفسد موقعًا حقيقيًا بأدوات المطوّر. أي تعديل تجريه
+        <strong>مؤقت</strong> ويختفي بمجرد تحديث الصفحة. هذا يجعلها مكانًا آمنًا للتجربة.
+      </p>
+    </section>
+
+    <!-- تبويبات -->
+    <section id="tabs">
+      <h2>التبويبات المهمة</h2>
+      <p>تظهر في أعلى أدوات المطوّر. أهمها لـ CSS:</p>
+
+      <h3>1. Elements</h3>
+      <p>
+        يعرض شجرة HTML. تضغط على أي عنصر ليُظلَّل في الصفحة، ويظهر تنسيقه في لوحة على اليمين أو الأسفل،
+        مفصولًا بين:
+      </p>
+      <ul>
+        <li><strong>Styles:</strong> قواعد CSS التي تطبَّق على العنصر، مرتّبة حسب الأولوية، وكل قاعدة معها اسم الملف ورقم السطر.</li>
+        <li><strong>Computed:</strong> القيم النهائية بعد دمج كل القواعد (اللون الفعلي، الخط الفعلي، الأبعاد، إلخ).</li>
+      </ul>
+      <p>
+        القواعد الملغاة (لأن قاعدة أخرى تغلبها) تظهر مشطوبة. وإذا وضعت المؤشر على قاعدة، يظهر مربع اختيار صغير
+        لتعطيلها أو تفعيلها، وبهذه الطريقة تكتشف أي قاعدة مسؤولة عن شكل معيّن.
+      </p>
+
+      <h3>2. Console</h3>
+      <p>
+        سجلّ الأخطاء والرسائل. لو فشل تحميل ملف CSS، تظهر رسالة هنا (مثل 404). ويمكنك تنفيذ أكواد JavaScript،
+        لكن الأهم لنا: رؤية الأخطاء.
+      </p>
+
+      <h3>3. Network</h3>
+      <p>
+        كل الملفات التي طلبها المتصفح، مع حالة كل منها. لو كان <code>style.css</code> مفقودًا،
+        سيظهر باللون الأحمر برمز <code dir="ltr">404</code>. هذا يكتشف أخطاء مسارات الملفات فورًا.
+      </p>
+
+      <h3>4. Sources</h3>
+      <p>
+        يعرض ملفات CSS وJavaScript التي حمّلها المتصفح كما هي، ويمكنك وضع نقاط توقف في JavaScript
+        (وهو موضوع مسار JS).
+      </p>
+
+      <!-- صورة 1: لوحة Styles -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="رسم يوضح أدوات المطوّر: على اليمين شجرة HTML مع عنصر h1 محدد، وعلى اليسار لوحة Styles بقواعد CSS التي تنطبق عليه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- شريط التبويبات -->
+          <g font-size="12" font-weight="bold">
+            <rect x="20" y="10" width="100" height="26" rx="4" fill="#2563eb"/>
+            <text x="70" y="28" text-anchor="middle" fill="#ffffff">Elements</text>
+            <rect x="126" y="10" width="90" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="171" y="28" text-anchor="middle" fill="#334155">Console</text>
+            <rect x="222" y="10" width="90" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="267" y="28" text-anchor="middle" fill="#334155">Network</text>
+            <rect x="318" y="10" width="80" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="358" y="28" text-anchor="middle" fill="#334155">Sources</text>
+          </g>
+
+          <!-- شجرة HTML -->
+          <rect x="20" y="46" width="280" height="260" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="160" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">HTML</text>
+          <g font-size="12" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="30" y="96">&lt;body&gt;</text>
+            <text x="46" y="118">&lt;header&gt;</text>
+            <text x="62" y="140">&lt;h1&gt;</text>
+            <rect x="58" y="128" width="200" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="62" y="140" fill="#1e3a8a">&lt;h1&gt;عنوان&lt;/h1&gt;</text>
+            <text x="46" y="162">&lt;/header&gt;</text>
+            <text x="46" y="184">&lt;main&gt;</text>
+            <text x="62" y="206">&lt;p&gt;</text>
+            <text x="62" y="228">&lt;/p&gt;</text>
+            <text x="46" y="250">&lt;/main&gt;</text>
+            <text x="30" y="272">&lt;/body&gt;</text>
+          </g>
+
+          <!-- لوحة Styles -->
+          <rect x="320" y="46" width="300" height="260" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="470" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">Styles</text>
+
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="336" y="94" font-weight="bold">h1 {</text>
+            <text x="352" y="112">color: <tspan fill="#dc2626">teal</tspan>;</text>
+            <text x="352" y="128">font-size: <tspan fill="#dc2626">32px</tspan>;</text>
+            <text x="336" y="144">}</text>
+            <text x="380" y="144" fill="#94a3b8" font-size="10">style.css:1</text>
+
+            <text x="336" y="170" font-weight="bold">body {</text>
+            <text x="352" y="188">background: <tspan fill="#dc2626">#f1f5f9</tspan>;</text>
+            <text x="336" y="204">}</text>
+            <text x="380" y="204" fill="#94a3b8" font-size="10">style.css:9</text>
+
+            <text x="336" y="230" fill="#94a3b8">h1 {</text>
+            <text x="352" y="246" fill="#94a3b8" text-decoration="line-through">color: red;</text>
+            <text x="336" y="262" fill="#94a3b8">}</text>
+            <text x="380" y="262" fill="#94a3b8" font-size="10">سابقًا، مشطوبة</text>
+          </g>
+
+          <!-- ملاحظة -->
+          <text x="320" y="300" text-anchor="middle" font-size="12" fill="#334155">القواعد المشطوبة = ملغاة لأن قاعدة أخرى تغلبها</text>
+        </svg>
+        <figcaption>اضغط أي عنصر في Elements لترى قواعده في Styles.</figcaption>
+      </figure>
+    </section>
+
+    <!-- خطوات التصحيح -->
+    <section id="debug-steps">
+      <h2>خطوات إصلاح مشكلة CSS</h2>
+      <p>عندما لا يظهر تنسيقك كما تتوقع:</p>
+      <ol>
+        <li><strong>هل الملف محمّل؟</strong> افتح Network وابحث عن اسم ملف CSS، وتأكد أن حالته 200 لا 404.</li>
+        <li><strong>هل القاعدة موجودة؟</strong> في Elements، افحص العنصر، وابحث عن قاعدتك في Styles. لو لم تظهر، فالمشكلة في الملف أو المحدد.</li>
+        <li><strong>هل القاعدة مشطوبة؟</strong> لو ظهرت مشطوبة، فقاعدة أخرى تتغلب عليها (أولوية، أو ترتيب أحدث).</li>
+        <li><strong>هل القيمة خاطئة؟</strong> انظر إلى Computed: هل القيمة الظاهرة هي ما تتوقع؟ لو كانت مختلفة، فالقاعدة لم تُطبَّق.</li>
+        <li><strong>جرّب التعديل مباشرة:</strong> في Styles، انقر على قيمة وعدّلها، وأضف قواعد جديدة. سترى الأثر فورًا. هذه أفضل طريقة للتجربة.</li>
+        <li><strong>انسخ التعديل إلى الملف:</strong> عند الوصول للنتيجة المطلوبة، انسخها إلى محرّرك واحفظ.</li>
+      </ol>
+      <p>
+        <strong>نصيحة:</strong> أدوات المطوّر تعديلاتها مؤقتة. لا تنسَ نقل التعديل الناجح إلى ملف CSS وإلا اختفى
+        عند تحديث الصفحة.
+      </p>
+    </section>
+
+    <!-- تعديل مباشر -->
+    <section id="live-edit">
+      <h2>التعديل المباشر: قوة الأدوات</h2>
+      <p>
+        في لوحة Styles يمكنك:
+      </p>
+      <ul>
+        <li><strong>تعديل قيمة:</strong> انقر على <code dir="ltr">color: teal</code> واكتب لونًا آخر، ترى الأثر مباشرة.</li>
+        <li><strong>إضافة خاصية:</strong> انقر في السطر الفارغ داخل القاعدة، اكتب <code dir="ltr">font-weight: bold</code> واضغط Enter.</li>
+        <li><strong>تعطيل قاعدة:</strong> انقر المربع بجانب المحدد، فتُلغى القاعدة مؤقتًا. مفيد لمعرفة أي قاعدة تُطبّق اللون.</li>
+        <li><strong>تعديل HTML:</strong> في Elements، انقر على أي نص لتغييره، أو على أي خصيصة (Attribute) لتعديلها.</li>
+        <li><strong>إضافة قواعد جديدة:</strong> هناك زر <code dir="ltr">+</code> لإضافة محدد وقواعد.</li>
+      </ul>
+      <p>
+        <strong>تجربة مسلية:</strong> افتح أي موقع وعدّل ألوانه وخطوطه. لا خطر، لأن كل شيء مؤقت.
+      </p>
+    </section>
+
+    <!-- جهاز -->
+    <section id="device">
+      <h2>وضع الجهاز (Device Mode)</h2>
+      <p>
+        زر في أعلى الأدوات (شكل هاتف/تابلت) يحوّل الصفحة لوضع شاشات أخرى. به:
+      </p>
+      <ul>
+        <li>تجرّب شكل صفحتك على شاشة موبايل أو تابلت أو لابتوب.</li>
+        <li>تتحقق من التصميم المتجاوب دون أن تفتح جهازًا حقيقيًا.</li>
+        <li>تختبر سرعة التحميل على شبكات أبطأ (Throttling).</li>
+      </ul>
+      <p>هذه أداة ضرورية في مسار CSS لاحقًا عند درس التجاوب.</p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أشهر أخطاء المبتدئين في CSS</h2>
+      <ul>
+        <li><strong>خطأ في المسار:</strong> اسم الملف أو المجلد لا يطابق <code dir="ltr">href</code>، أو حرف كبير/صغير مختلف. الحل: Network يكشفها فورًا.</li>
+        <li><strong>نسيان الفاصلة المنقوطة بين إعلانين:</strong> فيُهمل الإعلانان.</li>
+        <li><strong>نسيان النقطتين <code dir="ltr">:</code></strong> بين الخاصية والقيمة.</li>
+        <li><strong>قوس ناقص أو زائد.</strong></li>
+        <li><strong>اسم خاصية خطأ:</strong> <code dir="ltr">colour</code> أو <code dir="ltr">font-weigth</code> (الحرفان مقلوبان). المتصفح يتجاهلها بصمت.</li>
+        <li><strong>محدد لا يطابق شيئًا:</strong> مثل <code dir="ltr">.nav</code> بينما العنصر <code dir="ltr">class="main-nav"</code>.</li>
+        <li><strong>نسيان النقطة أو الشباك في المحدد:</strong> <code dir="ltr">note</code> بدل <code dir="ltr">.note</code>، أو <code dir="ltr">header</code> بدل <code dir="ltr">#header</code>.</li>
+        <li><strong>قاعدة مشطوبة:</strong> قاعدة أخرى أحدث أو أقوى تتغلب عليها. الحل: زيادة الأولوية أو إعادة الترتيب.</li>
+        <li><strong>ملف قديم في الذاكرة:</strong> المتصفح يحتفظ بنسخة. الحل: <kbd>Ctrl</kbd> + <kbd>F5</kbd> لتحديث كامل، أو أطفئ Cache في Network.</li>
+        <li><strong>نسيان حفظ الملف:</strong> نقطة صغيرة في محرّرك تدل على تعديلات غير محفوظة.</li>
+        <li><strong>الاعتماد على <code>!important</code> في كل مكان:</strong> يجعل التصحيح لاحقًا مستحيلًا.</li>
+        <li><strong>خلط CSS بوسوم HTML:</strong> مثل <code dir="ltr">&lt;div style="..."&gt;</code> في كل مكان، بدلًا من ملف CSS.</li>
+      </ul>
+    </section>
+
+    <!-- جدول تشخيص -->
+    <section id="diagnosis">
+      <h2>جدول تشخيص سريع</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">العَرَض</th>
+            <th scope="col">السبب المحتمل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">الصفحة بلا أي تنسيق</th>
+            <td>ملف CSS لم يُحمَّل (مسار خطأ أو نسيان <code>link</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">قاعدة معينة لا تعمل</th>
+            <td>المحدد لا يطابق، أو اسم خاصية خطأ، أو فاصلة منقوطة مفقودة</td>
+          </tr>
+          <tr>
+            <th scope="row">قاعدة تعمل ثم تلغيها أخرى</th>
+            <td>أولوية أو ترتيب في الملف</td>
+          </tr>
+          <tr>
+            <th scope="row">تعديلاتك لا تظهر</th>
+            <td>لم تحفظ، أو تحتاج تحديثًا كاملًا (<kbd>Ctrl</kbd>+<kbd>F5</kbd>)</td>
+          </tr>
+          <tr>
+            <th scope="row">التنسيق مختلف بين جهازين</th>
+            <td>خطوط غير مثبّتة، أو أبعاد شاشة مختلفة</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح صفحة الدرس هذه (أو أي صفحة) واضغط <kbd>F12</kbd>.</li>
+        <li>في Elements، اضغط على عنوان الدرس الكبير <code>h1</code>.</li>
+        <li>في Styles، ابحث عن القاعدة التي تعطيه لونه.</li>
+        <li>عدّل قيمته إلى لون آخر وشوف الأثر مباشرة. ثم حدّث الصفحة: اختفى التعديل.</li>
+        <li>جرّب إضافة <code dir="ltr">font-style: italic</code> في القاعدة. ثم عطّلها. ثم أعدها.</li>
+        <li>افتح Network، وتأكد أن <code>course.css</code> ظهر بحالة 200.</li>
+        <li>جرّب فتح صفحة فيها رابط خاطئ لملف CSS، وشوف كيف يظهر الخطأ في Network وConsole.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: اكتشف الخطأ وأصلحه</h2>
+      <p>هذا ملف HTML بسيط فيه أخطاء متعمّدة. حاول اكتشافها:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;تمرين&lt;/title&gt;
+  &lt;link rel="styleshet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;عنوان&lt;/h1&gt;
+  &lt;p&gt;فقرة&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>وملف CSS:</p>
+      <pre><code>h1 {
+    color teal;
+    font-size: 32px
+}
+
+p {
+    background: #f0fdfa
+    padding: 10px;
+}
+
+.footer {
+    color: gray;
+}</code></pre>
+      <p>الأخطاء:</p>
+      <ol>
+        <li><code dir="ltr">rel="styleshet"</code> خطأ إملائي، الصحيح <code dir="ltr">"stylesheet"</code>.</li>
+        <li><code dir="ltr">color teal;</code> بلا نقطتين.</li>
+        <li>فاصلة منقوطة مفقودة بعد <code dir="ltr">32px</code> (آخر إعلان، لكن يُفضّل كتابتها دائمًا).</li>
+        <li><code dir="ltr">background: #f0fdfa</code> بلا فاصلة منقوطة بينه وبين <code dir="ltr">padding</code>، فيُهمل الإعلانان.</li>
+        <li>القاعدة <code dir="ltr">.footer</code> لا تؤثر على شيء، لأنه لا يوجد عنصر بكلاس <code dir="ltr">footer</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض الحل</summary>
+        <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+        <pre><code>h1 {
+    color: teal;
+    font-size: 32px;
+}
+
+p {
+    background: #f0fdfa;
+    padding: 10px;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>أدوات المطوّر (<kbd>F12</kbd>) أهم أداة لك في CSS، تعمل بلا خطر لأن التعديلات مؤقتة.</li>
+        <li>تبويب Elements: يفحص أي عنصر وتظهر قواعده، والقواعد المشطوبة ملغاة.</li>
+        <li>تبويب Network: يكشف فشل تحميل ملفات CSS (404).</li>
+        <li>تبويب Console: يعرض رسائل الخطأ.</li>
+        <li>خطوات التصحيح: هل الملف محمّل؟ هل القاعدة موجودة؟ هل مشطوبة؟ هل القيمة صحيحة؟</li>
+        <li>التعديل المباشر داخل Styles مؤقت، ويجب نسخ التعديل الناجح إلى ملفك.</li>
+        <li>أشهر الأخطاء: مسار خطأ، فاصلة منقوطة ناقصة، اسم خاصية خطأ، محدد لا يطابق، ملف قديم في الذاكرة.</li>
+        <li>التحديث الكامل بـ <kbd>Ctrl</kbd> + <kbd>F5</kbd> يحلّ مشكلة الملف القديم.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-3.html">الدرس السابق: بنية القاعدة</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-5.html">الدرس التالي: المحددات الأساسية</a>
+    </nav>
+  </main>
+
+</body>
+</html>

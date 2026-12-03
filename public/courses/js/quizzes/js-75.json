@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نحفظ المهام في localStorage؟",
+    "options": [
+      "localStorage.setItem('tasks', tasks)",
+      "localStorage.setItem('tasks', JSON.stringify(tasks))",
+      "localStorage.tasks = tasks"
+    ],
+    "answer": 1,
+    "explain": "localStorage يخزن نصوصًا. JSON.stringify يحول المصفوفة إلى نص. عند القراءة: JSON.parse."
+  },
+  {
+    "q": "لماذا نستخدم Event Delegation في قائمة المهام؟",
+    "options": [
+      "لتزيين القائمة",
+      "لمستمع واحد على القائمة يعالج الأحداث، حتى العناصر المضافة لاحقًا",
+      "لتقليل حجم الملف"
+    ],
+    "answer": 1,
+    "explain": "Delegation: مستمع واحد على الـ ul، يعمل مع العناصر المضافة ديناميكيًا. أكثر كفاءة."
+  },
+  {
+    "q": "لماذا نعيد بناء القائمة بعد كل تغيير؟",
+    "options": [
+      "لتزيين الصفحة",
+      "للتأكد من تطابق DOM مع البيانات، وتفادي تعارضات التحديث الجزئي",
+      "لأن localStorage يتطلب"
+    ],
+    "answer": 1,
+    "explain": "إعادة البناء من البيانات تضمن تطابق الواجهة مع الحالة. أسهل من التحديث الجزئي، وأقل أخطاء."
+  }
+]

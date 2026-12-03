@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الأول: ما هي CSS؟</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-1">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الأول: ما هي CSS؟</h1>
+      <p class="lead">
+        بنينا في كورس HTML صفحات كاملة بلا أي تنسيق. في هذا الدرس نتعرف على CSS: ما هي، ماذا تفعل،
+        لماذا نفصلها عن HTML، ونكتب أول قاعدة تنسيق لنا.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- التعريف -->
+    <section id="definition">
+      <h2>التعريف</h2>
+      <p>
+        <strong>CSS</strong> هي اختصار لـ <strong>Cascading Style Sheets</strong>، أي «أوراق الأنماط المتتالية».
+        وهي لغة تنسيق تصف <strong>شكل</strong> صفحات الويب: ألوانها وخطوطها ومسافاتها وأماكن عناصرها،
+        وكيف تظهر على الشاشات المختلفة.
+      </p>
+      <dl>
+        <dt>Style (النمط)</dt>
+        <dd>شكل العنصر: لونه وحجمه وخطه ومكانه.</dd>
+
+        <dt>Sheet (الورقة)</dt>
+        <dd>ملف أو مكان نكتب فيه أنماط الصفحة.</dd>
+
+        <dt>Cascading (المتتالية)</dt>
+        <dd>
+          عندما يتعارض أكثر من نمط على عنصر واحد، هناك ترتيب وقواعد لاختيار أيها يفوز. وسنتعلم هذه القواعد في
+          درس «الأولوية والوراثة».
+        </dd>
+      </dl>
+      <p>
+        في تشبيه البيت الذي رأيناه في كورس HTML: HTML هي الهيكل (الجدران والغرف)،
+        <strong>وCSS هي الدهان والديكور والأثاث</strong>، وJavaScript هي الأبواب والأضواء التي تتفاعل.
+      </p>
+    </section>
+
+    <!-- قبل وبعد -->
+    <section id="before-after">
+      <h2>الصفحة نفسها: بدون CSS ومعها</h2>
+      <p>
+        الصورة التالية تعرض <strong>كود HTML واحدًا</strong> بالضبط في الحالتين. الفرق كله هو ملف CSS:
+      </p>
+
+      <!-- صورة 1: قبل وبعد -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="رسم يقارن بين نفس الصفحة بدون CSS بتنسيق المتصفح الافتراضي، ومع CSS بألوان وزوايا مستديرة وزر منسّق"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="480" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">بدون CSS</text>
+          <text x="160" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f766e">مع CSS</text>
+
+          <!-- بدون CSS -->
+          <rect x="340" y="44" width="280" height="206" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="341" y="45" width="278" height="22" rx="7" fill="#e2e8f0"/>
+          <circle cx="604" cy="56" r="3.5" fill="#94a3b8"/>
+          <circle cx="592" cy="56" r="3.5" fill="#94a3b8"/>
+          <circle cx="580" cy="56" r="3.5" fill="#94a3b8"/>
+          <text x="605" y="108" text-anchor="end" font-size="26" font-weight="bold" fill="#000000">مدونتي</text>
+          <text x="605" y="140" text-anchor="end" font-size="14" fill="#000000">أهلًا بك في مدونتي عن البرمجة.</text>
+          <text x="605" y="168" text-anchor="end" font-size="14" fill="#0000ee" text-decoration="underline">اقرأ المزيد</text>
+          <rect x="545" y="188" width="60" height="26" rx="3" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+          <text x="575" y="206" text-anchor="middle" font-size="13" fill="#000000">اشترك</text>
+
+          <!-- سهم -->
+          <line x1="336" y1="150" x2="312" y2="150" stroke="#475569" stroke-width="3"/>
+          <polygon points="304,150 314,144 314,156" fill="#475569"/>
+          <text x="320" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">+CSS</text>
+
+          <!-- مع CSS -->
+          <rect x="20" y="44" width="280" height="206" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+          <rect x="21" y="45" width="278" height="50" rx="7" fill="#0f766e"/>
+          <text x="285" y="78" text-anchor="end" font-size="24" font-weight="bold" fill="#ffffff">مدونتي</text>
+          <rect x="34" y="108" width="252" height="130" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+          <text x="270" y="140" text-anchor="end" font-size="14" fill="#134e4a">أهلًا بك في مدونتي عن البرمجة.</text>
+          <text x="270" y="166" text-anchor="end" font-size="14" font-weight="bold" fill="#0f766e">اقرأ المزيد ←</text>
+          <rect x="170" y="190" width="100" height="32" rx="16" fill="#0f766e"/>
+          <text x="220" y="211" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">اشترك</text>
+
+          <text x="320" y="282" text-anchor="middle" font-size="13" fill="#334155">نفس كود HTML بالضبط، والفرق في CSS فقط</text>
+        </svg>
+        <figcaption>الفرق بين الصفحتين هو ملف CSS فقط.</figcaption>
+      </figure>
+
+      <p>
+        الصفحة الأولى بتنسيق المتصفح الافتراضي (المتصفح يعطي كل عنصر شكلًا بسيطًا من نفسه). والثانية
+        أضفنا لها ألوانًا وزوايا مستديرة وزرًا منسّقًا. وسنتعلم كل واحدة من هذه الأدوات في دروس هذا المسار.
+      </p>
+    </section>
+
+    <!-- ماذا تفعل -->
+    <section id="what-it-does">
+      <h2>ماذا تفعل CSS؟</h2>
+      <ul>
+        <li><strong>الألوان والخلفيات:</strong> ألوان النص والخلفية والتدرجات.</li>
+        <li><strong>النصوص والخطوط:</strong> نوع الخط وحجمه ووزنه ومحاذاة النص والمسافات.</li>
+        <li><strong>المسافات والحدود:</strong> الهوامش والحشو والحدود والزوايا المستديرة والظلال.</li>
+        <li><strong>التخطيط:</strong> ترتيب العناصر بجانب بعضها أو فوق بعضها، وشبكات الصفحة.</li>
+        <li><strong>التجاوب:</strong> جعل الصفحة تناسب كل الشاشات: موبايل وتابلت وحاسوب.</li>
+        <li><strong>الحركة:</strong> تحريك العناصر والانتقال السلس بين حالاتها.</li>
+        <li><strong>أنماط مختلفة:</strong> مثل الوضع الداكن، وشكل الصفحة عند الطباعة.</li>
+      </ul>
+    </section>
+
+    <!-- فصل -->
+    <section id="separation">
+      <h2>لماذا نفصل CSS عن HTML؟</h2>
+      <p>
+        قبل ظهور CSS (عام 1996) كان المطورون يكتبون التنسيق داخل HTML نفسها بوسوم مثل
+        <code>&lt;font&gt;</code> و<code>&lt;center&gt;</code> التي رأيناها «قديمة» في الدرس الثالث.
+        والآن نترك لـ HTML المعنى والهيكل، ونكتب الشكل في CSS. فوائد هذا الفصل:
+      </p>
+      <ul>
+        <li>
+          <strong>تغيير الشكل من مكان واحد:</strong> ملف CSS واحد يتحكم في مئات الصفحات، فتغيّر لون الموقع كله
+          بتعديل سطر واحد.
+        </li>
+        <li><strong>كود HTML أنظف:</strong> يبقى كلمات المحتوى والوسوم الدلالية فقط، فيسهل فهمه وصيانته.</li>
+        <li><strong>أشكال مختلفة لنفس المحتوى:</strong> شكل للحاسوب وشكل للموبايل وشكل للطباعة.</li>
+        <li><strong>أداء أفضل:</strong> يحمّل المتصفح ملف CSS مرة واحدة ويستخدمه في كل الصفحات.</li>
+        <li><strong>عمل الفرق:</strong> شخص يكتب المحتوى وآخر يصمم الشكل في نفس الوقت.</li>
+      </ul>
+    </section>
+
+    <!-- أول قاعدة -->
+    <section id="first-rule">
+      <h2>أول قاعدة CSS</h2>
+      <p>
+        تُكتب CSS على شكل <strong>قواعد</strong>، كل قاعدة تقول: «هذا العنصر، بهذا الشكل». هذه أول قاعدة لنا:
+      </p>
+      <pre><code>h1 {
+    color: teal;
+}</code></pre>
+      <p>وتعني: «كل عنوان <code>h1</code> في الصفحة، اجعل لون نصه <code dir="ltr">teal</code> (أخضر مزرق)».</p>
+
+      <!-- صورة 2: تشريح القاعدة -->
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="تشريح قاعدة CSS: المحدد h1، ثم قوس مفتوح، ثم الخاصية color، ثم نقطتان، ثم القيمة teal، ثم فاصلة منقوطة، ثم قوس مغلق"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <g stroke-width="2">
+            <rect x="130" y="26" width="70" height="48" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="208" y="26" width="30" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+            <rect x="246" y="26" width="110" height="48" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+            <rect x="362" y="26" width="26" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+            <rect x="394" y="26" width="90" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+            <rect x="490" y="26" width="26" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+            <rect x="522" y="26" width="30" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+          </g>
+          <g font-size="22" font-weight="bold" text-anchor="middle"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="165" y="58" fill="#1e3a8a">h1</text>
+            <text x="223" y="58" fill="#475569">{</text>
+            <text x="301" y="58" fill="#9a3412">color</text>
+            <text x="375" y="58" fill="#475569">:</text>
+            <text x="439" y="58" fill="#5b21b6">teal</text>
+            <text x="503" y="58" fill="#475569">;</text>
+            <text x="537" y="58" fill="#475569">}</text>
+          </g>
+
+          <!-- خطوط -->
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="165" y1="74" x2="165" y2="96"/>
+            <line x1="301" y1="74" x2="301" y2="96"/>
+            <line x1="439" y1="74" x2="439" y2="96"/>
+          </g>
+
+          <!-- التسميات -->
+          <g text-anchor="middle">
+            <text x="165" y="114" font-size="14" font-weight="bold" fill="#1e3a8a">المحدد (Selector)</text>
+            <text x="165" y="134" font-size="12" fill="#334155">من نريد تنسيقه؟</text>
+            <text x="301" y="114" font-size="14" font-weight="bold" fill="#9a3412">الخاصية (Property)</text>
+            <text x="301" y="134" font-size="12" fill="#334155">ماذا نغيّر؟</text>
+            <text x="439" y="114" font-size="14" font-weight="bold" fill="#5b21b6">القيمة (Value)</text>
+            <text x="439" y="134" font-size="12" fill="#334155">إلى ماذا؟</text>
+          </g>
+
+          <!-- الإعلان -->
+          <path d="M246 152 V164 H516 V152" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="381" y="186" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">الإعلان (Declaration): خاصية + قيمة</text>
+
+          <text x="320" y="222" text-anchor="middle" font-size="13" fill="#334155">القاعدة كلها (Rule) = محدد + { إعلان أو أكثر }</text>
+        </svg>
+        <figcaption>أجزاء قاعدة CSS. وسنتعلمها بالتفصيل في الدرس الثالث.</figcaption>
+      </figure>
+
+      <p>
+        الأسماء مهمة لأننا سنستخدمها كثيرًا: <strong>المحدد</strong> يختار العنصر، و<strong>الإعلان</strong> يحدد
+        الخاصية وقيمتها، وتنتهي كل خاصية بفاصلة منقوطة <code dir="ltr">;</code>.
+      </p>
+    </section>
+
+    <!-- مثال أكبر -->
+    <section id="example">
+      <h2>مثال أكبر</h2>
+      <p>هذا كود HTML بسيط، وهو نفسه الذي في الصورة الأولى:</p>
+      <pre><code>&lt;h1&gt;مدونتي&lt;/h1&gt;
+&lt;p&gt;أهلًا بك في مدونتي عن البرمجة.&lt;/p&gt;
+&lt;button&gt;اشترك&lt;/button&gt;</code></pre>
+      <p>ونضيف له CSS بهذا الشكل (لا تقلق من التفاصيل، سنتعلمها كلها):</p>
+      <pre><code>body {
+    background-color: #f0fdfa;
+    font-family: Tahoma, sans-serif;
+}
+
+h1 {
+    color: #0f766e;
+}
+
+button {
+    background-color: #0f766e;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+}</code></pre>
+      <p>
+        كل قاعدة اختارت عنصرًا (<code>body</code> و<code>h1</code> و<code>button</code>) وغيّرت بعض خصائصه.
+        لاحظ أننا <strong>لم نلمس كود HTML</strong> أبدًا.
+      </p>
+    </section>
+
+    <!-- كيف تصل -->
+    <section id="where">
+      <h2>أين نكتب CSS؟</h2>
+      <p>هناك ثلاث طرق لربط CSS بالصفحة، وسنتعلمها في الدرس القادم:</p>
+      <ul>
+        <li><strong>داخل الوسم نفسه</strong> بالخاصية <code dir="ltr">style</code> (Inline).</li>
+        <li><strong>داخل الصفحة</strong> في وسم <code>&lt;style&gt;</code> (Internal).</li>
+        <li><strong>في ملف خارجي</strong> بامتداد <code dir="ltr">.css</code> نربطه بالوسم <code>link</code> (External)، وهي الطريقة الأفضل.</li>
+      </ul>
+      <p>
+        وفي معمل الأكواد في موقعنا لدينا صندوق مخصص لـ CSS، وكل ما تكتبه فيه يُطبَّق على صندوق HTML فورًا،
+        وهو أنسب مكان لتجاربك في بداية المسار.
+      </p>
+    </section>
+
+    <!-- المسار -->
+    <section id="roadmap">
+      <h2>ماذا سنتعلم في هذا المسار؟</h2>
+      <p>مسار CSS فيه 45 درسًا في 9 وحدات:</p>
+      <ol>
+        <li><strong>البداية:</strong> ما هي CSS، وطرق إضافتها، والقواعد والمحددات الأساسية.</li>
+        <li><strong>الألوان والخلفيات:</strong> الألوان والشفافية والخلفيات والتدرجات.</li>
+        <li><strong>النصوص والخطوط:</strong> الخطوط والأحجام والمحاذاة وخطوط جوجل.</li>
+        <li><strong>الوحدات:</strong> <code dir="ltr">px</code> و<code dir="ltr">%</code> و<code dir="ltr">rem</code> وغيرها.</li>
+        <li><strong>الصندوق (Box Model):</strong> الهوامش والحشو والحدود والظلال.</li>
+        <li><strong>المحددات المتقدمة:</strong> الفئات الزائفة والأولوية والوراثة.</li>
+        <li><strong>التخطيط:</strong> <code dir="ltr">position</code> وFlexbox وGrid.</li>
+        <li><strong>التجاوب:</strong> جعل الصفحة تناسب الموبايل.</li>
+        <li><strong>الحركة والمشروع:</strong> التحريك ومتغيرات CSS ومشروع نهائي.</li>
+      </ol>
+      <p>
+        وسنطبّق كل ما نتعلمه على <strong>موقع المشروع الذي بنيناه في كورس HTML</strong>، لتحوّله من هيكل بسيط
+        إلى موقع جميل متجاوب.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الظن أن CSS لغة برمجة:</strong> هي لغة تنسيق، فليس فيها منطق وشروط وحلقات (مثل JavaScript).</li>
+        <li><strong>نسيان الفاصلة المنقوطة <code dir="ltr">;</code> في آخر الخاصية:</strong> فتتعطل الخاصية التي بعدها.</li>
+        <li><strong>نسيان القوسين <code dir="ltr">{ }</code>:</strong> فلا تعمل القاعدة.</li>
+        <li><strong>كتابة التنسيق في HTML بوسوم قديمة:</strong> مثل <code>&lt;font&gt;</code>. الشكل مكانه CSS.</li>
+        <li><strong>اختيار وسم HTML بحسب شكله:</strong> الوسم للمعنى، والشكل من CSS.</li>
+        <li><strong>نسيان تحديث الصفحة بعد التعديل:</strong> احفظ الملف ثم حدّث المتصفح.</li>
+        <li><strong>كتابة اسم الخاصية خطأ:</strong> مثل <code dir="ltr">colour</code> بدل <code dir="ltr">color</code>، فيتجاهلها المتصفح بصمت.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، والصق في مربع HTML:
+          <pre><code>&lt;h1&gt;مدونتي&lt;/h1&gt;
+&lt;p&gt;أهلًا بك في مدونتي عن البرمجة.&lt;/p&gt;
+&lt;button&gt;اشترك&lt;/button&gt;</code></pre>
+        </li>
+        <li>اضغط «تشغيل الكود» وشاهد الشكل بدون CSS.</li>
+        <li>الصق في مربع CSS قاعدة المثال الأكبر (<code>body</code> و<code>h1</code> و<code>button</code>) وشغّل مرة أخرى.</li>
+        <li>غيّر لون <code>h1</code> إلى <code dir="ltr">tomato</code> وشغّل. ثم جرّب <code dir="ltr">royalblue</code>.</li>
+        <li>اكتب <code dir="ltr">colour</code> بدل <code dir="ltr">color</code> وانتبه أن المتصفح تجاهل الخاصية. ثم افحص كودك في تقرير المساعد، ولاحظ كيف يقترح عليك التصحيح.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: نسّق صفحة تعريفك</h2>
+      <p>في معمل الأكواد، اكتب في صندوق HTML:</p>
+      <pre><code>&lt;h1&gt;اسمي سارة&lt;/h1&gt;
+&lt;p&gt;أحب الرسم والبرمجة.&lt;/p&gt;
+&lt;p&gt;أتعلم HTML وCSS.&lt;/p&gt;</code></pre>
+      <p>ثم في صندوق CSS اكتب قواعد تحقق:</p>
+      <ol>
+        <li>لون خلفية الصفحة <code>body</code> لون فاتح (مثل <code dir="ltr">#fef3c7</code>).</li>
+        <li>لون العنوان <code>h1</code> لون غامق مختلف.</li>
+        <li>حجم الفقرات <code>p</code> أكبر قليلًا (<code dir="ltr">font-size: 20px</code>).</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>body {
+    background-color: #fef3c7;
+}
+
+h1 {
+    color: #9a3412;
+}
+
+p {
+    font-size: 20px;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>CSS (أوراق الأنماط المتتالية) لغة تنسيق تصف شكل صفحات الويب.</li>
+        <li>HTML للهيكل والمعنى، وCSS للشكل، وJavaScript للتفاعل.</li>
+        <li>نفصل CSS عن HTML لنغيّر الشكل من مكان واحد ويبقى الكود نظيفًا.</li>
+        <li>تُكتب CSS قواعد: <strong>محدد</strong> + <code dir="ltr">{ خاصية: قيمة; }</code>.</li>
+        <li>الخطأ الشائع نسيان الفاصلة المنقوطة أو كتابة اسم الخاصية خطأ.</li>
+        <li>في الدرس القادم نتعلم الطرق الثلاث لإضافة CSS للصفحة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-2.html">الدرس التالي: طرق إضافة CSS</a>
+    </nav>
+  </main>
+
+</body>
+</html>

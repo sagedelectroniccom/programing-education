@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الستون: مشروع حفظ بيانات التطبيق</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-60">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الستون: مشروع حفظ بيانات التطبيق</h1>
+      <p class="lead">
+        في هذا المشروع نبني تطبيق ملاحظات صغيرًا يحفظ البيانات في localStorage. سنستخدم:
+        إنشاء العناصر، الأحداث، التخزين، JSON، وDelegation. النتيجة تطبيق كامل يعمل ويحفظ
+        ملاحظاتك بين الزيارات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ماذا سنبني؟</h2>
+      <ul>
+        <li>حقل إدخال لإضافة ملاحظة.</li>
+        <li>قائمة ملاحظات، كل واحدة لها زر حذف.</li>
+        <li>حفظ تلقائي في localStorage.</li>
+        <li>تحميل الملاحظات عند فتح الصفحة.</li>
+        <li>التحقق من المدخلات (لا ملاحظات فارغة).</li>
+        <li>حذف عند إزالة الملاحظة من القائمة.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل (HTML)</h2>
+      <pre><code>&lt;form id="note-form"&gt;
+  &lt;input type="text" id="note-input" placeholder="اكتب ملاحظة..." aria-label="ملاحظة جديدة"&gt;
+  &lt;button type="submit"&gt;إضافة&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;ul id="notes-list"&gt;&lt;/ul&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>#note-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#note-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#note-form button {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#notes-list {
+  list-style: none;
+  padding: 0;
+}
+
+#notes-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: #ffffff;
+}
+
+#notes-list .delete {
+  background: transparent;
+  border: 0;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 1.1rem;
+}</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق (JavaScript)</h2>
+      <pre><code>const form = document.getElementById("note-form");
+const input = document.getElementById("note-input");
+const list = document.getElementById("notes-list");
+
+const STORAGE_KEY = "notes";
+
+function loadNotes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+let notes = loadNotes();
+
+function saveNotes() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+}
+
+function render() {
+  list.innerHTML = "";
+  notes.forEach((text, i) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.dataset.index = i;
+    del.textContent = "✕";
+    del.setAttribute("aria-label", `حذف ${text}`);
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+
+  notes.push(text);
+  saveNotes();
+  input.value = "";
+  render();
+});
+
+list.addEventListener("click", e => {
+  if (!e.target.matches(".delete")) return;
+  const index = Number(e.target.dataset.index);
+  notes.splice(index, 1);
+  saveNotes();
+  render();
+});
+
+render();</code></pre>
+    </section>
+
+    <section id="extend">
+      <h2>إضافات ممكنة</h2>
+      <ul>
+        <li>زر تعديل على كل ملاحظة.</li>
+        <li>ترتيب/فرز الملاحظات.</li>
+        <li>بحث داخل الملاحظات.</li>
+        <li>تاريخ كل ملاحظة.</li>
+        <li>تأكيد الحذف.</li>
+        <li>الوضع الداكن.</li>
+        <li>تصدير/استيراد JSON.</li>
+      </ul>
+    </section>
+
+    <section id="a11y">
+      <h2>الإتاحة</h2>
+      <ul>
+        <li><code dir="ltr">aria-label</code> على زر الحذف.</li>
+        <li>النموذج له label أو aria-label.</li>
+        <li>حقل الإدخال يُركَّز عليه بعد الإضافة (اختياري).</li>
+        <li>رسالة عند حذف الكل (اختياري).</li>
+        <li>يعمل بلوحة المفاتيح بالكامل.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان JSON.stringify:</strong> المصفوفة تُخزَّن نصًا غير صالح.</li>
+        <li><strong>عدم التحقق من البيانات عند التحميل:</strong> قد تكون تالفة.</li>
+        <li><strong>استخدام innerHTML للتحديث:</strong> يفقد مستمعي الأحداث. في مثالنا استخدمنا render + Delegation.</li>
+        <li><strong>نسيان تمرير الفهرس في dataset:</strong> معقد.</li>
+        <li><strong>عدم حفظ بعد كل تغيير:</strong> البيانات تُفقد عند الإغلاق.</li>
+        <li><strong>الإفراط في التخزين:</strong> لا نستخدمه لبيانات كبيرة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>أنشئ الصفحة كما في المثال.</li>
+        <li>أضف ملاحظات، وحدّث الصفحة، وتأكد أنها باقية.</li>
+        <li>احذف ملاحظة، وشوف التغيير.</li>
+        <li>افحص localStorage في Application.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تطوير التطبيق</h2>
+      <p>أضف للتطبيق:</p>
+      <ol>
+        <li>تاريخ إنشاء كل ملاحظة (احفظ كائن {text, date}).</li>
+        <li>زر تعديل لكل ملاحظة.</li>
+        <li>عرض الملاحظات بترتيب عكسي (الأحدث أولًا).</li>
+        <li>بحث داخل الملاحظات.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل (جزئي)</summary>
+        <pre><code>// حفظ مع التاريخ:
+notes.push({ text, date: new Date().toISOString() });
+
+// عرض الأحدث أولًا:
+notes.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+// تعديل: استخدم prompt أو modal
+const edit = document.createElement("button");
+edit.textContent = "✎";
+edit.className = "edit";
+edit.dataset.index = i;
+li.appendChild(edit);
+
+// في listener:
+if (e.target.matches(".edit")) {
+  const newText = prompt("تعديل:", notes[index].text);
+  if (newText !== null) {
+    notes[index].text = newText.trim();
+    saveNotes();
+    render();
+  }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>مشروع كامل: إضافة، عرض، حذف، حفظ تلقائي.</li>
+        <li>استخدام localStorage + JSON للتخزين.</li>
+        <li>استخدام Delegation للأحداث.</li>
+        <li>إعادة البناء من البيانات (render) بدل تعديل DOM متفرق.</li>
+        <li>الإتاحة: aria-label، لوحة مفاتيح.</li>
+        <li>قابل للتوسّع: تعديل، بحث، ترتيب.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-59.html">الدرس السابق: sessionStorage</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-61.html">الدرس التالي: try وcatch</a>
+    </nav>
+  </main>
+</body>
+</html>

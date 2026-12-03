@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس السادس والعشرون: hover وfocus وactive</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-26">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس السادس والعشرون: hover وfocus وactive</h1>
+      <p class="lead">
+        نبدأ فئة جديدة من المحددات: <strong>الحالات التفاعلية</strong> (pseudo-classes). هذه المحددات تستهدف
+        العنصر عندما يكون في حالة معينة: عندما تمرّ الفأرة فوقه (<code>:hover</code>)، أو عندما يُركَّز عليه
+        بلوحة المفاتيح (<code>:focus</code>)، أو عندما يكون مضغوطًا (<code>:active</code>).
+        تعطي الصفحة إحساسًا بالحياة، وتخبر المستخدم بأن العنصر قابل للتفاعل.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي -->
+    <section id="what">
+      <h2>ما هي pseudo-classes؟</h2>
+      <p>
+        <strong>pseudo-class</strong> تعني «فئة كاذبة»: محدد يبدأ بنقطتين <code dir="ltr">:</code>
+        ويستهدف عنصرًا في حالة معينة، دون أن يكون لهذا العنصر class في HTML.
+      </p>
+      <pre><code>a:hover {
+    color: red;
+}
+
+/* يستهدف الرابط عند مرور الفأرة فوقه */</code></pre>
+      <p>وهناك حالات كثيرة، أهمها للتفاعل:</p>
+      <ul>
+        <li><code>:hover</code>: مرور الفأرة.</li>
+        <li><code>:focus</code>: التركيز عليه (بعد النقر أو <kbd>Tab</kbd>).</li>
+        <li><code>:active</code>: أثناء الضغط عليه.</li>
+        <li><code>:visited</code>: رابط تمت زيارته (قبل).</li>
+        <li><code>:focus-visible</code>: التركيز الظاهر (حسب المتصفح).</li>
+        <li><code>:focus-within</code>: التركيز على أحد أبنائه.</li>
+      </ul>
+    </section>
+
+    <!-- hover -->
+    <section id="hover">
+      <h2>hover: مرور الفأرة</h2>
+      <p>
+        يستهدف العنصر عند مرور مؤشر الفأرة فوقه:
+      </p>
+      <pre><code>a:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}</code></pre>
+      <p>
+        <strong>استخدامات شائعة:</strong>
+      </p>
+      <ul>
+        <li>تغيير لون الروابط والأزرار.</li>
+        <li>إضافة ظل أو حركة خفيفة للبطاقات.</li>
+        <li>إظهار عنصر مخفي (مثل قائمة منسدلة).</li>
+      </ul>
+      <p>
+        <strong>تنبيه إتاحة:</strong> hover لا يعمل على الموبايل (لا يوجد مؤشر)، ولا مع لوحة المفاتيح.
+        لذلك لا تعتمد عليه وحده للوظائف المهمة. استخدمه كتحسين، مع بديل آخر.
+      </p>
+      <pre><code>/* في الموبايل، لا يوجد hover */
+@media (hover: hover) {
+    .card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+}</code></pre>
+      <p>
+        بهذا التغليف، يظهر التأثير على الأجهزة التي عندها فأرة فقط.
+      </p>
+    </section>
+
+    <!-- focus -->
+    <section id="focus">
+      <h2>focus: التركيز بلوحة المفاتيح</h2>
+      <p>
+        يستهدف العنصر عند التركيز عليه. يحدث عند:
+      </p>
+      <ul>
+        <li>النقر على حقل إدخال.</li>
+        <li>الوصول إليه بـ <kbd>Tab</kbd>.</li>
+        <li>النقر على رابط أو زر.</li>
+      </ul>
+      <pre><code>input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+a:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+button:focus {
+    outline: 2px dashed #1e3a8a;
+}</code></pre>
+      <p>
+        <strong>تنبيه مهم:</strong> لا تحذف حدّ التركيز (focus outline) دون بديل. كثير من المبتدئين يكتبون
+        <code dir="ltr">outline: none</code> لأن الحد الأزرق «قبيح»، فيصبح الموقع غير قابل للاستخدام بلوحة المفاتيح.
+        استبدله بحدود أو ظل أو لون أوضح:
+      </p>
+      <pre><code>/* لا تفعل هذا */
+button:focus {
+    outline: none;   /* خطأ إتاحة */
+}
+
+/* افعل هذا */
+button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}</code></pre>
+      <p>
+        <code>:focus-visible</code> هو التطور الحديث: يعرض الحد فقط عند التركيز بلوحة المفاتيح، لا عند النقر بالفأرة.
+        يحل مشكلة «الحدود المزعجة» و«الإتاحة» معًا.
+      </p>
+
+      <!-- صورة 1: hover وfocus وactive -->
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="ثلاث حالات لزر: hover عند مرور الفأرة، focus عند التركيز، active عند الضغط"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- hover -->
+          <text x="560" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">hover</text>
+          <rect x="470" y="50" width="180" height="70" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="560" y="92" text-anchor="middle" font-size="13" fill="#ffffff">زر</text>
+          <!-- مؤشر الفأرة -->
+          <circle cx="600" cy="80" r="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="560" y="142" text-anchor="middle" font-size="11" fill="#334155" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">:hover</text>
+
+          <!-- focus -->
+          <text x="325" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">focus</text>
+          <rect x="235" y="50" width="180" height="70" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="325" y="92" text-anchor="middle" font-size="13" fill="#ffffff">زر</text>
+          <!-- إطار focus -->
+          <rect x="225" y="40" width="200" height="90" rx="10" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="5 3"/>
+          <text x="325" y="142" text-anchor="middle" font-size="11" fill="#334155" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">:focus</text>
+
+          <!-- active -->
+          <text x="90" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">active</text>
+          <rect x="10" y="54" width="160" height="62" rx="8" fill="#1e40af" stroke="#0f172a" stroke-width="2"/>
+          <text x="90" y="92" text-anchor="middle" font-size="13" fill="#ffffff">زر</text>
+          <!-- سهم ضغط -->
+          <circle cx="90" cy="85" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" opacity="0.8"/>
+          <text x="90" y="142" text-anchor="middle" font-size="11" fill="#334155" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">:active</text>
+
+          <!-- الشرح -->
+          <rect x="20" y="184" width="600" height="76" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="206" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">ملاحظة إتاحة</text>
+          <text x="320" y="228" text-anchor="middle" font-size="12" fill="#0f172a">hover لا يعمل على الموبايل — استخدمه كتحسين</text>
+          <text x="320" y="248" text-anchor="middle" font-size="12" fill="#0f172a">focus ضروري للوحة المفاتيح — لا تحذف outline دون بديل</text>
+        </svg>
+        <figcaption>الحالات الثلاث الأساسية: hover، focus، active.</figcaption>
+      </figure>
+    </section>
+
+    <!-- active -->
+    <section id="active">
+      <h2>active: أثناء الضغط</h2>
+      <p>
+        يستهدف العنصر في لحظة الضغط عليه (بين الضغط والإفلات):
+      </p>
+      <pre><code>button:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+a:active {
+    color: #dc2626;
+}</code></pre>
+      <p>
+        <strong>فائدته:</strong> يعطي إحساسًا بالاستجابة. في الأزرار، يبدو كأن الزر «يُضغط» قليلًا.
+        في الروابط، يخبر المستخدم أن النقر تم.
+      </p>
+      <p>
+        <strong>ملاحظة:</strong> يحدث بعد hover (إذا كان المؤشر عليه) وأثناء الضغط. ولا يستمر بعد الإفلات.
+      </p>
+    </section>
+
+    <!-- الترتيب -->
+    <section id="order">
+      <h2>ترتيب الحالات مهم</h2>
+      <p>
+        عندما يتراكب <code dir="ltr">:link</code> و<code dir="ltr">:visited</code>
+        و<code dir="ltr">:hover</code> و<code dir="ltr">:active</code>، لاحظ:
+      </p>
+      <ol>
+        <li>في حالة الاكتمال والزيارة: <code dir="ltr">:link</code> أو <code dir="ltr">:visited</code>.</li>
+        <li>عند مرور الفأرة: <code dir="ltr">:hover</code>.</li>
+        <li>عند الضغط: <code dir="ltr">:active</code>.</li>
+      </ol>
+      <p>
+        القاعدة الذهبية التي يذكرها مطوّرو الويب:
+        <strong>LVHA</strong>: <code dir="ltr">:link</code> ← <code dir="ltr">:visited</code> ←
+        <code dir="ltr">:hover</code> ← <code dir="ltr">:active</code>. بهذا الترتيب، تعمل الحالات كما تتوقع.
+      </p>
+      <pre><code>a:link    { color: #2563eb; }
+a:visited { color: #9a3412; }
+a:hover   { color: #1e40af; }
+a:active  { color: #dc2626; }</code></pre>
+      <p>
+        <strong>لماذا؟</strong> لأن القواعد التي تأتي لاحقًا تتغلب على السابقة لو تساوت الأولوية. لو
+        كتبت <code dir="ltr">:active</code> قبل <code dir="ltr">:hover</code>، فالضغط قد لا يظهر لأن hover يفوز.
+      </p>
+    </section>
+
+    <!-- focus-within -->
+    <section id="focus-within">
+      <h2>focus-within: التركيز على أحد الأبناء</h2>
+      <p>
+        يستهدف العنصر الأب عندما يكون التركيز على <strong>أحد أبنائه</strong>:
+      </p>
+      <pre><code>.form-group:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}</code></pre>
+      <p>
+        تطبيق شائع: إطار حول نموذج كامل عند التركيز على أي حقل فيه. يعطي إحساسًا بأن «النموذج نشط الآن».
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم حالات تفاعلية:</p>
+      <pre><code>#toc a:hover,
+#toc a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+#complete-btn:hover {
+    transform: translateY(-2px);
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--primary);
+}</code></pre>
+      <ul>
+        <li><strong><code dir="ltr">#toc a:hover</code></strong>: إبراز روابط الفهرس عند التحويم.</li>
+        <li><strong><code dir="ltr">.copy-btn:hover</code></strong>: تغيير خلفية زر النسخ.</li>
+        <li><strong><code dir="ltr">#complete-btn:hover</code></strong>: رفع بسيط للزر.</li>
+        <li><strong><code dir="ltr">.quiz-option:hover:not(:disabled)</code></strong>: تغيير حدود الخيار فقط إذا كان مفعّلًا.</li>
+      </ul>
+      <p>
+        <strong>ملاحظة:</strong> الموقع لا يعتمد على hover وحده. الروابط تحتوي على <code dir="ltr">text-decoration</code>،
+        والأزرار تحتوي على لون وخلفية، فيظهر أنها قابلة للنقر حتى على الموبايل وبلوحة المفاتيح.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>حذف <code dir="ltr">outline: none</code> بلا بديل:</strong> تعطّل التنقل بلوحة المفاتيح، وهذا مخالف للإتاحة.</li>
+        <li><strong>الاعتماد على hover وحده:</strong> لا يعمل على الموبايل ولا مع لوحة المفاتيح.</li>
+        <li><strong>ترتيب الحالات خطأ:</strong> فيختفي <code dir="ltr">:active</code> أو <code dir="ltr">:hover</code>. التزم بـ LVHA.</li>
+        <li><strong>الإفراط في hover:</strong> حركات كبيرة في كل مكان تُربك المستخدم وتُجهد العين.</li>
+        <li><strong>نسيان <code dir="ltr">:focus</code> على الأزرار:</strong> فيظن المستخدم أن الزر لا يعمل بلوحة المفاتيح.</li>
+        <li><strong>استخدام hover لتغيير معلومات مهمة:</strong> غير مقروء على الموبايل.</li>
+        <li><strong>عدم اختبار بلوحة المفاتيح:</strong> <kbd>Tab</kbd> يمر على العناصر، هل ترى حدّ التركيز؟</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;a href="#"&gt;رابط&lt;/a&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;button&gt;زر&lt;/button&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;input type="text" placeholder="اكتب هنا"&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">a { color: #2563eb; text-decoration: none; } a:hover { color: #1e3a8a; text-decoration: underline; }</code>.</li>
+        <li>جرّب <code dir="ltr">button { padding: 10px 20px; background: #2563eb; color: white; border: 0; border-radius: 6px; } button:hover { background: #1e40af; } button:active { transform: scale(0.98); }</code>.</li>
+        <li>جرّب <code dir="ltr">input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); outline: none; }</code>.</li>
+        <li>تنقّل بـ <kbd>Tab</kbd> بين العناصر. هل ترى التركيز؟ لو اختفى، أضف <code dir="ltr">:focus-visible</code> بحدود واضحة.</li>
+        <li>جرّب ترتيب الحالات: ضع <code dir="ltr">:active</code> قبل <code dir="ltr">:hover</code>، ثم بعدها. لاحظ الفرق.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: زر بروابط تفاعلية</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>زر <code>button</code> ونص «اشترك».</li>
+        <li>تنسيق عادي: خلفية زرقاء، نص أبيض، حشو، زوايا مستديرة.</li>
+        <li>عند hover: لون أغمق، وظل خفيف.</li>
+        <li>عند active: تقليص طفيف (scale 0.98).</li>
+        <li>عند focus-visible: حدود خارجية بحد أدنى 2px مع offset 2px.</li>
+        <li>جرّب على الموبايل: هل الزر يعمل دون hover؟ (يجب أن يعمل).</li>
+        <li>جرّب بلوحة المفاتيح: هل تصل إلى الزر وتفعله بـ <kbd>Enter</kbd>؟</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.subscribe-btn {
+    padding: 12px 24px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.subscribe-btn:hover {
+    background: #1e40af;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.subscribe-btn:active {
+    transform: scale(0.98);
+}
+
+.subscribe-btn:focus-visible {
+    outline: 2px solid #1e3a8a;
+    outline-offset: 2px;
+}</code></pre>
+        <pre><code>&lt;button class="subscribe-btn"&gt;اشترك&lt;/button&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><strong>pseudo-class</strong> تستهدف عنصرًا في حالة معينة (بدون class في HTML).</li>
+        <li><code>:hover</code>: عند مرور الفأرة، ولا يعمل على الموبايل ولا بلوحة المفاتيح.</li>
+        <li><code>:focus</code>: عند التركيز (بعد <kbd>Tab</kbd> أو النقر). ضروري للإتاحة.</li>
+        <li><code>:active</code>: عند الضغط (بين الضغط والإفلات).</li>
+        <li><code>:focus-visible</code>: التركيز بلوحة المفاتيح فقط. الأفضل للإتاحة.</li>
+        <li><code>:focus-within</code>: عندما يكون التركيز على أحد أبناء العنصر.</li>
+        <li>الترتيب الشائع: LVHA (link، visited، hover، active).</li>
+        <li>لا تعتمد على hover وحده، ولا تحذف <code dir="ltr">outline</code> دون بديل.</li>
+        <li>الإفراط في الحركات يُربك. اجعلها خفيفة وهادفة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-25.html">الدرس السابق: محددات الخصائص</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-27.html">الدرس التالي: nth-child وأخواتها</a>
+    </nav>
+  </main>
+
+</body>
+</html>

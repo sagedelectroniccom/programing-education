@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس السابع والثلاثون: Grid: الأعمدة والصفوف والمناطق</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-37">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس السابع والثلاثون: Grid: الأعمدة والصفوف والمناطق</h1>
+      <p class="lead">
+        في الدرس السابق أنشأنا شبكة بسيطة بـ Grid. اليوم نتعلم التحكم الكامل في <strong>موضع كل عنصر</strong>:
+        كيف يمتد على أكثر من عمود أو صف، وكيف نسمّي المناطق ونرتبها بـ <code>grid-template-areas</code>.
+        هذه الأدوات تتيح بناء تخطيطات معقدة (رأس، شريط جانبي، محتوى، تذييل) بأقل كود.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="line-numbers">
+      <h2>خطوط الشبكة (Grid Lines)</h2>
+      <p>
+        بين كل عمودين خط، وقبل الأول خط، وبعد الأخير خط. نرقّم الخطوط من 1، ويمكننا أيضًا العدّ من النهاية بـ -1.
+      </p>
+      <pre><code>/* امتداد على عمودين: من الخط 1 إلى الخط 3 */
+grid-column: 1 / 3;
+
+/* أو بـ span */
+grid-column: span 2;</code></pre>
+      <p>
+        نفس الشيء في الصفوف:
+      </p>
+      <pre><code>grid-row: 1 / 3;
+grid-row: span 2;</code></pre>
+    </section>
+
+    <section id="span">
+      <h2>الامتداد على عدة خلايا</h2>
+      <p>
+        عنصر قد يمتد على أكثر من خلية:
+      </p>
+      <pre><code>.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.header {
+    grid-column: 1 / -1;      /* من أول عمود لآخر عمود */
+}
+
+.sidebar {
+    grid-row: 2 / 4;           /* يمتد على صفين */
+    grid-column: 1 / 2;
+}
+
+.content {
+    grid-column: 2 / -1;
+    grid-row: 2 / 4;
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="تخطيط Grid بأربعة أعمدة: رأس يمتد على كل الأعمدة، شريط جانبي في عمود واحد وصفين، محتوى في الأعمدة الباقية"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="26" width="600" height="46" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">header (grid-column: 1 / -1)</text>
+
+          <rect x="20" y="76" width="140" height="160" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="90" y="156" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">sidebar</text>
+
+          <rect x="164" y="76" width="456" height="160" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="392" y="156" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">content</text>
+
+          <text x="320" y="250" text-anchor="middle" font-size="12" fill="#334155">العناصر تمتد عبر خطوط الشبكة</text>
+        </svg>
+        <figcaption>تخطيط بـ Grid: رأس، شريط جانبي، محتوى.</figcaption>
+      </figure>
+    </section>
+
+    <section id="areas">
+      <h2>المناطق: grid-template-areas</h2>
+      <p>
+        يمكنك تسمية مناطق الشبكة وكأنك ترسم تخطيط الصفحة بحروف:
+      </p>
+      <pre><code>.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 80px 1fr 60px;
+    grid-template-areas:
+        "header  header"
+        "sidebar content"
+        "footer  footer";
+    min-height: 100vh;
+    gap: 8px;
+}
+
+.layout &gt; header  { grid-area: header; }
+.layout &gt; aside   { grid-area: sidebar; }
+.layout &gt; main    { grid-area: content; }
+.layout &gt; footer  { grid-area: footer; }</code></pre>
+      <p>
+        هذا الكود يُنتج تخطيط صفحة كاملة: هيدر، شريط جانبي، محتوى، فوتر، في ثلاثة أسطر من الـ HTML تقريبًا.
+      </p>
+      <ul>
+        <li>كل اسم يُستخدم مرة أو أكثر (مثل «header» على عمودين).</li>
+        <li>الاسم نفسه في أكثر من خلية يعني أن العنصر يمتد.</li>
+        <li>النقطة <code dir="ltr">.</code> تعني خلية فارغة.</li>
+        <li>لإعادة التخطيط على الموبايل: غيّر <code dir="ltr">grid-template-areas</code> فقط (داخل media query).</li>
+      </ul>
+    </section>
+
+    <section id="alignment">
+      <h2>محاذاة العناصر داخل الخلية</h2>
+      <p>
+        على الحاوية: <code dir="ltr">justify-items</code> (أفقي) و<code dir="ltr">align-items</code> (رأسي).
+        على العنصر: <code dir="ltr">justify-self</code> و<code dir="ltr">align-self</code>.
+      </p>
+      <pre><code>.grid {
+    justify-items: center;
+    align-items: center;
+}
+
+.special {
+    justify-self: end;
+    align-self: start;
+}</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في هذا الموقع لا نستخدم Grid للتخطيط العام، لكنه مناسب جدًا لشبكات البطاقات في المستقبل:
+      </p>
+      <pre><code>.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين الخط ورقم الخلية:</strong> <code dir="ltr">grid-column: 1 / 3</code> تعني من الخط 1 إلى الخط 3 (أي عمودين).</li>
+        <li><strong>نسيان <code dir="ltr">span</code>:</strong> <code dir="ltr">span 2</code> قد تكون أوضح من العدّ اليدوي.</li>
+        <li><strong>عدم توافق عدد أسماء المناطق:</strong> <code dir="ltr">grid-template-areas</code> يحتاج كل صف بنفس عدد الأعمدة.</li>
+        <li><strong>الإفراط في <code dir="ltr">grid-template-areas</code>:</strong> رائع للتخطيط الكبير، لكنه تعقيد على الشبكات البسيطة.</li>
+        <li><strong>نسيان <code>gap</code>:</strong> فيلتصق كل شيء.</li>
+        <li><strong>عدم التكيف مع الموبايل:</strong> استخدم media queries لتغيير <code dir="ltr">grid-template-areas</code> أو <code dir="ltr">grid-template-columns</code>.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>
+          ضع:
+          <pre><code>&lt;div class="grid"&gt;
+  &lt;div class="a"&gt;A&lt;/div&gt;
+  &lt;div class="b"&gt;B&lt;/div&gt;
+  &lt;div class="c"&gt;C&lt;/div&gt;
+  &lt;div class="d"&gt;D&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .grid &gt; div { background: #dbeafe; padding: 24px; text-align: center; }</code>.</li>
+        <li>جرّب <code dir="ltr">.a { grid-column: 1 / -1; }</code>.</li>
+        <li>جرّب <code dir="ltr">.b { grid-row: span 2; }</code>.</li>
+        <li>جرّب <code dir="ltr">grid-template-areas</code> لتخطيط رأس + جانبي + محتوى + تذييل.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تخطيط صفحة كاملة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>header</code>، <code>aside</code>، <code>main</code>، <code>footer</code>.</li>
+        <li>استخدم <code dir="ltr">grid-template-areas</code> لبناء تخطيط:</li>
+        <li>هيدر في الأعلى (عرض كامل).</li>
+        <li>الشريط الجانبي في العمود الأيسر (240px).</li>
+        <li>المحتوى في الباقي.</li>
+        <li>الفوتر عرض كامل أسفل.</li>
+        <li>على الموبايل، غيّر <code dir="ltr">grid-template-areas</code> ليجعل كل شيء في عمود واحد.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 80px 1fr 60px;
+    grid-template-areas:
+        "header  header"
+        "sidebar content"
+        "footer  footer";
+    min-height: 100vh;
+    gap: 8px;
+}
+
+.layout &gt; header  { grid-area: header; background: #dbeafe; padding: 16px; }
+.layout &gt; aside   { grid-area: sidebar; background: #fef9c3; padding: 16px; }
+.layout &gt; main    { grid-area: content; background: #dcfce7; padding: 16px; }
+.layout &gt; footer  { grid-area: footer; background: #fce7f3; padding: 16px; }
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "content"
+            "sidebar"
+            "footer";
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>خطوط الشبكة (lines) بين الأعمدة والصفوف، تُرقّم من 1 (أو من -1 عكسيًا).</li>
+        <li><code>grid-column</code> و<code>grid-row</code> لتحديد الامتداد.</li>
+        <li><code dir="ltr">span N</code> تختصر «امتداد على N خلايا».</li>
+        <li><code>grid-template-areas</code> لتسمية المناطق وبناء تخطيط بصري واضح.</li>
+        <li><code dir="ltr">justify-items</code> و<code dir="ltr">align-items</code> للمحاذاة، و<code dir="ltr">justify-self</code> و<code dir="ltr">align-self</code> لعنصر واحد.</li>
+        <li>غيّر <code dir="ltr">grid-template-areas</code> في media queries لإعادة التخطيط على الموبايل.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-36.html">الدرس السابق: Grid: الأساسيات</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-38.html">الدرس التالي: Grid: التجاوب التلقائي</a>
+    </nav>
+  </main>
+</body>
+</html>

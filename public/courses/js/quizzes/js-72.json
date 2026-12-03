@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة constructor في class؟",
+    "options": [
+      "تعريف methods",
+      "تهيئة الكائن عند إنشائه بـ new",
+      "حذف class"
+    ],
+    "answer": 1,
+    "explain": "constructor يُنفَّذ عند new، لتهيئة الخصائص. يمكن إعطاء قيم افتراضية لمعاملاته."
+  },
+  {
+    "q": "ما الفرق بين method وstatic method؟",
+    "options": [
+      "لا فرق",
+      "method على الكائن، static على class نفسه",
+      "static على الكائن"
+    ],
+    "answer": 1,
+    "explain": "method عادية تستدعى من كائن (p.greet()). static تستدعى من class (MathUtil.square)."
+  },
+  {
+    "q": "ماذا يحدث لو نسيت new عند استدعاء class؟",
+    "options": [
+      "يعمل كالمعتاد",
+      "خطأ: Class constructor cannot be invoked without 'new'",
+      "يعطي undefined"
+    ],
+    "answer": 1,
+    "explain": "class تحتاج new دائمًا. بدونها خطأ TypeError. دالة عادية قد تعمل، لكن class لا."
+  }
+]

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني والسبعون: Classes</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-72">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني والسبعون: Classes</h1>
+      <p class="lead">
+        Classes صيغة حديثة (ES6) لإنشاء الكائنات والدوال المرتبطة بها. في هذا الدرس نتعلم:
+        تعريف class، constructor، methods، خصائص، getters/setters، وstatic.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي Class؟</h2>
+      <p>
+        قالب لإنشاء كائنات متشابهة. لها constructor وmethods:
+      </p>
+      <pre><code>class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  greet() {
+    return "مرحبًا " + this.name;
+  }
+}
+
+const p = new Person("ليلى", 20);
+console.log(p.greet());   // مرحبًا ليلى</code></pre>
+    </section>
+
+    <section id="constructor">
+      <h2>constructor</h2>
+      <p>
+        يُنفَّذ عند <code>new Person()</code>. يهيّئ الخصائص:
+      </p>
+      <pre><code>class User {
+  constructor(name) {
+    this.name = name;
+    this.createdAt = new Date();
+  }
+}</code></pre>
+      <p>
+        يمكن إعطاء قيم افتراضية:
+      </p>
+      <pre><code>constructor(name = "زائر") { this.name = name; }</code></pre>
+    </section>
+
+    <section id="methods">
+      <h2>Methods</h2>
+      <pre><code>class Counter {
+  constructor() { this.count = 0; }
+  increment() { this.count++; }
+  decrement() { this.count--; }
+  get() { return this.count; }
+}
+
+const c = new Counter();
+c.increment();
+c.increment();
+console.log(c.get());   // 2</code></pre>
+    </section>
+
+    <section id="getters">
+      <h2>Getters وSetters</h2>
+      <pre><code>class Circle {
+  constructor(r) { this._r = r; }
+
+  get radius() { return this._r; }
+  set radius(v) { this._r = Math.max(0, v); }
+
+  get area() { return Math.PI * this._r ** 2; }
+}
+
+const c = new Circle(5);
+console.log(c.area);      // ~78.54
+c.radius = -2;            // يُضبط على 0</code></pre>
+    </section>
+
+    <section id="static">
+      <h2>static</h2>
+      <p>
+        methods/خصائص على الـ class نفسه، لا على الكائنات:
+      </p>
+      <pre><code>class MathUtil {
+  static square(n) { return n * n; }
+}
+
+console.log(MathUtil.square(5));   // 25
+// new MathUtil().square غير موجود</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح Class: constructor وmethods وstatic"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Class Person</text>
+
+          <rect x="60" y="46" width="520" height="160" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="80" y="72" fill="#1e3a8a">class Person {</text>
+            <text x="96" y="92" fill="#9a3412">  constructor(name) { this.name = name; }</text>
+            <text x="96" y="112" fill="#166534">  greet() { return "مرحبًا " + this.name; }</text>
+            <text x="96" y="132" fill="#7c3aed">  static create(name) { return new Person(name); }</text>
+            <text x="80" y="152" fill="#1e3a8a">}</text>
+            <text x="80" y="180" fill="#475569">// الخصائص: name</text>
+            <text x="80" y="196" fill="#475569">// Methods: greet، create (static)</text>
+          </g>
+        </svg>
+        <figcaption>Class: قالب للكائنات.</figcaption>
+      </figure>
+    </section>
+
+    <section id="fields">
+      <h2>Class Fields (حديثة)</h2>
+      <pre><code>class Counter {
+  count = 0;
+  increment = () => { this.count++; }
+}
+
+const c = new Counter();
+c.increment();
+console.log(c.count);   // 1</code></pre>
+      <p>
+        خصائص تعرَّف مباشرة في class، بلا constructor.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان new:</strong> <code>Person()</code> خطأ، يجب <code>new Person()</code>.</li>
+        <li><strong>this في method معزولة:</strong> تفقد السياق.</li>
+        <li><strong>نسيان return في getter:</strong> يعطي undefined.</li>
+        <li><strong>استخدام class بدل كائن بسيط:</strong> أحيانًا الكائن العادي أوضح.</li>
+        <li><strong>الإفراط في الوراثة:</strong> التعقيد.</li>
+        <li><strong>نسيان super عند الوراثة:</strong> خطأ.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Class قالب لإنشاء كائنات.</li>
+        <li>constructor للتهيئة.</li>
+        <li>methods وgetters/setters.</li>
+        <li>static للـ class نفسه.</li>
+        <li>Class fields لخصائص مباشرة.</li>
+        <li>new لإنشاء كائن.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-71.html">الدرس السابق: Modules</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-73.html">الدرس التالي: الوراثة</a>
+    </nav>
+  </main>
+</body>
+</html>

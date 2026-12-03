@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الخامس عشر: الوحدات المطلقة (px)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-15">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الخامس عشر: الوحدات المطلقة (px)</h1>
+      <p class="lead">
+        نبدأ وحدة جديدة: الوحدات. في هذا الدرس نتعرف على الوحدة الأشهر <strong>px</strong> (البكسل):
+        ما هي، ومتى نستخدمها، وما معنى «وحدة مطلقة»، ولماذا لا تكفي وحدها لبناء تصميم متجاوب،
+        ومتى تكون الخيار الصحيح فعلًا. وسنرى في الدرسين القادمين الوحدات النسبية التي تكمل الصورة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي -->
+    <section id="what">
+      <h2>ما هي الوحدة المطلقة؟</h2>
+      <p>
+        الوحدة المطلقة تعني قيمة <strong>ثابتة لا تتغير</strong> بحسب العنصر الأب أو حجم الشاشة.
+        أهمها:
+      </p>
+      <ul>
+        <li><strong>px</strong> (بكسل): الأشهر في الويب. وحدة الجهاز الأساسية لعرض الصفحة.</li>
+        <li><strong>cm</strong> (سنتيمتر)، <strong>mm</strong> (مليمتر)، <strong>in</strong> (بوصة): نادرة في الويب، مفيدة للطباعة.</li>
+        <li><strong>pt</strong> (نقطة)، <strong>pc</strong> (بيكا): وحدات طباعة تقليدية.</li>
+      </ul>
+      <p>
+        في الويب، نستخدم <strong>px</strong> تقريبًا فقط من هذه العائلة. والبقية تظهر في أوراق الأنماط الخاصة بالطباعة
+        (<code dir="ltr">@media print</code>)، ونادرًا في الشاشة.
+      </p>
+      <p>
+        <strong>البكسل في CSS:</strong> ليس بالضرورة بكسل الشاشة الفيزيائي. المتصفح يعرّفه كنسبة مرجعية
+        (عادة 96 بكسل في البوصة)، ويضبطه حسب دقة شاشتك (Retina أو غيرها). لذلك يظهر حجم <code dir="ltr">16px</code>
+        متقاربًا على كل الأجهزة رغم اختلاف كثافة البكسلات.
+      </p>
+    </section>
+
+    <!-- أمثلة -->
+    <section id="examples">
+      <h2>أمثلة شائعة بـ px</h2>
+      <p>بعض الخصائص التي نستخدم فيها px بكثرة:</p>
+      <pre><code>/* الحدود: نحتاج سماكة دقيقة وثابتة */
+button {
+    border: 2px solid #2563eb;
+    border-radius: 8px;
+}
+
+/* الظلال: دقة البكسل مهمة لشكل الظل */
+.card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* سماكة الخط تحت النص */
+a {
+    text-decoration: underline 1px;
+    text-underline-offset: 3px;
+}
+
+/* إزاحة صغيرة */
+.badge {
+    top: 4px;
+    right: 4px;
+}</code></pre>
+
+      <!-- صورة 1: أمثلة px -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="أمثلة على قيم px في الحدود والظلال والمسافات الصغيرة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="475" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">حدود 2px</text>
+          <rect x="360" y="40" width="230" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="80" text-anchor="middle" font-size="13" fill="#0f172a">صندوق بحدود 2px</text>
+
+          <text x="165" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ظل</text>
+          <rect x="50" y="40" width="230" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="50" y="40" width="230" height="70" rx="8" fill="none" stroke="#94a3b8" stroke-width="1" transform="translate(0 4)" opacity="0.4"/>
+          <text x="165" y="80" text-anchor="middle" font-size="13" fill="#0f172a">صندوق بظل 8px</text>
+
+          <text x="475" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">سماكة خط صغيرة</text>
+          <text x="475" y="180" text-anchor="middle" font-size="16" fill="#0f172a" text-decoration="underline">نص بخط تحت بسماكة 1px</text>
+
+          <text x="165" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">إزاحة صغيرة</text>
+          <rect x="130" y="170" width="80" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="130" cy="170" r="6" fill="#dc2626"/>
+          <text x="185" y="196" text-anchor="middle" font-size="11" fill="#0f172a">4px</text>
+
+          <text x="320" y="242" text-anchor="middle" font-size="12" fill="#334155">px مناسب للتفاصيل الدقيقة: الحدود، الظلال، الإزاحات الصغيرة</text>
+        </svg>
+        <figcaption>px للتفاصيل التي تحتاج دقة ثابتة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- لماذا px في هذه -->
+    <section id="why-px">
+      <h2>لماذا نستخدم px في هذه الحالات؟</h2>
+      <ul>
+        <li><strong>الحجم لا يتغير:</strong> حدود 2px تبقى 2px، وهي المظهر الذي نريده. لو كانت نسبية لاختلفت مع حجم الخط.</li>
+        <li><strong>التماثل:</strong> الظل بـ 2px 4px لا معنى له كنسبة، فهو شكل ثابت.</li>
+        <li><strong>التحكم الدقيق:</strong> وحدات مثل <code dir="ltr">1px</code> صغيرة جدًا لا تتوفر بدقة في الوحدات النسبية.</li>
+        <li><strong>الأبعاد المرئية الصغيرة:</strong> هامش 4px بين أيقونة ونص، أو إزاحة 2px لشعار، ثابتة بطبيعتها.</li>
+      </ul>
+      <p>
+        وفي هذه الحالات لا نريد للقيمة أن تتضاعف تلقائيًا مع تكبير النص أو حجم العنصر الأب. لو استخدمنا
+        <code dir="ltr">0.2em</code> للحدود، ستصبح 5px أو 8px حسب السياق، وهذا يشوّه المظهر.
+      </p>
+    </section>
+
+    <!-- حدود px -->
+    <section id="limits">
+      <h2>حدود px: متى تصبح مشكلة؟</h2>
+      <p>
+        px ممتاز للتفاصيل، لكنه <strong>لا يتجاوب</strong> مع تفضيلات المستخدم أو حجم الشاشة. استخدامه
+        في هذه الحالات يصبح مشكلة:
+      </p>
+      <ul>
+        <li><strong>حجم النص الأساسي:</strong> لو ضبطته بـ <code dir="ltr">18px</code>، فتكبير المستخدم في المتصفح
+          (Ctrl + +) قد لا يعمل عليه بشكل مثالي في بعض المتصفحات القديمة. والأفضل <code dir="ltr">rem</code>.</li>
+        <li><strong>عرض الحاويات:</strong> <code dir="ltr">width: 800px</code> لا تتسع في موبايل عرض 375px، فتحتاج تمريرًا أفقيًا.</li>
+        <li><strong>المسافات بين الأقسام:</strong> <code dir="ltr">margin: 60px</code> تبدو كثيرة في الموبايل وقليلة في الشاشات الكبيرة.</li>
+        <li><strong>ارتفاع العناصر:</strong> <code dir="ltr">height: 600px</code> لا يتناسب مع الشاشات الصغيرة.</li>
+        <li><strong>أحجام الخطوط في العناوين:</strong> <code dir="ltr">font-size: 32px</code> ثابتة، لا تتغير مع حجم الشاشة.</li>
+      </ul>
+      <p>
+        وتصبح المسألة أكبر مع <strong>الإتاحة</strong>: من يستخدم إعدادات متصفحه لتكبير الخط، ويتوقع أن
+        يكبر النص في كل مكان. وpx لا يستجيب لهذا التفضيل. ولذلك <strong>الإرشاد المعياري</strong> (WCAG)
+        يوصي بالوحدات النسبية للنصوص وارتفاع السطر.
+      </p>
+
+      <!-- صورة 2: px مقابل النسبي -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="مقارنة بين عرض ثابت px لا يتسع في الموبايل، وعرض نسبي % يتكيف مع الشاشة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- صندوق بـ px -->
+          <text x="475" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">عرض بـ px</text>
+          <rect x="360" y="40" width="230" height="140" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="370" y="52" width="210" height="116" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="475" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">width: 800px</text>
+          <text x="475" y="120" text-anchor="middle" font-size="12" fill="#7f1d1d">لا يتسع في شاشة صغيرة</text>
+          <text x="475" y="140" text-anchor="middle" font-size="11" fill="#7f1d1d">يظهر تمرير أفقي</text>
+
+          <!-- صندوق بـ % -->
+          <text x="165" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">عرض بـ %</text>
+          <rect x="50" y="40" width="230" height="140" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="60" y="52" width="210" height="116" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">width: 90%</text>
+          <text x="165" y="120" text-anchor="middle" font-size="12" fill="#14532d">يتكيف مع الشاشة</text>
+          <text x="165" y="140" text-anchor="middle" font-size="11" fill="#14532d">لا تمرير أفقي</text>
+
+          <!-- الملاحظة -->
+          <rect x="20" y="204" width="600" height="76" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="228" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">متى نستخدم px ومتى النسبي؟</text>
+          <text x="320" y="250" text-anchor="middle" font-size="12" fill="#0f172a">px: الحدود والظلال والإزاحات الصغيرة</text>
+          <text x="320" y="270" text-anchor="middle" font-size="12" fill="#0f172a">النسبي (%, rem, em): العروض والمسافات والأحجام الكبيرة</text>
+        </svg>
+        <figcaption>px ثابت لا يتجاوب، والنسبي يتكيف مع الشاشة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- متى تستخدم px -->
+    <section id="when-px">
+      <h2>متى تكون px الخيار الصحيح؟</h2>
+      <p>
+        ليس من الخطأ استخدام px، لكن <strong>في مكانه</strong>. القاعدة العملية:
+      </p>
+      <ul>
+        <li><strong>الحدود (border, outline):</strong> استخدمها بـ px دائمًا. 1px أو 2px يبدو صحيحًا في كل الأحجام.</li>
+        <li><strong>الظلال (box-shadow, text-shadow):</strong> بـ px. المسافات والإزاحات والتمويه قيم بصرية ثابتة.</li>
+        <li><strong>زوايا مستديرة صغيرة (border-radius):</strong> مثل 4px، 8px. وحتى الكبيرة (50px) مقبولة إن كانت مرجعًا بصريًا.</li>
+        <li><strong>أبعاد الصور المصغّرة (width, height):</strong> لو حجمها ثابت بالتصميم. أما صور البطاقات فالأفضل بالنسبي.</li>
+        <li><strong>إزاحات دقيقة:</strong> مثل icon offset أو badge.</li>
+        <li><strong>سمك الحروف المزخرفة:</strong> <code dir="ltr">text-decoration-thickness: 2px</code>.</li>
+      </ul>
+      <p>
+        <strong>القاعدة العامة:</strong> «كل ما لا تريده أن يتغير مع حجم الشاشة أو تكبير المستخدم = px.
+        كل ما تريد أن يتغير = وحدة نسبية». وهي إرشاد عام، والتجربة هي الحكم.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> في هذا الموقع يستخدم px في:</p>
+      <pre><code>section {
+    border: 1px solid var(--border);
+}
+
+.copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 3px 12px;
+}
+
+header {
+    padding: 28px 24px;
+    border-radius: 16px;
+}
+
+#progress-bar {
+    height: 4px;
+}
+
+.quiz-option.correct {
+    border: 2px solid var(--success);
+}</code></pre>
+      <ul>
+        <li><strong>سماكة الحدود:</strong> 1px أو 2px. ثابتة بطبيعتها.</li>
+        <li><strong>radius:</strong> زوايا مستديرة صغيرة (6px، 16px). ثابتة بصريًا.</li>
+        <li><strong>الحشو الكبير (28px، 24px):</strong> هنا قد يبدو px مقبولًا لأن التصميم مبني عليه، لكن
+          في تصميم متجاوب بالكامل، قد نغيّره لـ <code dir="ltr">1.5rem</code> في المستقبل.</li>
+        <li><strong>ارتفاع شريط التقدم:</strong> 4px ثابت. لا نريده أن يتضاعف مع حجم الخط.</li>
+      </ul>
+      <p>
+        بالمقابل، حجم النص وارتفاع السطر في الموقع يستخدمان <code dir="ltr">rem</code> ووحدة بلا وحدة على التوالي
+        (<code dir="ltr">font-size: 1.05rem</code> و<code dir="ltr">line-height: 1.9</code>)، لأنهما يحتاجان التكيّف مع
+        إعدادات المستخدم.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام px في حجم النص الأساسي:</strong> لا يستجيب لإعدادات تكبير الخط في المتصفح، مخالف لتوصيات الإتاحة.</li>
+        <li><strong>عرض ثابت بـ px لكل الحاويات:</strong> الصفحة لا تتسع في الموبايل فتظهر شرائط تمرير أفقية.</li>
+        <li><strong>ارتفاع ثابت بـ px للأقسام الكبيرة:</strong> المحتوى يخرج عن الصندوق أو يترك فراغات.</li>
+        <li><strong>الاعتماد على px في كل مكان:</strong> تصميم غير متجاوب، وصعب الصيانة.</li>
+        <li><strong>نسيان الوحدة نفسها:</strong> <code dir="ltr">margin: 20</code> بلا px لا يعمل (إلا في بعض الخصائص مثل line-height).</li>
+        <li><strong>الخلط بين px وem دون فهم:</strong> px ثابت، em نسبي إلى العنصر الأب. الخلط يصنع ارتباكًا.</li>
+        <li><strong>استخدام <code dir="ltr">pt</code> أو <code dir="ltr">cm</code> على الشاشة:</strong> وحدات طباعة، نتيجتها غير متوقعة.</li>
+        <li><strong>الاعتماد على px للتصميم المتجاوب:</strong> يحتاج <code dir="ltr">media queries</code> لتصحيحه، بينما النسبي يعمل تلقائيًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;عنوان&lt;/h2&gt;
+  &lt;p&gt;فقرة نص.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>جرّب <code dir="ltr">.card { width: 800px; padding: 24px; border: 1px solid #ccc; }</code>، وشغّل.</li>
+        <li>صغّر نافذة المتصفح وشوف: هل يظهر تمرير أفقي؟</li>
+        <li>غيّر <code dir="ltr">width: 800px</code> إلى <code dir="ltr">width: 90%</code>، وشغّل. الصندوق يتكيف الآن.</li>
+        <li>جرّب <code dir="ltr">.card h2 { font-size: 24px; }</code> ثم كبّر خط المتصفح (Ctrl +) وشوف إن النص لا يتغير. غيّرها إلى <code dir="ltr">1.5rem</code> وشوف النتيجة.</li>
+        <li>جرّب <code dir="ltr">border: 2px solid</code> و<code dir="ltr">box-shadow: 0 4px 8px rgba(0,0,0,0.1)</code>. لاحظ أنها تبقى ثابتة منطقيًا.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة بقيم مختلطة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>div</code> بـ <code dir="ltr">class="card"</code>.</li>
+        <li>عرض البطاقة <code dir="ltr">100%</code> (نسبي، يتكيف)، والحد الأقصى <code dir="ltr">400px</code> (px مناسب للحد الأقصى).</li>
+        <li>حدود بـ <code dir="ltr">1px solid</code>، وظل بـ <code dir="ltr">0 4px 8px</code>.</li>
+        <li>حشو بـ <code dir="ltr">1.5rem</code> (نسبي)، وزوايا <code dir="ltr">12px</code> (px).</li>
+        <li>حجم الخط <code dir="ltr">1rem</code>، وحجم العنوان <code dir="ltr">1.5rem</code>.</li>
+        <li>لاحظ أين تختار px وأين تختار نسبيًا، وسجّل السبب في تعليق داخل CSS.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.card {
+    /* العرض نسبي ليتكيف */
+    width: 100%;
+
+    /* الحد الأقصى بـ px لتفادي العرض الزائد */
+    max-width: 400px;
+
+    /* الحدود والظل والزوايا بـ px لأنها تفاصيل دقيقة */
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+
+    /* الحشو والخطوط نسبية لتحترم إعدادات المستخدم */
+    padding: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>px وحدة مطلقة: قيمتها ثابتة لا تتغير مع حجم الأب أو الشاشة.</li>
+        <li>في الويب، px هو الأشهر من عائلة الوحدات المطلقة (cm، mm، in، pt، pc نادرة).</li>
+        <li>مناسب للتفاصيل الدقيقة: الحدود، الظلال، الزوايا، الإزاحات الصغيرة.</li>
+        <li>غير مناسب للنصوص الأساسية، والعروض، والمسافات الكبيرة في تصميم متجاوب.</li>
+        <li>لا يحترم إعدادات تكبير الخط في المتصفح، وهذا مشكلة إتاحة.</li>
+        <li>القاعدة: «ما لا تريده أن يتغير = px، ما تريده أن يتغير = نسبي».</li>
+        <li>البكسل في CSS ليس بكسل الشاشة الفيزيائي، والمتصفح يضبطه حسب الدقة.</li>
+        <li>غالبًا ستخلط px مع rem و% في المشروع الواحد، وكل في مكانه.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-14.html">الدرس السابق: خطوط جوجل والخطوط العربية</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-16.html">الدرس التالي: الوحدات النسبية (% وem وrem)</a>
+    </nav>
+  </main>
+
+</body>
+</html>

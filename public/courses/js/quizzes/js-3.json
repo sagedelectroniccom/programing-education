@@ -1,0 +1,24 @@
+[
+  {
+    "q": "ما وظيفة console.log؟",
+    "options": ["إظهار تنبيه", "طباعة رسالة في Console", "تخزين البيانات"],
+    "answer": 1,
+    "explain": "console.log تطبع رسالة أو قيمة في Console، وهي الأداة الأساسية للفحص والاختبار في JavaScript."
+  },
+  {
+    "q": "أي console method يعرض مصفوفة كجدول؟",
+    "options": ["console.log", "console.table", "console.error"],
+    "answer": 1,
+    "explain": "console.table يعرض المصفوفات والكائنات كجدول أنيق. console.log يعرضها بشكل تفاعلي، وerror للرسائل الحمراء."
+  },
+  {
+    "q": "لماذا نحذف console.log قبل النشر؟",
+    "options": [
+      "لأنها تُبطئ الصفحة كثيرًا",
+      "لأنها قد تعرض بيانات حساسة للمستخدم في Console",
+      "لأن المتصفح يمنعها"
+    ],
+    "answer": 1,
+    "explain": "console.log قد تطبع بيانات داخلية أو حساسة. نظّفها قبل النشر للإنتاج، واحتفظ بالأخطاء فقط."
+  }
+]

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | معمل الأكواد</title>
+
+    <meta name="description" content="[حط الوصف المناسب هنا]">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="lab.css">
+
+    <!-- Keep this order: the sidebar first, then the shared site script -->
+    <script src="sidebar.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="checker.js" defer></script>
+    <script src="code-lab.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menu button (mobile only) -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar"
+        >
+            ☰ القائمة
+        </button>
+
+        <!-- Sidebar (built by sidebar.js) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1>معمل الأكواد</h1>
+                <p>اكتب كود HTML وCSS وJavaScript، شغّله وشاهد النتيجة، ثم اطلب من المساعد فحصه.</p>
+            </header>
+
+            <!-- Code Editors -->
+            <section class="editors" aria-labelledby="editors-title">
+                <h2 id="editors-title">المحررات</h2>
+
+                <div class="editors-grid">
+
+                    <div class="editor">
+                        <label for="html-code">HTML</label>
+                        <textarea
+                            id="html-code"
+                            name="html-code"
+                            dir="ltr"
+                            rows="10"
+                            spellcheck="false"
+                            autocomplete="off"
+                        ><h1 id="title">Hello World!</h1>
+<button id="change-btn">Click me</button></textarea>
+                    </div>
+
+                    <div class="editor">
+                        <label for="css-code">CSS</label>
+                        <textarea
+                            id="css-code"
+                            name="css-code"
+                            dir="ltr"
+                            rows="10"
+                            spellcheck="false"
+                            autocomplete="off"
+                        >h1 {
+    color: teal;
+}
+
+button {
+    padding: 8px 16px;
+}</textarea>
+                    </div>
+
+                    <div class="editor">
+                        <label for="js-code">JavaScript</label>
+                        <textarea
+                            id="js-code"
+                            name="js-code"
+                            dir="ltr"
+                            rows="10"
+                            spellcheck="false"
+                            autocomplete="off"
+                        >const button = document.getElementById("change-btn");
+
+button.addEventListener("click", function () {
+    document.getElementById("title").textContent = "You clicked the button!";
+    console.log("Button clicked");
+});</textarea>
+                    </div>
+
+                </div>
+
+                <!-- Actions -->
+                <div class="editor-actions">
+                    <button type="button" id="run-button" class="btn-primary">تشغيل الكود</button>
+                    <button type="button" id="check-button" class="btn-primary">افحص الكود</button>
+                    <button type="button" id="reset-button" class="btn-secondary">إعادة ضبط</button>
+                </div>
+
+                <p class="shortcut-hint">اختصار: اضغط Ctrl + Enter داخل أي محرر لتشغيل الكود.</p>
+            </section>
+
+            <!-- Live Preview -->
+            <section class="preview" aria-labelledby="preview-title">
+                <h2 id="preview-title">النتيجة</h2>
+
+                <iframe
+                    id="preview-frame"
+                    title="نتيجة تشغيل الكود"
+                    sandbox="allow-scripts"
+                ></iframe>
+            </section>
+
+            <!-- JavaScript Console -->
+            <section class="console" aria-labelledby="console-title">
+                <h2 id="console-title">مخرجات JavaScript</h2>
+                <pre id="console-output" dir="ltr" aria-live="polite"></pre>
+            </section>
+
+            <!-- Assistant Report -->
+            <section class="lab-report-section" aria-labelledby="report-title">
+                <h2 id="report-title">تقرير المساعد الشخصي</h2>
+
+                <div class="lab-report" aria-live="polite">
+                    <p id="lab-summary">اضغط على «افحص الكود» وسيظهر هنا تقرير المساعد عن الأكواد التلاتة.</p>
+                    <ul id="lab-issues"></ul>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+<!-- Footer -->
+<footer style="text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #D7E6EF; color: #4A5568; font-size: 0.9rem; width: 100%;">
+    <p style="margin: 0 0 10px;">جميع الحقوق محفوظة &copy; 2026 Programming Education</p>
+    <p style="margin: 0;">
+        <a href="privacy.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">سياسة الخصوصية</a> |
+        <a href="terms.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">شروط الاستخدام</a>
+    </p>
+</footer>
+
+</body>
+
+</html>

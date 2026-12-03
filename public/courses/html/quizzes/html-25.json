@@ -1,0 +1,32 @@
+[
+  {
+    "q": "أي عنصر نستخدمه لإنشاء صندوق قابل للفتح والطيّ بدون JavaScript؟",
+    "options": [
+      "<details> مع <summary>",
+      "<dialog>",
+      "<progress>"
+    ],
+    "answer": 0,
+    "explain": "details هو صندوق الفتح والطيّ، ويكتب داخله summary كعنوان مرئي دائمًا والباقي يظهر عند الفتح. يعمل بدون JavaScript."
+  },
+  {
+    "q": "ما الفرق الأساسي بين progress و meter؟",
+    "options": [
+      "لا فرق، يمكن استخدام أحدهما مكان الآخر",
+      "progress للمهام المتغيرة (إنجاز)، وmeter لقياس ثابت في مدى",
+      "meter للصور، وprogress للأصوات"
+    ],
+    "answer": 1,
+    "explain": "progress يعرض تقدّم مهمة متغيرة (رفع، إكمال دورة)، وmeter يعرض قياسًا ثابتًا داخل مدى (درجة، مساحة تخزين)."
+  },
+  {
+    "q": "أي طريقة صحيحة لفتح نافذة dialog كـ Modal؟",
+    "options": [
+      "إضافة class=\"open\" فقط",
+      "استخدام display: block في CSS",
+      "استدعاء dialog.showModal() في JavaScript"
+    ],
+    "answer": 2,
+    "explain": "showModal() هي الطريقة المعيارية لفتح النافذة كـ Modal (تغطي الصفحة وتنقل التركيز وتمنع التفاعل)."
+  }
+]

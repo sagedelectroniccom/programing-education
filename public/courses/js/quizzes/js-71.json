@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما نوع السكربت المطلوب لاستخدام import/export في المتصفح؟",
+    "options": [
+      "script عادي",
+      "script type=\"module\"",
+      "script type=\"text/javascript\""
+    ],
+    "answer": 1,
+    "explain": "import/export تحتاج script type=\"module\". يُنفَّذ بعد تحميل الصفحة (مثل defer)، ولها نطاق خاص."
+  },
+  {
+    "q": "ما الفرق بين default export وnamed export؟",
+    "options": [
+      "لا فرق",
+      "default واحد لكل module، ونamed يمكن أن يكون متعددًا",
+      "named واحد فقط"
+    ],
+    "answer": 1,
+    "explain": "كل module يمكن أن يحتوي default واحد، وأي عدد من named exports. الاستيراد يختلف: default بدون {}، named بين {}."
+  },
+  {
+    "q": "لماذا modules مفيدة في المشاريع الكبيرة؟",
+    "options": [
+      "تسرّع الصفحة",
+      "تنظم الكود في ملفات معزولة، سهلة الصيانة وإعادة الاستخدام",
+      "تحذف الأخطاء"
+    ],
+    "answer": 1,
+    "explain": "Modules تقسم الكود، تعزل النطاقات، تسهّل إعادة الاستخدام والصيانة. أساس المشاريع الحديثة."
+  }
+]

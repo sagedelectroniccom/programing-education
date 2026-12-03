@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة Object.keys؟",
+    "options": [
+      "تُرجع قيم الكائن",
+      "تُرجع مفاتيح الكائن",
+      "تُرجع أزواج [key, value]"
+    ],
+    "answer": 1,
+    "explain": "Object.keys(obj) تُرجع مصفوفة بأسماء الخصائص. Object.values للقيم، وObject.entries للأزواج."
+  },
+  {
+    "q": "ما وظيفة Object.values؟",
+    "options": [
+      "تُرجع مفاتيح",
+      "تُرجع قيم الكائن",
+      "تُرجع الكائن نفسه"
+    ],
+    "answer": 1,
+    "explain": "Object.values(obj) تُرجع مصفوفة بقيم الخصائص. مفيدة للجمع والتحليل."
+  },
+  {
+    "q": "ما وظيفة Object.entries؟",
+    "options": [
+      "تُرجع مصفوفة من الأزواج [key, value]",
+      "تُرجع عدد الخصائص",
+      "تحذف خاصية"
+    ],
+    "answer": 0,
+    "explain": "Object.entries(obj) تُرجع مصفوفة من الأزواج [key, value]. يمكن استخدامها مع map وfor...of."
+  }
+]

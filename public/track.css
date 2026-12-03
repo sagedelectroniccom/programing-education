@@ -1,0 +1,167 @@
+/* Track page styles (used together with home.css) */
+
+/* ---------- Units ---------- */
+.unit + .unit {
+    margin-top: 28px;
+}
+
+.unit-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+
+    border-bottom: 2px solid var(--border);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.unit-number {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+
+    background: var(--navy);
+    color: var(--white);
+    font-size: 15px;
+}
+
+.unit-count {
+    margin-inline-start: auto;
+
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--gray);
+}
+
+/* ---------- Lessons ---------- */
+.lesson-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.lesson-item {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #FAFDFF;
+}
+
+.lesson-item a,
+.lesson-item .lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 18px;
+    border-radius: 16px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.lesson-item a {
+    transition: background 0.2s;
+}
+
+.lesson-item a:hover {
+    background: var(--light-blue);
+}
+
+.lesson-number {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    background: var(--mint);
+    color: #174F48;
+    font-weight: bold;
+}
+
+.lesson-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-title {
+    display: block;
+    margin-bottom: 2px;
+
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.lesson-desc {
+    display: block;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray);
+}
+
+.lesson-badge {
+    flex-shrink: 0;
+
+    padding: 4px 12px;
+    border-radius: 20px;
+
+    background: #C3F5E7;
+    color: #174F48;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Lessons that are finished */
+.lesson-item.done {
+    border-color: var(--mint-dark);
+}
+
+.lesson-item.done .lesson-number {
+    background: var(--mint-dark);
+    color: var(--white);
+}
+
+.lesson-item.done .lesson-badge {
+    background: var(--mint-dark);
+    color: var(--white);
+}
+
+/* Lessons that are not ready yet, or wait for the previous lesson */
+.lesson-item.locked {
+    opacity: 0.75;
+}
+
+.lesson-item.locked .lesson-number,
+.lesson-item.locked .lesson-badge {
+    background: var(--border);
+    color: var(--gray);
+}
+
+.lesson-item.locked a {
+    cursor: not-allowed;
+}
+
+.lesson-item.locked a:hover {
+    background: transparent;
+}
+
+@media (max-width: 800px) {
+    .lesson-item a,
+    .lesson-item .lesson-row {
+        padding: 14px;
+        gap: 10px;
+    }
+}

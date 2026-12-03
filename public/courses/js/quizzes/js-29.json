@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نولّد عددًا صحيحًا عشوائيًا من 0 إلى 9؟",
+    "options": [
+      "Math.random() * 10",
+      "Math.floor(Math.random() * 10)",
+      "Math.round(Math.random() * 9)"
+    ],
+    "answer": 1,
+    "explain": "Math.random يبدأ من 0 ويشمل حتى 0.999، فنضربه في 10 فيعطي 0-9.999. Math.floor يحوّله إلى 0-9."
+  },
+  {
+    "q": "لماذا Math.random ليست مناسبة لتوليد كلمات مرور؟",
+    "options": [
+      "لأنها تعطي أرقامًا فقط",
+      "لأنها غير آمنة تشفيريًا، يمكن التنبؤ بها نظريًا",
+      "لأنها بطيئة"
+    ],
+    "answer": 1,
+    "explain": "Math.random غير آمنة للأغراض الأمنية. استخدم crypto.getRandomValues() لكلمات المرور والرموز."
+  },
+  {
+    "q": "كيف نختار عنصرًا عشوائيًا من مصفوفة arr؟",
+    "options": [
+      "arr[Math.random()]",
+      "arr[Math.floor(Math.random() * arr.length)]",
+      "arr.random()"
+    ],
+    "answer": 1,
+    "explain": "Math.floor(Math.random() * arr.length) يعطي فهرسًا صحيحًا من 0 إلى arr.length-1. ثم نستخدم arr[index]."
+  }
+]

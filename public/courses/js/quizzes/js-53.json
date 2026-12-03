@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نقرأ قيمة حقل نصي؟",
+    "options": [
+      "input.checked",
+      "input.value",
+      "input.text"
+    ],
+    "answer": 1,
+    "explain": "input.value تُرجع القيمة الحالية. checked للـ checkbox/radio. text غير موجودة."
+  },
+  {
+    "q": "كيف نعرف هل checkbox محدد؟",
+    "options": [
+      "checkbox.value === \"on\"",
+      "checkbox.checked",
+      "checkbox.selected"
+    ],
+    "answer": 1,
+    "explain": "checkbox.checked تُرجع true أو false. value قيمته الثابتة (عادة \"on\" أو ما حددته)."
+  },
+  {
+    "q": "ما أفضل طريقة لقراءة كل حقول النموذج مرة واحدة؟",
+    "options": [
+      "form.getAll()",
+      "new FormData(form)",
+      "form.data()"
+    ],
+    "answer": 1,
+    "explain": "FormData تجمع كل حقول النموذج. يمكن قراءتها بـ get، أو تحويلها إلى كائن بـ Object.fromEntries."
+  }
+]

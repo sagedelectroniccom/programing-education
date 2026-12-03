@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس العشرون: المعاملات والقيم المرجعة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-20">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس العشرون: المعاملات والقيم المرجعة</h1>
+      <p class="lead">
+        الدوال تصبح قوية بقدر ما تستقبل من معاملات وما ترجعه من قيم. في هذا الدرس نتعمق:
+        المعاملات الافتراضية، ومتغير <code dir="ltr">arguments</code>، والمعاملات المتبقية
+        (rest parameters)، وإرجاع قيم متعددة (عبر كائن أو مصفوفة).
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="parameters">
+      <h2>المعاملات</h2>
+      <p>
+        عند تعريف دالة، نحدد أسماء المعاملات بين الأقواس:
+      </p>
+      <pre><code>function greet(name, age) {
+  return `مرحبًا ${name}، عمرك ${age}`;
+}
+
+console.log(greet("ليلى", 20));</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> لو مررنا وسائط أقل، تصبح المعاملات الناقصة <code dir="ltr">undefined</code>.
+        لو مررنا أكثر، تُهمَل الزائدة (إلا لو استخدمنا <code dir="ltr">arguments</code>).
+      </p>
+    </section>
+
+    <section id="defaults">
+      <h2>المعاملات الافتراضية</h2>
+      <p>
+        يمكن إعطاء قيمة افتراضية لمعامل، تُستخدم إذا لم يُمرَّر أو كان <code dir="ltr">undefined</code>:
+      </p>
+      <pre><code>function greet(name = "زائر") {
+  return "مرحبًا " + name;
+}
+
+console.log(greet());           // مرحبًا زائر
+console.log(greet("ليلى"));     // مرحبًا ليلى
+console.log(greet(undefined));  // مرحبًا زائر
+console.log(greet(null));       // مرحبًا null (null ليس undefined)</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> القيمة الافتراضية تعمل فقط مع <code dir="ltr">undefined</code>،
+        لا مع <code dir="ltr">null</code> أو <code>0</code> أو <code>""</code>.
+      </p>
+    </section>
+
+    <section id="arguments">
+      <h2>الكائن arguments</h2>
+      <p>
+        كل دالة عادية لديها كائن <code dir="ltr">arguments</code> يحوي كل الوسائط المرسلة:
+      </p>
+      <pre><code>function sum() {
+  let total = 0;
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i];
+  }
+  return total;
+}
+
+console.log(sum(1, 2, 3, 4));   // 10</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> <code dir="ltr">arguments</code> لا يعمل في الدوال السهمية.
+        ويفضّل استخدام Rest Parameters بدلًا منه.
+      </p>
+    </section>
+
+    <section id="rest">
+      <h2>Rest Parameters: ...nums</h2>
+      <p>
+        يجمع بقية الوسائط في مصفوفة:
+      </p>
+      <pre><code>function sum(...nums) {
+  return nums.reduce((total, n) => total + n, 0);
+}
+
+console.log(sum(1, 2, 3));       // 6
+console.log(sum(10, 20, 30, 40)); // 100</code></pre>
+      <p>
+        ويمكن جمعها مع معاملات عادية:
+      </p>
+      <pre><code>function greet(greeting, ...names) {
+  return greeting + " " + names.join(", ");
+}
+console.log(greet("مرحبًا", "ليلى", "أحمد"));</code></pre>
+      <p>
+        <strong>قاعدة:</strong> <code dir="ltr">...</code> يجب أن يكون آخر معامل.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح rest parameters: بقية الوسائط تُجمع في مصفوفة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Rest Parameters</text>
+
+          <rect x="30" y="46" width="580" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="70" text-anchor="middle" font-size="12" fill="#1e3a8a">الوسائط الممررة</text>
+          <text x="320" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">10  20  30  40  50</text>
+
+          <text x="320" y="128" text-anchor="middle" font-size="12" fill="#475569">↓  تُجمع  ↓</text>
+
+          <rect x="180" y="144" width="280" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="168" text-anchor="middle" font-size="12" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">nums = [10, 20, 30, 40, 50]</text>
+
+          <text x="320" y="220" text-anchor="middle" font-size="12" fill="#334155">function sum(...nums) { ... }</text>
+        </svg>
+        <figcaption>Rest parameters تجمع الوسائط في مصفوفة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="return-multiple">
+      <h2>إرجاع قيم متعددة</h2>
+      <p>
+        الدالة ترجع قيمة واحدة، لكن القيمة يمكن أن تكون كائنًا أو مصفوفة تحوي قيمًا متعددة:
+      </p>
+      <pre><code>function minMax(nums) {
+  return {
+    min: Math.min(...nums),
+    max: Math.max(...nums)
+  };
+}
+
+const result = minMax([3, 1, 8, 5]);
+console.log(result.min);   // 1
+console.log(result.max);   // 8
+
+// أو مصفوفة:
+function divide(a, b) {
+  if (b === 0) return [null, "القسمة على صفر"];
+  return [a / b, null];
+}
+
+const [value, error] = divide(10, 2);
+console.log(value);   // 5
+console.log(error);   // null</code></pre>
+    </section>
+
+    <section id="early-return">
+      <h2>الإرجاع المبكر (Early Return)</h2>
+      <p>
+        نمط شائع: تحقق من الحالات الخاصة أولًا، وارجع مبكرًا:
+      </p>
+      <pre><code>function checkUser(user) {
+  if (!user) return "لا يوجد مستخدم";
+  if (!user.isActive) return "الحساب غير مفعّل";
+  if (!user.isVerified) return "الحساب غير موثق";
+  return "كل شيء جيد";
+}</code></pre>
+      <p>
+        هذا أوضح من الشروط المتداخلة، وأسهل قراءة.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، دالة <code dir="ltr">say(text, ok)</code> تستقبل رسالة وحالة:
+      </p>
+      <pre><code>function say(text, ok) {
+  message.textContent = text;
+  message.style.color = ok ? '#16a34a' : '#dc2626';
+}</code></pre>
+      <p>
+        ودالة <code dir="ltr">buildQuiz(questions, beforeNode)</code> تستقبل مصفوفة وعنصرًا.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان تمرير وسيط:</strong> تصبح قيمته undefined، وقد يسبب أخطاء.</li>
+        <li><strong>وضع <code dir="ltr">...</code> في غير آخر موضع:</strong> خطأ في الصياغة.</li>
+        <li><strong>الاعتماد على <code dir="ltr">arguments</code> في دوال سهمية:</strong> لا يعمل.</li>
+        <li><strong>توقع أن الدالة ترجع عدة قيم:</strong> ترجع قيمة واحدة، استخدم كائنًا.</li>
+        <li><strong>نسيان return في مسار معين:</strong> الدالة ترجع undefined.</li>
+        <li><strong>استخدام <code dir="ltr">return</code> بدون قيمة:</strong> ينهي الدالة فقط.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">function greet(name = "زائر") { return "مرحبًا " + name; }</code>.</li>
+        <li>جرّب <code dir="ltr">function sum(...nums) { return nums.reduce((a, b) =&gt; a + b, 0); }</code>.</li>
+        <li>جرّب إرجاع كائن من دالة، وقراءة خصائصه.</li>
+        <li>جرّب early return في دالة تحقق.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: دوال متقدمة</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>دالة <code dir="ltr">sum(...nums)</code> ترجع مجموع الأرقام.</li>
+        <li>دالة <code dir="ltr">average(...nums)</code> ترجع المتوسط (تحقق من القسمة على صفر).</li>
+        <li>دالة <code dir="ltr">stats(nums)</code> ترجع كائنًا بـ min وmax وavg.</li>
+        <li>دالة <code dir="ltr">divide(a, b)</code> ترجع <code dir="ltr">[value, error]</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function sum(...nums) {
+  return nums.reduce((a, b) => a + b, 0);
+}
+
+function average(...nums) {
+  if (nums.length === 0) return 0;
+  return sum(...nums) / nums.length;
+}
+
+function stats(nums) {
+  return {
+    min: Math.min(...nums),
+    max: Math.max(...nums),
+    avg: average(...nums)
+  };
+}
+
+function divide(a, b) {
+  if (b === 0) return [null, "القسمة على صفر"];
+  return [a / b, null];
+}
+
+console.log(sum(1, 2, 3));       // 6
+console.log(average(2, 4, 6));   // 4
+console.log(stats([3, 1, 8]));   // {min: 1, max: 8, avg: 4}
+console.log(divide(10, 2));      // [5, null]
+console.log(divide(10, 0));      // [null, "القسمة على صفر"]</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>المعاملات تُحدَّد في التعريف، والوسائط عند الاستدعاء.</li>
+        <li>القيم الافتراضية تُستخدم لو كان الوسيط undefined.</li>
+        <li><code dir="ltr">arguments</code> تحوي كل الوسائط، لكن Rest Parameters أفضل.</li>
+        <li><code dir="ltr">...nums</code> يجمع الوسائط في مصفوفة، ويجب أن يكون آخر معامل.</li>
+        <li>لإرجاع قيم متعددة، استخدم كائنًا أو مصفوفة.</li>
+        <li>Early return يبسط التحقق من الحالات.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-19.html">الدرس السابق: مقدمة الدوال</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-21.html">الدرس التالي: النطاق (Scope)</a>
+    </nav>
+  </main>
+</body>
+</html>

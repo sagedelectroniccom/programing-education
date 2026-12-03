@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس العشرون: إرسال ومعالجة بيانات النماذج</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-20">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس العشرون: إرسال ومعالجة بيانات النماذج</h1>
+      <p class="lead">
+        بنينا نماذج كاملة، فماذا يحدث بعد ضغط زر الإرسال؟ في هذا الدرس نفهم رحلة البيانات من المتصفح إلى الخادم،
+        ونجرّب خادمًا صغيرًا بـ Node.js يستقبل بيانات نموذج، ونتعلم أساسيات الأمان التي لا غنى عنها.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- الطلب والرد -->
+    <section id="request-response">
+      <h2>رحلة البيانات: الطلب والرد</h2>
+      <p>
+        النموذج في صفحتك لا يعالج البيانات بنفسه، فهو مجرد واجهة لجمعها. وعند الضغط على «إرسال» يحدث ما يلي:
+      </p>
+      <ol>
+        <li>يجمع المتصفح الحقول التي لها <code dir="ltr">name</code> على شكل <code dir="ltr">name=value</code>.</li>
+        <li>يرسل <strong>طلبًا (Request)</strong> إلى العنوان الذي في <code dir="ltr">action</code> بالطريقة التي في <code dir="ltr">method</code>.</li>
+        <li>يستقبل الخادم (Server) الطلب، ويقرأ البيانات، ويتحقق منها، ويحفظها أو يعالجها.</li>
+        <li>يرسل الخادم <strong>ردًا (Response)</strong>: صفحة، أو رسالة، أو توجيه لصفحة أخرى.</li>
+        <li>يعرض المتصفح الرد للزائر.</li>
+      </ol>
+
+      <!-- صورة 1: الطلب والرد -->
+      <figure>
+        <svg viewBox="0 0 640 270" role="img" aria-label="رسم يوضح أن المتصفح يرسل طلبًا POST إلى الخادم يحمل بيانات النموذج، ثم يرد الخادم بصفحة أو توجيه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- المتصفح -->
+          <rect x="470" y="40" width="150" height="190" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="545" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">المتصفح</text>
+          <rect x="487" y="82" width="116" height="18" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <rect x="487" y="108" width="116" height="18" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <rect x="487" y="134" width="116" height="18" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <rect x="515" y="166" width="60" height="24" rx="12" fill="#2563eb"/>
+          <text x="545" y="183" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">إرسال</text>
+          <text x="545" y="216" text-anchor="middle" font-size="12" fill="#334155">النموذج</text>
+
+          <!-- الخادم -->
+          <rect x="20" y="40" width="150" height="190" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="95" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">الخادم (Server)</text>
+          <text x="95" y="108" text-anchor="middle" font-size="12" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">app.post("/contact")</text>
+          <text x="95" y="136" text-anchor="middle" font-size="13" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">req.body</text>
+          <text x="95" y="170" text-anchor="middle" font-size="12" fill="#334155">يتحقق ويحفظ ويردّ</text>
+
+          <!-- سهم الطلب -->
+          <line x1="470" y1="100" x2="190" y2="100" stroke="#475569" stroke-width="3"/>
+          <polygon points="178,100 190,93 190,107" fill="#475569"/>
+          <text x="324" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">الطلب (Request)</text>
+          <text x="324" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">POST /contact</text>
+          <text x="324" y="138" text-anchor="middle" font-size="11" fill="#475569"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">name=Laila&amp;email=l@x.com</text>
+
+          <!-- سهم الرد -->
+          <line x1="178" y1="190" x2="458" y2="190" stroke="#475569" stroke-width="3"/>
+          <polygon points="470,190 458,183 458,197" fill="#475569"/>
+          <text x="324" y="174" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">الرد (Response)</text>
+          <text x="324" y="212" text-anchor="middle" font-size="12" fill="#334155">صفحة أو رسالة أو توجيه</text>
+        </svg>
+        <figcaption>المتصفح يرسل طلبًا، والخادم يعالجه ويرد.</figcaption>
+      </figure>
+    </section>
+
+    <!-- كيف تصل -->
+    <section id="data-travel">
+      <h2>كيف تصل البيانات إلى الخادم؟</h2>
+      <p>شكل الطلب يعتمد على الطريقة وطريقة الترميز:</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الحالة</th>
+            <th scope="col">أين البيانات؟</th>
+            <th scope="col">متى؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code dir="ltr">GET</code></th>
+            <td>في العنوان بعد <code dir="ltr">?</code></td>
+            <td>البحث والفلاتر</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">POST</code> (الافتراضي)</th>
+            <td>في جسم الطلب بصيغة <code dir="ltr">application/x-www-form-urlencoded</code></td>
+            <td>التسجيل والرسائل</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">POST</code> مع <code dir="ltr">multipart/form-data</code></th>
+            <td>في جسم الطلب مقسّمة لأجزاء</td>
+            <td>رفع الملفات</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>وهذا شكل طلب POST حقيقي (مبسّط) لنموذج «تواصل معنا»:</p>
+      <pre><code>POST /contact HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+name=Laila&amp;email=laila%40example.com&amp;message=Hello</code></pre>
+      <p>
+        لاحظ أن الرمز <code dir="ltr">@</code> تحوّل إلى <code dir="ltr">%40</code>، وهذا ترميز URL الذي ذكرناه في الدرس السابق.
+      </p>
+      <p>
+        وهناك طريقة ثالثة لا تستخدم النموذج التقليدي: أن يرسل JavaScript البيانات بصيغة JSON عبر <code dir="ltr">fetch</code>.
+        وهذا ما يفعله موقعنا في صفحتي إنشاء الحساب وتسجيل الدخول، وستتعلمها في مسار JavaScript.
+      </p>
+    </section>
+
+    <!-- كيف يقرأ الخادم -->
+    <section id="server-reads">
+      <h2>كيف يقرأ الخادم البيانات؟</h2>
+      <p>
+        الخادم برنامج، ويكتب بأي لغة (Node.js وPython وPHP وغيرها). في Node.js مع مكتبة Express تصير بيانات
+        النموذج كائنًا اسمه <code dir="ltr">req.body</code>، وأسماء خصائصه هي قيم <code dir="ltr">name</code> التي كتبتها في HTML:
+      </p>
+
+      <!-- صورة 2: من name إلى req.body -->
+      <figure>
+        <svg viewBox="0 0 640 250" role="img" aria-label="رسم يوضح أن الخاصية name في كل حقل HTML تصير اسم خاصية في الكائن req.body على الخادم"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="475" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">في النموذج (HTML)</text>
+          <text x="112" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">في الخادم (JavaScript)</text>
+
+          <!-- الصف 1 -->
+          <rect x="330" y="44" width="290" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="69" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;input name="name"&gt;</text>
+          <line x1="326" y1="64" x2="214" y2="64" stroke="#475569" stroke-width="3"/>
+          <polygon points="204,64 216,58 216,70" fill="#475569"/>
+          <rect x="20" y="44" width="180" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="69" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">req.body.name</text>
+
+          <!-- الصف 2 -->
+          <rect x="330" y="98" width="290" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="475" y="123" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;input name="email"&gt;</text>
+          <line x1="326" y1="118" x2="214" y2="118" stroke="#475569" stroke-width="3"/>
+          <polygon points="204,118 216,112 216,124" fill="#475569"/>
+          <rect x="20" y="98" width="180" height="40" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+          <text x="110" y="123" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">req.body.email</text>
+
+          <!-- الصف 3 -->
+          <rect x="330" y="152" width="290" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="177" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;textarea name="message"&gt;</text>
+          <line x1="326" y1="172" x2="214" y2="172" stroke="#475569" stroke-width="3"/>
+          <polygon points="204,172 216,166 216,178" fill="#475569"/>
+          <rect x="20" y="152" width="180" height="40" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+          <text x="110" y="177" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">req.body.message</text>
+
+          <text x="320" y="224" text-anchor="middle" font-size="13" fill="#334155">قيمة name في HTML هي اسم الخاصية في req.body</text>
+        </svg>
+        <figcaption>الخاصية <code dir="ltr">name</code> هي حلقة الوصل بين النموذج والخادم.</figcaption>
+      </figure>
+
+      <p>ولهذا كررنا أن الحقل بدون <code dir="ltr">name</code> لا يصل إلى الخادم.</p>
+    </section>
+
+    <!-- تجربة عملية -->
+    <section id="practical">
+      <h2>تجربة عملية: خادم صغير يستقبل نموذجًا</h2>
+      <p>
+        سنبني الآن مشروعًا صغيرًا منفصلًا عن موقعنا، بخادم Express يستقبل نموذج «تواصل معنا». (تحتاج Node.js مثبّتًا على جهازك،
+        وهو عندك لأنك تشغّل موقعنا.)
+      </p>
+
+      <h3>1. جهّز المشروع</h3>
+      <p>أنشئ مجلدًا اسمه <code dir="ltr">form-test</code>، وافتحه في VS Code، ونفّذ في الـ Terminal (يفضل Command Prompt):</p>
+      <pre><code>npm init -y
+npm install express</code></pre>
+
+      <h3>2. ملف الخادم <code dir="ltr">server.js</code></h3>
+      <pre><code>const express = require("express");
+const app = express();
+
+// يحوّل بيانات النموذج (name=value) إلى كائن req.body
+app.use(express.urlencoded({ extended: false }));
+
+// يعرض ملفات مجلد public (فيه صفحة النموذج)
+app.use(express.static("public"));
+
+// يحوّل الرموز الخاصة لنص آمن قبل عرضه في صفحة HTML
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&amp;/g, "&amp;amp;")
+    .replace(/&lt;/g, "&amp;lt;")
+    .replace(/&gt;/g, "&amp;gt;")
+    .replace(/"/g, "&amp;quot;");
+}
+
+app.post("/contact", (req, res) =&gt; {
+  const name = String(req.body.name || "").trim();
+  const email = String(req.body.email || "").trim();
+  const message = String(req.body.message || "").trim();
+
+  // تحقق من البيانات في الخادم (لا تثق بالمتصفح)
+  if (!name || !email || !message) {
+    return res.status(400).send("من فضلك املأ كل الحقول.");
+  }
+
+  console.log("رسالة جديدة:", { name, email, message });
+
+  res.send("&lt;h1&gt;شكرًا " + escapeHtml(name) + "!&lt;/h1&gt;&lt;p&gt;وصلتنا رسالتك.&lt;/p&gt;");
+});
+
+app.listen(4000, () =&gt; {
+  console.log("الخادم يعمل على http://localhost:4000");
+});</code></pre>
+
+      <h3>3. صفحة النموذج <code dir="ltr">public/index.html</code></h3>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;تواصل معنا&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;تواصل معنا&lt;/h1&gt;
+
+  &lt;form action="/contact" method="POST"&gt;
+
+    &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;label for="email"&gt;البريد الإلكتروني:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="message"&gt;رسالتك:&lt;/label&gt;
+    &lt;textarea id="message" name="message" required&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+
+  &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>4. شغّل وجرّب</h3>
+      <ol>
+        <li>شغّل الخادم: <code dir="ltr">node server.js</code>.</li>
+        <li>افتح <code dir="ltr">http://localhost:4000</code> واملأ النموذج واضغط «إرسال».</li>
+        <li>لازم تظهر صفحة «شكرًا ...»، وفي الـ Terminal تظهر الرسالة التي أرسلتها.</li>
+        <li>غيّر في <code>index.html</code> قيمة <code dir="ltr">name="email"</code> إلى <code dir="ltr">name="mail"</code>، وجرّب مرة أخرى: ستلاحظ أن <code dir="ltr">email</code> أصبحت فارغة في الخادم. وهذا يوضح أهمية تطابق <code dir="ltr">name</code>.</li>
+      </ol>
+      <p>
+        <strong>ملاحظة:</strong> هذا الخادم يطبع الرسالة فقط. وفي المشاريع الحقيقية نحفظها في قاعدة بيانات أو نرسلها بالبريد،
+        كما يفعل موقعنا مع حسابات المستخدمين (يحفظها في قاعدة بيانات SQLite).
+      </p>
+    </section>
+
+    <!-- الرد -->
+    <section id="response">
+      <h2>ماذا يرد به الخادم؟</h2>
+      <p>بعد معالجة البيانات يرد الخادم بواحد من:</p>
+      <ul>
+        <li><strong>نص أو صفحة HTML:</strong> مثل «شكرًا» في مثالنا (<code dir="ltr">res.send</code>).</li>
+        <li><strong>توجيه (Redirect):</strong> يرسل الزائر إلى صفحة أخرى (<code dir="ltr">res.redirect</code>).</li>
+        <li><strong>رسالة خطأ بكود مناسب:</strong> مثل <code dir="ltr">400</code> إذا كانت البيانات ناقصة.</li>
+      </ul>
+      <p>
+        <strong>نصيحة مهمة:</strong> بعد نجاح عملية POST الأفضل <strong>توجيه الزائر</strong> لصفحة «شكرًا»، بدل عرضها
+        مباشرة. فلو ضغط الزائر «تحديث» لا يعيد المتصفح إرسال النموذج ويكرر العملية. وتسمى هذه الطريقة
+        Post / Redirect / Get:
+      </p>
+      <pre><code>app.post("/contact", (req, res) =&gt; {
+  // ... التحقق والحفظ ...
+  res.redirect("/thanks.html");
+});</code></pre>
+    </section>
+
+    <!-- الأمان -->
+    <section id="security">
+      <h2>أساسيات الأمان</h2>
+      <p>
+        بمجرد أن يستقبل خادمك بيانات من الإنترنت، فأي شخص يستطيع إرسال أي شيء إليه، وليس فقط عبر نموذجك. لذلك:
+      </p>
+      <ul>
+        <li>
+          <strong>تحقق من كل شيء في الخادم:</strong> نوع القيمة وطولها وصيغتها. تحقق المتصفح
+          (<code dir="ltr">required</code> و<code dir="ltr">pattern</code>...) يمكن تجاوزه بسهولة.
+        </li>
+        <li>
+          <strong>لا تعرض بيانات الزائر في صفحة قبل تنظيفها (Escape):</strong> لو كتب أحدهم
+          <code dir="ltr">&lt;script&gt;...&lt;/script&gt;</code> في الاسم وعرضته كما هو، سيُنفّذ في متصفح من يرى الصفحة.
+          وتسمى هذه الثغرة XSS، وهذا سبب الدالة <code dir="ltr">escapeHtml</code> في مثالنا.
+        </li>
+        <li>
+          <strong>كلمات المرور:</strong> لا تُخزَّن كما هي أبدًا، بل بعد تجزئتها (Hash) بخوارزمية مخصصة مثل bcrypt،
+          وهذا ما يفعله موقعنا.
+        </li>
+        <li><strong>استخدم HTTPS:</strong> ليشفّر البيانات أثناء انتقالها بين المتصفح والخادم.</li>
+        <li>
+          <strong>لا تثق بالحقول المخفية <code dir="ltr">hidden</code>:</strong> يستطيع المستخدم تعديلها (مثل رقم المنتج أو السعر)،
+          فتحقق منها في الخادم.
+        </li>
+        <li><strong>رفع الملفات:</strong> تحقق من نوع الملف وحجمه في الخادم، واحفظه في مكان آمن.</li>
+        <li><strong>الحماية من الإزعاج:</strong> الحد من عدد الطلبات، وإضافة حماية مثل CAPTCHA للنماذج العامة.</li>
+        <li>
+          <strong>طلبات التزوير (CSRF):</strong> في المواقع التي فيها تسجيل دخول، تحتاج حماية من إرسال نماذج
+          باسم المستخدم من موقع آخر، كاستخدام رموز خاصة وخاصية <code dir="ltr">SameSite</code> للكوكي، وهو ما يستخدمه موقعنا.
+        </li>
+      </ul>
+    </section>
+
+    <!-- بدائل -->
+    <section id="alternatives">
+      <h2>لو ما عندي خادم؟</h2>
+      <ul>
+        <li>
+          <strong>خدمات النماذج الجاهزة:</strong> تعطيك عنوانًا تضعه في <code dir="ltr">action</code>، وهي تستقبل الرسائل
+          وتحولها لبريدك. مفيدة للمواقع الثابتة البسيطة.
+        </li>
+        <li>
+          <strong>رابط البريد <code dir="ltr">mailto:</code> في action:</strong> يفتح برنامج البريد عند الزائر. لا يوصى به
+          لأنه لا يعمل عند من ليس عنده برنامج بريد مضبوط.
+        </li>
+        <li><strong>JavaScript وAPIs:</strong> ترسل البيانات لخدمة خارجية، وهذا من موضوعات مسار JavaScript.</li>
+      </ul>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>صفحة «إنشاء حساب» في موقعنا تطبق ما تعلمته في هذه الوحدة:</p>
+      <ul>
+        <li>حقول <code>input</code> بأنواع <code dir="ltr">text</code> و<code dir="ltr">email</code> و<code dir="ltr">password</code> مع <code>label</code> لكل حقل.</li>
+        <li>قيم <code dir="ltr">autocomplete</code> مناسبة لكل حقل.</li>
+        <li>التحقق يتم في المتصفح (برسائل عربية)، ثم <strong>مرة ثانية في الخادم</strong>.</li>
+        <li>البيانات تُرسل بـ POST بصيغة JSON، والخادم يحفظ كلمة المرور مجزّأة بـ bcrypt.</li>
+        <li>بعد النجاح ينتقل الزائر لصفحة جديدة، وهي فكرة التوجيه بعد POST.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">express.urlencoded</code>:</strong> فيكون <code dir="ltr">req.body</code> فارغًا (<code dir="ltr">undefined</code>).</li>
+        <li><strong>عدم تطابق <code dir="ltr">name</code> في HTML مع ما يقرؤه الخادم.</strong></li>
+        <li><strong>الاعتماد على تحقق HTML فقط.</strong></li>
+        <li><strong>عرض بيانات الزائر في الصفحة كما هي دون تنظيف.</strong></li>
+        <li><strong>تخزين كلمات المرور كنص عادي.</strong></li>
+        <li><strong>تجربة نموذج POST بفتح ملف HTML من الجهاز بدون خادم:</strong> لا يوجد من يستقبل الطلب.</li>
+        <li><strong>إرسال بيانات حساسة بـ GET:</strong> فتظهر في العنوان والسجل.</li>
+        <li><strong>الخلط بين <code dir="ltr">action</code> الخاصة بالخادم (<code dir="ltr">/contact</code>) واسم ملف HTML.</strong></li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>نفّذ مشروع <code dir="ltr">form-test</code> خطوة بخطوة، وتأكد أن الرسالة تظهر في الـ Terminal.</li>
+        <li>اترك الخادم يعمل، وغيّر الطريقة في النموذج إلى <code dir="ltr">method="GET"</code> وشوف ماذا يحدث (الخادم لا يعرف مسار GET هذا فيرد بخطأ، والبيانات تظهر في العنوان).</li>
+        <li>اكتب في حقل الاسم <code dir="ltr">&lt;b&gt;ليلى&lt;/b&gt;</code> وشوف أن <code dir="ltr">escapeHtml</code> يعرضها كنص كما هي. ثم أزل الدالة مؤقتًا وجرّب، وشوف الفرق (ثم أعدها).</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: استبيان صغير</h2>
+      <p>في مشروع <code dir="ltr">form-test</code> أضف:</p>
+      <ol>
+        <li>صفحة <code dir="ltr">public/survey.html</code> فيها نموذج استبيان: اسم، وعمر (رقم)، ومستوى (قائمة منسدلة).</li>
+        <li>مسار <code dir="ltr">POST /survey</code> في الخادم يتحقق أن العمر رقم بين 5 و100، وإلا يرد بكود 400 ورسالة.</li>
+        <li>لو صحت البيانات يطبعها في الـ Terminal ثم يوجّه الزائر إلى <code dir="ltr">public/thanks.html</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>// في server.js
+app.post("/survey", (req, res) =&gt; {
+  const name = String(req.body.name || "").trim();
+  const age = Number(req.body.age);
+  const level = String(req.body.level || "");
+
+  if (!name || !Number.isInteger(age) || age &lt; 5 || age &gt; 100) {
+    return res.status(400).send("البيانات غير صحيحة.");
+  }
+
+  console.log("استبيان:", { name, age, level });
+
+  res.redirect("/thanks.html");
+});</code></pre>
+        <pre><code>&lt;!-- public/survey.html --&gt;
+&lt;form action="/survey" method="POST"&gt;
+  &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="age"&gt;العمر:&lt;/label&gt;
+  &lt;input type="number" id="age" name="age" min="5" max="100" required&gt;
+
+  &lt;label for="level"&gt;المستوى:&lt;/label&gt;
+  &lt;select id="level" name="level"&gt;
+    &lt;option value="beginner"&gt;مبتدئ&lt;/option&gt;
+    &lt;option value="advanced"&gt;متقدم&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <pre><code>&lt;!-- public/thanks.html --&gt;
+&lt;h1&gt;شكرًا لمشاركتك في الاستبيان!&lt;/h1&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>النموذج يجمع البيانات، والخادم هو الذي يستقبلها ويعالجها ويرد.</li>
+        <li>يرسل المتصفح <strong>طلبًا</strong> بالطريقة المحددة (GET أو POST) إلى عنوان <code dir="ltr">action</code>، ويستقبل <strong>ردًا</strong>.</li>
+        <li>في Express تصير بيانات النموذج <code dir="ltr">req.body</code> (بعد <code dir="ltr">express.urlencoded</code>)، وأسماء خصائصها هي قيم <code dir="ltr">name</code>.</li>
+        <li>بعد POST الناجح الأفضل توجيه الزائر لصفحة أخرى (Post / Redirect / Get).</li>
+        <li>تحقق من البيانات في الخادم دائمًا، ونظّف النصوص قبل عرضها (XSS)، وجزّئ كلمات المرور، واستخدم HTTPS.</li>
+        <li>بهذا الدرس تنتهي الوحدة الخامسة: النماذج.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-19.html">الدرس السابق: النماذج المتقدمة</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-21.html">الدرس التالي: العناصر الدلالية</a>
+    </nav>
+  </main>
+
+</body>
+</html>

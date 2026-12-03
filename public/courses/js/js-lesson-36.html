@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السادس والثلاثون: filter وreduce</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-36">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السادس والثلاثون: filter وreduce</h1>
+      <p class="lead">
+        نكمل دوال المصفوفات: <code>filter</code> تستخرج عناصر تحقق شرطًا، و<code>reduce</code>
+        تجمع كل العناصر في قيمة واحدة. هما قطعتان أساسيتان في البرمجة الوظيفية، مع
+        <code>map</code>، ويسهّلان معالجة البيانات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="filter">
+      <h2>filter: تصفية العناصر</h2>
+      <p>
+        تُرجع مصفوفة جديدة بالعناصر التي تحقق شرطًا (Callback يُرجع true/false):
+      </p>
+      <pre><code>const nums = [1, 2, 3, 4, 5, 6];
+
+const evens = nums.filter(n => n % 2 === 0);
+console.log(evens);   // [2, 4, 6]
+
+const big = nums.filter(n => n > 3);
+console.log(big);     // [4, 5, 6]</code></pre>
+      <ul>
+        <li>تُرجع مصفوفة جديدة، قد تكون فارغة.</li>
+        <li>لا تعدّل الأصل.</li>
+        <li>Callback تستقبل (value, index, array).</li>
+      </ul>
+    </section>
+
+    <section id="filter-examples">
+      <h2>أمثلة</h2>
+      <h3>تصفية كائنات</h3>
+      <pre><code>const users = [
+  { name: "ليلى", active: true },
+  { name: "أحمد", active: false },
+  { name: "سارة", active: true }
+];
+
+const activeUsers = users.filter(u => u.active);
+console.log(activeUsers);
+// [{ name: "ليلى", active: true }, { name: "سارة", active: true }]</code></pre>
+
+      <h3>تصفية نصوص</h3>
+      <pre><code>const words = ["مرحبًا", "", "عالم", ""];
+
+const nonEmpty = words.filter(w => w !== "");
+// ["مرحبًا", "عالم"]</code></pre>
+
+      <h3>البحث والتصفية</h3>
+      <pre><code>const products = [
+  { name: "كتاب", price: 50 },
+  { name: "قلم", price: 5 },
+  { name: "دفتر", price: 20 }
+];
+
+const cheap = products.filter(p => p.price < 30);
+// [{ name: "قلم", price: 5 }, { name: "دفتر", price: 20 }]</code></pre>
+    </section>
+
+    <section id="reduce">
+      <h2>reduce: تجميع إلى قيمة</h2>
+      <p>
+        الصيغة:
+      </p>
+      <pre><code>array.reduce((accumulator, currentValue, index, array) => { ... }, initialValue);</code></pre>
+      <ul>
+        <li><strong>accumulator</strong>: القيمة المتراكمة.</li>
+        <li><strong>currentValue</strong>: العنصر الحالي.</li>
+        <li><strong>initialValue</strong>: القيمة البدائية (اختيارية، لكن يُفضّل تمريرها).</li>
+      </ul>
+      <p>
+        <strong>مثال: جمع الأرقام</strong>
+      </p>
+      <pre><code>const nums = [1, 2, 3, 4, 5];
+const sum = nums.reduce((acc, n) => acc + n, 0);
+console.log(sum);   // 15</code></pre>
+      <p>
+        <strong>الخطوات:</strong>
+      </p>
+      <ol>
+        <li>acc=0، n=1 → 1</li>
+        <li>acc=1، n=2 → 3</li>
+        <li>acc=3، n=3 → 6</li>
+        <li>acc=6، n=4 → 10</li>
+        <li>acc=10، n=5 → 15</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح reduce: كل عنصر يتراكم في قيمة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">reduce</text>
+
+          <rect x="40" y="46" width="560" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="74" text-anchor="middle" font-size="13" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">[1, 2, 3, 4]</text>
+
+          <text x="320" y="116" text-anchor="middle" font-size="12" fill="#475569">↓ acc=0</text>
+
+          <g>
+            <rect x="40" y="130" width="135" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="107" y="158" text-anchor="middle" font-size="12" fill="#166534">0 + 1 = 1</text>
+            <rect x="180" y="130" width="135" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="247" y="158" text-anchor="middle" font-size="12" fill="#166534">1 + 2 = 3</text>
+            <rect x="320" y="130" width="135" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="387" y="158" text-anchor="middle" font-size="12" fill="#166534">3 + 3 = 6</text>
+            <rect x="460" y="130" width="135" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="527" y="158" text-anchor="middle" font-size="12" fill="#166534">6 + 4 = 10</text>
+          </g>
+
+          <rect x="200" y="196" width="240" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="222" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">النتيجة: 10</text>
+        </svg>
+        <figcaption>reduce تجمع العناصر إلى قيمة واحدة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="reduce-advanced">
+      <h2>أمثلة متقدمة على reduce</h2>
+      <h3>إيجاد الأكبر</h3>
+      <pre><code>const nums = [5, 2, 9, 1, 7];
+const max = nums.reduce((acc, n) => n > acc ? n : acc, nums[0]);
+console.log(max);   // 9
+
+// أو:
+nums.reduce((a, b) => Math.max(a, b), -Infinity);</code></pre>
+
+      <h3>عدّ التكرارات</h3>
+      <pre><code>const fruits = ["تفاح", "موز", "تفاح", "عنب", "موز", "تفاح"];
+const counts = fruits.reduce((acc, fruit) => {
+  acc[fruit] = (acc[fruit] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(counts);
+// { "تفاح": 3, "موز": 2, "عنب": 1 }</code></pre>
+
+      <h3>تجميع كائنات</h3>
+      <pre><code>const users = [
+  { name: "ليلى", age: 20 },
+  { name: "أحمد", age: 25 }
+];
+
+const names = users.reduce((acc, u) => {
+  acc.push(u.name);
+  return acc;
+}, []);
+// ["ليلى", "أحمد"]</code></pre>
+    </section>
+
+    <section id="chain">
+      <h2>سلاسل filter وmap وreduce</h2>
+      <pre><code>const nums = [1, 2, 3, 4, 5, 6, 7, 8];
+
+const result = nums
+  .filter(n => n % 2 === 0)   // [2, 4, 6, 8]
+  .map(n => n * n)             // [4, 16, 36, 64]
+  .reduce((acc, n) => acc + n, 0); // 120
+
+console.log(result);   // 120</code></pre>
+      <p>
+        هذا النمط شائع جدًا في معالجة البيانات. اقرأه من أعلى إلى أسفل.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، قد نستخدم filter لحصر الأسئلة غير المجابة:
+      </p>
+      <pre><code>const unanswered = questions.filter(q => !answered.includes(q.id));
+const score = questions.reduce((acc, q) => acc + (q.correct ? 1 : 0), 0);</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>filter يُرجع مصفوفة فارغة:</strong> لا مشكلة، لكن تحقق قبل استخدام.</li>
+        <li><strong>نسيان return في Callback:</strong> يسبب نتائج غير متوقعة.</li>
+        <li><strong>استخدام reduce بدون initialValue:</strong> قد يعطي خطأ في مصفوفة فارغة.</li>
+        <li><strong>الخلط بين filter وfind:</strong> الأول مصفوفة، الثاني عنصر أو undefined.</li>
+        <li><strong>إساءة استخدام reduce لمهام معقدة:</strong> قد تكون map أو filter أوضح.</li>
+        <li><strong>تعديل accumulator مباشرة في reduce:</strong> ممكن، لكن اكتبه بوضوح.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب filter للأرقام الزوجية.</li>
+        <li>جرّب filter للكائنات (مثل المستخدمين النشطين).</li>
+        <li>جرّب reduce لجمع الأرقام.</li>
+        <li>جرّب reduce لإيجاد الأكبر.</li>
+        <li>جرّب سلسلة filter + map + reduce.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تحليل بيانات</h2>
+      <p>عرّف:</p>
+      <pre><code>const orders = [
+  { id: 1, amount: 100, paid: true },
+  { id: 2, amount: 50, paid: false },
+  { id: 3, amount: 200, paid: true },
+  { id: 4, amount: 80, paid: true }
+];</code></pre>
+      <ol>
+        <li>استخرج الطلبات المدفوعة (filter).</li>
+        <li>احسب مجموع المبالغ المدفوعة (reduce).</li>
+        <li>احسب عدد الطلبات غير المدفوعة.</li>
+        <li>احسب متوسط المبالغ المدفوعة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const paid = orders.filter(o => o.paid);
+const totalPaid = paid.reduce((acc, o) => acc + o.amount, 0);
+const unpaidCount = orders.filter(o => !o.paid).length;
+const avgPaid = totalPaid / paid.length;
+
+console.log(totalPaid);    // 380
+console.log(unpaidCount);  // 1
+console.log(avgPaid);      // 126.67</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>filter</code>: مصفوفة جديدة بالعناصر المطابقة، قد تكون فارغة.</li>
+        <li><code>reduce</code>: تجمع العناصر إلى قيمة واحدة.</li>
+        <li><code>reduce</code> تحتاج <code dir="ltr">(acc, current) => ...</code> وقيمة بدائية (initial).</li>
+        <li>استخدامات: جمع، عدّ، تجميع، إيجاد الأكبر/الأصغر.</li>
+        <li>سلاسل filter + map + reduce قوية لمعالجة البيانات.</li>
+        <li>احذر return المفقود في Callback.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-35.html">الدرس السابق: map</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-37.html">الدرس التالي: النسخ وspread والمصفوفات المتعددة</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس العشرون: الحشو</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-20">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس العشرون: الحشو</h1>
+      <p class="lead">
+        الحشو (<code>padding</code>) هو المساحة الداخلية بين المحتوى والحدود. يمنح العنصر مساحة تنفّس داخلية،
+        ويزيد حجمه، ويأخذ لون خلفية العنصر. في هذا الدرس نفهمه بالتفصيل، ونفرّق بينه وبين الهامش،
+        ونعرف كيف يؤثر على نموذج الصندوق، وكيف نستخدمه بحكمة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو -->
+    <section id="what">
+      <h2>ما هو الحشو؟</h2>
+      <p>
+        الحشو مساحة <strong>داخل</strong> العنصر، بين المحتوى والحدود. وهو:
+      </p>
+      <ul>
+        <li><strong>داخلي:</strong> ضمن حدود العنصر.</li>
+        <li><strong>يأخذ لون خلفية العنصر.</strong></li>
+        <li><strong>يزيد حجم العنصر:</strong> في <code dir="ltr">content-box</code>، يُضاف إلى width وheight.</li>
+        <li><strong>لا يقبل قيمًا سالبة.</strong></li>
+        <li><strong>لا ينهار</strong> مثل الهوامش.</li>
+      </ul>
+      <pre><code>.card {
+    padding: 24px;
+    background: #dbeafe;
+}</code></pre>
+
+      <!-- صورة 1: الحشو -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح الحشو كمساحة داخلية بين المحتوى والحدود، تأخذ لون الخلفية"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- إطار -->
+          <rect x="80" y="40" width="480" height="180" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+
+          <!-- المحتوى -->
+          <rect x="200" y="100" width="240" height="60" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+          <text x="320" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">المحتوى</text>
+
+          <!-- الأسهم -->
+          <line x1="200" y1="130" x2="90" y2="130" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="90,130 100,124 100,136" fill="#16a34a"/>
+          <text x="145" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">padding</text>
+
+          <line x1="440" y1="130" x2="550" y2="130" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="550,130 540,124 540,136" fill="#16a34a"/>
+          <text x="495" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">padding</text>
+
+          <line x1="320" y1="100" x2="320" y2="50" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="320,50 314,60 326,60" fill="#16a34a"/>
+          <text x="350" y="80" text-anchor="start" font-size="11" font-weight="bold" fill="#166534">padding</text>
+
+          <line x1="320" y1="160" x2="320" y2="210" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="320,210 314,200 326,200" fill="#16a34a"/>
+          <text x="350" y="190" text-anchor="start" font-size="11" font-weight="bold" fill="#166534">padding</text>
+
+          <text x="320" y="244" text-anchor="middle" font-size="12" fill="#334155">الحشو مساحة داخلية، يأخذ لون خلفية العنصر</text>
+        </svg>
+        <figcaption>الحشو: مساحة داخلية تأخذ لون خلفية العنصر.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الخصائص -->
+    <section id="properties">
+      <h2>خصائص الحشو الأربع</h2>
+      <pre><code>.box {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}</code></pre>
+      <p>والاختصار كالمعتاد (1 إلى 4 قيم باتجاه عقارب الساعة):</p>
+      <pre><code>/* كل الجهات */
+padding: 16px;
+
+/* أعلى/أسفل 16، يمين/يسار 24 */
+padding: 16px 24px;
+
+/* أعلى 8، يمين/يسار 16، أسفل 24 */
+padding: 8px 16px 24px;
+
+/* أعلى، يمين، أسفل، يسار */
+padding: 8px 16px 24px 32px;</code></pre>
+
+      <h3>الخصائص المنطقية</h3>
+      <pre><code>.box {
+    padding-block-start: 10px;   /* أعلى */
+    padding-block-end: 20px;     /* أسفل */
+    padding-inline-start: 16px;  /* بداية السطر */
+    padding-inline-end: 16px;    /* نهاية السطر */
+}</code></pre>
+    </section>
+
+    <!-- النسب المئوية -->
+    <section id="percent">
+      <h2>الحشو بالنسبة المئوية</h2>
+      <p>
+        قيمة <code>%</code> في الحشو <strong>نسبة من عرض العنصر الأب</strong>، وليس من ارتفاعه!
+        حتى في <code>padding-top</code> و<code>padding-bottom</code>.
+      </p>
+      <pre><code>.parent {
+    width: 800px;
+}
+
+.child {
+    padding-top: 5%;     /* 5% من 800px = 40px */
+    padding-left: 10%;   /* 10% من 800px = 80px */
+}</code></pre>
+      <p>
+        هذا السلوك مفيد في نسب تتناسب مع العرض، لكنه مربك في الارتفاع. ولو أردت ارتفاعًا متناسبًا،
+        استخدم <code dir="ltr">aspect-ratio</code> أو <code dir="ltr">vh</code>.
+      </p>
+    </section>
+
+    <!-- box-sizing -->
+    <section id="box-sizing">
+      <h2>الحشو و box-sizing</h2>
+      <p>
+        في النموذج الافتراضي (<code dir="ltr">content-box</code>)، الحشو يُضاف إلى العرض والارتفاع:
+      </p>
+      <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 4px solid;
+}
+
+/* العرض الإجمالي = 300 + 20 + 20 + 4 + 4 = 348px */</code></pre>
+      <p>
+        مع <code dir="ltr">box-sizing: border-box</code>، الحشو والحدود <strong>داخل</strong> العرض:
+      </p>
+      <pre><code>*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.box {
+    width: 300px;
+    padding: 20px;
+    border: 4px solid;
+}
+
+/* العرض الإجمالي = 300px، والمحتوى = 252px */</code></pre>
+      <p>
+        <strong>لهذا نضع <code dir="ltr">border-box</code> على كل العناصر:</strong> يسهّل التصميم
+        ويجعل عرض العنصر هو ما تكتبه.
+      </p>
+    </section>
+
+    <!-- استخدامات -->
+    <section id="uses">
+      <h2>استخدامات الحشو</h2>
+      <ul>
+        <li><strong>إعطاء العنصر مساحة تنفّس:</strong> بطاقة بها نصوص، زر، رابط.</li>
+        <li><strong>زيادة مساحة النقر:</strong> زر بـ padding كبير يكون أسهل في النقر على الموبايل.</li>
+        <li><strong>إبعاد النص عن الحدود:</strong> صندوق بحدود وحشو مريح.</li>
+        <li><strong>أشرطة علوية/سفلية:</strong> <code dir="ltr">padding: 8px 16px</code> في قوائم التنقل.</li>
+        <li><strong>مساحات داخلية بين أعمدة:</strong> بـ <code dir="ltr">padding-inline</code>.</li>
+      </ul>
+
+      <!-- صورة 2: زر بحشو -->
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="زر بحشو صغير مقابل زر بحشو كبير، يوضح أثر الحشو على سهولة النقر"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- زر صغير -->
+          <text x="475" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">padding صغير</text>
+          <rect x="410" y="60" width="130" height="40" rx="6" fill="#2563eb"/>
+          <text x="475" y="86" text-anchor="middle" font-size="13" fill="#ffffff">اضغط</text>
+          <text x="475" y="126" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">padding: 8px</text>
+          <text x="475" y="146" text-anchor="middle" font-size="11" fill="#991b1b">منطقة نقر صغيرة</text>
+
+          <!-- زر كبير -->
+          <text x="165" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">padding كبير</text>
+          <rect x="60" y="44" width="210" height="72" rx="8" fill="#16a34a"/>
+          <text x="165" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">اضغط</text>
+          <text x="165" y="134" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">padding: 16px 32px</text>
+          <text x="165" y="154" text-anchor="middle" font-size="11" fill="#166534">منطقة نقر أسهل ✓</text>
+
+          <text x="320" y="196" text-anchor="middle" font-size="13" fill="#334155">حشو أكبر = منطقة نقر أسهل على الموبايل</text>
+          <text x="320" y="218" text-anchor="middle" font-size="11" fill="#64748b">توصي الإتاحة بحد أدنى 44×44 بكسل للأهداف التفاعلية</text>
+        </svg>
+        <figcaption>الحشو يزيد مساحة النقر، وهو مهم للإتاحة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الحشو مقابل الهامش -->
+    <section id="padding-vs-margin">
+      <h2>الحشو مقابل الهامش</h2>
+      <table>
+        <caption>أوجه الاختلاف</caption>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">padding</th>
+            <th scope="col">margin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">المكان</th>
+            <td>داخل الحدود</td>
+            <td>خارج الحدود</td>
+          </tr>
+          <tr>
+            <th scope="row">الخلفية</th>
+            <td>تأخذ لون العنصر</td>
+            <td>شفافة</td>
+          </tr>
+          <tr>
+            <th scope="row">حجم العنصر</th>
+            <td>يزيده (في content-box)</td>
+            <td>لا يؤثر فيه</td>
+          </tr>
+          <tr>
+            <th scope="row">القيم السالبة</th>
+            <td>غير مسموحة</td>
+            <td>مسموحة</td>
+          </tr>
+          <tr>
+            <th scope="row">الانهيار</th>
+            <td>لا ينهار</td>
+            <td>الرأسي ينهار</td>
+          </tr>
+          <tr>
+            <th scope="row">التوسيط</th>
+            <td>لا</td>
+            <td>نعم (<code dir="ltr">auto</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم الحشو:</p>
+      <pre><code>section {
+    padding: 20px 24px;
+}
+
+header {
+    padding: 28px 24px;
+}
+
+pre {
+    padding: 16px 18px;
+}
+
+.copy-btn {
+    padding: 3px 12px;
+}
+
+#complete-btn {
+    padding: 12px 30px;
+}</code></pre>
+      <ul>
+        <li><strong>الأقسام:</strong> 20px 24px، مساحة مريحة حول النص.</li>
+        <li><strong>الرأس:</strong> حشو أكبر (28px) لأنه أهم.</li>
+        <li><strong>مربعات الأكواد:</strong> 16px 18px ليتنفس الكود.</li>
+        <li><strong>الأزرار:</strong> 12px 30px، منطقة نقر مريحة.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين padding وmargin:</strong> الحشو داخلي، الهامش خارجي.</li>
+        <li><strong>توقع أن الحشو لا يغيّر حجم العنصر:</strong> في content-box يزيده. استخدم border-box.</li>
+        <li><strong>استخدام padding للتوسيط الأفقي:</strong> لا يعمل مثل margin auto.</li>
+        <li><strong>استخدام قيم سالبة:</strong> غير مسموحة في الحشو.</li>
+        <li><strong>الإفراط في الحشو:</strong> يجعل العنصر ضخمًا في الشاشات الصغيرة.</li>
+        <li><strong>نسبة مئوية في padding-top وظنها من الارتفاع:</strong> هي من العرض.</li>
+        <li><strong>نسيان أن <code dir="ltr">border-box</code> ضروري</strong> لتحكم دقيق في الحجم.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;عنوان&lt;/h2&gt;
+  &lt;p&gt;فقرة نصية.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.card { width: 300px; padding: 20px; border: 2px solid #2563eb; background: #dbeafe; }</code>.</li>
+        <li>افحص في أدوات المطوّر: العرض الكلي 344px (300 + 20 + 20 + 2 + 2).</li>
+        <li>أضف <code dir="ltr">*, *::before, *::after { box-sizing: border-box; }</code>، وشغّل. صار العرض 300px.</li>
+        <li>جرّب <code dir="ltr">padding: 10px 30px</code> (يمين ويسار أكثر)، وشوف الفرق.</li>
+        <li>جرّب <code dir="ltr">padding-top: 5%</code>، وشوف أنه يتبع عرض الأب.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: زر بحشو مريح</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>زر <code>button</code> بنص «اضغط هنا».</li>
+        <li>الزر: خلفية زرقاء، نص أبيض، بدون حدود.</li>
+        <li>الحشو: <code dir="ltr">padding: 12px 28px</code> (حشو مريح للنقر).</li>
+        <li>زوايا مستديرة: <code dir="ltr">border-radius: 8px</code>.</li>
+        <li>حجم خط: <code dir="ltr">1rem</code>.</li>
+        <li>افحص الزر في أدوات المطوّر، وتأكد أن ارتفاعه أكثر من 44px لسهولة النقر.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>button {
+    padding: 12px 28px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e3a8a;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الحشو مساحة <strong>داخلية</strong> بين المحتوى والحدود، ويأخذ لون خلفية العنصر.</li>
+        <li>خصائصه: <code>padding-top/right/bottom/left</code>، والاختصار <code>padding</code> بقيم من 1 إلى 4.</li>
+        <li>الخصائص المنطقية <code dir="ltr">padding-inline-*</code> و<code dir="ltr">padding-block-*</code> للتعدد اللغوي.</li>
+        <li><code>%</code> في الحشو نسبة من <strong>عرض</strong> الأب، حتى في padding-top/bottom.</li>
+        <li>في <code dir="ltr">content-box</code> يزيد الحشو حجم العنصر؛ في <code dir="ltr">border-box</code> يكون داخل الحجم.</li>
+        <li>لا يقبل قيمًا سالبة، ولا ينهار مثل الهوامش.</li>
+        <li>الحشو يزيد مساحة النقر، وهو مهم للإتاحة (44×44 بكسل على الأقل).</li>
+        <li>الحشو مساحة داخلية، والهامش خارجي. لا يتبادلان.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-19.html">الدرس السابق: الهوامش</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-21.html">الدرس التالي: الحدود والزوايا المستديرة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

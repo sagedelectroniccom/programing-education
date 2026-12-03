@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | التقييم الأسبوعي</title>
+
+    <meta name="description" content="[حط الوصف المناسب هنا]">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="track.css">
+    <link rel="stylesheet" href="assessment.css">
+
+    <!-- Keep this order: the sidebar first, then the shared site script -->
+    <script src="sidebar.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="assessment.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menu button (mobile only) -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar"
+        >
+            ☰ القائمة
+        </button>
+
+        <!-- Sidebar (built by sidebar.js) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <header class="page-header">
+                <h1>التقييم الأسبوعي</h1>
+                <p>بعد كل 7 دروس في مسار، يفتح لك تقييم من 10 أسئلة.</p>
+            </header>
+
+            <p class="assessment-note" id="assessment-note">
+                جاري تحميل التقييمات...
+            </p>
+
+            <!-- The assessments of each track are built by assessment.js -->
+            <div id="assessment-lists"></div>
+
+        </main>
+
+    </div>
+
+<!-- Footer -->
+<footer style="text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #D7E6EF; color: #4A5568; font-size: 0.9rem; width: 100%;">
+    <p style="margin: 0 0 10px;">جميع الحقوق محفوظة &copy; 2026 Programming Education</p>
+    <p style="margin: 0;">
+        <a href="privacy.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">سياسة الخصوصية</a> |
+        <a href="terms.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">شروط الاستخدام</a>
+    </p>
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+[
+  {
+    "q": "ما هو DOM؟",
+    "options": [
+      "لغة برمجة",
+      "تمثيل شجري لصفحة HTML في ذاكرة المتصفح، يتيح لـ JavaScript التعامل مع العناصر",
+      "مكتبة خارجية"
+    ],
+    "answer": 1,
+    "explain": "DOM (Document Object Model) هو تمثيل شجري لصفحة HTML، جذره document، يتيح لـ JavaScript الوصول إلى العناصر وتعديلها."
+  },
+  {
+    "q": "ما العقدة الجذر في DOM؟",
+    "options": ["html", "document", "body"],
+    "answer": 1,
+    "explain": "document هو العقدة الجذر. من خلاله نصل إلى html (document.documentElement) وbody (document.body)."
+  },
+  {
+    "q": "لماذا يجب أن نضع السكربت مع defer قبل التلاعب بـ DOM؟",
+    "options": [
+      "لأن defer يُسرّع",
+      "لأن العناصر قد لا تكون موجودة قبل اكتمال تحميل الصفحة",
+      "لأن DOM يحتاج defer"
+    ],
+    "answer": 1,
+    "explain": "defer يضمن تنفيذ السكربت بعد اكتمال تحميل الصفحة، فيكون DOM جاهزًا للتعامل. بدونه، قد لا نجد العناصر."
+  }
+]

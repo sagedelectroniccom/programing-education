@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الحادي عشر: الإدخال والإخراج (prompt وalert)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-11">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الحادي عشر: الإدخال والإخراج (prompt وalert)</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم أدوات المتصفح للإدخال والإخراج:
+        <code>alert</code> لإظهار رسالة، و<code>prompt</code> لقراءة إدخال من المستخدم،
+        و<code>confirm</code> لسؤال بنعم/لا. هذه الأدوات بسيطة، لكنها تعطينا أول تجربة تفاعل حقيقية،
+        وتمهّد لدرس النماذج والأحداث.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="alert">
+      <h2>alert: عرض رسالة</h2>
+      <p>
+        تُظهر نافذة تنبيه في المتصفح. تعطي المتصفح التحكم، ويوقف التنفيذ حتى يضغط المستخدم «موافق»:
+      </p>
+      <pre><code>alert("مرحبًا بالعالم!");</code></pre>
+      <ul>
+        <li>يمكن أن تعرض أي قيمة، وستُحوَّل إلى نص.</li>
+        <li>مزعجة للمستخدمين إذا أُفرط فيها.</li>
+        <li>لا يمكن تنسيقها (نافذة المتصفح، لا الصفحة).</li>
+        <li>مفيدة للتجربة والفحص السريع.</li>
+      </ul>
+    </section>
+
+    <section id="prompt">
+      <h2>prompt: قراءة إدخال</h2>
+      <p>
+        تعرض نافذة بها حقل إدخال، وترجع النص المُدخل، أو <code>null</code> إذا ألغى المستخدم:
+      </p>
+      <pre><code>let name = prompt("ما اسمك؟");
+console.log("مرحبًا " + name);</code></pre>
+      <ul>
+        <li>القيمة الراجعة دائمًا <strong>نص</strong> أو <code>null</code>.</li>
+        <li>لو احتجت رقمًا، حوّل بـ <code dir="ltr">Number()</code>.</li>
+        <li>يمكن إعطاء قيمة افتراضية كوسيط ثانٍ: <code dir="ltr">prompt("سؤالك", "افتراضي")</code>.</li>
+        <li>المستخدم قد يضغط «إلغاء»، فتحقق من <code>null</code>.</li>
+      </ul>
+      <pre><code>let ageStr = prompt("كم عمرك؟");
+if (ageStr !== null) {
+    let age = Number(ageStr);
+    if (!Number.isNaN(age)) {
+        alert("عمرك " + age + " سنة");
+    } else {
+        alert("الرجاء إدخال رقم صحيح");
+    }
+}</code></pre>
+    </section>
+
+    <section id="confirm">
+      <h2>confirm: سؤال بنعم/لا</h2>
+      <p>
+        تعرض نافذة بزرين: موافق / إلغاء. ترجع <code>true</code> أو <code>false</code>:
+      </p>
+      <pre><code>let ok = confirm("هل تريد الحذف؟");
+if (ok) {
+    alert("تم الحذف");
+} else {
+    alert("أُلغيت العملية");
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="ثلاث نوافذ متصفح: alert وprompt وconfirm"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- alert -->
+          <text x="560" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">alert</text>
+          <rect x="450" y="40" width="180" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="540" y="76" text-anchor="middle" font-size="12" fill="#0f172a">مرحبًا بالعالم!</text>
+          <rect x="490" y="100" width="100" height="26" rx="4" fill="#2563eb"/>
+          <text x="540" y="118" text-anchor="middle" font-size="11" fill="#ffffff">موافق</text>
+
+          <!-- prompt -->
+          <text x="320" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">prompt</text>
+          <rect x="210" y="40" width="180" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="300" y="70" text-anchor="middle" font-size="12" fill="#0f172a">ما اسمك؟</text>
+          <rect x="226" y="80" width="148" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="300" y="96" text-anchor="middle" font-size="10" fill="#0f172a">...</text>
+          <rect x="236" y="108" width="60" height="22" rx="3" fill="#2563eb"/>
+          <text x="266" y="124" text-anchor="middle" font-size="10" fill="#ffffff">موافق</text>
+          <rect x="306" y="108" width="60" height="22" rx="3" fill="#e2e8f0"/>
+          <text x="336" y="124" text-anchor="middle" font-size="10" fill="#0f172a">إلغاء</text>
+
+          <!-- confirm -->
+          <text x="80" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">confirm</text>
+          <rect x="10" y="40" width="180" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="100" y="80" text-anchor="middle" font-size="12" fill="#0f172a">هل تريد الحذف؟</text>
+          <rect x="26" y="100" width="80" height="26" rx="4" fill="#2563eb"/>
+          <text x="66" y="118" text-anchor="middle" font-size="11" fill="#ffffff">نعم</text>
+          <rect x="116" y="100" width="60" height="26" rx="4" fill="#e2e8f0"/>
+          <text x="146" y="118" text-anchor="middle" font-size="11" fill="#0f172a">لا</text>
+
+          <rect x="20" y="170" width="600" height="76" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">متى تستخدم هذه الأدوات؟</text>
+          <text x="320" y="214" text-anchor="middle" font-size="12" fill="#0f172a">في التجارب الأولى وفحص الكود</text>
+          <text x="320" y="234" text-anchor="middle" font-size="12" fill="#0f172a">وليس في المشاريع الحقيقية (استخدم نماذج HTML وواجهة)</text>
+        </svg>
+        <figcaption>alert وprompt وconfirm في المتصفح.</figcaption>
+      </figure>
+    </section>
+
+    <section id="input-output">
+      <h2>الإدخال والإخراج: أدوات المتصفح</h2>
+      <p>
+        هذه الأدوات هي «الإدخال والإخراج» الأساسي في المتصفح:
+      </p>
+      <ul>
+        <li><strong>الإدخال:</strong> <code>prompt</code> و<code>confirm</code>.</li>
+        <li><strong>الإخراج:</strong> <code>alert</code> و<code>console.log</code>.</li>
+      </ul>
+      <p>
+        في المشاريع الحقيقية نستخدم:
+      </p>
+      <ul>
+        <li><strong>الإدخال:</strong> النماذج (<code>input</code>) و<code>addEventListener</code>.</li>
+        <li><strong>الإخراج:</strong> تعديل DOM، أو طباعة في Console.</li>
+      </ul>
+      <p>
+        لكن أدوات المتصفح مفيدة للفحص السريع والتعلم.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        موقعنا لا يستخدم <code>alert</code> أو <code>prompt</code> في واجهته، لأنها مزعجة ولا تنسجم مع التصميم.
+        يستخدم رسائل داخل الصفحة، ونوافذ منبثقة بتصميم مخصص.
+      </p>
+      <pre><code>// بدل alert("مرحبًا"):
+showToast("مرحبًا", "success");
+
+// بدل prompt("ما اسمك؟"):
+// نستخدم نموذجًا بـ input وزر إرسال</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الاعتماد على alert في المشاريع:</strong> مزعج ولا يمكن تنسيقه.</li>
+        <li><strong>توقع أن prompt ترجع رقمًا:</strong> ترجع نصًا دائمًا، حتى لو كتب المستخدم رقمًا.</li>
+        <li><strong>نسيان أن prompt قد ترجع null (إلغاء):</strong> فيظهر «null» في النص.</li>
+        <li><strong>الاعتماد على prompt للتحقق من المدخلات:</strong> لا تنسجم مع تجربة المستخدم.</li>
+        <li><strong>استخدام confirm في كل تأكيد:</strong> يزعج المستخدم.</li>
+        <li><strong>تشغيل alert في صفحة عند التحميل:</strong> يوقف المستخدم قبل أن يقرأ.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح Console في صفحة الدرس.</li>
+        <li>جرّب <code dir="ltr">alert("مرحبًا")</code>.</li>
+        <li>جرّب <code dir="ltr">let name = prompt("ما اسمك؟"); console.log(name);</code>.</li>
+        <li>جرّب <code dir="ltr">let ok = confirm("هل تريد المتابعة؟"); console.log(ok);</code>.</li>
+        <li>جرّب prompt ثم رقم: <code dir="ltr">let age = Number(prompt("عمرك؟")); console.log(age);</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: حاسبة جمع بسيطة</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اطلب من المستخدم رقمين بـ <code dir="ltr">prompt</code>.</li>
+        <li>حوّل الرقمين بـ <code dir="ltr">Number()</code>.</li>
+        <li>اطبع مجموعهما بـ <code dir="ltr">alert</code>.</li>
+        <li>تحقق من الحالتين: إلغاء prompt، وإدخال غير رقمي.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let a = prompt("أدخل الرقم الأول:");
+let b = prompt("أدخل الرقم الثاني:");
+
+if (a === null || b === null) {
+    alert("تم الإلغاء");
+} else {
+    const numA = Number(a);
+    const numB = Number(b);
+
+    if (Number.isNaN(numA) || Number.isNaN(numB)) {
+        alert("الرجاء إدخال أرقام صحيحة");
+    } else {
+        alert("المجموع: " + (numA + numB));
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>alert</code>: نافذة تنبيه، لا تنسيق ولا تحكم.</li>
+        <li><code>prompt</code>: قراءة نص من المستخدم، ترجع نصًا أو <code>null</code>.</li>
+        <li><code>confirm</code>: نعم/لا، ترجع true أو false.</li>
+        <li>مفيدة للتجربة، لا للمشاريع الحقيقية.</li>
+        <li>في المشاريع، استخدم نماذج HTML ورسائل داخل الصفحة.</li>
+        <li>تحقق من <code>null</code> بعد prompt، وحوّل إلى رقم إذا لزم.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-10.html">الدرس السابق: تحويل الأنواع</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-12.html">الدرس التالي: if وelse</a>
+    </nav>
+  </main>
+</body>
+</html>

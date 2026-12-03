@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثلاثون: التواريخ (Date)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-30">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثلاثون: التواريخ (Date)</h1>
+      <p class="lead">
+        كائن <code>Date</code> في JavaScript يمثّل التاريخ والوقت. في هذا الدرس نتعلم إنشاء التواريخ،
+        استخراج أجزائها (سنة، شهر، يوم، ساعة)، تعديلها، حساب الفروق، وتنسيقها بـ
+        <code>Intl.DateTimeFormat</code> للغة العربية. تفاصيل مفيدة في التطبيقات الواقعية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="create">
+      <h2>إنشاء تاريخ</h2>
+      <pre><code>new Date();                      // الآن
+new Date("2026-11-12");          // من نص
+new Date(2026, 10, 12);          // سنة، شهر (0-11)، يوم
+new Date(2026, 10, 12, 15, 30);  // مع ساعة ودقيقة
+new Date(0);                     // 1 يناير 1970 UTC (Unix epoch)
+
+Date.now();                      // ميلي ثانية منذ 1970</code></pre>
+      <p>
+        <strong>تنبيه:</strong> الشهر يبدأ من 0، فأكتوبر = 9، ونوفمبر = 10.
+      </p>
+    </section>
+
+    <section id="get">
+      <h2>استخراج الأجزاء</h2>
+      <pre><code>const d = new Date(2026, 10, 12, 15, 30, 0);
+
+d.getFullYear();     // 2026
+d.getMonth();        // 10 (نوفمبر)
+d.getDate();         // 12 (يوم الشهر)
+d.getDay();          // 4 (الخميس: 0=أحد، 1=اثنين، ...)
+d.getHours();        // 15
+d.getMinutes();      // 30
+d.getSeconds();      // 0
+d.getMilliseconds(); // 0
+d.getTime();         // ميلي ثانية منذ 1970
+
+// نسخ UTC:
+d.getUTCFullYear();
+d.getUTCHours();
+// ...</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> <code>getDay()</code> يعطي رقم اليوم في الأسبوع (0-6)، وليس يوم الشهر.
+      </p>
+    </section>
+
+    <section id="set">
+      <h2>تعديل الأجزاء</h2>
+      <pre><code>const d = new Date(2026, 10, 12);
+d.setFullYear(2027);
+d.setMonth(0);
+d.setDate(1);
+d.setHours(0, 0, 0, 0);
+
+console.log(d);   // 1 يناير 2027</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> التواريخ قابلة للتعديل. لو أردت نسخة جديدة، استخدم:
+      </p>
+      <pre><code>const d2 = new Date(d.getTime());</code></pre>
+    </section>
+
+    <section id="diff">
+      <h2>حساب الفروق</h2>
+      <pre><code>const start = new Date("2026-01-01");
+const end = new Date("2026-12-31");
+
+const diffMs = end - start;                // ميلي ثانية
+const diffDays = diffMs / (1000 * 60 * 60 * 24);
+
+console.log(Math.floor(diffDays));   // 364</code></pre>
+      <p>
+        الفرق بين تاريخين يعطي ميلي ثانية. نقسمها على عدد الثواني اليومية.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="رسم يوضح حساب الفرق بين تاريخين"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">حساب الفروق</text>
+
+          <rect x="30" y="60" width="200" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="130" y="90" text-anchor="middle" font-size="12" fill="#1e3a8a">start</text>
+          <text x="130" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">2026-01-01</text>
+
+          <rect x="410" y="60" width="200" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="510" y="90" text-anchor="middle" font-size="12" fill="#166534">end</text>
+          <text x="510" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">2026-12-31</text>
+
+          <line x1="230" y1="95" x2="410" y2="95" stroke="#475569" stroke-width="2.5"/>
+          <text x="320" y="88" text-anchor="middle" font-size="11" fill="#334155">end - start</text>
+
+          <rect x="160" y="150" width="320" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="176" text-anchor="middle" font-size="12" fill="#854d0e">سالب، = ميلي ثانية، اقسم على (1000 * 60 * 60 * 24)</text>
+        </svg>
+        <figcaption>حساب الفرق يحوّل إلى ميلي ثانية.</figcaption>
+      </figure>
+    </section>
+
+    <section id="format">
+      <h2>تنسيق التواريخ</h2>
+      <pre><code>const d = new Date("2026-11-12");
+
+d.toISOString();          // "2026-11-12T00:00:00.000Z"
+d.toDateString();         // "Thu Nov 12 2026"
+
+// تنسيق عربي:
+new Intl.DateTimeFormat("ar-EG").format(d);
+// "١٢‏/١١‏/٢٠٢٦"
+
+new Intl.DateTimeFormat("ar-EG", {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric"
+}).format(d);
+// "الخميس، ١٢ نوفمبر ٢٠٢٦"</code></pre>
+      <p>
+        <code>Intl</code> أداة قوية للتنسيق حسب اللغة. تدعم العربية بأرقامها العربية أو اللاتينية.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في درس «العناصر الدلالية» استخدمنا:
+      </p>
+      <pre><code>&lt;p&gt;نُشر في &lt;time datetime="2026-11-12"&gt;12 نوفمبر 2026&lt;/time&gt;&lt;/p&gt;</code></pre>
+      <p>
+        قد نولّد هذه القيمة برمجيًا:
+      </p>
+      <pre><code>const date = new Date();
+const isoDate = date.toISOString().split("T")[0];   // "2026-11-12"</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان أن الشهر يبدأ من 0:</strong> يناير = 0، ديسمبر = 11.</li>
+        <li><strong>الخلط بين getDay وgetDate:</strong> الأول يوم الأسبوع، الثاني يوم الشهر.</li>
+        <li><strong>مقارنة تواريخ بـ ===:</strong> يمكن مقارنتها كأرقام بـ getTime أو مباشرة.</li>
+        <li><strong>نسيان التوقيت:</strong> الدوال المحلية تختلف عن UTC حسب مكان المستخدم.</li>
+        <li><strong>تعديل التواريخ عن طريق الخطأ:</strong> استخدم <code dir="ltr">new Date(d.getTime())</code> للنسخ.</li>
+        <li><strong>استخدام toLocaleString للتنسيق المخصص:</strong> Intl.DateTimeFormat أنسب وأدق.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">new Date()</code>، ثم <code dir="ltr">new Date("2026-11-12")</code>.</li>
+        <li>جرّب <code dir="ltr">d.getFullYear()</code> و<code dir="ltr">d.getMonth()</code>.</li>
+        <li>جرّب حساب فرق بين تاريخين.</li>
+        <li>جرّب <code dir="ltr">new Intl.DateTimeFormat("ar-EG").format(d)</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: عدد الأيام</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف تاريخ عيد ميلادك.</li>
+        <li>احسب كم يومًا مرّ عليه حتى اليوم.</li>
+        <li>احسب كم يومًا بقي لعيد ميلادك القادم.</li>
+        <li>اطبع النتائج بتنسيق عربي.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const birthday = new Date("2005-05-15");
+const today = new Date();
+
+// الأيام من الميلاد
+const daysSince = Math.floor((today - birthday) / (1000 * 60 * 60 * 24));
+console.log("عشت " + daysSince + " يومًا");
+
+// الميلاد القادم
+const nextBirthday = new Date(today.getFullYear(), 4, 15);
+if (nextBirthday < today) {
+  nextBirthday.setFullYear(today.getFullYear() + 1);
+}
+const daysTo = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+console.log("باقي " + daysTo + " يومًا لميلادك");
+
+// تنسيق عربي
+console.log(new Intl.DateTimeFormat("ar-EG", {
+  year: "numeric", month: "long", day: "numeric"
+}).format(today));</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>new Date()</code> للحصول على الوقت الحالي.</li>
+        <li>الشهر يبدأ من 0، ويوم الأسبوع (getDay) من 0 (أحد).</li>
+        <li>getFullYear/Month/Date/Hours للحصول على الأجزاء.</li>
+        <li>set... لتعديل التواريخ (تحذر: تعدّل الكائن نفسه).</li>
+        <li>الفرق بين تاريخين يعطي ميلي ثانية.</li>
+        <li>للتنسيق العربي: <code>Intl.DateTimeFormat</code>.</li>
+        <li>احذر من التوقيت المحلي مقابل UTC.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-29.html">الدرس السابق: الأرقام العشوائية</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-31.html">الدرس التالي: مقدمة المصفوفات</a>
+    </nav>
+  </main>
+</body>
+</html>

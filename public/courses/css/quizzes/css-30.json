@@ -1,0 +1,28 @@
+[
+  {
+    "q": "أي قيمة display تجعل العنصر يأخذ عرض السطر كاملًا ويبدأ من سطر جديد؟",
+    "options": ["inline", "block", "inline-block"],
+    "answer": 1,
+    "explain": "block يجعل العنصر كتليًا: يأخذ عرض السطر كاملًا ويبدأ في سطر جديد. inline يبقى بجانب غيره، وinline-block وسط بينهما."
+  },
+  {
+    "q": "ما الفرق بين display: none و visibility: hidden؟",
+    "options": [
+      "لا فرق، كلاهما يخفي العنصر",
+      "display: none يلغي المكان تمامًا، visibility: hidden يخفي مع الاحتفاظ بالمكان",
+      "display: none يعمل فقط على الصور"
+    ],
+    "answer": 1,
+    "explain": "display: none يزيل العنصر من التخطيط تمامًا (لا مساحة له). visibility: hidden يخفيه بصريًا لكن يبقى مكانه فارغًا."
+  },
+  {
+    "q": "لماذا لا يعمل width مع display: inline؟",
+    "options": [
+      "لأن CSS لا تدعم width",
+      "لأن العناصر السطرية تأخذ أبعادها من محتواها فقط",
+      "لأنه يجب استخدام height بدلًا من width"
+    ],
+    "answer": 1,
+    "explain": "العناصر السطرية (inline) لا تقبل width وheight، وأبعادها تتحدد من محتواها. لضبط الأبعاد استخدم inline-block أو block."
+  }
+]

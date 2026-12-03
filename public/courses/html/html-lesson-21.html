@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الحادي والعشرون: العناصر الدلالية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-21">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الحادي والعشرون: العناصر الدلالية</h1>
+      <p class="lead">
+        نبدأ الوحدة السادسة: هيكلة الصفحة. نتعلم العناصر الدلالية (Semantic Elements) مثل
+        <code>header</code> و<code>nav</code> و<code>main</code> و<code>section</code> و<code>article</code>
+        و<code>aside</code> و<code>footer</code>، ولماذا هي أفضل من تقسيم الصفحة كلها بالوسم <code>div</code>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي الدلالية -->
+    <section id="why">
+      <h2>ما معنى «دلالي»؟</h2>
+      <p>
+        العنصر الدلالي هو عنصر <strong>اسمه يوضح معناه</strong>. فالوسم <code>nav</code> معناه «قائمة تنقل»،
+        و<code>footer</code> معناه «تذييل». وهذا يختلف عن وسوم مثل <code>div</code> التي لا تدل على شيء.
+        فكل ما تعلمناه من <code>h1</code> و<code>p</code> و<code>ul</code> دلالي أيضًا.
+      </p>
+      <p>لماذا نستخدم العناصر الدلالية في هيكل الصفحة؟</p>
+      <ul>
+        <li>
+          <strong>الإتاحة:</strong> قارئات الشاشة تعرض للمستخدم قائمة بأجزاء الصفحة (رأس، تنقل، محتوى رئيسي، تذييل)
+          ويقفز بينها مباشرة، بدل أن يسمع الصفحة كلها من أولها.
+        </li>
+        <li><strong>محركات البحث:</strong> تفهم أي جزء هو المحتوى الأساسي وأيها زخارف جانبية.</li>
+        <li><strong>سهولة قراءة الكود:</strong> تفتح الملف وتفهم هيكل الصفحة فورًا.</li>
+        <li><strong>سهولة التنسيق والتطوير:</strong> أسماء واضحة تسهل العمل في CSS وJavaScript.</li>
+      </ul>
+      <p>
+        والعناصر الدلالية <strong>لا تغيّر شكل الصفحة</strong>، فالمتصفح يعرضها كصناديق عادية بلا تنسيق خاص.
+        فائدتها في المعنى، والشكل لاحقًا من CSS.
+      </p>
+    </section>
+
+    <!-- تخطيط الصفحة -->
+    <section id="layout">
+      <h2>أجزاء الصفحة الرئيسية</h2>
+      <p>هذا هيكل الصفحة النموذجية بالعناصر الدلالية:</p>
+
+      <!-- صورة 1: خريطة الصفحة -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="خريطة صفحة: header في الأعلى، ثم nav، ثم main يحتوي على article وaside، ثم footer في الأسفل"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="120" y="12" width="400" height="296" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- header -->
+          <rect x="135" y="26" width="370" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="147" y="53" font-size="14" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;header&gt;</text>
+          <text x="495" y="53" text-anchor="end" font-size="13" fill="#0f172a">رأس الصفحة: الشعار والعنوان</text>
+
+          <!-- nav -->
+          <rect x="135" y="78" width="370" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="147" y="100" font-size="14" font-weight="bold" fill="#5b21b6"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;nav&gt;</text>
+          <text x="495" y="100" text-anchor="end" font-size="13" fill="#0f172a">روابط التنقل الرئيسية</text>
+
+          <!-- main -->
+          <rect x="135" y="120" width="370" height="134" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="147" y="139" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;main&gt;</text>
+          <text x="495" y="139" text-anchor="end" font-size="13" fill="#0f172a">المحتوى الرئيسي</text>
+
+          <!-- article -->
+          <rect x="300" y="150" width="195" height="94" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="310" y="170" font-size="13" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;article&gt;</text>
+          <text x="485" y="202" text-anchor="end" font-size="13" fill="#0f172a">مقال أو محتوى مستقل</text>
+          <text x="485" y="224" text-anchor="end" font-size="11" fill="#475569">يُفهم بمفرده</text>
+
+          <!-- aside -->
+          <rect x="145" y="150" width="145" height="94" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="155" y="170" font-size="13" font-weight="bold" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;aside&gt;</text>
+          <text x="280" y="202" text-anchor="end" font-size="13" fill="#0f172a">محتوى جانبي</text>
+          <text x="280" y="224" text-anchor="end" font-size="11" fill="#475569">روابط ذات صلة</text>
+
+          <!-- footer -->
+          <rect x="135" y="262" width="370" height="34" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <text x="147" y="284" font-size="14" font-weight="bold" fill="#9d174d"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;footer&gt;</text>
+          <text x="495" y="284" text-anchor="end" font-size="13" fill="#0f172a">تذييل الصفحة: الحقوق والتواصل</text>
+        </svg>
+        <figcaption>العناصر الدلالية تقسم الصفحة إلى أجزاء لها معنى.</figcaption>
+      </figure>
+    </section>
+
+    <!-- header -->
+    <section id="header">
+      <h2>الرأس: header</h2>
+      <p>
+        <code>header</code> يضم المحتوى التمهيدي للصفحة أو لقسم فيها: الشعار والعنوان الرئيسي وقائمة التنقل
+        أو مقدمة قصيرة:
+      </p>
+      <pre><code>&lt;header&gt;
+  &lt;h1&gt;مدونة البرمجة&lt;/h1&gt;
+  &lt;p&gt;نتعلم معًا خطوة بخطوة&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+      <ul>
+        <li>ليس مقصورًا على أعلى الصفحة: يمكن أن يكون في كل <code>article</code> أو <code>section</code> رأسه الخاص.</li>
+        <li>لا تخلط بينه وبين <code>head</code> التي فيها <code>title</code> و<code>meta</code>، فتلك لا تظهر في الصفحة.</li>
+      </ul>
+    </section>
+
+    <!-- nav -->
+    <section id="nav">
+      <h2>التنقل: nav</h2>
+      <p>
+        <code>nav</code> لروابط <strong>التنقل الرئيسية</strong> في الموقع. ونكتب الروابط داخله في قائمة:
+      </p>
+      <pre><code>&lt;nav aria-label="القائمة الرئيسية"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;من نحن&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contact.html"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <ul>
+        <li>لا تضع كل مجموعة روابط في <code>nav</code>، بل الكتل الأساسية للتنقل فقط (وليس روابط شروط الاستخدام في التذييل مثلًا).</li>
+        <li>لو في الصفحة أكثر من <code>nav</code> (قائمة رئيسية وفهرس المقال مثلًا) فميّز بينها بالخاصية <code dir="ltr">aria-label</code> ليعرف مستخدم قارئ الشاشة أيها يختار.</li>
+        <li>الفهرس الذي كتبناه في دروس هذا الكورس هو <code>nav</code> بالضبط، وله <code dir="ltr">aria-label="محتويات الدرس"</code>.</li>
+      </ul>
+    </section>
+
+    <!-- main -->
+    <section id="main">
+      <h2>المحتوى الرئيسي: main</h2>
+      <p>
+        <code>main</code> يحتوي على المحتوى <strong>الأساسي الذي يخص هذه الصفحة بالذات</strong>، أي ما يختلف من صفحة لأخرى،
+        بدون الأجزاء المتكررة في كل الموقع كالرأس والتنقل والتذييل:
+      </p>
+      <ul>
+        <li>في الصفحة الواحدة <strong>عنصر <code>main</code> واحد فقط</strong> ظاهر للزائر.</li>
+        <li>لا يوضع داخل <code>header</code> أو <code>footer</code> أو <code>nav</code> أو <code>aside</code>.</li>
+        <li>يساعد قارئات الشاشة على «القفز» مباشرة إلى المحتوى وتجاوز القوائم المتكررة.</li>
+      </ul>
+    </section>
+
+    <!-- section و article -->
+    <section id="section-article">
+      <h2>القسم والمقال: section و article</h2>
+      <p>عنصران يُخلط بينهما كثيرًا:</p>
+      <dl>
+        <dt><code>&lt;article&gt;</code></dt>
+        <dd>
+          محتوى <strong>مستقل بذاته</strong> يفهم وحده لو نقلناه لمكان آخر: مقال، خبر، منشور مدونة،
+          تعليق، بطاقة منتج.
+        </dd>
+
+        <dt><code>&lt;section&gt;</code></dt>
+        <dd>
+          <strong>قسم موضوعي</strong> من الصفحة أو من مقال، له عادة <strong>عنوان</strong>. ليس مستقلًا بذاته،
+          بل جزء من كل.
+        </dd>
+      </dl>
+      <p>
+        ويمكن تداخلهما: مقال فيه عدة أقسام، أو قسم فيه عدة مقالات (مثل قسم «آخر المقالات»). والقاعدة:
+        لو يمكن نشر المحتوى وحده في موقع آخر فهو <code>article</code>، وإلا فهو <code>section</code>.
+      </p>
+      <p>
+        <strong>تنبيه:</strong> لا تستخدم <code>section</code> مجرد حاوية للتنسيق. لو لا يوجد عنوان طبيعي للقسم
+        فغالبًا الوسم الصحيح هو <code>div</code> (وسنتعلمه في الدرس القادم).
+      </p>
+    </section>
+
+    <!-- aside و footer -->
+    <section id="aside-footer">
+      <h2>الجانبي والتذييل: aside و footer</h2>
+      <h3>aside</h3>
+      <p>
+        <code>aside</code> لمحتوى مرتبط بالموضوع <strong>بشكل غير مباشر</strong>، يمكن حذفه دون أن يضيع المعنى:
+        شريط جانبي، مقالات ذات صلة، معلومة إضافية، إعلان.
+      </p>
+      <pre><code>&lt;aside&gt;
+  &lt;h2&gt;مقالات ذات صلة&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="css.html"&gt;مقدمة في CSS&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/aside&gt;</code></pre>
+
+      <h3>footer</h3>
+      <p>
+        <code>footer</code> هو تذييل الصفحة أو القسم: حقوق النشر، وبيانات التواصل، وروابط ثانوية.
+        وللمقال أيضًا تذييل خاص به يحمل اسم الكاتب مثلًا:
+      </p>
+      <pre><code>&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 مدونة البرمجة. جميع الحقوق محفوظة.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+    </section>
+
+    <!-- address و time -->
+    <section id="address-time">
+      <h2>عنصران مفيدان: address و time</h2>
+      <dl>
+        <dt><code>&lt;address&gt;</code></dt>
+        <dd>بيانات <strong>التواصل</strong> مع كاتب الصفحة أو المقال (بريد، هاتف، عنوان)، وليس أي عنوان مكاني عادي.</dd>
+
+        <dt><code>&lt;time&gt;</code></dt>
+        <dd>
+          تاريخ أو وقت، والخاصية <code dir="ltr">datetime</code> تكتب القيمة بصيغة يفهمها الحاسوب
+          (<code dir="ltr">YYYY-MM-DD</code>) بينما نص العنصر يكتب بالشكل الذي يقرأه الزائر.
+        </dd>
+      </dl>
+      <pre><code>&lt;p&gt;نُشر في &lt;time datetime="2026-11-12"&gt;12 نوفمبر 2026&lt;/time&gt;&lt;/p&gt;
+
+&lt;address&gt;
+  للتواصل: &lt;a href="mailto:ali@example.com"&gt;ali@example.com&lt;/a&gt;
+&lt;/address&gt;</code></pre>
+    </section>
+
+    <!-- جدول -->
+    <section id="summary-table">
+      <h2>متى أستخدم كل عنصر؟</h2>
+
+      <!-- صورة 2: جدول العناصر -->
+      <figure>
+        <svg viewBox="0 0 640 350" role="img" aria-label="جدول العناصر الدلالية: header للمقدمة، nav للتنقل، main للمحتوى الرئيسي، section لقسم موضوعي، article لمحتوى مستقل، aside للمحتوى الجانبي، footer للتذييل، address لبيانات التواصل"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <g font-size="14" font-weight="bold" fill="#0f172a">
+            <text x="24" y="28">العنصر</text>
+            <text x="616" y="28" text-anchor="end">متى نستخدمه؟</text>
+          </g>
+          <line x1="16" y1="38" x2="624" y2="38" stroke="#cbd5e1" stroke-width="2"/>
+
+          <g font-size="15" font-weight="bold" text-anchor="start"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="24" y="66" fill="#1e3a8a">&lt;header&gt;</text>
+            <text x="24" y="102" fill="#5b21b6">&lt;nav&gt;</text>
+            <text x="24" y="138" fill="#166534">&lt;main&gt;</text>
+            <text x="24" y="174" fill="#0f766e">&lt;section&gt;</text>
+            <text x="24" y="210" fill="#9a3412">&lt;article&gt;</text>
+            <text x="24" y="246" fill="#854d0e">&lt;aside&gt;</text>
+            <text x="24" y="282" fill="#9d174d">&lt;footer&gt;</text>
+            <text x="24" y="318" fill="#4338ca">&lt;address&gt;</text>
+          </g>
+
+          <g font-size="14" text-anchor="end" fill="#334155">
+            <text x="616" y="66">مقدمة الصفحة أو القسم: الشعار والعنوان</text>
+            <text x="616" y="102">روابط التنقل الرئيسية في الموقع</text>
+            <text x="616" y="138">المحتوى الأساسي للصفحة (واحد فقط)</text>
+            <text x="616" y="174">قسم موضوعي له عنوان</text>
+            <text x="616" y="210">محتوى مستقل: مقال، خبر، بطاقة منتج</text>
+            <text x="616" y="246">محتوى جانبي مرتبط بشكل غير مباشر</text>
+            <text x="616" y="282">تذييل الصفحة أو القسم: حقوق وتواصل</text>
+            <text x="616" y="318">بيانات التواصل مع كاتب الصفحة</text>
+          </g>
+
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="16" y1="78" x2="624" y2="78"/>
+            <line x1="16" y1="114" x2="624" y2="114"/>
+            <line x1="16" y1="150" x2="624" y2="150"/>
+            <line x1="16" y1="186" x2="624" y2="186"/>
+            <line x1="16" y1="222" x2="624" y2="222"/>
+            <line x1="16" y1="258" x2="624" y2="258"/>
+            <line x1="16" y1="294" x2="624" y2="294"/>
+          </g>
+        </svg>
+        <figcaption>العناصر الدلالية الأساسية ووظيفة كل منها.</figcaption>
+      </figure>
+    </section>
+
+    <!-- صفحة كاملة -->
+    <section id="full-page">
+      <h2>صفحة كاملة بالعناصر الدلالية</h2>
+      <p>هذا مثال لمدونة صغيرة يجمع ما تعلمناه (جسم الصفحة فقط):</p>
+      <pre><code>&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;مدونة البرمجة&lt;/h1&gt;
+    &lt;nav aria-label="القائمة الرئيسية"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;من نحن&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+
+    &lt;article&gt;
+      &lt;header&gt;
+        &lt;h2&gt;كيف تبدأ بتعلم HTML؟&lt;/h2&gt;
+        &lt;p&gt;نُشر في &lt;time datetime="2026-11-12"&gt;12 نوفمبر 2026&lt;/time&gt;&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;section&gt;
+        &lt;h3&gt;الخطوة الأولى&lt;/h3&gt;
+        &lt;p&gt;ثبّت محرر الأكواد.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section&gt;
+        &lt;h3&gt;الخطوة الثانية&lt;/h3&gt;
+        &lt;p&gt;اكتب أول صفحة.&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+      &lt;h2&gt;مقالات ذات صلة&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="css.html"&gt;مقدمة في CSS&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 مدونة البرمجة&lt;/p&gt;
+    &lt;address&gt;
+      للتواصل: &lt;a href="mailto:ali@example.com"&gt;ali@example.com&lt;/a&gt;
+    &lt;/address&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;</code></pre>
+      <p>
+        <strong>الفرق عن «حساء div»:</strong> لو كتبنا نفس الصفحة بـ <code>&lt;div class="header"&gt;</code> و<code>&lt;div class="nav"&gt;</code>
+        وهكذا، فالصفحة تظهر بنفس الشكل بعد CSS، لكن لا يعرف قارئ الشاشة ولا محرك البحث ما هو الرأس وما هو المحتوى.
+      </p>
+      <p>
+        وصفحات موقعنا كلها بُنيت بهذا الشكل: <code>aside</code> للقائمة الجانبية، و<code>main</code> للمحتوى،
+        و<code>header</code> لعنوان الصفحة، و<code>nav</code> لقائمة الروابط.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>أكثر من <code>main</code> ظاهر في الصفحة.</strong></li>
+        <li><strong>وضع <code>main</code> داخل <code>header</code> أو <code>footer</code> أو <code>aside</code>.</strong></li>
+        <li><strong>استخدام <code>section</code> بدون عنوان لمجرد التنسيق:</strong> الأولى استخدام <code>div</code>.</li>
+        <li><strong>الخلط بين <code>article</code> و<code>section</code>:</strong> الأول للمستقل، والثاني للجزء.</li>
+        <li><strong>وضع كل الروابط في <code>nav</code>:</strong> للتنقل الرئيسي فقط.</li>
+        <li><strong>اختيار العنصر بحسب شكله المتوقع:</strong> الدلالية للمعنى، والشكل من CSS.</li>
+        <li><strong>الخلط بين <code>header</code> و<code>head</code>:</strong> الأول يظهر في الصفحة، والثاني لا يظهر.</li>
+        <li><strong>الاعتماد على <code>div</code> في كل شيء:</strong> فتفقد الصفحة معناها.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a> والصق المدونة الكاملة (من وسم <code>header</code> لحد <code>footer</code>) في مربع HTML.</li>
+        <li>
+          ولترى حدود كل عنصر، الصق هذا في مربع CSS:
+          <pre><code>header, nav, main, section, article, aside, footer {
+    border: 2px dashed #888;
+    margin: 8px;
+    padding: 8px;
+}</code></pre>
+        </li>
+        <li>انتبه أن الشكل بدون CSS لم يتغير، وأن العناصر مجرد صناديق متتالية.</li>
+        <li>افحص الصفحة في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>، ثم افتح أي صفحة من صفحات موقعنا وجرّب «عرض مصدر الصفحة» لترى العناصر الدلالية في كودها.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: صفحة «مدونتي»</h2>
+      <p>اكتب جسم صفحة فيه:</p>
+      <ol>
+        <li><code>header</code> فيه عنوان الصفحة <code>h1</code> وقائمة تنقل <code>nav</code> بثلاثة روابط.</li>
+        <li><code>main</code> فيه مقالان <code>article</code>، لكل منهما عنوان <code>h2</code> وتاريخ <code>time</code> وفقرة.</li>
+        <li><code>aside</code> فيه قائمة بروابط «مقالات ذات صلة».</li>
+        <li><code>footer</code> فيه سطر حقوق النشر وبيانات التواصل في <code>address</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;header&gt;
+  &lt;h1&gt;مدونتي&lt;/h1&gt;
+  &lt;nav aria-label="القائمة الرئيسية"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="articles.html"&gt;المقالات&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="contact.html"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+
+  &lt;article&gt;
+    &lt;h2&gt;رحلتي مع البرمجة&lt;/h2&gt;
+    &lt;p&gt;&lt;time datetime="2026-10-01"&gt;1 أكتوبر 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;بدأت أتعلم HTML منذ شهر، وأستمتع بكل درس.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;h2&gt;أول موقع صنعته&lt;/h2&gt;
+    &lt;p&gt;&lt;time datetime="2026-11-05"&gt;5 نوفمبر 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;صنعت صفحة تعريف شخصية بالعناصر الدلالية.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;
+    &lt;h2&gt;مقالات ذات صلة&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="html.html"&gt;ما هي HTML؟&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="css.html"&gt;مقدمة في CSS&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 مدونتي&lt;/p&gt;
+  &lt;address&gt;
+    للتواصل: &lt;a href="mailto:me@example.com"&gt;me@example.com&lt;/a&gt;
+  &lt;/address&gt;
+&lt;/footer&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>العناصر الدلالية أسماؤها تدل على معناها، فتفهمها قارئات الشاشة ومحركات البحث.</li>
+        <li><code>header</code> للمقدمة، و<code>nav</code> للتنقل الرئيسي، و<code>main</code> للمحتوى الأساسي (واحد فقط)، و<code>footer</code> للتذييل.</li>
+        <li><code>article</code> لمحتوى مستقل، و<code>section</code> لقسم موضوعي له عنوان، و<code>aside</code> لمحتوى جانبي.</li>
+        <li><code>address</code> لبيانات التواصل، و<code>time</code> مع <code dir="ltr">datetime</code> للتواريخ.</li>
+        <li>لا تغيّر هذه العناصر شكل الصفحة، فالتنسيق من CSS.</li>
+        <li>اختر العنصر بحسب المعنى، ولو لم يوجد عنصر دلالي مناسب فالوسم <code>div</code> هو البديل (الدرس القادم).</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-20.html">الدرس السابق: إرسال ومعالجة بيانات النماذج</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="html-lesson-22.html">الدرس التالي: div وspan وclass وid</a>
+    </nav>
+  </main>
+
+</body>
+</html>

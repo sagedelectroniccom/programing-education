@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس التاسع عشر: مقدمة الدوال</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-19">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس التاسع عشر: مقدمة الدوال</h1>
+      <p class="lead">
+        الدالة كتلة كود يمكن استدعاؤها بأسمها، وتنفّذ مهمة معينة. بها ننظّم الكود، ونتجنب التكرار،
+        ونجعله أسهل صيانة. في هذا الدرس نتعلم تعريف الدوال (Declaration)، واستدعاءها،
+        والفرق بينها وبين الدوال التعبيرية، وتمرير المعاملات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي الدالة؟</h2>
+      <p>
+        الدالة مجموعة من التعليمات لها اسم، تُنفَّذ عند استدعائها:
+      </p>
+      <pre><code>function greet() {
+  console.log("مرحبًا!");
+}
+
+greet();   // مرحبًا!
+greet();   // مرحبًا!</code></pre>
+      <ul>
+        <li><strong>function</strong>: كلمة لتعريف الدالة.</li>
+        <li><strong>greet</strong>: اسم الدالة.</li>
+        <li><strong>()</strong>: الأقواس، تحوي المعاملات إن وُجدت.</li>
+        <li><strong>{ }</strong>: جسم الدالة، الكود الذي ينفَّذ عند الاستدعاء.</li>
+      </ul>
+    </section>
+
+    <section id="parameters">
+      <h2>المعاملات (Parameters)</h2>
+      <p>
+        يمكن أن تمرّر قيمًا للدالة لتستخدمها:
+      </p>
+      <pre><code>function greet(name) {
+  console.log("مرحبًا " + name);
+}
+
+greet("ليلى");   // مرحبًا ليلى
+greet("أحمد");   // مرحبًا أحمد</code></pre>
+      <ul>
+        <li><strong>name</strong>: معامل (Parameter) في التعريف.</li>
+        <li><strong>"ليلى"</strong>: وسيط (Argument) عند الاستدعاء.</li>
+      </ul>
+      <p>
+        يمكن تعريف أكثر من معامل، بفاصلة:
+      </p>
+      <pre><code>function introduce(name, age) {
+  console.log(`أنا ${name}، عمري ${age} سنة`);
+}
+
+introduce("ليلى", 20);</code></pre>
+    </section>
+
+    <section id="return">
+      <h2>إرجاع القيمة (return)</h2>
+      <p>
+        الدالة قد ترجع قيمة يستخدمها الكود:
+      </p>
+      <pre><code>function add(a, b) {
+  return a + b;
+}
+
+let result = add(3, 5);
+console.log(result);   // 8</code></pre>
+      <ul>
+        <li><code>return</code> تُنهي تنفيذ الدالة وتعيد القيمة.</li>
+        <li>إن لم تُرجع قيمة، النتيجة تلقائيًا <code dir="ltr">undefined</code>.</li>
+        <li>يمكن استدعاء <code>return</code> في أي مكان بالدالة، لكنه يوقف التنفيذ فورًا.</li>
+      </ul>
+      <pre><code>function checkAge(age) {
+  if (age < 18) {
+    return "قاصر";
+  }
+  return "بالغ";
+}
+console.log(checkAge(20));   // بالغ
+console.log(checkAge(15));   // قاصر</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح دالة: استدعاء، معاملات، تنفيذ، إرجاع قيمة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">دورة حياة الدالة</text>
+
+          <rect x="330" y="46" width="290" height="160" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="475" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">function add(a, b)</text>
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="106">return a + b;</text>
+          </g>
+          <text x="475" y="146" text-anchor="middle" font-size="12" fill="#334155">تعريف الدالة</text>
+          <text x="475" y="170" text-anchor="middle" font-size="12" fill="#334155">a, b معاملات</text>
+          <text x="475" y="194" text-anchor="middle" font-size="12" fill="#166534">return يُرجع القيمة</text>
+
+          <rect x="20" y="46" width="290" height="160" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">add(3, 5)</text>
+          <text x="165" y="110" text-anchor="middle" font-size="12" fill="#334155">استدعاء</text>
+          <text x="165" y="134" text-anchor="middle" font-size="12" fill="#334155">3 و5 وسائط</text>
+          <text x="165" y="160" text-anchor="middle" font-size="12" fill="#334155">ينفّذ الكود</text>
+          <text x="165" y="184" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">يرجع 8</text>
+
+          <line x1="310" y1="120" x2="330" y2="120" stroke="#475569" stroke-width="2"/>
+
+          <text x="320" y="236" text-anchor="middle" font-size="12" fill="#334155">تعريف ← استدعاء ← تنفيذ ← إرجاع</text>
+        </svg>
+        <figcaption>دورة حياة الدالة: تعريف، استدعاء، إرجاع.</figcaption>
+      </figure>
+    </section>
+
+    <section id="expression">
+      <h2>الدوال التعبيرية (Function Expressions)</h2>
+      <p>
+        يمكن تعريف الدالة كقيمة لمتغير:
+      </p>
+      <pre><code>const greet = function (name) {
+  return "مرحبًا " + name;
+};
+
+console.log(greet("ليلى"));</code></pre>
+      <p>
+        والفرق من التعريف العادي: التعبيرية لا تُرفع (no hoisting)، فلا يمكن استدعاؤها قبل تعريفها.
+      </p>
+
+      <h3>الدوال السهمية (Arrow Functions)</h3>
+      <p>
+        صيغة أقصر، ونراها كثيرًا في الكود الحديث:
+      </p>
+      <pre><code>const add = (a, b) => a + b;
+console.log(add(3, 5));   // 8
+
+const greet = name => "مرحبًا " + name;</code></pre>
+      <p>
+        نفصّلها في درس ٢٢.
+      </p>
+    </section>
+
+    <section id="naming">
+      <h2>نصائح لكتابة دوال جيدة</h2>
+      <ul>
+        <li><strong>اسم يبدأ بفعل:</strong> <code dir="ltr">calculateTotal</code>، <code dir="ltr">showMessage</code>.</li>
+        <li><strong>دالة واحدة، مهمة واحدة:</strong> لا تجمع وظائف متعددة.</li>
+        <li><strong>معاملات قليلة:</strong> 0-3 معاملات أفضل من 5.</li>
+        <li><strong>تعليق موجز:</strong> اشرح «لماذا»، لا «ماذا».</li>
+        <li><strong>دوال صغيرة:</strong> أسهل قراءة واختبارًا.</li>
+        <li><strong>أسماء معبّرة:</strong> <code dir="ltr">isLoggedIn</code> أفضل من <code dir="ltr">x</code>.</li>
+      </ul>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> دوال كثيرة: <code dir="ltr">buildToc</code>، <code dir="ltr">addCopyButtons</code>،
+        <code dir="ltr">setupQuiz</code>، <code dir="ltr">setupCompleteButton</code>:
+      </p>
+      <pre><code>function buildToc() {
+  // بناء الفهرس
+}
+
+function addCopyButtons() {
+  // إضافة زر نسخ لكل كود
+}</code></pre>
+      <p>
+        كل دالة تؤدي مهمة واحدة، وهذا ما يجعل الكود قابلًا للصيانة.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان استدعاء الدالة:</strong> تعريفها لا ينفّذها.</li>
+        <li><strong>نسيان <code>return</code>:</strong> الدالة تعطي undefined بدل القيمة.</li>
+        <li><strong>كتابة <code>return</code> بعد كود لن يُنفَّذ:</strong> التنفيذ يتوقف عند return.</li>
+        <li><strong>تعريف معاملات غير مستخدمة:</strong> تشوّش.</li>
+        <li><strong>اسم دالة غير معبّر:</strong> مثل <code dir="ltr">fn1</code>.</li>
+        <li><strong>دالة تفعل أشياء كثيرة:</strong> تصعب صيانتها.</li>
+        <li><strong>الاعتماد على المتغيرات الخارجية:</strong> يجعل الدالة غير مستقلة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>عرّف دالة <code dir="ltr">greet()</code> تطبع «مرحبًا»، ثم استدعها.</li>
+        <li>عرّف دالة <code dir="ltr">add(a, b)</code> ترجع المجموع، ثم استدعها.</li>
+        <li>عرّف دالة <code dir="ltr">isEven(n)</code> ترجع true/false.</li>
+        <li>جرّب دالة تعبيرية، ثم دالة سهمية.</li>
+        <li>جرّب دالة بدون return، وشوف النتيجة (undefined).</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: دوال رياضية</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف دالة <code dir="ltr">square(n)</code> ترجع مربع العدد.</li>
+        <li>عرّف دالة <code dir="ltr">isEven(n)</code> ترجع true إذا كان العدد زوجيًا.</li>
+        <li>عرّف دالة <code dir="ltr">max(a, b)</code> ترجع الأكبر.</li>
+        <li>استدعها بقيم مختلفة، واطبع النتائج.</li>
+        <li>جرّب نسخة سهمية من كل دالة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function square(n) {
+  return n * n;
+}
+
+function isEven(n) {
+  return n % 2 === 0;
+}
+
+function max(a, b) {
+  return a > b ? a : b;
+}
+
+console.log(square(5));   // 25
+console.log(isEven(4));   // true
+console.log(max(10, 7));  // 10
+
+// نسخة سهمية:
+const square2 = n => n * n;
+const isEven2 = n => n % 2 === 0;
+const max2 = (a, b) => a > b ? a : b;</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الدالة كتلة كود لها اسم، تُنفَّذ عند الاستدعاء.</li>
+        <li>المعاملات (Parameters) في التعريف، والوسائط (Arguments) عند الاستدعاء.</li>
+        <li><code>return</code> ينهي الدالة ويعيد قيمة، وإلا تعود undefined.</li>
+        <li>الدوال التعبيرية تُسند لمتغير، ولا تُرفع.</li>
+        <li>الدوال السهمية صيغة أقصر، مفيدة للدوال الصغيرة.</li>
+        <li>اكتب دوالًا صغيرة، بأسماء معبّرة، ومهمة واحدة.</li>
+        <li>الدوال أساس كل كود JavaScript نظيف.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-18.html">الدرس السابق: break وcontinue</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-20.html">الدرس التالي: المعاملات والقيم المرجعة</a>
+    </nav>
+  </main>
+</body>
+</html>

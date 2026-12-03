@@ -1,0 +1,147 @@
+/* Code Lab styles (used together with home.css) */
+
+/* ---------- Editors ---------- */
+.editors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.editor label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.editor textarea {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #FAFDFF;
+    color: var(--navy);
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+
+    resize: vertical;
+    tab-size: 4;
+}
+
+/* ---------- Action buttons ---------- */
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary {
+    background: var(--mint);
+    color: #174F48;
+}
+
+.btn-primary:hover {
+    background: #70D6B8;
+}
+
+.btn-secondary {
+    background: var(--light-blue);
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+}
+
+.shortcut-hint {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* ---------- Live preview ---------- */
+.preview iframe {
+    display: block;
+    width: 100%;
+    height: 340px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+/* ---------- Console ---------- */
+.console pre {
+    min-height: 90px;
+    max-height: 240px;
+    overflow: auto;
+
+    padding: 14px;
+    border-radius: 12px;
+
+    background: var(--navy);
+    color: #EAF8FF;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.console-line {
+    display: block;
+}
+
+.console-line.warn {
+    color: #FAF089;
+}
+
+.console-line.error {
+    color: #FEB2B2;
+}
+
+.console-empty {
+    display: block;
+    color: #A0AEC0;
+}
+
+/* ---------- Checker report ---------- */
+.lab-report {
+    padding: 16px;
+    background: var(--light-blue);
+    border-radius: 14px;
+}
+
+#lab-issues {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#lab-issues:empty {
+    display: none;
+    margin: 0;
+}
+
+#lab-issues li {
+    padding: 12px 14px;
+
+    background: var(--white);
+    border-inline-start: 4px solid var(--error);
+    border-radius: 10px;
+}
+
+@media (max-width: 800px) {
+    .preview iframe {
+        height: 280px;
+    }
+}

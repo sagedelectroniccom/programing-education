@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الثامن: الاقتباسات والكود والرموز الخاصة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-8">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الثامن: الاقتباسات والكود والرموز الخاصة</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم كيف نكتب الاقتباسات، وكيف نعرض الأكواد في صفحتك بشكل صحيح،
+        وكيف نكتب الرموز الخاصة مثل علامتي الأصغر والأكبر، وكيف نترك ملاحظات في الكود لا تظهر في الصفحة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- الاقتباسات -->
+    <section id="quotes">
+      <h2>الاقتباسات: blockquote و q</h2>
+      <p>عندما تنقل كلامًا من مصدر آخر، تستخدم وسوم الاقتباس:</p>
+      <dl>
+        <dt><code>&lt;blockquote&gt;</code></dt>
+        <dd>اقتباس طويل يأخذ كتلة مستقلة. يعرضه المتصفح بمسافة بادئة عن بقية النص.</dd>
+
+        <dt><code>&lt;q&gt;</code></dt>
+        <dd>اقتباس قصير داخل السطر. يضيف المتصفح حوله علامات الاقتباس تلقائيًا.</dd>
+
+        <dt><code>&lt;cite&gt;</code></dt>
+        <dd>اسم العمل المقتبس منه، مثل عنوان كتاب أو فيلم.</dd>
+      </dl>
+      <pre><code>&lt;blockquote cite="https://example.com/amthal"&gt;
+  &lt;p&gt;العلم في الصغر كالنقش على الحجر.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;قال المثل: &lt;q&gt;الوقت كالسيف&lt;/q&gt;.&lt;/p&gt;
+&lt;p&gt;المصدر: &lt;cite&gt;كتاب الأمثال&lt;/cite&gt;&lt;/p&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">cite</code> في <code>blockquote</code> و<code>q</code> تحمل رابط المصدر،
+        ولا تظهر في الصفحة، لكنها معلومة مفيدة للبرامج.
+      </p>
+    </section>
+
+    <!-- الكود -->
+    <section id="code">
+      <h2>عرض الأكواد: code و pre و kbd</h2>
+      <p>مواقع تعليم البرمجة تعرض أكوادًا كثيرة، وهذه وسومها:</p>
+      <dl>
+        <dt><code>&lt;code&gt;</code></dt>
+        <dd>جزء صغير من الكود داخل الجملة، ويظهر بخط ثابت العرض (Monospace).</dd>
+
+        <dt><code>&lt;pre&gt;</code></dt>
+        <dd>نص منسّق مسبقًا (Preformatted): يحافظ على المسافات والأسطر كما كتبتها بالضبط.</dd>
+
+        <dt><code>&lt;kbd&gt;</code></dt>
+        <dd>زر من لوحة المفاتيح، مثل <kbd>Ctrl</kbd> + <kbd>S</kbd>.</dd>
+
+        <dt><code>&lt;samp&gt;</code></dt>
+        <dd>مخرجات برنامج، مثل رسالة تظهر للمستخدم.</dd>
+
+        <dt><code>&lt;var&gt;</code></dt>
+        <dd>اسم متغير في معادلة أو كود.</dd>
+      </dl>
+      <pre><code>&lt;p&gt;لإنشاء فقرة استخدم الوسم &lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;لحفظ الملف اضغط &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;.&lt;/p&gt;
+&lt;p&gt;المخرجات: &lt;samp&gt;Hello&lt;/samp&gt;&lt;/p&gt;</code></pre>
+
+      <h3>pre يحافظ على المسافات</h3>
+      <p>
+        تذكّر من الدرس الخامس أن المتصفح يدمج المسافات والأسطر المتتالية في مسافة واحدة.
+        الوسم <code>pre</code> هو الاستثناء، ولذلك نستخدمه لعرض الأكواد وكل ما نريد أن يبقى بتنسيقه:
+      </p>
+
+      <!-- صورة 1: p مقابل pre -->
+      <figure>
+        <svg viewBox="0 0 640 235" role="img" aria-label="رسم يقارن بين وسم الفقرة p الذي يدمج المسافات والأسطر، ووسم pre الذي يحافظ عليها كما كُتبت"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="235" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- الكود المكتوب -->
+          <rect x="20" y="15" width="600" height="62" rx="10" fill="#0f172a"/>
+          <text x="610" y="40" text-anchor="end" font-size="13" font-weight="bold" fill="#94a3b8">الكود المكتوب في الحالتين</text>
+          <g font-size="15" fill="#e2e8f0" style="white-space:pre;font-family:Consolas,monospace">
+            <text x="40" y="38">Hello     World</text>
+            <text x="40" y="60">    HTML</text>
+          </g>
+
+          <!-- p -->
+          <rect x="330" y="95" width="290" height="112" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="475" y="122" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">داخل فقرة p</text>
+          <text x="345" y="122" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;p&gt;</text>
+          <text x="475" y="170" text-anchor="middle" font-size="18" fill="#0f172a"
+                style="font-family:Consolas,monospace">Hello World HTML</text>
+          <text x="475" y="195" text-anchor="middle" font-size="12" fill="#475569">يدمج المسافات والأسطر</text>
+
+          <!-- pre -->
+          <rect x="20" y="95" width="290" height="112" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="122" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">داخل pre</text>
+          <text x="35" y="122" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;pre&gt;</text>
+          <g font-size="18" fill="#0f172a" style="white-space:pre;font-family:Consolas,monospace">
+            <text x="60" y="158">Hello     World</text>
+            <text x="60" y="182">    HTML</text>
+          </g>
+          <text x="165" y="198" text-anchor="middle" font-size="12" fill="#475569">يحافظ عليها كما كُتبت</text>
+        </svg>
+        <figcaption>داخل <code>pre</code> تبقى المسافات والأسطر كما كتبتها.</figcaption>
+      </figure>
+
+      <p>
+        ولعرض كود كامل نضع <code>code</code> داخل <code>pre</code>، وهو ما نراه في دروس هذا الكورس:
+      </p>
+      <pre><code>&lt;pre&gt;&lt;code&gt;function hello() {
+    console.log("Hi");
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+    </section>
+
+    <!-- الرموز الخاصة -->
+    <section id="entities">
+      <h2>الرموز الخاصة (Entities)</h2>
+      <p>
+        بعض الرموز لها معنى خاص في HTML، مثل <code>&amp;lt;</code> التي تعني «أصغر من»، والعلامة التي تبدأ بها الوسوم.
+        فلو كتبتها كنص عادي قد يظن المتصفح أنك تكتب وسمًا جديدًا. الحل أن نكتب «كود الرمز»،
+        ويبدأ بعلامة <code dir="ltr">&amp;</code> وينتهي بفاصلة منقوطة <code dir="ltr">;</code>:
+      </p>
+
+      <!-- صورة 2: جدول الرموز -->
+      <figure>
+        <svg viewBox="0 0 640 330" role="img" aria-label="جدول أشهر الرموز الخاصة وما تعرضه: lt للعلامة الأصغر، gt للأكبر، amp لعلامة و، quot لعلامة التنصيص، nbsp لمسافة لا تنكسر، copy لحقوق النشر، euro لعلامة اليورو"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- العناوين -->
+          <g font-size="14" font-weight="bold" fill="#0f172a">
+            <text x="30" y="30">الكود</text>
+            <text x="330" y="30" text-anchor="middle">يظهر</text>
+            <text x="612" y="30" text-anchor="end">المعنى</text>
+          </g>
+          <line x1="20" y1="40" x2="620" y2="40" stroke="#cbd5e1" stroke-width="2"/>
+
+          <!-- الأكواد -->
+          <g font-size="17" font-weight="bold" text-anchor="start"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="30" y="72" fill="#1e3a8a">&amp;lt;</text>
+            <text x="30" y="110" fill="#1e3a8a">&amp;gt;</text>
+            <text x="30" y="148" fill="#9a3412">&amp;amp;</text>
+            <text x="30" y="186" fill="#9a3412">&amp;quot;</text>
+            <text x="30" y="224" fill="#166534">&amp;nbsp;</text>
+            <text x="30" y="262" fill="#166534">&amp;copy;</text>
+            <text x="30" y="300" fill="#5b21b6">&amp;euro;</text>
+          </g>
+
+          <!-- النتائج -->
+          <g font-size="24" font-weight="bold" text-anchor="middle" fill="#0f172a"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="330" y="74">&lt;</text>
+            <text x="330" y="112">&gt;</text>
+            <text x="330" y="150">&amp;</text>
+            <text x="330" y="188">"</text>
+            <text x="330" y="226" font-size="18">[ ]</text>
+            <text x="330" y="264">©</text>
+            <text x="330" y="302">€</text>
+          </g>
+
+          <!-- المعاني -->
+          <g font-size="15" text-anchor="end" fill="#334155">
+            <text x="612" y="72">أصغر من</text>
+            <text x="612" y="110">أكبر من</text>
+            <text x="612" y="148">علامة «و» (&amp;)</text>
+            <text x="612" y="186">علامة تنصيص مزدوجة</text>
+            <text x="612" y="224">مسافة لا تنكسر</text>
+            <text x="612" y="262">حقوق النشر</text>
+            <text x="612" y="300">علامة اليورو</text>
+          </g>
+
+          <!-- فواصل -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="20" y1="84" x2="620" y2="84"/>
+            <line x1="20" y1="122" x2="620" y2="122"/>
+            <line x1="20" y1="160" x2="620" y2="160"/>
+            <line x1="20" y1="198" x2="620" y2="198"/>
+            <line x1="20" y1="236" x2="620" y2="236"/>
+            <line x1="20" y1="274" x2="620" y2="274"/>
+          </g>
+        </svg>
+        <figcaption>كل رمز خاص يبدأ بـ <code dir="ltr">&amp;</code> وينتهي بـ <code dir="ltr">;</code>.</figcaption>
+      </figure>
+
+      <h3>متى نحتاجها؟</h3>
+      <ul>
+        <li><strong>عرض وسوم HTML كنص:</strong> وهو الأهم. فلعرض <code>&lt;h1&gt;</code> داخل الصفحة نكتب <code dir="ltr">&amp;lt;h1&amp;gt;</code>.</li>
+        <li><strong>رموز لا توجد على لوحة المفاتيح:</strong> مثل <code dir="ltr">&amp;copy;</code> و<code dir="ltr">&amp;euro;</code>.</li>
+        <li><strong>مسافة لا تنكسر:</strong> <code dir="ltr">&amp;nbsp;</code> تحافظ على مسافة بين كلمتين، ولا ينقل المتصفح السطر عندها.</li>
+      </ul>
+      <pre><code>&lt;p&gt;الوسم &amp;lt;h1&amp;gt; هو العنوان الرئيسي.&lt;/p&gt;
+&lt;p&gt;جميع الحقوق محفوظة &amp;copy; 2026&lt;/p&gt;</code></pre>
+      <p>
+        ولا تستخدم <code dir="ltr">&amp;nbsp;</code> لتكرار مسافات وتحريك النص، فهذا عمل CSS.
+      </p>
+    </section>
+
+    <!-- التعليقات -->
+    <section id="comments">
+      <h2>التعليقات (Comments)</h2>
+      <p>
+        التعليق ملاحظة تكتبها في الكود <strong>ولا تظهر في الصفحة</strong>. يبدأ بـ <code dir="ltr">&lt;!--</code>
+        وينتهي بـ <code dir="ltr">--&gt;</code>، ويمكن أن يمتد على عدة أسطر:
+      </p>
+      <pre><code>&lt;!-- هذا قسم المقدمة --&gt;
+&lt;h1&gt;مرحبًا&lt;/h1&gt;
+
+&lt;!--
+  هذا تعليق طويل
+  على عدة أسطر
+--&gt;
+&lt;p&gt;نص الفقرة&lt;/p&gt;
+
+&lt;!-- &lt;p&gt;هذه الفقرة معطّلة مؤقتًا&lt;/p&gt; --&gt;</code></pre>
+      <h3>فوائد التعليقات</h3>
+      <ul>
+        <li><strong>تنظيم الكود:</strong> تقسّم الصفحة الطويلة إلى أقسام بعناوين.</li>
+        <li><strong>تفسير لنفسك أو لغيرك:</strong> لماذا كتبت هذا الجزء.</li>
+        <li><strong>تعطيل كود مؤقتًا:</strong> تحوّله لتعليق بدل ما تمسحه. وفي VS Code اضغط <kbd>Ctrl</kbd> + <kbd>/</kbd> على السطر.</li>
+      </ul>
+      <p>
+        <strong>تنبيه:</strong> التعليقات تظهر لأي شخص يفتح «عرض مصدر الصفحة» في المتصفح،
+        فلا تكتب فيها أسرارًا أو كلمات مرور.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>كتابة <code dir="ltr">&lt;h1&gt;</code> مباشرة لعرضها كنص:</strong> فيعرضها المتصفح عنوانًا. الصحيح <code dir="ltr">&amp;lt;h1&amp;gt;</code>.</li>
+        <li><strong>نسيان الفاصلة المنقوطة:</strong> مثل <code dir="ltr">&amp;copy</code> بدل <code dir="ltr">&amp;copy;</code>.</li>
+        <li><strong>استخدام <code>code</code> وحده لعرض كود من عدة أسطر:</strong> تضيع الأسطر والمسافات. استخدم <code>pre</code> معه.</li>
+        <li><strong>استخدام <code>blockquote</code> لإزاحة النص:</strong> هو للاقتباس فقط.</li>
+        <li><strong>كتابة تعليق داخل تعليق:</strong> التعليقات لا تتداخل، وأول <code dir="ltr">--&gt;</code> يغلق التعليق.</li>
+        <li><strong>نسيان إغلاق التعليق <code dir="ltr">--&gt;</code>:</strong> فيختفي كل ما بعده من الصفحة.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener">معمل الأكواد</a> والصق كود <code>p</code> مقابل <code>pre</code>، وقارن بين النتيجتين.</li>
+        <li>اكتب <code dir="ltr">&lt;h1&gt;مرحبًا&lt;/h1&gt;</code> مباشرة داخل فقرة وشوف النتيجة، ثم اكتبها بالرموز الخاصة <code dir="ltr">&amp;lt;</code> و<code dir="ltr">&amp;gt;</code> وقارن.</li>
+        <li>اكتب تعليقًا حول فقرة، وتأكد أن الفقرة اختفت من النتيجة.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: دليل المبتدئ</h2>
+      <p>اكتب صفحة «دليل المبتدئ» فيها:</p>
+      <ol>
+        <li>اقتباس طويل بوسم <code>blockquote</code>، ومصدره بوسم <code>cite</code>.</li>
+        <li>جملة فيها اقتباس قصير بوسم <code>q</code>.</li>
+        <li>جملة فيها وسم HTML معروض كنص (مثل <code dir="ltr">&lt;p&gt;</code>) باستخدام الرموز الخاصة.</li>
+        <li>جملة فيها زر من لوحة المفاتيح بوسم <code>kbd</code>.</li>
+        <li>كود من ثلاثة أسطر داخل <code>pre</code> و<code>code</code>.</li>
+        <li>تعليق في أول الصفحة، وسطر حقوق النشر بالرمز <code dir="ltr">&amp;copy;</code> في آخرها.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;دليل المبتدئ&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- صفحة تمرين الدرس الثامن --&gt;
+    &lt;h1&gt;دليل المبتدئ&lt;/h1&gt;
+
+    &lt;blockquote&gt;
+      &lt;p&gt;من جدّ وجد، ومن زرع حصد.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;p&gt;المصدر: &lt;cite&gt;كتاب الأمثال&lt;/cite&gt;&lt;/p&gt;
+
+    &lt;p&gt;قال المثل: &lt;q&gt;الصبر مفتاح الفرج&lt;/q&gt;.&lt;/p&gt;
+
+    &lt;p&gt;لإنشاء فقرة نكتب الوسم &amp;lt;p&amp;gt; في الكود.&lt;/p&gt;
+
+    &lt;p&gt;لحفظ الملف اضغط &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;.&lt;/p&gt;
+
+    &lt;pre&gt;&lt;code&gt;&amp;lt;h1&amp;gt;أهلًا&amp;lt;/h1&amp;gt;
+&amp;lt;p&amp;gt;أول صفحة لي&amp;lt;/p&amp;gt;
+&amp;lt;hr&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+
+    &lt;p&gt;&amp;copy; 2026 جميع الحقوق محفوظة&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>blockquote</code> لاقتباس طويل، و<code>q</code> لاقتباس قصير، و<code>cite</code> لاسم المصدر.</li>
+        <li><code>code</code> للكود داخل الجملة، و<code>pre</code> للنص الذي يحافظ على مسافاته، و<code>kbd</code> لأزرار لوحة المفاتيح.</li>
+        <li>الرموز الخاصة تبدأ بـ <code dir="ltr">&amp;</code> وتنتهي بـ <code dir="ltr">;</code>، مثل <code dir="ltr">&amp;lt;</code> و<code dir="ltr">&amp;gt;</code> و<code dir="ltr">&amp;amp;</code> و<code dir="ltr">&amp;copy;</code>.</li>
+        <li>لعرض وسم HTML كنص، نكتب رمزيه الخاصين بدل <code dir="ltr">&lt;</code> و<code dir="ltr">&gt;</code>.</li>
+        <li>التعليق <code dir="ltr">&lt;!-- ... --&gt;</code> ملاحظة لا تظهر في الصفحة، وتفيد في التنظيم وتعطيل الكود.</li>
+        <li>بهذا الدرس تنتهي الوحدة الثانية (النصوص).</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-7.html">الدرس السابق: القوائم</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-9.html">الدرس التالي: تنظيم ملفات المشروع والمسارات</a>
+    </nav>
+  </main>
+
+</body>
+</html>

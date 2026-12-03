@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس التاسع والعشرون: الأولوية والوراثة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-29">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس التاسع والعشرون: الأولوية والوراثة</h1>
+      <p class="lead">
+        عندما تتعارض قاعدتان على نفس العنصر، من يفوز؟ ولماذا يرث الابن خصائص الأب في بعض الحالات
+        ولا يرثها في أخرى؟ في هذا الدرس نفهم <strong>نظام الأولوية (Specificity)</strong>
+        الذي يحكم أي قاعدة تُطبَّق، و<strong>الوراثة (Inheritance)</strong> التي تنقل بعض الخصائص
+        من الأب إلى الابن. هما مفتاح فهم كل ما سبق، وحل مشكلة «تنسيقي لا يعمل».
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي الأولوية -->
+    <section id="what">
+      <h2>ما هي الأولوية؟</h2>
+      <p>
+        عندما يصل إلى عنصر واحد قاعدتان تضعان نفس الخاصية بقيمتين مختلفتين، تتدخل قواعد CSS
+        لتحديد أي قاعدة تفوز. وهذا ما يُسمى <strong>التتالي (Cascade)</strong>، ولهذا سميت
+        CSS: <em>Cascading</em> Style Sheets.
+      </p>
+      <p>
+        الترتيب يشمل أربعة مستويات، من الأقوى إلى الأضعف:
+      </p>
+      <ol>
+        <li><strong>الأهمية (!important)</strong>: أقوى من كل شيء (لكن تجنبه).</li>
+        <li><strong>الأصل (Origin)</strong>: قواعد المستخدم، ثم قواعد المؤلف، ثم إعدادات المتصفح.</li>
+        <li><strong>الأولوية (Specificity)</strong>: رقم يُحسب من المحددات.</li>
+        <li><strong>ترتيب الظهور (Source Order)</strong>: الأحدث يفوز عند التساوي.</li>
+      </ol>
+    </section>
+
+    <!-- الأولوية -->
+    <section id="specificity">
+      <h2>حساب الأولوية (Specificity)</h2>
+      <p>
+        كل محدد له رقم أولوية يُحسب من مكوناته. المعادلة الشائعة:
+      </p>
+      <ul>
+        <li><strong>style المباشر (inline):</strong> 1000 نقطة.</li>
+        <li><strong>id:</strong> 100 نقطة لكل id.</li>
+        <li><strong>class وpseudo-class وattribute:</strong> 10 نقاط لكل واحد.</li>
+        <li><strong>عنصر وpseudo-element:</strong> 1 نقطة لكل واحد.</li>
+      </ul>
+      <p>أمثلة:</p>
+      <pre><code>p                  /* 0,0,0,1 = 1 */
+.note              /* 0,0,1,0 = 10 */
+p.note             /* 0,0,1,1 = 11 */
+#intro             /* 0,1,0,0 = 100 */
+#intro p           /* 0,1,0,1 = 101 */
+.note.warning      /* 0,0,2,0 = 20 */
+a:hover            /* 0,0,1,1 = 11 */
+input[type="text"] /* 0,0,1,1 = 11 */
+section h2         /* 0,0,0,2 = 2 */</code></pre>
+      <p>
+        المحدد الأعلى رقمًا يفوز. لو تساوى الرقمان، يفوز الذي يأتي لاحقًا في الملف (Source Order).
+      </p>
+
+      <!-- صورة 1: شجرة الأولوية -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="رسم يوضح تدرج الأولوية من الأقوى إلى الأضعف: inline ثم id ثم class ثم عنصر"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">تدرج الأولوية</text>
+
+          <!-- 1000 -->
+          <rect x="420" y="46" width="200" height="50" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <text x="520" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">Inline</text>
+          <text x="520" y="88" text-anchor="middle" font-size="11" fill="#7f1d1d">style="..." — 1000</text>
+
+          <!-- 100 -->
+          <rect x="340" y="106" width="280" height="50" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <text x="480" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">ID</text>
+          <text x="480" y="148" text-anchor="middle" font-size="11" fill="#7c2d12">#intro — 100 لكل id</text>
+
+          <!-- 10 -->
+          <rect x="220" y="166" width="400" height="50" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="420" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">class / pseudo-class / attribute</text>
+          <text x="420" y="208" text-anchor="middle" font-size="11" fill="#713f12">.note / :hover / [type] — 10 لكل واحد</text>
+
+          <!-- 1 -->
+          <rect x="40" y="226" width="580" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="330" y="250" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">عنصر / pseudo-element</text>
+          <text x="330" y="268" text-anchor="middle" font-size="11" fill="#14532d">p / section / ::before — 1 لكل واحد</text>
+
+          <text x="320" y="304" text-anchor="middle" font-size="12" fill="#334155">الأرقام تُقرأ كـ (a,b,c,d): الأقوى يفوز، ثم الأحدث</text>
+        </svg>
+        <figcaption>تدرج الأولوية: inline > id > class > عنصر.</figcaption>
+      </figure>
+
+      <h3>!important</h3>
+      <p>
+        <code dir="ltr">!important</code> يرفع القاعدة فوق كل القواعد العادية. لكنه:
+      </p>
+      <ul>
+        <li>يجعل الصيانة صعبة، فلا تفهم لماذا لا تعمل قاعدتك.</li>
+        <li>يزيد تضخم المشروع، فتحتاج !important آخر لتجاوزه.</li>
+        <li>يمنع أدوات المطوّر من إظهار التنسيق الحقيقي بسهولة.</li>
+      </ul>
+      <p>
+        <strong>متى يُقبل؟</strong> في حالات نادرة جدًا: تغطية أنماط مكتبة خارجية، أو مستخدم لديه
+        احتياجات إتاحة (مثل <code dir="ltr">@media print { ... !important }</code>). تجنّبه في
+        الأنماط العادية.
+      </p>
+    </section>
+
+    <!-- الوراثة -->
+    <section id="inheritance">
+      <h2>الوراثة (Inheritance)</h2>
+      <p>
+        بعض خصائص CSS <strong>تورَّث</strong> تلقائيًا من الأب إلى الابن، وبعضها لا. وفهم هذا يفسر
+        لماذا يتغير شكل الصفحة كلها عند تعديل <code>body</code>:
+      </p>
+
+      <h3>خصائص تُورَّث</h3>
+      <ul>
+        <li><code>color</code> (لون النص).</li>
+        <li><code>font-family</code>، <code>font-size</code>، <code>font-weight</code>، <code>font-style</code>.</li>
+        <li><code>line-height</code>.</li>
+        <li><code>text-align</code>، <code>text-transform</code>، <code>letter-spacing</code>، <code>word-spacing</code>.</li>
+        <li><code>visibility</code>، <code>cursor</code>.</li>
+        <li><code>list-style</code> في القوائم.</li>
+      </ul>
+
+      <h3>خصائص لا تُورَّث</h3>
+      <ul>
+        <li><code>width</code>، <code>height</code>.</li>
+        <li><code>margin</code>، <code>padding</code>، <code>border</code>.</li>
+        <li><code>background</code>، <code>box-shadow</code>.</li>
+        <li><code>display</code>، <code>position</code>.</li>
+        <li><code>overflow</code>.</li>
+      </ul>
+
+      <p>
+        <strong>لماذا؟</strong> لأن الوراثة تكون لخصائص النص والخط، وليس لخصائص الصندوق. فمن المنطقي
+        أن يرث الابن <em>اللون</em> و<em>نوع الخط</em>، لكن ليس <em>العرض</em> ولا <em>الحدود</em>.
+      </p>
+
+      <!-- صورة 2: الوراثة -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="رسم يوضح الخصائص التي تُورَّث من الأب إلى الابن، والتي لا تُورَّث"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الوراثة من الأب إلى الابن</text>
+
+          <!-- الأب -->
+          <rect x="180" y="46" width="280" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">body (الأب)</text>
+          <text x="320" y="92" text-anchor="middle" font-size="11" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">color, font-family, line-height...</text>
+
+          <!-- أسهم -->
+          <line x1="230" y1="106" x2="200" y2="150" stroke="#475569" stroke-width="2"/>
+          <polygon points="200,150 194,140 206,140" fill="#475569"/>
+          <line x1="410" y1="106" x2="440" y2="150" stroke="#475569" stroke-width="2"/>
+          <polygon points="440,150 434,140 446,140" fill="#475569"/>
+
+          <!-- الأبناء -->
+          <rect x="40" y="156" width="280" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="180" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">p (الابن)</text>
+          <text x="180" y="200" text-anchor="middle" font-size="11" fill="#14532d">✓ يرث: color، font-family، line-height</text>
+          <text x="180" y="218" text-anchor="middle" font-size="11" fill="#991b1b">✗ لا يرث: margin، padding، background</text>
+
+          <rect x="330" y="156" width="280" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="470" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">div (الابن)</text>
+          <text x="470" y="200" text-anchor="middle" font-size="11" fill="#14532d">✓ يرث: color، font-family، line-height</text>
+          <text x="470" y="218" text-anchor="middle" font-size="11" fill="#991b1b">✗ لا يرث: margin، padding، background</text>
+
+          <!-- الملاحظة -->
+          <rect x="20" y="252" width="600" height="36" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="275" text-anchor="middle" font-size="12" fill="#854d0e">خصائص النص تُورَّث، وخصائص الصندوق لا تُورَّث</text>
+        </svg>
+        <figcaption>الوراثة تخص النصوص والخطوط، لا الصناديق.</figcaption>
+      </figure>
+
+      <h3>inherit وinitial وunset</h3>
+      <p>
+        يمكنك التحكم يدويًا في الوراثة:
+      </p>
+      <pre><code>.reset {
+    color: inherit;      /* نسخة من الأب */
+    font-size: initial;  /* القيمة الافتراضية للمتصفح */
+    padding: unset;      /* يرجع للوراثة أو الافتراضي، بحسب الخاصية */
+}</code></pre>
+    </section>
+
+    <!-- الترتيب -->
+    <section id="order">
+      <h2>ترتيب ظهور القواعد</h2>
+      <p>
+        عند تساوي الأولوية، يفوز الذي يأتي لاحقًا. مثال:
+      </p>
+      <pre><code>.note { color: blue; }
+.note { color: red; }
+/* color: red */</code></pre>
+      <p>
+        وهذا يجعل ترتيب ملفات CSS مهمًا:
+      </p>
+      <pre><code>&lt;link rel="stylesheet" href="base.css"&gt;
+&lt;link rel="stylesheet" href="theme.css"&gt;
+&lt;!-- لو تعارض ما في الملفين، يفوز theme.css لأنه أحدث --&gt;</code></pre>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يعتمد على الوراثة والأولوية:</p>
+      <pre><code>body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.9;
+}
+/* كل ما في الصفحة يرث هذه الخصائص */
+
+section h2 {
+    color: var(--primary-dark);
+}
+/* محدّد بسيط، يكفي للعناوين */
+
+#toc a:hover,
+#toc a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+/* محدّدات بـ id لتخصيص دقيق */
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+/* محددات مركّبة، أولويتها أعلى */
+
+#complete-btn {
+    background: var(--primary);
+    /* id يفوز على أي class */
+}</code></pre>
+      <ul>
+        <li><strong>الوراثة</strong> في <code>body</code> تريحنا من تكرار الخط واللون في كل عنصر.</li>
+        <li><strong>الأولوية</strong> تتدرج من العنصر إلى class إلى id، وكل محدّد في مكانه.</li>
+        <li>الموقع يتجنب <code dir="ltr">!important</code> قدر الإمكان، حفاظًا على قابلية الصيانة.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الإفراط في <code dir="ltr">!important</code>:</strong> يجعل التصحيح مستحيلًا لاحقًا.</li>
+        <li><strong>الاعتماد على id في كل تنسيق:</strong> يرفع الأولوية جدًا ويصعّب التجاوز.</li>
+        <li><strong>عدم فهم الوراثة:</strong> يتوقع أن يرث الابن الهامش أو العرض، ثم يتعجب من عدم عمل تنسيقه.</li>
+        <li><strong>استخدام محددات طويلة جدًا:</strong> <code dir="ltr">div &gt; section &gt; article &gt; p</code> ترفع الأولوية دون حاجة.</li>
+        <li><strong>تعديل نفس الخاصية في ملفات كثيرة:</strong> صعب تتبع من يفوز.</li>
+        <li><strong>الاعتماد على ترتيب الملفات دون علم:</strong> <code dir="ltr">theme.css</code> قد يفوز على <code dir="ltr">base.css</code> لأن ترتيبه أحدث.</li>
+        <li><strong>نسيان أن قواعد المتصفح لها أولوية،</strong> وأن الأنماط الافتراضية يمكن تجاوزها بقاعدة عادية.</li>
+        <li><strong>الخلط بين <code dir="ltr">inherit</code> و<code dir="ltr">initial</code>:</strong> الأول يأخذ قيمة الأب، والثاني القيمة الافتراضية.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;p class="note" id="intro"&gt;فقرة نصية&lt;/p&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">p { color: green; } .note { color: blue; } #intro { color: red; }</code>، وشغّل. لون الفقرة أحمر (id يفوز).</li>
+        <li>جرّب حذف <code dir="ltr">#intro</code>، وشغّل. صار أزرق (class يفوز).</li>
+        <li>جرّب حذف <code dir="ltr">.note</code>، وشغّل. صار أخضر (عنصر فقط).</li>
+        <li>جرّب إضافة <code dir="ltr">!important</code> إلى قاعدة العنصر، وشغّل. الأخضر يفوز على الأحمر.</li>
+        <li>أزل <code dir="ltr">!important</code>، وأعد التجربة مع ترتيب مختلف للقواعد (مثلاً <code dir="ltr">#intro</code> قبل <code dir="ltr">.note</code>). لاحظ من يفوز.</li>
+        <li>جرّب الوراثة: <code dir="ltr">div { color: teal; }</code>، وضع بداخله <code dir="ltr">p</code> بلا لون. الفقرة سترث لون الـ div.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: حل تعارض في الأولوية</h2>
+      <p>لديك هذا HTML:</p>
+      <pre><code>&lt;div class="card"&gt;
+  &lt;h2 class="title"&gt;عنوان البطاقة&lt;/h2&gt;
+  &lt;p class="text"&gt;فقرة نص.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <p>وهذا CSS:</p>
+      <pre><code>h2 {
+    color: green;
+}
+
+.title {
+    color: blue;
+}
+
+.card .title {
+    color: orange;
+}
+
+div h2 {
+    color: purple;
+}</code></pre>
+      <ol>
+        <li>ما لون العنوان النهائي؟ (احسب أولوية كل قاعدة)</li>
+        <li>كيف تغيّره إلى red بأقل قدر من التعقيد؟</li>
+        <li>جرّب التعديل في معمل الأكواد، وقارن النتيجة بحسابك.</li>
+      </ol>
+
+      <details>
+        <summary>عرض الحل</summary>
+        <ul>
+          <li><code>h2</code>: 1 → (عنصر).</li>
+          <li><code>.title</code>: 10 → (class).</li>
+          <li><code>.card .title</code>: 20 → (class + class).</li>
+          <li><code>div h2</code>: 2 → (عنصر + عنصر).</li>
+          <li>الأعلى: <code dir="ltr">.card .title</code> بأولوية 20، فيفوز، ويصبح لون العنوان <strong>برتقالي</strong>.</li>
+        </ul>
+        <p>لتغييره إلى red بأقل تعقيد:</p>
+        <pre><code>.card .title {
+    color: red;   /* نفس الأولوية، لكن القاعدة لاحقة */
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>CSS تتالي: عند تعارض القواعد، يفوز الأعلى أولوية.</li>
+        <li>حساب الأولوية: inline = 1000، id = 100، class/pseudo-class/attribute = 10، عنصر/pseudo-element = 1.</li>
+        <li>عند تساوي الأولوية، يفوز الأحدث (Source Order).</li>
+        <li><code dir="ltr">!important</code> يرفع القاعدة فوق كل شيء، لكن يُفضّل تجنبه.</li>
+        <li>الوراثة تنقل بعض الخصائص من الأب إلى الابن، وأهمها: النصوص والخطوط.</li>
+        <li>خصائص الصندوق (width، margin، padding، border) لا تُورَّث.</li>
+        <li><code dir="ltr">inherit</code> تأخذ قيمة الأب، و<code dir="ltr">initial</code> القيمة الافتراضية.</li>
+        <li>كل ما تعلمته من محددات، classes، ids، pseudo-classes يؤثر في الأولوية.</li>
+        <li>فهم الأولوية والوراثة يحل معظم مشاكل «تنسيقي لا يعمل».</li>
+        <li>بهذا الدرس تنتهي وحدة المحددات المتقدمة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-28.html">الدرس السابق: ::before و::after</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-30.html">الدرس التالي: display</a>
+    </nav>
+  </main>
+
+</body>
+</html>

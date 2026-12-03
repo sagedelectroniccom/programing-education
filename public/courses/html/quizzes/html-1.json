@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ماذا يعني الاختصار HTML؟",
+    "options": [
+      "High Tech Modern Language",
+      "HyperText Markup Language",
+      "Home Tool Markup Language"
+    ],
+    "answer": 1,
+    "explain": "HTML اختصار HyperText Markup Language، أي لغة ترميز النص التشعبي."
+  },
+  {
+    "q": "لغة HTML هي:",
+    "options": [
+      "لغة ترميز تصف هيكل الصفحة ومحتواها",
+      "لغة برمجة فيها شروط وحلقات",
+      "لغة لتنسيق الألوان فقط"
+    ],
+    "answer": 0,
+    "explain": "HTML لغة ترميز وليست لغة برمجة، تصف المحتوى فقط، أما الألوان فمن وظيفة CSS."
+  },
+  {
+    "q": "في تشبيه البيت، ماذا تمثّل لغة HTML؟",
+    "options": [
+      "الدهان والألوان",
+      "الأبواب والأضواء التي تتفاعل",
+      "الهيكل: الجدران والغرف"
+    ],
+    "answer": 2,
+    "explain": "HTML هي الهيكل، وCSS هي الألوان والتنسيق، وJavaScript هي التفاعل."
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "q": "ما ناتج Math.floor(4.9)؟",
+    "options": ["5", "4", "4.5"],
+    "answer": 1,
+    "explain": "Math.floor يقرّب للأسفل، فيعطي 4. Math.ceil يعطي 5، وMath.round يعطي 5."
+  },
+  {
+    "q": "ما ناتج (3.14159).toFixed(2)؟",
+    "options": ["3.14", "\"3.14\"", "3"],
+    "answer": 1,
+    "explain": "toFixed(2) تُرجع نصًا \"3.14\" بعد التقريب. مفيدة لعرض الأسعار. لو احتجت رقمًا، حوّلها بـ Number."
+  },
+  {
+    "q": "كيف نولّد عددًا صحيحًا عشوائيًا من 1 إلى 6؟",
+    "options": [
+      "Math.random()",
+      "Math.floor(Math.random() * 6) + 1",
+      "Math.round(Math.random() * 6)"
+    ],
+    "answer": 1,
+    "explain": "Math.random يعطي 0-0.999. ضربه في 6 يعطي 0-5.999. floor يحول إلى 0-5، ثم +1 يعطي 1-6. round قد يعطي 6 أيضًا، فالأفضل floor."
+  }
+]

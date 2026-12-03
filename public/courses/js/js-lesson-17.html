@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع عشر: حلقتا while وdo...while</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-17">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع عشر: حلقتا while وdo...while</h1>
+      <p class="lead">
+        <code>while</code> تُكرر كودًا ما دام شرطها صحيحًا، و<code>do...while</code> تُنفّذ الكود
+        <strong>مرة على الأقل</strong> ثم تفحص الشرط. في هذا الدرس نتعلم متى نستخدم كلًّا منهما،
+        وكيف نتجنب الحلقات اللانهائية، ونقارنهما بـ <code>for</code>.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="while">
+      <h2>while</h2>
+      <pre><code>while (condition) {
+  // code
+}</code></pre>
+      <p>
+        يُفحص الشرط أولًا. لو كان false من البداية، لا يُنفَّذ الكود إطلاقًا.
+      </p>
+      <pre><code>let i = 0;
+while (i < 5) {
+  console.log(i);
+  i++;
+}
+// 0 1 2 3 4</code></pre>
+      <p>
+        <strong>تنبيه:</strong> يجب أن يُحدَّث شيء يجعل الشرط false، وإلا صارت حلقة لانهائية.
+      </p>
+    </section>
+
+    <section id="do-while">
+      <h2>do...while</h2>
+      <pre><code>do {
+  // code
+} while (condition);</code></pre>
+      <p>
+        يُنفَّذ الكود أولًا، ثم يُفحص الشرط. لهذا يُنفَّذ مرة على الأقل، حتى لو كان الشرط false من البداية.
+      </p>
+      <pre><code>let i = 0;
+do {
+  console.log(i);
+  i++;
+} while (i < 5);
+// 0 1 2 3 4</code></pre>
+      <p>
+        <strong>الفرق الرئيسي:</strong>
+      </p>
+      <ul>
+        <li><code>while</code>: قد لا تُنفَّذ إطلاقًا.</li>
+        <li><code>do...while</code>: تُنفَّذ مرة على الأقل.</li>
+      </ul>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مخطط while وdo...while: الفحص قبل الجسم في while، والفحص بعده في do...while"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- while -->
+          <text x="500" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">while</text>
+          <polygon points="500,46 560,80 500,114 440,80" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="500" y="85" text-anchor="middle" font-size="11" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">condition?</text>
+          <line x1="560" y1="80" x2="600" y2="80" stroke="#475569" stroke-width="2"/>
+          <text x="580" y="72" text-anchor="middle" font-size="10" fill="#166534">true</text>
+          <text x="500" y="140" text-anchor="middle" font-size="11" fill="#0f172a">الجسم، ثم العودة للفحص</text>
+
+          <!-- do...while -->
+          <text x="180" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">do...while</text>
+          <rect x="100" y="46" width="160" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="180" y="70" text-anchor="middle" font-size="11" fill="#166534">الجسم أولًا</text>
+          <polygon points="180,110 240,140 180,170 120,140" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="180" y="145" text-anchor="middle" font-size="11" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">condition?</text>
+
+          <line x1="180" y1="82" x2="180" y2="110" stroke="#475569" stroke-width="2"/>
+          <line x1="240" y1="140" x2="300" y2="140" stroke="#475569" stroke-width="2"/>
+          <text x="270" y="132" text-anchor="middle" font-size="10" fill="#166534">true → كرر</text>
+          <text x="180" y="200" text-anchor="middle" font-size="11" fill="#0f172a">الجسم على الأقل مرة</text>
+
+          <rect x="20" y="220" width="600" height="30" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="240" text-anchor="middle" font-size="11" fill="#854d0e">while: الفحص أولًا — do...while: الفحص بعد الجسم</text>
+        </svg>
+        <figcaption>الفرق بين الفحص الأول والفحص المتأخر.</figcaption>
+      </figure>
+    </section>
+
+    <section id="when">
+      <h2>متى نستخدم كلًّا منهما؟</h2>
+      <ul>
+        <li><strong>while:</strong> عندما لا نعرف عدد التكرارات مسبقًا، والشرط يعتمد على شيء يتغير (مدخلات، حالة).</li>
+        <li><strong>do...while:</strong> عندما نريد تنفيذ الكود مرة على الأقل (مثل قائمة تظهر ثم نكررها بناءً على اختيار المستخدم).</li>
+      </ul>
+      <pre><code>// مثال: قراءة أرقام حتى يدخل المستخدم 0
+let input;
+while (input !== 0) {
+  input = Number(prompt("أدخل رقمًا (0 للخروج)"));
+  console.log(input);
+}</code></pre>
+    </section>
+
+    <section id="compare-for">
+      <h2>مقارنة بـ for</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الحلقة</th>
+            <th scope="col">متى نستخدم؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>for</code></th>
+            <td>عدد التكرارات معروف، أو عدّاد له حدود.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>while</code></th>
+            <td>عدد غير معروف، والشرط يعتمد على حالة تتغير.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>do...while</code></th>
+            <td>نريد التنفيذ مرة على الأقل.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="infinite">
+      <h2>الحلقة اللانهائية</h2>
+      <p>
+        لو لم يتغير شيء يجعل الشرط false، تستمر الحلقة للأبد:
+      </p>
+      <pre><code>// خطأ: i لا يزيد
+let i = 0;
+while (i < 5) {
+  console.log(i);
+  // نسينا i++
+}</code></pre>
+      <p>
+        <strong>كيف توقفها:</strong> في المتصفح، أدوات المطوّر أو إغلاق التبويب. في الكود، تأكد
+        أن شيئًا ما يعدّل الشرط داخل الحلقة.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> لا نستخدم while في الواجهة، لكن <code>IntersectionObserver</code>
+        يعمل بشكل مشابه لتكرار مراقبة العناصر. في الخلفية، نستخدم while لقراءة ملفات أو بيانات بلا
+        عدد معروف.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان تحديث المتغير:</strong> حلقة لانهائية.</li>
+        <li><strong>استخدام while للعدّادات البسيطة:</strong> <code>for</code> أنسب وأوضح.</li>
+        <li><strong>عدم الانتباه للفرق بين while وdo...while:</strong> قد ينفّذ do الكود مرة زائدة.</li>
+        <li><strong>عدم تعريف المتغير قبل while:</strong> يظهر undefined.</li>
+        <li><strong>تحديث شرط لا يتغير:</strong> مثل مقارنة نص برقم دائمًا false.</li>
+        <li><strong>الإفراط في while:</strong> يقلل وضوح الكود.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>اطبع 0..4 بـ while.</li>
+        <li>اطبع 0..4 بـ do...while، ولاحظ أنه ينفّذ مرة على الأقل.</li>
+        <li>جرّب الشرط false من البداية في كل منهما، لاحظ الفرق.</li>
+        <li>جرّب قراءة أرقام حتى إدخال 0.</li>
+        <li>جرّب حلقة لانهائية، وشوف كيف توقفها.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: جمع حتى 100</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">let sum = 0; let i = 1;</code>.</li>
+        <li>استخدم while لجمع الأرقام حتى يصبح sum ≥ 100.</li>
+        <li>اطبع sum وi.</li>
+        <li>أعدها بـ do...while، وقارن النتيجة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let sum = 0;
+let i = 1;
+while (sum < 100) {
+  sum += i;
+  i++;
+}
+console.log(sum, i);
+
+// do...while:
+let sum2 = 0;
+let j = 1;
+do {
+  sum2 += j;
+  j++;
+} while (sum2 < 100);
+console.log(sum2, j);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>while</code>: يُفحص الشرط قبل كل تكرار، وقد لا يُنفَّذ إطلاقًا.</li>
+        <li><code>do...while</code>: يُنفَّذ مرة على الأقل، ثم يُفحص الشرط.</li>
+        <li>while لعدد غير معروف من التكرارات، أو شرط يتغير.</li>
+        <li>do...while عندما نريد التنفيذ مرة على الأقل.</li>
+        <li>لعدد معروف من التكرارات، استخدم for (أوضح).</li>
+        <li>تأكد من تحديث متغير الشرط، وإلا صارت الحلقة لانهائية.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-16.html">الدرس السابق: حلقة for</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-18.html">الدرس التالي: break وcontinue والحلقات المتداخلة</a>
+    </nav>
+  </main>
+</body>
+</html>

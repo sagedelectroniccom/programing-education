@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع والسبعون: مشروع آلة حاسبة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-77">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع والسبعون: مشروع آلة حاسبة</h1>
+      <p class="lead">
+        مشروع يجمع DOM، الأحداث، الحالة (State)، والمنطق. نبنى آلة حاسبة بسيطة:
+        جمع، طرح، ضرب، قسمة. النتيجة تعرض على الشاشة، مع معالجة الأخطاء (قسمة على صفر).
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>الميزات</h2>
+      <ul>
+        <li>شاشة العرض.</li>
+        <li>أزرار أرقام (0–9).</li>
+        <li>أزرار عمليات (+، -، ×، ÷).</li>
+        <li>زر مساواة.</li>
+        <li>زر مسح (C) ومسح آخر رقم (←).</li>
+        <li>الفاصلة العشرية.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل</h2>
+      <pre><code>&lt;div class="calc"&gt;
+  &lt;div class="display" id="display" aria-live="polite"&gt;0&lt;/div&gt;
+  &lt;div class="buttons"&gt;
+    &lt;button class="clear" data-action="clear"&gt;C&lt;/button&gt;
+    &lt;button class="clear" data-action="backspace"&gt;←&lt;/button&gt;
+    &lt;button data-action="operator" data-op="÷"&gt;÷&lt;/button&gt;
+    &lt;button data-action="operator" data-op="×"&gt;×&lt;/button&gt;
+
+    &lt;button data-num="7"&gt;7&lt;/button&gt;
+    &lt;button data-num="8"&gt;8&lt;/button&gt;
+    &lt;button data-num="9"&gt;9&lt;/button&gt;
+    &lt;button data-action="operator" data-op="-"&gt;-&lt;/button&gt;
+
+    &lt;button data-num="4"&gt;4&lt;/button&gt;
+    &lt;button data-num="5"&gt;5&lt;/button&gt;
+    &lt;button data-num="6"&gt;6&lt;/button&gt;
+    &lt;button data-action="operator" data-op="+"&gt;+&lt;/button&gt;
+
+    &lt;button data-num="1"&gt;1&lt;/button&gt;
+    &lt;button data-num="2"&gt;2&lt;/button&gt;
+    &lt;button data-num="3"&gt;3&lt;/button&gt;
+    &lt;button class="equals" data-action="equals"&gt;=&lt;/button&gt;
+
+    &lt;button data-num="." class="wide"&gt;.&lt;/button&gt;
+    &lt;button data-num="0"&gt;0&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.calc {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  width: 320px;
+  padding: 20px;
+}
+
+.display {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 2rem;
+  padding: 20px;
+  text-align: left;
+  direction: ltr;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  min-height: 3rem;
+  word-wrap: break-word;
+  font-family: Consolas, monospace;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  padding: 18px;
+  font-size: 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #0f172a;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+button:hover { background: #e2e8f0; }
+button:active { transform: scale(0.97); }
+
+button[data-action="operator"] {
+  background: #2563eb;
+  color: #ffffff;
+}
+button[data-action="operator"]:hover { background: #1e3a8a; }
+
+button.clear {
+  background: #fee2e2;
+  color: #991b1b;
+}
+button.clear:hover { background: #fecaca; }
+
+button.equals {
+  background: #16a34a;
+  color: #ffffff;
+}
+button.equals:hover { background: #166534; }
+
+button.wide { grid-column: span 2; }</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق</h2>
+      <pre><code>const display = document.getElementById("display");
+
+let current = "0";
+let previous = null;
+let operator = null;
+let justEvaluated = false;
+
+function updateDisplay() {
+  display.textContent = current;
+}
+
+function inputNumber(num) {
+  if (justEvaluated) {
+    current = "0";
+    justEvaluated = false;
+  }
+  if (num === "." && current.includes(".")) return;
+
+  if (current === "0" && num !== ".") {
+    current = num;
+  } else {
+    current += num;
+  }
+  updateDisplay();
+}
+
+function setOperator(op) {
+  if (previous !== null && operator !== null) {
+    calculate();
+  }
+  previous = parseFloat(current);
+  operator = op;
+  current = "0";
+  justEvaluated = false;
+}
+
+function calculate() {
+  if (previous === null || operator === null) return;
+  const a = previous;
+  const b = parseFloat(current);
+  let result;
+
+  switch (operator) {
+    case "+": result = a + b; break;
+    case "-": result = a - b; break;
+    case "×": result = a * b; break;
+    case "÷":
+      if (b === 0) {
+        current = "خطأ: قسمة على صفر";
+        previous = null; operator = null;
+        updateDisplay();
+        return;
+      }
+      result = a / b;
+      break;
+    default: return;
+  }
+
+  current = String(Math.round(result * 1e10) / 1e10);
+  previous = null;
+  operator = null;
+  justEvaluated = true;
+  updateDisplay();
+}
+
+function clearAll() {
+  current = "0";
+  previous = null;
+  operator = null;
+  justEvaluated = false;
+  updateDisplay();
+}
+
+function backspace() {
+  if (justEvaluated) { clearAll(); return; }
+  if (current.length > 1) {
+    current = current.slice(0, -1);
+  } else {
+    current = "0";
+  }
+  updateDisplay();
+}
+
+document.querySelector(".buttons").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  if (btn.dataset.num !== undefined) {
+    inputNumber(btn.dataset.num);
+  } else if (btn.dataset.action === "operator") {
+    setOperator(btn.dataset.op);
+  } else if (btn.dataset.action === "equals") {
+    calculate();
+  } else if (btn.dataset.action === "clear") {
+    clearAll();
+  } else if (btn.dataset.action === "backspace") {
+    backspace();
+  }
+});
+
+updateDisplay();</code></pre>
+    </section>
+
+    <section id="keyboard">
+      <h2>إضافة دعم لوحة المفاتيح</h2>
+      <pre><code>document.addEventListener("keydown", e => {
+  if (e.key >= "0" && e.key <= "9") {
+    inputNumber(e.key);
+  } else if (e.key === ".") {
+    inputNumber(".");
+  } else if (["+", "-", "*", "/"].includes(e.key)) {
+    const map = { "+": "+", "-": "-", "*": "×", "/": "÷" };
+    setOperator(map[e.key]);
+  } else if (e.key === "Enter" || e.key === "=") {
+    calculate();
+  } else if (e.key === "Escape") {
+    clearAll();
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    backspace();
+  }
+});</code></pre>
+    </section>
+
+    <section id="extensions">
+      <h2>توسيعات</h2>
+      <ul>
+        <li>النسبة المئوية (%).</li>
+        <li>الجذر التربيعي.</li>
+        <li>الدالة العكسية (+/-).</li>
+        <li>سجل العمليات.</li>
+        <li>حفظ آخر نتيجة في localStorage.</li>
+        <li>الوضع الداكن.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء شائعة</h2>
+      <ul>
+        <li><strong>نسيان parseFloat:</strong> النصوص تُدمج، ليس تُجمع.</li>
+        <li><strong>استخدام === مع نص ورقم:</strong> فشل مفاجئ.</li>
+        <li><strong>عدم معالجة القسمة على صفر:</strong> Infinity.</li>
+        <li><strong>عدم تحديث justEvaluated:</strong> أرقام متتالية غريبة.</li>
+        <li><strong>عدم منع النقاط المتعددة.</strong></li>
+        <li><strong>الإفراط في eval:</strong> خطر أمني، لا تستخدمه.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>State: current، previous، operator.</li>
+        <li>updateDisplay() لعكس الحالة.</li>
+        <li>Event Delegation على الأزرار.</li>
+        <li>معالجة الأخطاء (÷0).</li>
+        <li>دعم لوحة المفاتيح.</li>
+        <li>إتاحة: aria-live.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-76.html">الدرس السابق: لعبة تخمين</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-78.html">الدرس التالي: مؤقت وساعة</a>
+    </nav>
+  </main>
+</body>
+</html>

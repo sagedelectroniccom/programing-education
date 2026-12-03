@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السادس والخمسون: رسائل الأخطاء</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="demo-form.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-56">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السادس والخمسون: رسائل الأخطاء</h1>
+      <p class="lead">
+        رسائل الأخطاء الجيدة تساعد المستخدم على تصحيح أخطائه، بينما السيئة تُحبِطه. في هذا الدرس
+        نتعلم كيف نعرض رسائل واضحة بجوار الحقول، ونميّز الحقول الخاطئة بصريًا، ونستخدم
+        <code dir="ltr">aria-live</code> للإتاحة. وننهي بوحدة نماذج تفاعلية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="principles">
+      <h2>مبادئ رسالة خطأ جيدة</h2>
+      <ul>
+        <li><strong>واضحة:</strong> تشرح ما الخطأ بلغة بسيطة.</li>
+        <li><strong>محددة:</strong> «البريد يجب أن يحتوي على @» بدل «خطأ».</li>
+        <li><strong>قريبة:</strong> بجوار الحقل، لا في أعلى الصفحة.</li>
+        <li><strong>قابلة للتصحيح:</strong> تشرح كيف يصلحها المستخدم.</li>
+        <li><strong>مهذبة:</strong> بدون لوم.</li>
+        <li><strong>مرئية لقارئ الشاشة:</strong> aria-live.</li>
+      </ul>
+    </section>
+
+    <section id="structure">
+      <h2>البنية</h2>
+      <pre><code>&lt;div class="field"&gt;
+  &lt;label for="email"&gt;البريد الإلكتروني&lt;/label&gt;
+  &lt;input type="email" id="email" aria-describedby="email-error"&gt;
+  &lt;p id="email-error" class="error" aria-live="polite"&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <ul>
+        <li><code>aria-describedby</code> يربط الحقل بالرسالة.</li>
+        <li><code>aria-live="polite"</code> يجعل قارئ الشاشة يقرأ الرسالة عند ظهورها.</li>
+        <li><code>aria-invalid="true"</code> (اختياري) يعلن أن الحقل غير صالح.</li>
+      </ul>
+    </section>
+
+    <section id="js">
+      <h2>عرض الرسائل</h2>
+      <pre><code>function showError(input, message) {
+  const error = document.getElementById(input.id + "-error");
+  error.textContent = message;
+  input.setAttribute("aria-invalid", "true");
+  input.classList.add("invalid");
+}
+
+function clearError(input) {
+  const error = document.getElementById(input.id + "-error");
+  error.textContent = "";
+  input.removeAttribute("aria-invalid");
+  input.classList.remove("invalid");
+}
+
+// عند التحقق:
+if (!isValidEmail(email.value)) {
+  showError(email, "البريد غير صالح");
+  return;
+} else {
+  clearError(email);
+}</code></pre>
+    </section>
+
+    <section id="styles">
+      <h2>التنسيق</h2>
+      <pre><code>input.invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 4px;
+  min-height: 1.2em;
+}</code></pre>
+      <p>
+        <code dir="ltr">min-height</code> يحجز مساحة للرسالة، فيمنع القفز عند ظهورها.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="حقل بريد مع رسالة خطأ أسفله"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="40" y="46" font-size="12" font-weight="bold" fill="#0f172a">البريد الإلكتروني</text>
+
+          <rect x="40" y="56" width="560" height="40" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="60" y="82" font-size="12" fill="#991b1b">invalid@</text>
+
+          <text x="40" y="120" font-size="11" fill="#dc2626">✗ البريد الإلكتروني غير صالح (يجب أن يحتوي على @ و.)</text>
+
+          <text x="40" y="170" font-size="12" font-weight="bold" fill="#0f172a">الاسم</text>
+
+          <rect x="40" y="180" width="560" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="60" y="206" font-size="12" fill="#0f172a">أحمد</text>
+        </svg>
+        <figcaption>رسالة الخطأ أسفل الحقل، والحقل بلون أحمر.</figcaption>
+      </figure>
+    </section>
+
+    <section id="live-example">
+      <h2>جرّب النموذج</h2>
+      <p>اكتب بريدًا غير صالح، ثم صالحًا، وشوف كيف يتغير الخطأ.</p>
+      <form class="demo-form" id="email-form" novalidate>
+        <label for="demo-email">البريد الإلكتروني:</label>
+        <input type="email" id="demo-email" name="email" aria-describedby="demo-email-error">
+        <p id="demo-email-error" class="error" aria-live="polite"></p>
+        <button type="submit">تحقق</button>
+      </form>
+      <script>
+        (function () {
+          const form = document.getElementById("email-form");
+          const input = document.getElementById("demo-email");
+          const err = document.getElementById("demo-email-error");
+          form.addEventListener("submit", e => {
+            e.preventDefault();
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+            if (!valid) {
+              err.textContent = "البريد غير صالح (يجب أن يحتوي على @ و.)";
+              input.classList.add("invalid");
+              input.setAttribute("aria-invalid", "true");
+            } else {
+              err.textContent = "";
+              input.classList.remove("invalid");
+              input.removeAttribute("aria-invalid");
+              alert("البريد صالح!");
+            }
+          });
+        })();
+      </script>
+    </section>
+
+    <section id="summary-errors">
+      <h2>ملخص الأخطاء في الأعلى</h2>
+      <p>
+        عند وجود عدة أخطاء، اعرض ملخصًا أعلى النموذج، مع روابط للحقول:
+      </p>
+      <pre><code>&lt;ul id="error-summary" aria-live="polite"&gt;
+  &lt;li&gt;&lt;a href="#email"&gt;البريد غير صالح&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#password"&gt;كلمة المرور قصيرة&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <p>
+        هذا مفيد لقارئ الشاشة، ولمن يتنقل بلوحة المفاتيح.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        صفحة تسجيل الدخول تعرض رسائل بجوار الحقول:
+      </p>
+      <pre><code>if (!data.email) {
+  showError("email", "البريد مطلوب");
+}
+if (data.password.length < 8) {
+  showError("password", "كلمة المرور قصيرة");
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>رسائل عامة:</strong> «خطأ» بدل «البريد غير صالح».</li>
+        <li><strong>استخدام alert:</strong> مزعج، وغير متاح.</li>
+        <li><strong>عدم ربط الرسالة بالحقل:</strong> قارئ الشاشة لا يعرف أي حقل.</li>
+        <li><strong>رسائل أعلى الصفحة فقط:</strong> المستخدم لا يراها.</li>
+        <li><strong>عدم مسح الرسالة بعد التصحيح:</strong> يبقى الخطأ رغم الإصلاح.</li>
+        <li><strong>الإفراط في الألوان:</strong> قد يوحي بمشكلة أكبر.</li>
+        <li><strong>نسيان aria-live:</strong> قارئ الشاشة لا يعلن الخطأ.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب النموذج أعلاه.</li>
+        <li>أضف حقل اسم، وتحقّق منه.</li>
+        <li>اعرض ملخص أخطاء أعلى النموذج.</li>
+        <li>أضف aria-invalid للحقل الخاطئ.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: نموذج كامل</h2>
+      <p>أنشئ نموذج تسجيل:</p>
+      <ol>
+        <li>حقول: name، email، password.</li>
+        <li>كل حقل له رسالة خطأ منفصلة.</li>
+        <li>عند الإرسال، تحقق من الكل.</li>
+        <li>اعرض الأخطاء بجوار الحقول، وملخصًا في الأعلى.</li>
+        <li>عند النجاح، اعرض رسالة نجاح وامسح الحقول.</li>
+        <li>استخدم aria-live وaria-describedby.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;form id="signup"&gt;
+  &lt;ul id="summary" aria-live="polite"&gt;&lt;/ul&gt;
+
+  &lt;div&gt;
+    &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+    &lt;input id="name" name="name" aria-describedby="name-err"&gt;
+    &lt;p id="name-err" class="error"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="email"&gt;البريد:&lt;/label&gt;
+    &lt;input id="email" name="email" type="email" aria-describedby="email-err"&gt;
+    &lt;p id="email-err" class="error"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div&gt;
+    &lt;label for="password"&gt;كلمة المرور:&lt;/label&gt;
+    &lt;input id="password" name="password" type="password" aria-describedby="password-err"&gt;
+    &lt;p id="password-err" class="error"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit"&gt;تسجيل&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;style&gt;
+  .error { color: red; font-size: 0.875rem; min-height: 1.2em; }
+  input.invalid { border-color: red; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const form = document.getElementById("signup");
+  const summary = document.getElementById("summary");
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    summary.innerHTML = "";
+    ["name", "email", "password"].forEach(id => {
+      document.getElementById(id + "-err").textContent = "";
+      document.getElementById(id).classList.remove("invalid");
+    });
+
+    const errors = [];
+    if (!form.name.value.trim()) {
+      errors.push(["name", "الاسم مطلوب"]);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value)) {
+      errors.push(["email", "البريد غير صالح"]);
+    }
+    if (form.password.value.length < 8) {
+      errors.push(["password", "كلمة المرور قصيرة (8+)"]);
+    }
+
+    if (errors.length) {
+      errors.forEach(([id, msg]) => {
+        document.getElementById(id + "-err").textContent = msg;
+        document.getElementById(id).classList.add("invalid");
+        const li = document.createElement("li");
+        li.innerHTML = `&lt;a href="#${id}"&gt;${msg}&lt;/a&gt;`;
+        summary.appendChild(li);
+      });
+      return;
+    }
+
+    alert("تم التسجيل!");
+    form.reset();
+  });
+&lt;/script&gt;</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>رسائل واضحة، محددة، قريبة من الحقل، مهذبة.</li>
+        <li>استخدم aria-live وaria-describedby للإتاحة.</li>
+        <li>أضف aria-invalid عند الخطأ.</li>
+        <li>تنسيق بصري: حدود حمراء + نص.</li>
+        <li>ملخص أخطاء أعلى النموذج عند تعددها.</li>
+        <li>امسح الرسائل بعد التصحيح.</li>
+        <li>لا تستخدم alert.</li>
+        <li>بهذا الدرس تنتهي وحدة النماذج.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-55.html">الدرس السابق: التحقق من المدخلات</a>
+           <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-57.html">الدرس التالي: مشروع: نموذج تسجيل تفاعلي</a>
+    </nav>
+  </main>
+</body>
+</html>

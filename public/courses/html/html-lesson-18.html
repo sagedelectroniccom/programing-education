@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الثامن عشر: تنظيم النماذج والتحقق من البيانات</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="demo-form.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-18">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الثامن عشر: تنظيم النماذج والتحقق من البيانات</h1>
+      <p class="lead">
+        نتعلم كيف نرتب حقول النموذج في مجموعات واضحة، وكيف نضيف قواعد تحقق يطبقها المتصفح قبل الإرسال،
+        مثل <code>required</code> و<code>pattern</code>، ونفهم الفرق بين <code>disabled</code> و<code>readonly</code>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- مقدمة -->
+    <section id="introduction">
+      <h2>مقدمة إلى تنظيم النماذج</h2>
+      <p>
+        في الدروس السابقة تعلمنا إنشاء النماذج وأنواع حقول الإدخال. لكن عندما يحتوي النموذج على حقول كثيرة،
+        يصبح من المهم تنظيمها بوضوح ليفهم المستخدم ما المطلوب منه بسهولة.
+      </p>
+      <p>يساعد تنظيم النماذج على:</p>
+      <ul>
+        <li>تسهيل قراءة النموذج وفهمه.</li>
+        <li>تجميع الحقول المرتبطة ببعضها.</li>
+        <li>تقليل الأخطاء أثناء إدخال البيانات.</li>
+        <li>توضيح الحقول المطلوبة والاختيارية.</li>
+        <li>تحسين تجربة المستخدم وإتاحة النموذج لقارئات الشاشة.</li>
+      </ul>
+    </section>
+
+    <!-- fieldset -->
+    <section id="fieldset">
+      <h2>تجميع الحقول: fieldset</h2>
+      <p>
+        نستخدم الوسم <code>&lt;fieldset&gt;</code> لتجميع حقول مرتبطة ببعضها داخل إطار واحد. فمثلًا، نضع البيانات الشخصية
+        في مجموعة، وبيانات التواصل في مجموعة أخرى:
+      </p>
+      <pre><code>&lt;form&gt;
+
+  &lt;fieldset&gt;
+
+    &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+
+    &lt;label for="age"&gt;العمر:&lt;/label&gt;
+    &lt;input type="number" id="age" name="age"&gt;
+
+  &lt;/fieldset&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        يجمع <code>fieldset</code> العناصر التي بداخله، ويظهر عادةً إطار حولها. وإذا أضفت له الخاصية
+        <code dir="ltr">disabled</code> تتعطل كل الحقول بداخله دفعة واحدة.
+      </p>
+    </section>
+
+    <!-- legend -->
+    <section id="legend">
+      <h2>عنوان المجموعة: legend</h2>
+      <p>
+        نستخدم الوسم <code>&lt;legend&gt;</code> لإضافة عنوان يوضح وظيفة مجموعة الحقول، ويجب أن يكون
+        <strong>أول عنصر</strong> داخل <code>fieldset</code>:
+      </p>
+      <pre><code>&lt;fieldset&gt;
+
+  &lt;legend&gt;البيانات الشخصية&lt;/legend&gt;
+
+  &lt;label for="fullname"&gt;الاسم الكامل:&lt;/label&gt;
+  &lt;input type="text" id="fullname" name="fullname"&gt;
+
+  &lt;label for="birthdate"&gt;تاريخ الميلاد:&lt;/label&gt;
+  &lt;input type="date" id="birthdate" name="birthdate"&gt;
+
+&lt;/fieldset&gt;</code></pre>
+      <p>
+        يظهر العنوان في إطار المجموعة، وتقرؤه قارئات الشاشة عند دخول المجموعة. وهو مهم خصوصًا
+        لمجموعات أزرار <code dir="ltr">radio</code> ومربعات الاختيار:
+      </p>
+      <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;مستواك&lt;/legend&gt;
+
+  &lt;input type="radio" id="lv-1" name="level" value="beginner"&gt;
+  &lt;label for="lv-1"&gt;مبتدئ&lt;/label&gt;
+
+  &lt;input type="radio" id="lv-2" name="level" value="advanced"&gt;
+  &lt;label for="lv-2"&gt;متقدم&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+    </section>
+
+    <!-- required -->
+    <section id="required">
+      <h2>الحقول المطلوبة: required</h2>
+      <p>
+        نستخدم الخاصية <code dir="ltr">required</code> لجعل الحقل مطلوبًا، فلا يُرسل النموذج حتى يملأه الزائر:
+      </p>
+      <pre><code>&lt;label for="username"&gt;اسم المستخدم:&lt;/label&gt;
+&lt;input type="text" id="username" name="username" required&gt;</code></pre>
+      <p>
+        تصلح مع حقول النص والبريد وكلمة المرور والقوائم ومربعات الاختيار وغيرها. وإذا حاول الزائر الإرسال قبل ملء الحقل
+        يطلب منه المتصفح إدخال البيانات أولًا.
+      </p>
+    </section>
+
+    <!-- min و max -->
+    <section id="minmax">
+      <h2>الحد الأدنى والأقصى للقيم: min و max</h2>
+      <p>
+        تسمح الخاصيتان <code dir="ltr">min</code> و<code dir="ltr">max</code> بتحديد أقل وأكبر قيمة في الأرقام والتواريخ:
+      </p>
+      <h3>مثال على الأرقام</h3>
+      <pre><code>&lt;label for="grade"&gt;الدرجة:&lt;/label&gt;
+&lt;input type="number" id="grade" name="grade" min="0" max="100"&gt;</code></pre>
+      <p>يجب أن تكون القيمة بين صفر ومئة.</p>
+
+      <h3>مثال على التواريخ</h3>
+      <pre><code>&lt;input type="date" name="appointment" min="2026-01-01" max="2026-12-31"&gt;</code></pre>
+      <p>تحدد الفترة التي يسمح للمستخدم باختيار تاريخ منها.</p>
+    </section>
+
+    <!-- طول النص -->
+    <section id="length">
+      <h2>طول النص: minlength و maxlength</h2>
+      <ul>
+        <li><code dir="ltr">minlength</code>: أقل عدد من الأحرف.</li>
+        <li><code dir="ltr">maxlength</code>: أكبر عدد من الأحرف.</li>
+      </ul>
+      <pre><code>&lt;label for="username2"&gt;اسم المستخدم:&lt;/label&gt;
+&lt;input type="text" id="username2" name="username" minlength="3" maxlength="15" required&gt;</code></pre>
+      <p>
+        في هذا المثال يجب أن يكون الاسم من ثلاثة أحرف على الأقل، وخمسة عشر حرفًا كحد أقصى. وهذا نفس شرط
+        اسم المستخدم في صفحة إنشاء الحساب في موقعنا.
+      </p>
+    </section>
+
+    <!-- pattern -->
+    <section id="pattern">
+      <h2>صيغة البيانات: pattern</h2>
+      <p>
+        تحدد الخاصية <code dir="ltr">pattern</code> نمطًا يجب أن تتبعه القيمة، بكتابته بالتعبيرات النمطية (Regular Expressions).
+        مثال: اسم مستخدم من أحرف إنجليزية وأرقام فقط، طوله من 4 إلى 12:
+      </p>
+      <pre><code>&lt;input
+  type="text"
+  name="username"
+  pattern="[A-Za-z0-9]{4,12}"
+  title="استخدم من 4 إلى 12 حرفًا أو رقمًا إنجليزيًا"
+  required
+&gt;</code></pre>
+      <p>شرح النمط:</p>
+      <ul>
+        <li><code dir="ltr">A-Z</code>: الأحرف الإنجليزية الكبيرة.</li>
+        <li><code dir="ltr">a-z</code>: الأحرف الإنجليزية الصغيرة.</li>
+        <li><code dir="ltr">0-9</code>: الأرقام.</li>
+        <li><code dir="ltr">{4,12}</code>: الطول من 4 إلى 12 حرفًا.</li>
+      </ul>
+      <p>
+        الخاصية <code dir="ltr">title</code> تكتب وصفًا للنمط المطلوب ويظهر في رسالة الخطأ. والنمط يجب أن يطابق
+        <strong>القيمة كلها</strong>. وتعمل <code dir="ltr">pattern</code> مع حقول النص والبحث والبريد والهاتف والرابط وكلمة المرور.
+      </p>
+    </section>
+
+    <!-- disabled و readonly -->
+    <section id="disabled-readonly">
+      <h2>الفرق بين disabled و readonly</h2>
+      <p>خاصيتان تمنعان المستخدم من تعديل قيمة الحقل، لكن لكل منهما وظيفة مختلفة.</p>
+
+      <h3>الخاصية disabled</h3>
+      <p>تجعل الحقل غير قابل للتفاعل (يظهر باهتًا)، <strong>ولا تُرسل قيمته</strong> مع بيانات النموذج:</p>
+      <pre><code>&lt;input type="text" value="غير متاح" disabled&gt;</code></pre>
+
+      <h3>الخاصية readonly</h3>
+      <p>
+        تجعل القيمة للقراءة فقط، فلا يعدلها المستخدم، <strong>لكنها تُرسل</strong> مع النموذج إذا كان للحقل <code dir="ltr">name</code>:
+      </p>
+      <pre><code>&lt;input type="text" name="username" value="Saged" readonly&gt;</code></pre>
+      <p>الفرق الأساسي: <code dir="ltr">disabled</code> لا يرسل قيمة الحقل، بينما <code dir="ltr">readonly</code> يسمح بإرسالها.</p>
+    </section>
+
+    <!-- autofocus و autocomplete -->
+    <section id="autofocus">
+      <h2>autofocus و autocomplete</h2>
+
+      <h3>الخاصية autofocus</h3>
+      <p>تجعل المتصفح يضع المؤشر تلقائيًا في حقل معين عند تحميل الصفحة، فيبدأ الزائر الكتابة فورًا:</p>
+      <pre><code>&lt;input type="text" name="username" autofocus&gt;</code></pre>
+      <p>استخدمها في حقل واحد فقط في الصفحة، ولصفحات يكون النموذج فيها هو الأساس (مثل تسجيل الدخول).</p>
+
+      <h3>الخاصية autocomplete</h3>
+      <p>
+        تتحكم في اقتراح المتصفح لبيانات سبق للمستخدم إدخالها. ويمكن وضعها على <code>form</code> كله أو على حقل واحد،
+        ولها قيم محددة تساعد المتصفح على ملء الحقل الصحيح:
+      </p>
+      <pre><code>&lt;input type="text" name="username" autocomplete="username"&gt;
+&lt;input type="password" name="password" autocomplete="current-password"&gt;
+&lt;input type="password" name="new-password" autocomplete="new-password"&gt;
+&lt;input type="email" name="email" autocomplete="email"&gt;</code></pre>
+      <p>
+        والقيمة <code dir="ltr">off</code> تطلب من المتصفح عدم الاقتراح، لكنه قد يتجاهلها في بعض الحالات.
+        ولاحظ أننا استخدمنا هذه القيم في صفحتي «إنشاء حساب» و«تسجيل الدخول» في موقعنا.
+      </p>
+    </section>
+
+    <!-- novalidate -->
+    <section id="novalidate">
+      <h2>الخاصية novalidate</h2>
+      <p>
+        تستخدم الخاصية <code dir="ltr">novalidate</code> داخل <code>form</code> لتعطيل التحقق التلقائي الذي ينفذه المتصفح عند الإرسال:
+      </p>
+      <pre><code>&lt;form novalidate&gt;
+
+  &lt;input type="email" name="email" required&gt;
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        في هذا المثال لن يتحقق المتصفح عند الإرسال رغم وجود <code dir="ltr">required</code>. وهذا ما فعلناه في صفحة إنشاء الحساب،
+        لأننا كتبنا التحقق ورسائل الأخطاء بالعربي بـ JavaScript. فلا تستخدمها إلا لو عندك طريقة أخرى للتحقق.
+      </p>
+    </section>
+
+    <!-- تجربة المستخدم -->
+    <section id="ux">
+      <h2>تحسين تجربة المستخدم</h2>
+      <ul>
+        <li>اجعل <strong>كل حقل</strong> له <code>label</code> واضحة.</li>
+        <li>اكتب علامة (*) أو كلمة «مطلوب» بجانب الحقول المطلوبة، وبيّن أن الباقي اختياري.</li>
+        <li>اذكر الصيغة المطلوبة قبل الخطأ: «8 أحرف على الأقل» في <code dir="ltr">placeholder</code> أو في نص صغير <code>small</code> تحت الحقل.</li>
+        <li>استخدم النوع المناسب (<code dir="ltr">email</code> و<code dir="ltr">tel</code>...) لتظهر لوحة المفاتيح الصحيحة على الموبايل.</li>
+        <li>رتّب الحقول بترتيب منطقي، وقسّم النماذج الطويلة بـ <code>fieldset</code>.</li>
+        <li>رسائل الخطأ الافتراضية تظهر بلغة المتصفح، ولتخصيصها بالعربي تحتاج JavaScript.</li>
+      </ul>
+    </section>
+
+    <!-- تطبيق -->
+    <section id="practical-example">
+      <h2>تطبيق عملي: نموذج تسجيل منظم</h2>
+      <p>نجمع ما تعلمناه في نموذج تسجيل بمجموعتين وحقول مطلوبة وحدود للتحقق:</p>
+      <pre><code>&lt;form action="/register" method="POST"&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;البيانات الشخصية&lt;/legend&gt;
+
+    &lt;label for="p-name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="p-name" name="name" minlength="3" maxlength="30" required&gt;
+
+    &lt;label for="p-email"&gt;البريد الإلكتروني:&lt;/label&gt;
+    &lt;input type="email" id="p-email" name="email" required&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;بيانات الحساب&lt;/legend&gt;
+
+    &lt;label for="p-username"&gt;اسم المستخدم:&lt;/label&gt;
+    &lt;input type="text" id="p-username" name="username" pattern="[A-Za-z0-9]{4,12}" required&gt;
+
+    &lt;label for="p-password"&gt;كلمة المرور:&lt;/label&gt;
+    &lt;input type="password" id="p-password" name="password" minlength="8" required&gt;
+  &lt;/fieldset&gt;
+
+  &lt;button type="submit"&gt;إنشاء الحساب&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        <strong>مهم:</strong> هذا التحقق يوفره المتصفح لمساعدة الزائر، لكن لازم يتحقق الـ Backend من البيانات مرة أخرى
+        قبل استخدامها أو تخزينها، لأن أي شخص يستطيع تجاوز تحقق المتصفح.
+      </p>
+    </section>
+
+    <!-- تجربة -->
+    <section id="live-example">
+      <h2>جرّب النموذج بنفسك</h2>
+      <p>
+        اترك الحقول فارغة أو اكتب قيمًا غير مناسبة، واضغط الإرسال، ولاحظ كيف يوقفك المتصفح عند كل خطأ. هذه تجربة تعليمية
+        لا ترسل بيانات إلى خادم.
+      </p>
+
+      <form class="demo-form"
+            onsubmit="event.preventDefault(); this.querySelector('.demo-result').textContent = 'تم التحقق من البيانات بنجاح! لم تُرسل أي بيانات إلى خادم.';">
+
+        <fieldset>
+          <legend>البيانات الشخصية</legend>
+
+          <label for="demo-name">الاسم (من 3 إلى 30 حرفًا):</label>
+          <input type="text" id="demo-name" name="name" minlength="3" maxlength="30" placeholder="اكتب اسمك" required>
+
+          <label for="demo-email">البريد الإلكتروني:</label>
+          <input type="email" id="demo-email" name="email" placeholder="example@email.com" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>بيانات الحساب</legend>
+
+          <label for="demo-username">اسم المستخدم:</label>
+          <input type="text" id="demo-username" name="username" pattern="[A-Za-z0-9]{4,12}"
+                 title="استخدم من 4 إلى 12 حرفًا أو رقمًا إنجليزيًا" required>
+          <small>أحرف إنجليزية وأرقام فقط، من 4 إلى 12.</small>
+
+          <label for="demo-password">كلمة المرور:</label>
+          <input type="password" id="demo-password" name="password" minlength="8" placeholder="8 أحرف على الأقل" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>أمثلة على disabled و readonly</legend>
+
+          <label for="demo-readonly">readonly (تُرسل قيمته):</label>
+          <input type="text" id="demo-readonly" name="role" value="طالب" readonly>
+
+          <label for="demo-disabled">disabled (لا تُرسل قيمته):</label>
+          <input type="text" id="demo-disabled" name="locked" value="غير متاح" disabled>
+        </fieldset>
+
+        <button type="submit">تجربة التحقق</button>
+        <p class="demo-result" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الاعتماد على تحقق HTML وحده:</strong> لازم يتحقق الخادم أيضًا.</li>
+        <li><strong>وضع <code>legend</code> في غير مكانه:</strong> يجب أن يكون أول عنصر داخل <code>fieldset</code>.</li>
+        <li><strong>استخدام <code dir="ltr">disabled</code> بدل <code dir="ltr">readonly</code>:</strong> فلا تصل القيمة إلى الخادم.</li>
+        <li><strong>نمط <code dir="ltr">pattern</code> بدون <code dir="ltr">title</code>:</strong> فتظهر رسالة خطأ غير واضحة.</li>
+        <li><strong><code dir="ltr">minlength</code> أكبر من <code dir="ltr">maxlength</code>:</strong> فلا يمكن إدخال أي قيمة.</li>
+        <li><strong>استخدام <code dir="ltr">novalidate</code> بدون تحقق بديل.</strong></li>
+        <li><strong>وضع <code dir="ltr">autofocus</code> على أكثر من حقل.</strong></li>
+        <li><strong>توقع أن <code dir="ltr">pattern</code> تتحقق من الأحرف العربية تلقائيًا:</strong> لازم تكتبها صراحة في النمط.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب نموذج التسجيل المنظم في <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وانتبه أن الأخطاء تظهر عند الإرسال (لازم يكون فيه زر <code dir="ltr">submit</code>).</li>
+        <li>غيّر <code dir="ltr">minlength="3"</code> لـ <code dir="ltr">minlength="10"</code> وشوف ماذا يحدث.</li>
+        <li>حاول كتابة اسم مستخدم عربي في الحقل ذي <code dir="ltr">pattern</code> وشوف الرسالة.</li>
+        <li>جرّب إضافة <code dir="ltr">novalidate</code> في وسم <code>form</code> وانتبه أن التحقق اختفى.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: نموذج تسجيل في مسابقة</h2>
+      <p>اكتب نموذجًا بمجموعتين <code>fieldset</code> بعنوانين:</p>
+      <ol>
+        <li><strong>بيانات المشارك:</strong> الاسم (من 3 إلى 30 حرفًا، مطلوب)، العمر (رقم من 10 إلى 18، مطلوب).</li>
+        <li><strong>بيانات الدخول:</strong> اسم مستخدم (أحرف وأرقام إنجليزية من 5 إلى 10)، وكلمة مرور (8 أحرف على الأقل).</li>
+        <li>حقل للدولة <code dir="ltr">readonly</code> قيمته «مصر».</li>
+        <li>زر إرسال.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;form action="/contest" method="POST"&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;بيانات المشارك&lt;/legend&gt;
+
+    &lt;label for="c-name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="c-name" name="name" minlength="3" maxlength="30" required&gt;
+
+    &lt;label for="c-age"&gt;العمر:&lt;/label&gt;
+    &lt;input type="number" id="c-age" name="age" min="10" max="18" required&gt;
+
+    &lt;label for="c-country"&gt;الدولة:&lt;/label&gt;
+    &lt;input type="text" id="c-country" name="country" value="مصر" readonly&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;بيانات الدخول&lt;/legend&gt;
+
+    &lt;label for="c-user"&gt;اسم المستخدم:&lt;/label&gt;
+    &lt;input type="text" id="c-user" name="username" pattern="[A-Za-z0-9]{5,10}"
+           title="من 5 إلى 10 أحرف أو أرقام إنجليزية" required&gt;
+
+    &lt;label for="c-pass"&gt;كلمة المرور:&lt;/label&gt;
+    &lt;input type="password" id="c-pass" name="password" minlength="8" required&gt;
+  &lt;/fieldset&gt;
+
+  &lt;button type="submit"&gt;سجّل في المسابقة&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>fieldset</code> يجمع الحقول المرتبطة، و<code>legend</code> عنوانها.</li>
+        <li><code dir="ltr">required</code> يجعل الحقل مطلوبًا.</li>
+        <li><code dir="ltr">min</code> و<code dir="ltr">max</code> لحدود الأرقام والتواريخ، و<code dir="ltr">minlength</code> و<code dir="ltr">maxlength</code> لطول النص.</li>
+        <li><code dir="ltr">pattern</code> للتحقق من صيغة القيمة، ومعها <code dir="ltr">title</code> لشرح الشرط.</li>
+        <li><code dir="ltr">disabled</code> لا يرسل قيمة الحقل، و<code dir="ltr">readonly</code> يرسلها.</li>
+        <li><code dir="ltr">autofocus</code> و<code dir="ltr">autocomplete</code> لتحسين تجربة الكتابة.</li>
+        <li><code dir="ltr">novalidate</code> يعطل تحقق المتصفح.</li>
+        <li>تحقق المتصفح مساعدة للزائر فقط، والتحقق الأساسي دائمًا في الخادم.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-17.html">الدرس السابق: أنواع حقول الإدخال</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-19.html">الدرس التالي: النماذج المتقدمة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

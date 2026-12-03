@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الخامس والعشرون: محددات الخصائص</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-25">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الخامس والعشرون: محددات الخصائص</h1>
+      <p class="lead">
+        تعلمنا استهداف العناصر بأنواعها وclasses وids. في هذا الدرس نستهدفها <strong>بخصائصها</strong>:
+        هل للرابط <code dir="ltr">href</code> معين؟ هل للحقل <code dir="ltr">type="email"</code>؟
+        هل عنوانه يبدأ بكلمة معينة؟ هذه المحددات تتيح تنسيقًا دقيقًا دون إضافة classes جديدة،
+        وهي مفيدة بشكل خاص في النماذج والروابط.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- وجود الخاصية -->
+    <section id="presence">
+      <h2>وجود الخاصية: [attribute]</h2>
+      <p>
+        يستهدف أي عنصر يحمل هذه الخاصية، بغض النظر عن قيمتها:
+      </p>
+      <pre><code>input[disabled] {
+    opacity: 0.6;
+}
+
+a[target] {
+    color: #ea580c;
+}
+
+[title] {
+    border-bottom: 1px dotted;
+}</code></pre>
+      <p>
+        المحدد الأول يستهدف كل حقل معطل، والثاني كل رابط له <code dir="ltr">target</code>،
+        والثالث كل عنصر له <code dir="ltr">title</code>.
+      </p>
+    </section>
+
+    <!-- قيمة مطابقة -->
+    <section id="exact">
+      <h2>القيمة المطابقة: [attribute="value"]</h2>
+      <p>
+        يستهدف عناصر تحمل الخاصية بقيمة محددة <strong>تمامًا</strong>:
+      </p>
+      <pre><code>input[type="email"] {
+    border-color: #2563eb;
+}
+
+input[type="password"] {
+    border-color: #16a34a;
+}
+
+a[target="_blank"] {
+    color: #9a3412;
+}
+
+[lang="ar"] {
+    direction: rtl;
+}</code></pre>
+
+      <!-- صورة 1: أنواع المحددات -->
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="رسم يوضح أنواع محددات الخصائص: وجود الخاصية، مطابقة القيمة، البداية، النهاية، الاحتواء، ومطابقة الكلمة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">أنواع محددات الخصائص</text>
+
+          <g font-size="13" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <!-- وجود -->
+            <rect x="40" y="46" width="260" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="60" y="72" fill="#1e3a8a">[disabled]</text>
+            <text x="290" y="72" text-anchor="end" fill="#334155" font-size="11">يوجد الخاصية</text>
+
+            <!-- مطابقة -->
+            <rect x="40" y="94" width="260" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="60" y="120" fill="#1e3a8a">[type="email"]</text>
+            <text x="290" y="120" text-anchor="end" fill="#334155" font-size="11">مطابقة تامة</text>
+
+            <!-- بداية -->
+            <rect x="40" y="142" width="260" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="60" y="168" fill="#166534">[href^="https"]</text>
+            <text x="290" y="168" text-anchor="end" fill="#334155" font-size="11">يبدأ بـ</text>
+
+            <!-- نهاية -->
+            <rect x="40" y="190" width="260" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="60" y="216" fill="#166534">[href$=".pdf"]</text>
+            <text x="290" y="216" text-anchor="end" fill="#334155" font-size="11">ينتهي بـ</text>
+
+            <!-- احتواء -->
+            <rect x="340" y="46" width="260" height="40" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="360" y="72" fill="#9a3412">[href*="example"]</text>
+            <text x="590" y="72" text-anchor="end" fill="#334155" font-size="11">يحتوي</text>
+
+            <!-- كلمة -->
+            <rect x="340" y="94" width="260" height="40" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+            <text x="360" y="120" fill="#9a3412">[class~="note"]</text>
+            <text x="590" y="120" text-anchor="end" fill="#334155" font-size="11">كلمة كاملة</text>
+
+            <!-- شرطة -->
+            <rect x="340" y="142" width="260" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="360" y="168" fill="#5b21b6">[lang|="ar"]</text>
+            <text x="590" y="168" text-anchor="end" fill="#334155" font-size="11">تبدأ بكلمة متبوعة بشرطة</text>
+          </g>
+
+          <text x="320" y="260" text-anchor="middle" font-size="12" fill="#334155">كل نوع يستهدف حالة مختلفة من قيم الخصائص</text>
+        </svg>
+        <figcaption>أنواع محددات الخصائص في CSS.</figcaption>
+      </figure>
+    </section>
+
+    <!-- بداية -->
+    <section id="starts">
+      <h2>يبدأ بـ: [attribute^="value"]</h2>
+      <p>
+        يستهدف العناصر التي تبدأ قيمتها بالنص المحدد:
+      </p>
+      <pre><code>a[href^="https"] {
+    color: #16a34a;
+}
+
+a[href^="mailto:"] {
+    color: #ea580c;
+}
+
+a[href^="tel:"] {
+    color: #2563eb;
+}</code></pre>
+      <p>
+        بهذا نستطيع تمييز الروابط الآمنة (https) وروابط البريد والهاتف تلقائيًا، دون إضافة classes.
+      </p>
+    </section>
+
+    <!-- نهاية -->
+    <section id="ends">
+      <h2>ينتهي بـ: [attribute$="value"]</h2>
+      <p>
+        يستهدف العناصر التي تنتهي قيمتها بالنص المحدد:
+      </p>
+      <pre><code>a[href$=".pdf"] {
+    background: url("icon-pdf.png") no-repeat left center;
+    padding-left: 24px;
+}
+
+a[href$=".docx"] {
+    background: url("icon-doc.png") no-repeat left center;
+    padding-left: 24px;
+}</code></pre>
+      <p>
+        تطبيق شائع: إضافة أيقونة بجانب الروابط بحسب نوع الملف.
+      </p>
+    </section>
+
+    <!-- يحتوي -->
+    <section id="contains">
+      <h2>يحتوي: [attribute*="value"]</h2>
+      <p>
+        يستهدف العناصر التي تحتوي قيمتها على النص المحدد في أي مكان:
+      </p>
+      <pre><code>a[href*="github.com"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}
+
+a[href*="example.com"] {
+    color: #9a3412;
+}</code></pre>
+      <p>
+        مفيد لتمييز الروابط الخارجية أو إضافة أيقونة «فتح في نافذة جديدة» تلقائيًا.
+      </p>
+    </section>
+
+    <!-- كلمة كاملة -->
+    <section id="word">
+      <h2>كلمة كاملة: [attribute~="value"]</h2>
+      <p>
+        يستهدف العناصر التي تحتوي قيمتها هذه <strong>الكلمة كاملة</strong>، معزولة بمسافات:
+      </p>
+      <pre><code>[class~="note"] {
+    background: #fef9c3;
+}</code></pre>
+      <p>
+        يطابق <code dir="ltr">class="note"</code> و<code dir="ltr">class="warning note"</code>،
+        لكن لا يطابق <code dir="ltr">class="notebook"</code>.
+        وهو أقل استخدامًا من محدد class العادي (.<code dir="ltr">.note</code>)، لكنه قد ينفع في حالات خاصة.
+      </p>
+    </section>
+
+    <!-- شرطة -->
+    <section id="dash">
+      <h2>يبدأ بكلمة متبوعة بشرطة: [attribute|="value"]</h2>
+      <p>
+        يستهدف القيم التي تبدأ بكلمة محددة، متبوعة بشرطة <code dir="ltr">-</code> أو تنتهي عندها:
+      </p>
+      <pre><code>[lang|="ar"] {
+    direction: rtl;
+}
+
+[lang|="en"] {
+    direction: ltr;
+}</code></pre>
+      <p>
+        يطابق <code dir="ltr">lang="ar"</code> و<code dir="ltr">lang="ar-EG"</code> و<code dir="ltr">lang="ar-SA"</code>،
+        وهذا مفيد جدًا للتعامل مع لهجات ولغات متعددة.
+      </p>
+    </section>
+
+    <!-- تطبيقات -->
+    <section id="real-world">
+      <h2>تطبيقات عملية</h2>
+      <ul>
+        <li><strong>النماذج:</strong> تنسيق الحقول حسب نوعها: <code dir="ltr">input[type="email"]</code>، <code dir="ltr">input[type="password"]</code>.</li>
+        <li><strong>الروابط:</strong> تمييز الروابط الخارجية بـ <code dir="ltr">[href^="https"]</code>.</li>
+        <li><strong>الملفات:</strong> إضافة أيقونات بحسب الامتداد: <code dir="ltr">[href$=".pdf"]</code>.</li>
+        <li><strong>التعدد اللغوي:</strong> <code dir="ltr">[lang|="ar"]</code> لضبط اتجاه النص.</li>
+        <li><strong>الحالات:</strong> <code dir="ltr">[disabled]</code> و<code dir="ltr">[required]</code> و<code dir="ltr">[readonly]</code>.</li>
+        <li><strong>الروابط الخارجية:</strong> <code dir="ltr">[target="_blank"]</code> لتحذير المستخدم.</li>
+      </ul>
+
+      <!-- صورة 2: تطبيق -->
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="أمثلة على استخدام محددات الخصائص في الروابط والنماذج"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">أمثلة</text>
+
+          <!-- مثال 1 -->
+          <rect x="20" y="40" width="600" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="40" y="65" font-size="12" fill="#0f172a">a[href^="https"]</text>
+          <text x="600" y="65" text-anchor="end" font-size="12" fill="#166534">الروابط الآمنة (https) خضراء</text>
+
+          <!-- مثال 2 -->
+          <rect x="20" y="88" width="600" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="40" y="113" font-size="12" fill="#0f172a">input[type="email"]</text>
+          <text x="600" y="113" text-anchor="end" font-size="12" fill="#1e3a8a">حقول البريد بتنسيق خاص</text>
+
+          <!-- مثال 3 -->
+          <rect x="20" y="136" width="600" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="40" y="161" font-size="12" fill="#0f172a">a[href$=".pdf"]::after</text>
+          <text x="600" y="161" text-anchor="end" font-size="12" fill="#9a3412">إضافة أيقونة PDF تلقائيًا</text>
+
+          <!-- مثال 4 -->
+          <rect x="20" y="184" width="600" height="20" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="198" text-anchor="middle" font-size="11" fill="#854d0e">لا حاجة لإضافة class في HTML</text>
+        </svg>
+        <figcaption>تطبيقات عملية لمحددات الخصائص.</figcaption>
+      </figure>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم بعض هذه المحددات (بشكل غير مباشر):</p>
+      <pre><code>/* في الملف الحالي: محددات من نوع آخر */
+
+/* لكن هذا النمط مفيد لو أضفناه لاحقًا: */
+input[type="email"] {
+    direction: ltr;
+    text-align: right;
+}
+
+a[href^="http"] {
+    /* نميّز الروابط الخارجية */
+}</code></pre>
+      <p>
+        الملف الحالي لا يستخدم محددات الخصائص بكثرة، لكنها مفيدة جدًا في مشاريع النماذج والمقالات.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان علامات التنصيص حول القيمة:</strong> <code dir="ltr">[type=email]</code> قد يعمل، لكن <code dir="ltr">[type="email"]</code> أوضح وأكثر أمانًا.</li>
+        <li><strong>الخلط بين <code dir="ltr">^</code> و<code dir="ltr">$</code> و<code dir="ltr">*</code>:</strong> <code dir="ltr">^</code> للبداية، <code dir="ltr">$</code> للنهاية، <code dir="ltr">*</code> للاحتواء.</li>
+        <li><strong>الاعتماد على محددات معقدة أكثر من اللازم:</strong> تصعب القراءة والصيانة.</li>
+        <li><strong>استخدام <code dir="ltr">~</code> بدلًا من محدد class:</strong> <code dir="ltr">[class~="note"]</code> أطول من <code dir="ltr">.note</code> وأقل وضوحًا.</li>
+        <li><strong>محددات خصائص في حالات تغيّر القيمة:</strong> قد لا تعمل عند تغيّر الحالة (مثلًا <code dir="ltr">checked</code>). استخدم pseudo-class لذلك.</li>
+        <li><strong>الاعتماد على وجود خاصية قد تتغير:</strong> <code dir="ltr">[href]</code> أوسع مما تتوقع.</li>
+        <li><strong>نسيان أن محددات الخصائص حسّاسة لحالة الأحرف في بعض الحالات.</strong></li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;a href="https://example.com"&gt;رابط خارجي&lt;/a&gt;
+&lt;a href="mailto:test@x.com"&gt;بريد&lt;/a&gt;
+&lt;a href="file.pdf"&gt;ملف PDF&lt;/a&gt;
+&lt;input type="email" placeholder="بريدك"&gt;
+&lt;input type="password" placeholder="كلمة المرور"&gt;
+&lt;input type="email" disabled placeholder="حقل معطل"&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">a[href^="https"] { color: #16a34a; }</code>، وشغّل. الرابط الأول صار أخضر.</li>
+        <li>جرّب <code dir="ltr">a[href^="mailto:"] { color: #ea580c; }</code>.</li>
+        <li>جرّب <code dir="ltr">a[href$=".pdf"] { font-weight: 700; }</code>.</li>
+        <li>جرّب <code dir="ltr">input[type="email"] { border-color: #2563eb; }</code>.</li>
+        <li>جرّب <code dir="ltr">input[disabled] { opacity: 0.5; }</code>.</li>
+        <li>جرّب <code dir="ltr">input[type="email"]:disabled { ... }</code> لتنسيق البريد المعطل فقط.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: نماذج بتنسيق دقيق</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>نموذج تسجيل فيه: <code dir="ltr">input type="text"</code>، <code dir="ltr">input type="email"</code>، <code dir="ltr">input type="password"</code>، <code dir="ltr">input type="tel"</code>، <code dir="ltr">input type="submit"</code>.</li>
+        <li>استخدم محددات الخصائص لتنسيق كل نوع بشكل مختلف (لون حدود، حجم).</li>
+        <li>أضف رابطين: واحد خارجي (https) وآخر داخلي (html)، ميّزهما بمحدد الخصائص.</li>
+        <li>أضف رابط لملف PDF، وأضف أيقونة بجانبه عبر <code dir="ltr">::after { content: " (PDF)" }</code>.</li>
+        <li>جرّب استخدام <code dir="ltr">[lang|="ar"]</code> على عنصر <code dir="ltr">lang="ar-EG"</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>input[type="text"] {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+}
+
+input[type="email"] {
+    border: 1px solid #2563eb;
+    padding: 8px;
+    direction: ltr;
+}
+
+input[type="password"] {
+    border: 1px solid #16a34a;
+    padding: 8px;
+}
+
+input[type="tel"] {
+    border: 1px solid #ea580c;
+    padding: 8px;
+}
+
+input[type="submit"] {
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+a[href^="https"] {
+    color: #16a34a;
+}
+
+a[href^="https"]::after {
+    content: " ↗";
+}
+
+a[href$=".pdf"]::after {
+    content: " (PDF)";
+    font-weight: 700;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>[attr]</code>: وجود الخاصية.</li>
+        <li><code dir="ltr">[attr="val"]</code>: قيمة مطابقة تمامًا.</li>
+        <li><code dir="ltr">[attr^="val"]</code>: يبدأ بـ.</li>
+        <li><code dir="ltr">[attr$="val"]</code>: ينتهي بـ.</li>
+        <li><code dir="ltr">[attr*="val"]</code>: يحتوي.</li>
+        <li><code dir="ltr">[attr~="val"]</code>: كلمة كاملة بين مسافات.</li>
+        <li><code dir="ltr">[attr|="val"]</code>: كلمة متبوعة بشرطة (مثل lang-ar).</li>
+        <li>مفيدة للنماذج (input[type]), والروابط (a[href^="https"]), والملفات (a[href$=".pdf"]), واللغة ([lang|="ar"]).</li>
+        <li>لا تُفرط فيها، فمحددات class أوضح وأسهل صيانة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-24.html">الدرس السابق: المحددات المركّبة</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-26.html">الدرس التالي: hover وfocus وactive</a>
+    </nav>
+  </main>
+
+</body>
+</html>

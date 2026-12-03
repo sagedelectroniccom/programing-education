@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني عشر: if وelse</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-12">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني عشر: if وelse</h1>
+      <p class="lead">
+        بها نبدأ التحكم في مسار البرنامج: <code>if</code> لتنفيذ كود عند تحقق شرط، و<code>else</code>
+        لتنفيذ كود آخر عند عدم تحققه. ونتعلم استخدام الشروط مع المقارنة والعمليات المنطقية،
+        وأهم أخطاء المبتدئين.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="if">
+      <h2>الصيغة الأساسية</h2>
+      <pre><code>if (condition) {
+  // code
+}</code></pre>
+      <p>
+        الشرط داخل الأقواس. لو تحقق (نتيجته Truthy)، يُنفَّذ الكود داخل الأقواس المعقوفة.
+      </p>
+      <pre><code>let age = 20;
+if (age >= 18) {
+  console.log("بالغ");
+}</code></pre>
+    </section>
+
+    <section id="else">
+      <h2>else: البديل</h2>
+      <p>
+        <code>else</code> ينفّذ كودًا بديلًا عندما لا يتحقق الشرط:
+      </p>
+      <pre><code>if (age >= 18) {
+  console.log("بالغ");
+} else {
+  console.log("قاصر");
+}</code></pre>
+    </section>
+
+    <section id="else-if">
+      <h2>else if: شروط متتالية</h2>
+      <p>
+        عند وجود أكثر من حالة، استخدم <code dir="ltr">else if</code>. سيُنفَّذ أول شرط يتحقق فقط:
+      </p>
+      <pre><code>let score = 85;
+
+if (score >= 90) {
+  console.log("ممتاز");
+} else if (score >= 80) {
+  console.log("جيد جدًا");
+} else if (score >= 70) {
+  console.log("جيد");
+} else if (score >= 50) {
+  console.log("مقبول");
+} else {
+  console.log("راسب");
+}</code></pre>
+      <p>
+        النتيجة: «جيد جدًا»، لأن 85 يحقق الشرط الثاني أولًا.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="مخطط if-else if-else: قرارات متتالية بناءً على الدرجة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="240" y="20" width="160" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="44" text-anchor="middle" font-size="13" fill="#1e3a8a">score = 85</text>
+
+          <polygon points="320,60 360,90 320,120 280,90" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="92" text-anchor="middle" font-size="11" fill="#854d0e">score ≥ 90؟</text>
+
+          <line x1="360" y1="90" x2="500" y2="90" stroke="#475569" stroke-width="2"/>
+          <polygon points="500,90 490,85 490,95" fill="#475569"/>
+          <text x="430" y="84" text-anchor="middle" font-size="10" fill="#166534">لا</text>
+          <rect x="500" y="70" width="100" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="550" y="94" text-anchor="middle" font-size="11" fill="#166534">ممتاز</text>
+
+          <polygon points="320,120 360,150 320,180 280,150" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="152" text-anchor="middle" font-size="11" fill="#854d0e">score ≥ 80؟</text>
+
+          <line x1="360" y1="150" x2="500" y2="150" stroke="#475569" stroke-width="2"/>
+          <polygon points="500,150 490,145 490,155" fill="#475569"/>
+          <text x="430" y="144" text-anchor="middle" font-size="10" fill="#166534">نعم ✓</text>
+          <rect x="500" y="130" width="100" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="550" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">جيد جدًا</text>
+
+          <text x="320" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">else if يتوقف عند أول شرط يتحقق</text>
+
+          <rect x="20" y="240" width="600" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="262" text-anchor="middle" font-size="12" fill="#854d0e">ترتيب الشروط من الأصعب إلى الأسهل</text>
+          <text x="320" y="280" text-anchor="middle" font-size="11" fill="#713f12">لا تكتب الأصغر أولًا إلا إذا كان ذلك مقصودًا</text>
+        </svg>
+        <figcaption>else if تُنفّذ أول شرط يتحقق فقط.</figcaption>
+      </figure>
+    </section>
+
+    <section id="truthy">
+      <h2>الشروط غير المنطقية</h2>
+      <p>
+        الشرط لا يحتاج أن يكون boolean. أي قيمة Truthy تُعدّ صحيحة:
+      </p>
+      <pre><code>let name = "ليلى";
+if (name) {
+  console.log("مرحبًا " + name);
+}
+
+if (arr.length > 0) {
+  // ...
+}</code></pre>
+      <p>
+        هذا يختصر الكود، لكن كن حريصًا: <code dir="ltr">0</code> و<code>""</code>
+        و<code>null</code> كلها Falsy.
+      </p>
+    </section>
+
+    <section id="nested">
+      <h2>شروط متداخلة</h2>
+      <p>
+        يمكن وضع شرط داخل شرط:
+      </p>
+      <pre><code>let age = 20;
+let hasLicense = true;
+
+if (age >= 18) {
+  if (hasLicense) {
+    console.log("يمكنك القيادة");
+  } else {
+    console.log("تحتاج رخصة");
+  }
+} else {
+  console.log("لم تبلغ السن القانونية");
+}</code></pre>
+      <p>
+        يمكن تبسيط هذا بـ <code dir="ltr">&&</code> أو شروط مركبة، لكن التداخل أحيانًا أوضح.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نستخدم <code>if</code> لفحص الإجابات:
+      </p>
+      <pre><code>if (optionIndex === item.answer) {
+  // إجابة صحيحة
+  option.classList.add('correct');
+} else {
+  // إجابة خاطئة
+  option.classList.add('wrong');
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام <code dir="ltr">=</code> بدل <code dir="ltr">==</code> أو <code dir="ltr">===</code>:</strong> <code dir="ltr">if (x = 5)</code> تعيين، ليس مقارنة.</li>
+        <li><strong>نسيان الفاصلة المنقوطة بعد الشرط:</strong> <code dir="ltr">if (x &gt; 0);</code> يجعل الشرط لا ينفذ شيئًا.</li>
+        <li><strong>ترتيب <code dir="ltr">else if</code> خطأ:</strong> شرط واسع أولًا يمنع الشروط الأضيق.</li>
+        <li><strong>توقع أن كل الأجواء تُنفَّذ:</strong> في الحقيقة فقط أول شرط يتحقق.</li>
+        <li><strong>استخدام <code dir="ltr">else</code> بلا <code>if</code>:</strong> خطأ في الصياغة.</li>
+        <li><strong>الإفراط في التداخل:</strong> يصعب القراءة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">let age = 15; if (age &gt;= 18) { console.log("بالغ"); } else { console.log("قاصر"); }</code>.</li>
+        <li>غيّر age إلى 20، وأعد التجربة.</li>
+        <li>جرّب if-else if بناءً على درجة: 90، 80، 70، 50، رسوب.</li>
+        <li>جرّب <code dir="ltr">if ("نص") { console.log("Truthy"); }</code>.</li>
+        <li>جرّب الخطأ: <code dir="ltr">if (x = 5) {}</code> ثم أكمل باقي الكود.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تصنيف العمر</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">let age = 35;</code>.</li>
+        <li>اطبع:
+          <ul>
+            <li>«طفل» إذا أقل من 13.</li>
+            <li>«مراهق» إذا 13–19.</li>
+            <li>«بالغ» إذا 20–64.</li>
+            <li>«مسن» إذا 65 فأكثر.</li>
+          </ul>
+        </li>
+        <li>جرّب قيمًا مختلفة: 10، 15، 30، 70.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let age = 35;
+
+if (age < 13) {
+  console.log("طفل");
+} else if (age < 20) {
+  console.log("مراهق");
+} else if (age < 65) {
+  console.log("بالغ");
+} else {
+  console.log("مسن");
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>if</code>: ينفّذ كودًا إذا تحقق شرط.</li>
+        <li><code>else</code>: بديل عند عدم التحقق.</li>
+        <li><code dir="ltr">else if</code>: شروط متعددة، يُنفَّذ أول شرط يتحقق فقط.</li>
+        <li>الشرط يمكن أن يكون أي قيمة Truthy/Falsy، لا boolean فقط.</li>
+        <li>ترتيب الشروط مهم: من الأضيق إلى الأوسع، أو بحسب المنطق.</li>
+        <li>انتبه لـ <code>=</code> و<code>==</code> و<code>===</code>، وللفاصلة المنقوطة بعد الشرط.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-11.html">الدرس السابق: الإدخال والإخراج</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-13.html">الدرس التالي: else if والشروط المتداخلة</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الرابع والعشرون: الإغلاقات (Closures)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-24">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الرابع والعشرون: الإغلاقات (Closures)</h1>
+      <p class="lead">
+        الإغلاق (Closure) ميزة قوية: دالة داخلية تحتفظ بالوصول إلى متغيرات الدالة الخارجية،
+        حتى بعد انتهاء تنفيذ الدالة الخارجية. هذا يمكننا من إنشاء حالة خاصة،
+        وعدادات، ومصنع دوال. في هذا الدرس نفهمه بأمثلة بسيطة وتطبيقات عملية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هو Closure؟</h2>
+      <p>
+        تذكّر أن النطاق يسمح للدالة الداخلية بالوصول إلى متغيرات الأب. الإغلاق هو هذا الارتباط:
+        <strong>الدالة الداخلية تحتفظ بالمتغيرات الخارجية حتى لو انتهى تنفيذ الأب</strong>.
+      </p>
+      <pre><code>function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+const counter = outer();
+counter();   // 1
+counter();   // 2
+counter();   // 3</code></pre>
+      <p>
+        <code>count</code> في <code>outer</code> بقيت موجودة ومحفوظة، رغم أن <code>outer</code>
+        انتهت. هذا هو الإغلاق.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مخطط Closure: دالة داخلية تحتفظ بمتغير من الدالة الخارجية بعد انتهائها"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Closure</text>
+
+          <rect x="40" y="46" width="560" height="160" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">outer()</text>
+
+          <rect x="80" y="96" width="200" height="70" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="180" y="122" text-anchor="middle" font-size="12" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">let count = 0</text>
+          <text x="180" y="142" text-anchor="middle" font-size="12" fill="#854d0e">محفوظ في الإغلاق</text>
+
+          <rect x="340" y="96" width="220" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="450" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">inner()</text>
+          <text x="450" y="140" text-anchor="middle" font-size="11" fill="#166534">count++</text>
+          <text x="450" y="156" text-anchor="middle" font-size="11" fill="#166534">يعمل حتى بعد outer</text>
+
+          <line x1="280" y1="130" x2="340" y2="130" stroke="#475569" stroke-width="2"/>
+
+          <text x="320" y="240" text-anchor="middle" font-size="12" fill="#334155">inner تحتفظ بالوصول إلى count رغم انتهاء outer</text>
+        </svg>
+        <figcaption>الإغلاق: دالة داخلية تحتفظ بمتغيرات الأب.</figcaption>
+      </figure>
+    </section>
+
+    <section id="counter">
+      <h2>عداد محمي</h2>
+      <p>
+        الإغلاق يمنع الوصول إلى <code>count</code> من الخارج، ولا يمكن تغييره إلا عبر الدالة:
+      </p>
+      <pre><code>function createCounter() {
+  let count = 0;
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    get: () => count
+  };
+}
+
+const counter = createCounter();
+console.log(counter.increment());   // 1
+console.log(counter.increment());   // 2
+console.log(counter.get());         // 2
+console.log(counter.count);         // undefined</code></pre>
+      <p>
+        هذا نمط شائع لإنشاء حالة خاصة (Private State) في JavaScript.
+      </p>
+    </section>
+
+    <section id="factory">
+      <h2>مصنع الدوال</h2>
+      <p>
+        الإغلاق يتيح إنشاء دوال مخصصة:
+      </p>
+      <pre><code>function multiplier(factor) {
+  return function(x) {
+    return x * factor;
+  };
+}
+
+const double = multiplier(2);
+const triple = multiplier(3);
+console.log(double(5));   // 10
+console.log(triple(5));   // 15</code></pre>
+      <p>
+        كل دالة تحتفظ بالـ factor الخاص بها.
+      </p>
+    </section>
+
+    <section id="loop">
+      <h2>مشكلة الحلقات (الكارثية)</h2>
+      <p>
+        قبل <code>let</code>، كان استخدام <code>var</code> مع closures في الحلقات يسبب مشكلة:
+      </p>
+      <pre><code>for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}
+// 3 3 3 (لأن var مشتركة)</code></pre>
+      <p>
+        الحل: استخدم <code>let</code>، فهي تُنشئ نطاقًا لكل تكرار:
+      </p>
+      <pre><code>for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}
+// 0 1 2</code></pre>
+      <p>
+        هذا يوضح كيف أن نطاق <code>let</code> يحل مشكلة كلاسيكية.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم closures بشكل ضمني:
+      </p>
+      <pre><code>document.querySelectorAll('pre').forEach(function (pre) {
+  const code = pre.querySelector('code');
+  if (!code) return;
+
+  const btn = document.createElement('button');
+  btn.addEventListener('click', function () {
+    copyText(code.textContent).then(...);
+  });
+});</code></pre>
+      <p>
+        كل زر «نسخ» يحتفظ بـ <code>code</code> الخاص به، رغم أن الحلقة انتهت.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>توقع أن المتغير يتغير بعد تعريف الدالة:</strong> الإغلاق يحتفظ بالمرجع، وقد ترى قيمًا غير متوقعة.</li>
+        <li><strong>استخدام var في حلقات مع closures:</strong> كل الدوال ترى نفس المتغير.</li>
+        <li><strong>الإفراط في الإغلاقات:</strong> قد تستهلك ذاكرة أكثر.</li>
+        <li><strong>عدم فهم الفرق بين النسخ والمرجع:</strong> closure يحتفظ بالمتغير، لا بقيمته اللحظية.</li>
+        <li><strong>استخدامها لأشياء يمكن حلها بدونها:</strong> لا حاجة إن لم تكن بحاجة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب عدادًا بـ closure.</li>
+        <li>جرّب مصنع دوال (multiplier).</li>
+        <li>جرّب الحلقة بـ var مع setTimeout، ثم بـ let.</li>
+        <li>جرّب الوصول إلى count من الخارج، لاحظ أنه undefined.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: عدّاد بمفتاح</h2>
+      <p>اكتب دالة <code dir="ltr">createCounter()</code> ترجع كائنًا فيه:</p>
+      <ol>
+        <li><code dir="ltr">increment()</code>: يزيد العداد ويطبعه.</li>
+        <li><code dir="ltr">decrement()</code>: ينقص العداد ويطبعه.</li>
+        <li><code dir="ltr">get()</code>: يرجع القيمة الحالية.</li>
+        <li>استخدمها لعدّاد يبدأ من 0.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function createCounter(start = 0) {
+  let count = start;
+  return {
+    increment() { count++; return count; },
+    decrement() { count--; return count; },
+    get() { return count; }
+  };
+}
+
+const c = createCounter(10);
+console.log(c.increment());   // 11
+console.log(c.increment());   // 12
+console.log(c.decrement());   // 11
+console.log(c.get());         // 11</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الإغلاق: دالة داخلية تحتفظ بمتغيرات الأب حتى بعد انتهائه.</li>
+        <li>يُستخدم لإنشاء حالة خاصة (Counters، Modules).</li>
+        <li>مصنع الدوال يوضح كيف يُنشئ الإغلاق دوالًا مخصصة.</li>
+        <li>مع var في الحلقات يسبب مشكلة، وlet يحلها.</li>
+        <li>الإغلاق أساسي في البرمجة الوظيفية، وفي مكتبات مثل React.</li>
+        <li>الإفراط فيه قد يستهلك ذاكرة أكبر، استخدمه بحكمة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-23.html">الدرس السابق: Callbacks</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-25.html">الدرس التالي: النصوص</a>
+    </nav>
+  </main>
+</body>
+</html>

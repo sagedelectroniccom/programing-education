@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة position: sticky؟",
+    "options": [
+      "يثبت العنصر في الشاشة دائمًا",
+      "يعمل كـ relative حتى حد معين، ثم كـ fixed",
+      "يخفي العنصر من الصفحة"
+    ],
+    "answer": 1,
+    "explain": "sticky يبدأ كـ relative، وعند تمرير الصفحة إلى حد محدد (top أو bottom) يصبح كـ fixed. مفيد للعناوين والأشرطة التي تبقى ظاهرة."
+  },
+  {
+    "q": "متى يعمل z-index؟",
+    "options": [
+      "مع أي عنصر",
+      "مع عنصر له position غير static (أو flex/grid item)",
+      "مع العناصر المخفية فقط"
+    ],
+    "answer": 1,
+    "explain": "z-index يحتاج سياق ترتيب. غالبًا position غير static (relative، absolute، fixed، sticky). بدون ذلك لا يؤثر."
+  },
+  {
+    "q": "كيف نضع طبقة تعتيم خلف نافذة منبثقة؟",
+    "options": [
+      "بـ position: relative على الطبقة",
+      "بـ position: fixed; inset: 0; background: rgba(...); z-index أقل من النافذة",
+      "بـ display: none"
+    ],
+    "answer": 1,
+    "explain": "طبقة التعتيم تُثبت بـ fixed وinset: 0 لتغطي الشاشة، بخلفية شفافة، وz-index أقل من النافذة لتظهر تحتها."
+  }
+]

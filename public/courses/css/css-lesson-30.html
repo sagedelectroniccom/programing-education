@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثلاثون: display</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-30">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثلاثون: display</h1>
+      <p class="lead">
+        نبدأ وحدة التخطيط. في هذا الدرس نتعلم خاصية <code>display</code> التي تحدد كيف يتصرف العنصر
+        في الصفحة: هل يأخذ سطرًا كاملًا (block)، أم يجلس بجانب غيره (inline)، أم يتصرف كمرن (flex)،
+        أم كشبكة (grid)؟ فهم <code>display</code> هو أساس كل تخطيط في CSS.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي خاصية display؟</h2>
+      <p>
+        تحدد كيف يُعرض العنصر في الصفحة. القيم الأساسية:
+      </p>
+      <dl>
+        <dt><code dir="ltr">block</code></dt>
+        <dd>عنصر كتلي: يأخذ عرض السطر كاملًا، ويبدأ من سطر جديد.</dd>
+        <dt><code dir="ltr">inline</code></dt>
+        <dd>عنصر سطري: يجلس بجانب غيره، ولا يأخذ عرضًا أو ارتفاعًا.</dd>
+        <dt><code dir="ltr">inline-block</code></dt>
+        <dd>سطري لكن يقبل العرض والارتفاع.</dd>
+        <dt><code dir="ltr">none</code></dt>
+        <dd>يُخفي العنصر تمامًا من الصفحة (لا يشغل مساحة).</dd>
+      </dl>
+      <p>وهناك قيم حديثة للتخطيط:</p>
+      <ul>
+        <li><code dir="ltr">flex</code>: يفعّل Flexbox (الدرس ٣٣).</li>
+        <li><code dir="ltr">grid</code>: يفعّل Grid (الدرس ٣٦).</li>
+        <li><code dir="ltr">inline-flex</code> و<code dir="ltr">inline-grid</code>.</li>
+      </ul>
+    </section>
+
+    <section id="block">
+      <h2>block: العنصر الكتلي</h2>
+      <p>
+        العناصر الكتلية تأخذ عرض السطر كاملًا، وتبدأ من سطر جديد. أمثلة: <code>div</code>، <code>p</code>،
+        <code>h1</code>، <code>section</code>، <code>header</code>.
+      </p>
+      <pre><code>div {
+    display: block;
+    background: #dbeafe;
+    padding: 12px;
+    margin-bottom: 8px;
+}</code></pre>
+      <p>
+        يمكن تغيير أي عنصر إلى block ليتصرف كصناديق:
+      </p>
+      <pre><code>a {
+    display: block;
+    padding: 10px;
+    background: #2563eb;
+    color: #ffffff;
+}</code></pre>
+      <p>
+        الآن كل رابط صار زرًا يأخذ عرض السطر، ويعمل كعنصر كتلي.
+      </p>
+    </section>
+
+    <section id="inline">
+      <h2>inline: العنصر السطري</h2>
+      <p>
+        العناصر السطرية تجلس بجانب بعضها. أمثلة: <code>span</code>، <code>a</code>، <code>strong</code>،
+        <code>em</code>، <code>img</code>.
+      </p>
+      <pre><code>span {
+    display: inline;
+    color: #ea580c;
+}</code></pre>
+      <ul>
+        <li><strong>لا تقبل width وheight</strong>.</li>
+        <li>لا تقبل <code dir="ltr">margin-top</code> ولا <code dir="ltr">margin-bottom</code> (فقط الأفقي).</li>
+        <li>الحشو يعمل لكن قد يتداخل مع الأسطر المجاورة.</li>
+      </ul>
+    </section>
+
+    <section id="inline-block">
+      <h2>inline-block: الوسط</h2>
+      <p>
+        يجمع ميزتين: يجلس بجانب غيره (inline)، ويقبل الأبعاد (block).
+      </p>
+      <pre><code>.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 999px;
+}</code></pre>
+      <p>
+        مفيد للأزرار والوسوم والبطاقات الصغيرة التي يجب أن تبقى بجانب بعضها.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="مقارنة بين block وinline وinline-block وnone"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="560" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">block</text>
+          <rect x="470" y="40" width="160" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="550" y="66" text-anchor="middle" font-size="11" fill="#1e3a8a">يأخذ السطر</text>
+
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">inline</text>
+          <text x="280" y="66" font-size="11" fill="#0f172a">نص</text>
+          <rect x="250" y="44" width="120" height="30" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="310" y="64" text-anchor="middle" font-size="10" fill="#166534">span</text>
+          <text x="400" y="66" font-size="11" fill="#0f172a">نص</text>
+
+          <text x="110" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">inline-block</text>
+          <rect x="20" y="44" width="100" height="30" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="70" y="64" text-anchor="middle" font-size="10" fill="#9a3412">badge</text>
+          <rect x="126" y="44" width="100" height="30" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="176" y="64" text-anchor="middle" font-size="10" fill="#9a3412">badge</text>
+
+          <text x="320" y="110" text-anchor="middle" font-size="12" fill="#334155">كل نوع له سلوكه في السطر</text>
+
+          <text x="560" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">none</text>
+          <rect x="470" y="160" width="160" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="550" y="186" text-anchor="middle" font-size="11" fill="#64748b">يختفي من الصفحة</text>
+
+          <rect x="20" y="220" width="600" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">display: none يخفي العنصر تمامًا</text>
+          <text x="320" y="258" text-anchor="middle" font-size="11" fill="#0f172a">بخلاف visibility: hidden الذي يخفي مع الاحتفاظ بالمكان</text>
+        </svg>
+        <figcaption>الفروق بين display: block وinline وinline-block وnone.</figcaption>
+      </figure>
+    </section>
+
+    <section id="none">
+      <h2>none: الإخفاء الكامل</h2>
+      <p>
+        <code dir="ltr">display: none</code> يخفي العنصر تمامًا، كأنه غير موجود: لا مساحة له، ولا أثر في التخطيط.
+      </p>
+      <pre><code>.hidden {
+    display: none;
+}</code></pre>
+      <p>
+        <strong>الفرق عن <code dir="ltr">visibility: hidden</code>:</strong> الثاني يخفي العنصر لكن يترك مكانه.
+      </p>
+      <pre><code>.invisible {
+    visibility: hidden;   /* المكان محفوظ */
+}
+
+.removed {
+    display: none;       /* لا مكان */
+}</code></pre>
+      <p>
+        <strong>تنبيه إتاحة:</strong> <code dir="ltr">display: none</code> يخفي العنصر عن قارئ الشاشة أيضًا.
+        لو أردت إخفاءه بصريًا فقط (مثل النص الإرشادي)، استخدم تقنيات «الاخفاء البصري» لا <code dir="ltr">none</code>.
+      </p>
+    </section>
+
+    <section id="flex-grid">
+      <h2>display: flex وgrid (نظرة سريعة)</h2>
+      <p>
+        هما بداية التخطيط الحديث. سندرسهما بالتفصيل، لكن نذكر دورهما هنا:
+      </p>
+      <pre><code>.nav {
+    display: flex;
+    gap: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}</code></pre>
+      <p>
+        <strong>flex</strong> يوزع العناصر في صف أو عمود بسهولة، و<strong>grid</strong> يبني شبكات بأعمدة وصفوف.
+        هما حل بديل للطرق القديمة مثل <code dir="ltr">float</code> و<code dir="ltr">inline-block</code>.
+      </p>
+    </section>
+
+    <section id="changing">
+      <h2>تغيير display للعناصر</h2>
+      <p>
+        أحد أهم استخدامات <code>display</code> في التصميم المتجاوب: تحويل قائمة إلى أعمدة في الموبايل،
+        أو تحويل روابط إلى أزرار:
+      </p>
+      <pre><code>.menu a {
+    display: inline-block;
+    padding: 8px 16px;
+}
+
+@media (max-width: 600px) {
+    .menu a {
+        display: block;
+        margin-bottom: 4px;
+    }
+}</code></pre>
+      <p>
+        القائمة نفسها قد تكون <code>flex</code> في الشاشات الكبيرة، و<code>block</code> في الموبايل،
+        بتغيير <code>display</code> داخل media query.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <pre><code>.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#progress-bar {
+    position: fixed;
+    display: block;
+}
+
+#toc a {
+    display: inline;
+}
+
+.copy-btn {
+    position: absolute;
+    display: inline-block;
+}</code></pre>
+      <ul>
+        <li><code dir="ltr">.lesson-nav</code> بـ <code dir="ltr">flex</code>: يوزّع أزرار التنقل أفقيًا.</li>
+        <li><code dir="ltr">#progress-bar</code> عنصر كتلي مثبت أعلى الصفحة.</li>
+        <li><code dir="ltr">.copy-btn</code> سطري-كتلي (inline-block) ليقبل أبعادًا.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>توقع width وheight على inline:</strong> لا تعمل. استخدم inline-block أو block.</li>
+        <li><strong>الخلط بين display: none و visibility: hidden:</strong> الأول يلغي المكان، والثاني يحفظه.</li>
+        <li><strong>محاولة توسيط inline-block بـ margin: 0 auto:</strong> لا يعمل. استخدم <code dir="ltr">text-align: center</code> على الأب.</li>
+        <li><strong>استخدام <code dir="ltr">display: none</code> للنصوص الإرشادية:</strong> تختفي عن قارئات الشاشة.</li>
+        <li><strong>تغيير display كثيرًا في media queries:</strong> قد يربك التصميم.</li>
+        <li><strong>الاعتماد على inline-block للتخطيط الكامل:</strong> Flexbox وGrid أفضل وأكثر مرونة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع:
+          <pre><code>&lt;div class="block"&gt;عنصر block&lt;/div&gt;
+&lt;span class="inline"&gt;نص inline&lt;/span&gt; ونص بعده
+&lt;span class="inline-block"&gt;inline-block&lt;/span&gt;
+&lt;span class="inline-block"&gt;inline-block آخر&lt;/span&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.block { display: block; background: #dbeafe; } .inline { display: inline; background: #dcfce7; } .inline-block { display: inline-block; background: #ffedd5; padding: 8px; }</code>.</li>
+        <li>جرّب تحويل <code dir="ltr">.inline</code> إلى <code dir="ltr">block</code>، وشوف الأثر.</li>
+        <li>جرّب إضافة <code dir="ltr">display: none</code> لأحد العناصر، ولاحظ أنه يختفي تمامًا.</li>
+        <li>استبدله بـ <code dir="ltr">visibility: hidden</code>، ولاحظ الفرق (المكان يبقى).</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: قائمة شريط تنقل</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>nav</code> فيه قائمة <code>ul</code> بروابط.</li>
+        <li>اجعل <code>ul</code> بـ <code dir="ltr">display: flex</code>، و<code dir="ltr">gap: 16px</code>.</li>
+        <li>كل <code>a</code> بـ <code dir="ltr">display: inline-block</code> مع حشو وخلفية.</li>
+        <li>جرّب تحويل كل <code>a</code> إلى <code dir="ltr">block</code> في media query للشاشات الصغيرة، وشوف الفرق.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>nav ul {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+nav a {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+    }
+    nav a {
+        display: block;
+        text-align: center;
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>display</code> تحدد كيف يتصرف العنصر.</li>
+        <li><code>block</code>: سطر كامل، يقبل أبعادًا.</li>
+        <li><code>inline</code>: بجانب غيره، لا يقبل width/height.</li>
+        <li><code>inline-block</code>: وسط بينهما.</li>
+        <li><code>none</code>: يخفي العنصر تمامًا (لا مساحة).</li>
+        <li><code>flex</code> و<code>grid</code>: أساس التخطيط الحديث.</li>
+        <li>لتوسيط inline-block، استخدم <code dir="ltr">text-align: center</code> على الأب.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-29.html">الدرس السابق: الأولوية والوراثة</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-31.html">الدرس التالي: position (1)</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "q": "ما أهم خطوة عند معالجة submit يدويًا؟",
+    "options": [
+      "استخدام alert",
+      "استدعاء preventDefault لتفادي إعادة تحميل الصفحة",
+      "قراءة البيانات مباشرة بدون تحقق"
+    ],
+    "answer": 1,
+    "explain": "preventDefault أول خطوة، لمنع إعادة التحميل والتحكم في البيانات يدويًا."
+  },
+  {
+    "q": "لماذا نستخدم aria-live على رسائل الخطأ؟",
+    "options": [
+      "لتلوين الرسالة",
+      "لإعلانها لقارئ الشاشة عند ظهورها",
+      "لتغيير حجم الخط"
+    ],
+    "answer": 1,
+    "explain": "aria-live=\"polite\" يجعل القارئ يقرأ الرسالة عند ظهورها. ضروري للإتاحة."
+  },
+  {
+    "q": "ما نوع البيانات الذي يخزنه localStorage؟",
+    "options": ["أي نوع", "النصوص (strings) فقط", "الصور"],
+    "answer": 1,
+    "explain": "localStorage يخزن نصوصًا فقط. للكائنات: JSON.stringify/parse."
+  },
+  {
+    "q": "كيف نحفظ كائنًا في localStorage؟",
+    "options": [
+      "localStorage.setItem('user', user)",
+      "localStorage.setItem('user', JSON.stringify(user))",
+      "localStorage.save('user', user)"
+    ],
+    "answer": 1,
+    "explain": "يجب تحويل الكائن إلى نص JSON. عند القراءة: JSON.parse."
+  },
+  {
+    "q": "ما الفرق الرئيسي بين localStorage وsessionStorage؟",
+    "options": [
+      "لا فرق",
+      "localStorage دائم، sessionStorage يُمسح عند إغلاق التبويب",
+      "sessionStorage أسرع"
+    ],
+    "answer": 1,
+    "explain": "localStorage يبقى حتى المسح. sessionStorage مؤقت للتبويب."
+  },
+  {
+    "q": "ما وظيفة try...catch؟",
+    "options": [
+      "تجاهل الأخطاء",
+      "السماح بالتقاط الأخطاء ومعالجتها بدل إيقاف التنفيذ",
+      "تحذير المستخدم"
+    ],
+    "answer": 1,
+    "explain": "try/catch يلتقط الأخطاء ويعالجها. بدون catch، الخطأ يوقف التنفيذ."
+  },
+  {
+    "q": "ما وظيفة finally؟",
+    "options": [
+      "تنفّذ فقط عند الخطأ",
+      "تنفّذ دائمًا، سواء حدث خطأ أم لا",
+      "تنفّذ فقط عند النجاح"
+    ],
+    "answer": 1,
+    "explain": "finally يُنفَّذ دائمًا. مفيد للتنظيف."
+  },
+  {
+    "q": "ما وظيفة Breakpoint؟",
+    "options": [
+      "لون الكود",
+      "إيقاف تنفيذ الكود عند سطر معين لفحص القيم",
+      "حذف سطر"
+    ],
+    "answer": 1,
+    "explain": "Breakpoint يوقف التنفيذ عند سطر، فتفحص المتغيرات، تخطو، وتتعمق."
+  },
+  {
+    "q": "ما الخطأ في: user.name عندما find ترجع undefined؟",
+    "options": [
+      "لا خطأ",
+      "TypeError: Cannot read property of undefined",
+      "find ترمي خطأً"
+    ],
+    "answer": 1,
+    "explain": "undefined.name يسبب TypeError. استخدم optional chaining: user?.name."
+  },
+  {
+    "q": "كيف نتعامل مع async داخل map؟",
+    "options": [
+      "map نفسها تحل المشكلة",
+      "Promise.all(map(async...)) لجمع النتائج",
+      "استخدام forEach بدلًا منه"
+    ],
+    "answer": 1,
+    "explain": "Promise.all مع map(async...) يجمع الـ Promises ويعطي مصفوفة النتائج."
+  }
+]

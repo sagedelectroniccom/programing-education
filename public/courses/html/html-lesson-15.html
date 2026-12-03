@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الخامس عشر: جداول متقدمة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-15">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الخامس عشر: جداول متقدمة</h1>
+      <p class="lead">
+        في هذا الدرس نطوّر جداولنا: نقسمها إلى رأس وجسم وتذييل بالوسوم <code>thead</code> و<code>tbody</code>
+        و<code>tfoot</code>، وندمج الخلايا بالخاصيتين <code dir="ltr">colspan</code> و<code dir="ltr">rowspan</code>،
+        ونتعرف على <code>colgroup</code> لتمييز الأعمدة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- أقسام الجدول -->
+    <section id="sections">
+      <h2>تقسيم الجدول: thead و tbody و tfoot</h2>
+      <p>
+        في الجداول الكبيرة نفصل بين ثلاثة أجزاء، فيسهل فهمها على المتصفح وقارئات الشاشة، وتسهل علينا الكتابة والتنسيق:
+      </p>
+      <dl>
+        <dt><code>&lt;thead&gt;</code></dt>
+        <dd>رأس الجدول: صف أو أكثر من العناوين.</dd>
+
+        <dt><code>&lt;tbody&gt;</code></dt>
+        <dd>جسم الجدول: صفوف البيانات الأساسية.</dd>
+
+        <dt><code>&lt;tfoot&gt;</code></dt>
+        <dd>تذييل الجدول: صفوف الملخص، مثل «المجموع».</dd>
+      </dl>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;فاتورة المشتريات&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;المنتج&lt;/th&gt;
+      &lt;th scope="col"&gt;الكمية&lt;/th&gt;
+      &lt;th scope="col"&gt;السعر&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;دفتر&lt;/td&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;30&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;قلم&lt;/td&gt;
+      &lt;td&gt;5&lt;/td&gt;
+      &lt;td&gt;25&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row" colspan="2"&gt;المجموع&lt;/th&gt;
+      &lt;td&gt;55&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+      <!-- صورة 1: أقسام الجدول -->
+      <figure>
+        <svg viewBox="0 0 640 270" role="img" aria-label="رسم يوضح أقسام الجدول: thead للعناوين، وtbody لصفوف البيانات، وtfoot للمجموع"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- thead -->
+          <g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+            <rect x="480" y="30" width="140" height="42"/>
+            <rect x="360" y="30" width="120" height="42"/>
+            <rect x="250" y="30" width="110" height="42"/>
+          </g>
+          <g font-size="15" font-weight="bold" text-anchor="middle" fill="#1e3a8a">
+            <text x="550" y="57">المنتج</text>
+            <text x="420" y="57">الكمية</text>
+            <text x="305" y="57">السعر</text>
+          </g>
+
+          <!-- tbody -->
+          <g fill="#ffffff" stroke="#ea580c" stroke-width="2">
+            <rect x="480" y="72" width="140" height="42"/>
+            <rect x="360" y="72" width="120" height="42"/>
+            <rect x="250" y="72" width="110" height="42"/>
+            <rect x="480" y="114" width="140" height="42"/>
+            <rect x="360" y="114" width="120" height="42"/>
+            <rect x="250" y="114" width="110" height="42"/>
+          </g>
+          <g font-size="15" text-anchor="middle" fill="#0f172a">
+            <text x="550" y="99">دفتر</text>
+            <text x="420" y="99">3</text>
+            <text x="305" y="99">30</text>
+            <text x="550" y="141">قلم</text>
+            <text x="420" y="141">5</text>
+            <text x="305" y="141">25</text>
+          </g>
+
+          <!-- tfoot -->
+          <g fill="#dcfce7" stroke="#16a34a" stroke-width="2">
+            <rect x="360" y="156" width="260" height="42"/>
+            <rect x="250" y="156" width="110" height="42"/>
+          </g>
+          <g font-size="15" font-weight="bold" text-anchor="middle" fill="#166534">
+            <text x="490" y="183">المجموع</text>
+            <text x="305" y="183">55</text>
+          </g>
+
+          <!-- الأقواس والتسميات -->
+          <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M236 30 H228 V72 H236" stroke="#2563eb"/>
+            <path d="M236 72 H228 V156 H236" stroke="#ea580c"/>
+            <path d="M236 156 H228 V198 H236" stroke="#16a34a"/>
+          </g>
+          <g text-anchor="end">
+            <text x="220" y="55" font-size="15" font-weight="bold" fill="#1e3a8a"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;thead&gt;</text>
+            <text x="220" y="73" font-size="12" fill="#334155">الرأس: العناوين</text>
+            <text x="220" y="108" font-size="15" font-weight="bold" fill="#9a3412"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;tbody&gt;</text>
+            <text x="220" y="126" font-size="12" fill="#334155">الجسم: صفوف البيانات</text>
+            <text x="220" y="177" font-size="15" font-weight="bold" fill="#166534"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;tfoot&gt;</text>
+            <text x="220" y="195" font-size="12" fill="#334155">التذييل: المجموع</text>
+          </g>
+
+          <text x="435" y="232" text-anchor="middle" font-size="13" fill="#334155">الخلية «المجموع» مدموجة على عمودين بـ colspan="2"</text>
+          <text x="435" y="252" text-anchor="middle" font-size="12" fill="#64748b">وسنتعلمها بعد قليل</text>
+        </svg>
+        <figcaption>تقسيم الجدول إلى رأس وجسم وتذييل.</figcaption>
+      </figure>
+
+      <ul>
+        <li>داخل <code>table</code> يأتي الترتيب: <code>caption</code> ثم <code>thead</code> ثم <code>tbody</code> ثم <code>tfoot</code>.</li>
+        <li>لو استخدمت <code>thead</code> فاستخدم معه <code>tbody</code>، ولا تتركها بدون جسم.</li>
+        <li>لا تظهر هذه الأقسام بشكل مختلف تلقائيًا، لكنها تفيد في CSS لاحقًا (تلوين الرأس وتمرير الجسم) وفي الإتاحة.</li>
+        <li>الجدول الواحد فيه <code>thead</code> واحد و<code>tfoot</code> واحد، ويمكن أن يكون فيه أكثر من <code>tbody</code>.</li>
+      </ul>
+    </section>
+
+    <!-- colspan -->
+    <section id="colspan">
+      <h2>دمج الخلايا أفقيًا: colspan</h2>
+      <p>
+        الخاصية <code dir="ltr">colspan</code> تجعل الخلية الواحدة تمتد على <strong>أكثر من عمود</strong>.
+        قيمتها عدد الأعمدة التي تشغلها:
+      </p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="3"&gt;درجات الطالب&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;عربي&lt;/td&gt;
+    &lt;td&gt;رياضيات&lt;/td&gt;
+    &lt;td&gt;علوم&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;90&lt;/td&gt;
+    &lt;td&gt;85&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>
+        الصف الأول فيه خلية واحدة فقط، لأنها تشغل الأعمدة الثلاثة. فلو لم نحذف الخلايا الزائدة سيختل الجدول.
+        <strong>قاعدة العد:</strong> مجموع <code dir="ltr">colspan</code> في كل صف يساوي عدد الأعمدة.
+      </p>
+    </section>
+
+    <!-- rowspan -->
+    <section id="rowspan">
+      <h2>دمج الخلايا رأسيًا: rowspan</h2>
+      <p>
+        الخاصية <code dir="ltr">rowspan</code> تجعل الخلية تمتد على <strong>أكثر من صف</strong>:
+      </p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;اليوم&lt;/th&gt;
+    &lt;th&gt;الحصة&lt;/th&gt;
+    &lt;th&gt;المادة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;السبت&lt;/td&gt;
+    &lt;td&gt;الأولى&lt;/td&gt;
+    &lt;td&gt;عربي&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;الثانية&lt;/td&gt;
+    &lt;td&gt;علوم&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>
+        الخلية «السبت» تشغل صفين، لذلك في الصف الثاني نكتب <strong>خليتين فقط</strong> (الحصة والمادة)،
+        لأن مكان الخلية الأولى محجوز بالخلية الممتدة من الصف الذي فوقه.
+      </p>
+
+      <!-- صورة 2: colspan و rowspan -->
+      <figure>
+        <svg viewBox="0 0 640 290" role="img" aria-label="رسم يقارن بين colspan الذي يمد الخلية على عمودين، وrowspan الذي يمدها على صفين"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="290" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- colspan -->
+          <text x="470" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">colspan="3"</text>
+          <g stroke-width="2">
+            <rect x="330" y="42" width="270" height="40" fill="#ffedd5" stroke="#ea580c"/>
+            <rect x="510" y="82" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="420" y="82" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="330" y="82" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="510" y="122" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="420" y="122" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="330" y="122" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+          </g>
+          <g font-size="14" text-anchor="middle" fill="#0f172a">
+            <text x="465" y="68" font-weight="bold" fill="#9a3412">خلية تشغل 3 أعمدة</text>
+            <text x="555" y="108">عربي</text>
+            <text x="465" y="108">رياضيات</text>
+            <text x="375" y="108">علوم</text>
+            <text x="555" y="148">90</text>
+            <text x="465" y="148">85</text>
+            <text x="375" y="148">95</text>
+          </g>
+          <text x="465" y="190" text-anchor="middle" font-size="13" fill="#334155">تمتد أفقيًا على عدة أعمدة</text>
+
+          <!-- rowspan -->
+          <text x="170" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">rowspan="2"</text>
+          <g stroke-width="2">
+            <rect x="20" y="42" width="100" height="40" fill="#dcfce7" stroke="#16a34a"/>
+            <rect x="120" y="42" width="90" height="40" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="210" y="42" width="90" height="40" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="210" y="82" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="120" y="82" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="210" y="122" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+            <rect x="120" y="122" width="90" height="40" fill="#ffffff" stroke="#94a3b8"/>
+          </g>
+          <!-- الخلية الممتدة رأسيا (بدل المستطيلات العلوية في العمود الأول) -->
+          <rect x="20" y="82" width="100" height="80" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <g font-size="14" text-anchor="middle" fill="#0f172a">
+            <text x="70" y="68" font-weight="bold" fill="#166534">اليوم</text>
+            <text x="165" y="68" font-weight="bold" fill="#1e3a8a">الحصة</text>
+            <text x="255" y="68" font-weight="bold" fill="#1e3a8a">المادة</text>
+            <text x="70" y="127" font-weight="bold" fill="#166534">السبت</text>
+            <text x="255" y="108">عربي</text>
+            <text x="165" y="108">الأولى</text>
+            <text x="255" y="148">علوم</text>
+            <text x="165" y="148">الثانية</text>
+          </g>
+          <text x="160" y="190" text-anchor="middle" font-size="13" fill="#334155">تمتد رأسيًا على عدة صفوف</text>
+
+          <!-- ملاحظة -->
+          <rect x="20" y="210" width="600" height="60" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">قاعدة العد</text>
+          <text x="320" y="257" text-anchor="middle" font-size="13" fill="#0f172a">في كل صف: مجموع ما تشغله الخلايا من أعمدة = عدد أعمدة الجدول</text>
+        </svg>
+        <figcaption><code dir="ltr">colspan</code> يمد الخلية أفقيًا، و<code dir="ltr">rowspan</code> يمدها رأسيًا.</figcaption>
+      </figure>
+
+      <p>
+        <strong>تلميح:</strong> قبل دمج الخلايا، ارسم الجدول على ورقة وحدّد أي الخلايا ستمتد،
+        ثم اكتب الكود صفًا بصف واحذف الخلايا التي «تغطيها» الخلية الممتدة.
+      </p>
+    </section>
+
+    <!-- جمع الاتنين -->
+    <section id="both">
+      <h2>الجمع بين colspan و rowspan</h2>
+      <p>تستطيع استخدام الخاصيتين معًا في نفس الجدول، أو حتى في نفس الخلية:</p>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;الفريق&lt;/td&gt;
+    &lt;th colspan="2"&gt;النتائج&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;فوز&lt;/th&gt;
+    &lt;th&gt;خسارة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;الأهلي&lt;/td&gt;
+    &lt;td&gt;8&lt;/td&gt;
+    &lt;td&gt;2&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p>
+        خلية «الفريق» تمتد على صفين، وخلية «النتائج» تمتد على عمودين، وتحتها عنوانان فرعيان.
+        هذا يسمى «عناوين مجمّعة».
+      </p>
+    </section>
+
+    <!-- colgroup -->
+    <section id="colgroup">
+      <h2>تمييز الأعمدة: colgroup و col</h2>
+      <p>
+        بما أن HTML لا تعرف «العمود» كوسم يحتوي الخلايا، فعندما نريد تنسيق عمود كامل (مثل تلوينه)
+        نصف الأعمدة بالوسمين <code>colgroup</code> و<code>col</code>، ويأتيان بعد <code>caption</code> وقبل <code>thead</code>:
+      </p>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;الأسعار&lt;/caption&gt;
+  &lt;colgroup&gt;
+    &lt;col&gt;
+    &lt;col class="highlight"&gt;
+  &lt;/colgroup&gt;
+  &lt;tr&gt;
+    &lt;th&gt;المنتج&lt;/th&gt;
+    &lt;th&gt;السعر&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <ul>
+        <li>كل <code>col</code> يمثل عمودًا بالترتيب، وهو عنصر فارغ بلا وسم إغلاق.</li>
+        <li>الخاصية <code dir="ltr">span</code> تجعل الـ <code>col</code> يمثل أكثر من عمود: <code dir="ltr">&lt;col span="2"&gt;</code>.</li>
+        <li>الشكل نفسه (اللون مثلًا) نضيفه بـ CSS في مسار CSS.</li>
+      </ul>
+    </section>
+
+    <!-- جداول البيانات الكبيرة -->
+    <section id="tips">
+      <h2>نصائح لجدول جيد</h2>
+      <ul>
+        <li>اكتب <code>caption</code> يوضح موضوع الجدول.</li>
+        <li>استخدم <code>th</code> مع <code dir="ltr">scope</code> لكل عناوين الصفوف والأعمدة.</li>
+        <li>قسّم الجداول الكبيرة بـ <code>thead</code> و<code>tbody</code> و<code>tfoot</code>.</li>
+        <li>لا تبالغ في الدمج، فالجدول المعقد صعب على قارئات الشاشة. لو احتجت دمجًا كثيرًا، فكّر في تقسيم الجدول لجدولين.</li>
+        <li>الجدول للبيانات فقط، وللتخطيط نستخدم CSS.</li>
+        <li>الجداول العريضة قد لا تناسب شاشة الموبايل، وسنتعلم حلها في مسار CSS.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان حذف الخلايا بعد الدمج:</strong> الخلية الممتدة تغطي مكان خلايا، فلو كتبتها أيضًا يتحرك الجدول ويختل.</li>
+        <li><strong>خطأ في عدد الأعمدة:</strong> مجموع <code dir="ltr">colspan</code> لازم يساوي عدد أعمدة الجدول في كل صف.</li>
+        <li><strong>ترتيب خاطئ للأقسام:</strong> مثل وضع <code>tfoot</code> قبل <code>tbody</code> أو <code>caption</code> بعد الصفوف.</li>
+        <li><strong>استخدام <code>thead</code> بدون <code>tbody</code>:</strong> استخدمهما معًا.</li>
+        <li><strong>كتابة قيمة <code dir="ltr">colspan</code> بوحدة:</strong> مثل <code dir="ltr">colspan="2px"</code>. القيمة رقم فقط.</li>
+        <li><strong>الإفراط في دمج الخلايا:</strong> فيصعب فهم الجدول.</li>
+        <li><strong>وضع <code>td</code> خارج <code>tr</code>.</strong></li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <p>استخدم صندوق CSS في معمل الأكواد بنفس كود الحدود الذي تعلمناه في الدرس السابق ليظهر شكل الخلايا:</p>
+      <pre><code>table, th, td {
+    border: 1px solid #333;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px 14px;
+}</code></pre>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، والصق جدول الفاتورة (مع <code>thead</code> و<code>tbody</code> و<code>tfoot</code>) وشغّله.</li>
+        <li>جرّب جدول <code dir="ltr">colspan</code> (درجات الطالب) وشوف الصف الأول.</li>
+        <li>جرّب جدول <code dir="ltr">rowspan</code> (اليوم والحصة) وشوف كيف يشغل «السبت» صفين.</li>
+        <li>اكتب خلية زيادة في الصف الثاني من جدول <code dir="ltr">rowspan</code> وشوف كيف يختل الجدول، ثم أصلحه.</li>
+        <li>افحص جدولك في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: جدول الفرق</h2>
+      <p>اكتب جدولًا لترتيب ثلاثة فرق، فيه:</p>
+      <ol>
+        <li>عنوان للجدول بـ <code>caption</code>: «ترتيب الدوري».</li>
+        <li>رأس <code>thead</code> فيه صفان: الصف الأول فيه «الفريق» (<code dir="ltr">rowspan="2"</code>) و«المباريات» (<code dir="ltr">colspan="3"</code>)، والصف الثاني فيه: فوز، تعادل، خسارة.</li>
+        <li>جسم <code>tbody</code> فيه ثلاثة صفوف بالفرق ونتائجهم.</li>
+        <li>تذييل <code>tfoot</code> فيه صف «إجمالي الفوز» يشغل ثلاث خلايا بـ <code dir="ltr">colspan</code>، ثم خلية بالرقم.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;ترتيب الدوري&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan="2"&gt;الفريق&lt;/th&gt;
+      &lt;th colspan="3"&gt;المباريات&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;فوز&lt;/th&gt;
+      &lt;th&gt;تعادل&lt;/th&gt;
+      &lt;th&gt;خسارة&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;الأهلي&lt;/th&gt;
+      &lt;td&gt;8&lt;/td&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;الزمالك&lt;/th&gt;
+      &lt;td&gt;7&lt;/td&gt;
+      &lt;td&gt;2&lt;/td&gt;
+      &lt;td&gt;1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;بيراميدز&lt;/th&gt;
+      &lt;td&gt;5&lt;/td&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;th scope="row" colspan="3"&gt;إجمالي الفوز&lt;/th&gt;
+      &lt;td&gt;20&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>thead</code> للرأس، و<code>tbody</code> للجسم، و<code>tfoot</code> للتذييل، بعد <code>caption</code> وبهذا الترتيب.</li>
+        <li><code dir="ltr">colspan</code> يمد الخلية على عدة <strong>أعمدة</strong>، و<code dir="ltr">rowspan</code> يمدها على عدة <strong>صفوف</strong>.</li>
+        <li>بعد الدمج نحذف الخلايا التي صارت مغطاة، ومجموع ما يشغله كل صف يساوي عدد الأعمدة.</li>
+        <li><code>colgroup</code> و<code>col</code> يصفان الأعمدة لتنسيقها لاحقًا بـ CSS.</li>
+        <li>لا تبالغ في تعقيد الجدول، واكتب <code>caption</code> و<code dir="ltr">scope</code> لتسهيل الفهم.</li>
+        <li>بهذا الدرس تنتهي الوحدة الرابعة: الجداول.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-14.html">الدرس السابق: الجداول الأساسية</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-16.html">الدرس التالي: مقدمة النماذج</a>
+    </nav>
+  </main>
+
+</body>
+</html>

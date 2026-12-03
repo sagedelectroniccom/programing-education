@@ -1,0 +1,28 @@
+[
+  {
+    "q": "كيف نحصل على عدد الحروف في نص؟",
+    "options": ["text.size", "text.length", "text.count"],
+    "answer": 1,
+    "explain": "length خاصية في النص تعطي عدد الحروف. text.length."
+  },
+  {
+    "q": "ما وظيفة trim()؟",
+    "options": [
+      "تحول النص إلى حروف كبيرة",
+      "تزيل الفراغات من البداية والنهاية",
+      "تقص النص"
+    ],
+    "answer": 1,
+    "explain": "trim() تزيل الفراغات من الطرفين. trimStart وtrimEnd من جهة واحدة. مفيدة لتنظيف مدخلات المستخدم."
+  },
+  {
+    "q": "ما الفرق بين replace وreplaceAll؟",
+    "options": [
+      "لا فرق",
+      "replace يستبدل أول ظهور فقط، replaceAll يستبدل كل الظهور",
+      "replaceAll يقبل regex فقط"
+    ],
+    "answer": 1,
+    "explain": "replace يستبدل أول تطابق. replaceAll يستبدل كل الظهور. لتعدد الاستبدال مع replace، استخدم regex بالعلامة g."
+  }
+]

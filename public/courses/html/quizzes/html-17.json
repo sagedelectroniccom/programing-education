@@ -1,0 +1,32 @@
+[
+  {
+    "q": "أي خاصية تربط الوسم label بحقل الإدخال؟",
+    "options": [
+      "name",
+      "for",
+      "action"
+    ],
+    "answer": 1,
+    "explain": "الخاصية for تأخذ نفس قيمة id الخاصة بالحقل، فتصير التسمية مرتبطة به."
+  },
+  {
+    "q": "أي خاصية تحدد اسم البيانات التي تُرسل إلى الخادم؟",
+    "options": [
+      "id",
+      "placeholder",
+      "name"
+    ],
+    "answer": 2,
+    "explain": "الخاصية name هي اسم البيانات المرسلة، والحقل الذي بلا name لا تُرسل قيمته."
+  },
+  {
+    "q": "أي زر يرسل النموذج؟",
+    "options": [
+      "<button type=\"submit\">",
+      "<button type=\"reset\">",
+      "<button type=\"button\">"
+    ],
+    "answer": 0,
+    "explain": "submit يرسل النموذج، وreset يعيد الحقول لقيمها الأولى، وbutton زر عادي لا يرسل."
+  }
+]

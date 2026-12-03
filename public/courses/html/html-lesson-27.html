@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس السابع والعشرون: مشروع صفحة تعريف شخصية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-27">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس السابع والعشرون: مشروع صفحة تعريف شخصية</h1>
+      <p class="lead">
+        وصلنا إلى أول مشروع كامل. في هذا الدرس نبني صفحة تعريف شخصية (Portfolio) نجمع فيها كل ما تعلمناه:
+        العناصر الدلالية، والعناوين، والفقرات، والصور، والروابط، والقوائم، والجداول، والنماذج، والإتاحة،
+        وSEO. الهدف ليس صفحة معقدة، بل صفحة نظيفة ومنظمة تجمع مهاراتك.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما سنبنيه -->
+    <section id="overview">
+      <h2>ماذا سنبني؟</h2>
+      <p>
+        صفحة تعريف شخصية فيها هذه الأجزاء (كل جزء عنصر دلالي تعلمناه):
+      </p>
+      <ul>
+        <li><strong>رأس الصفحة <code>header</code>:</strong> اسمك ومهنتك وقائمة تنقل.</li>
+        <li><strong>قسم «نبذة عني» <code>section</code>:</strong> فقرة قصيرة وصورة شخصية.</li>
+        <li><strong>قسم «مهاراتي» <code>section</code>:</strong> قائمة نقطية بمهاراتك.</li>
+        <li><strong>قسم «أعمالي» <code>section</code>:</strong> بطاقات لمشاريعك.</li>
+        <li><strong>قسم «تواصل معي» <code>section</code>:</strong> نموذج بريد ورسالة.</li>
+        <li><strong>تذييل <code>footer</code>:</strong> حقوق النشر وروابطك الاجتماعية.</li>
+      </ul>
+      <p>
+        كل المحتوى داخل <code>main</code>، وفوقه رأس الصفحة، وتحته التذييل.
+      </p>
+
+      <!-- صورة 1: خريطة الصفحة -->
+      <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="خريطة صفحة تعريف شخصية: header فيه الاسم والتنقل، ثم main فيه أقسام نبذة عني ومهاراتي وأعمالي وتواصل معي، ثم footer"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="40" y="16" width="560" height="368" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- header -->
+          <rect x="60" y="34" width="520" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="75" y="58" font-size="13" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;header&gt;</text>
+          <text x="566" y="58" text-anchor="end" font-size="12" fill="#0f172a">الاسم + المهنة + القائمة</text>
+          <text x="566" y="80" text-anchor="end" font-size="11" fill="#475569">nav</text>
+
+          <!-- main -->
+          <rect x="60" y="106" width="520" height="222" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="75" y="124" font-size="13" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;main&gt;</text>
+
+          <!-- sections داخل main -->
+          <rect x="76" y="136" width="246" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="86" y="154" font-size="11" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;section&gt;</text>
+          <text x="312" y="170" text-anchor="end" font-size="12" fill="#0f172a">نبذة عني</text>
+          <text x="312" y="188" text-anchor="end" font-size="11" fill="#475569">صورة + فقرة</text>
+
+          <rect x="318" y="136" width="246" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="328" y="154" font-size="11" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;section&gt;</text>
+          <text x="554" y="170" text-anchor="end" font-size="12" fill="#0f172a">مهاراتي</text>
+          <text x="554" y="188" text-anchor="end" font-size="11" fill="#475569">قائمة</text>
+
+          <rect x="76" y="222" width="246" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="86" y="240" font-size="11" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;section&gt;</text>
+          <text x="312" y="256" text-anchor="end" font-size="12" fill="#0f172a">أعمالي</text>
+          <text x="312" y="274" text-anchor="end" font-size="11" fill="#475569">بطاقات مشاريع</text>
+
+          <rect x="318" y="222" width="246" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="328" y="240" font-size="11" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;section&gt;</text>
+          <text x="554" y="256" text-anchor="end" font-size="12" fill="#0f172a">تواصل معي</text>
+          <text x="554" y="274" text-anchor="end" font-size="11" fill="#475569">نموذج</text>
+
+          <!-- footer -->
+          <rect x="60" y="336" width="520" height="40" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <text x="75" y="361" font-size="13" font-weight="bold" fill="#9d174d"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;footer&gt;</text>
+          <text x="566" y="361" text-anchor="end" font-size="12" fill="#0f172a">حقوق النشر + روابط</text>
+        </svg>
+        <figcaption>خريطة الصفحة: رأس، ثم محتوى رئيسي بأقسام، ثم تذييل.</figcaption>
+      </figure>
+    </section>
+
+    <!-- خطوات -->
+    <section id="steps">
+      <h2>خطوات التنفيذ</h2>
+
+      <h3>1. جهّز الملفات</h3>
+      <p>أنشئ مجلد المشروع بهذا الشكل:</p>
+      <pre><code>my-portfolio/
+├── index.html
+├── css/
+│   └── style.css
+└── images/
+    └── me.jpg</code></pre>
+
+      <h3>2. ابدأ بالهيكل الأساسي</h3>
+      <p>هيكل الصفحة قبل أي محتوى:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;اسمك - مطوّر ويب&lt;/title&gt;
+  &lt;meta name="description" content="صفحة تعريف شخصية لـ [اسمك]، مطوّر ويب ومهتم بتعلّم HTML وCSS وJavaScript."&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;/header&gt;
+  &lt;main&gt;&lt;/main&gt;
+  &lt;footer&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>3. اكتب الرأس والتنقل</h3>
+      <pre><code>&lt;header&gt;
+  &lt;h1&gt;اسمك الكامل&lt;/h1&gt;
+  &lt;p&gt;مطوّر ويب مبتدئ&lt;/p&gt;
+  &lt;nav aria-label="القائمة الرئيسية"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#about"&gt;نبذة عني&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#skills"&gt;مهاراتي&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#work"&gt;أعمالي&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#contact"&gt;تواصل معي&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+      <p>
+        لاحظ أن الروابط تستهدف <code>id</code> الأقسام، فتنقلك إليها. وهذا يطبّق درس
+        «العناصر الدلالية» و«الروابط الداخلية».
+      </p>
+
+      <h3>4. قسم نبذة عني</h3>
+      <pre><code>&lt;section id="about"&gt;
+  &lt;h2&gt;نبذة عني&lt;/h2&gt;
+  &lt;img src="images/me.jpg" alt="صورة شخصية لـ اسمك" width="200"&gt;
+  &lt;p&gt;
+    مرحبًا! أنا مطوّر ويب مبتدئ، أنهيت كورس HTML وأعمل على أول مشاريعي.
+    أستمتع ببناء صفحات نظيفة وسهلة الاستخدام.
+  &lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      <p>
+        الصورة لها <code>alt</code> وصفي، وهذا تطبيق درس «الإتاحة» و«SEO».
+      </p>
+
+      <h3>5. قسم مهاراتي</h3>
+      <pre><code>&lt;section id="skills"&gt;
+  &lt;h2&gt;مهاراتي&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;HTML: عناصر دلالية، نماذج، إتاحة.&lt;/li&gt;
+    &lt;li&gt;CSS: أساسيات التنسيق والصندوق.&lt;/li&gt;
+    &lt;li&gt;JavaScript: أساسيات قادمة قريبًا.&lt;/li&gt;
+    &lt;li&gt;Git: أساسيات التحكم في الإصدارات.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+
+      <h3>6. قسم أعمالي</h3>
+      <p>بطاقات مشاريع، كل بطاقة <code>article</code> مستقل بذاته:</p>
+      <pre><code>&lt;section id="work"&gt;
+  &lt;h2&gt;أعمالي&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;صفحة تعريف شخصية&lt;/h3&gt;
+    &lt;p&gt;مشروع هذا الدرس: صفحة تجمع كل مهارات HTML.&lt;/p&gt;
+    &lt;a href="https://github.com/username/portfolio"&gt;عرض المشروع على GitHub&lt;/a&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;صفحة «تواصل معنا»&lt;/h3&gt;
+    &lt;p&gt;نموذج تواصل مع تحقق من المدخلات.&lt;/p&gt;
+    &lt;a href="https://github.com/username/contact"&gt;عرض المشروع على GitHub&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+      <p>
+        استخدمنا <code>article</code> لأن كل مشروع مستقل بذاته، و<code>section</code> لأن مجموعة الأعمال
+        قسم موضوعي له عنوان. هذا يطبّق درس «العناصر الدلالية».
+      </p>
+
+      <h3>7. قسم تواصل معي</h3>
+      <pre><code>&lt;section id="contact"&gt;
+  &lt;h2&gt;تواصل معي&lt;/h2&gt;
+
+  &lt;form action="mailto:you@example.com" method="POST"&gt;
+
+    &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;label for="email"&gt;بريدك الإلكتروني:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="message"&gt;رسالتك:&lt;/label&gt;
+    &lt;textarea id="message" name="message" rows="4" required&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+      <p>
+        كل حقل مرتبط بـ <code>label</code>، وكل حقل <code>required</code>. هذا يطبّق درس النماذج والإتاحة.
+      </p>
+
+      <h3>8. التذييل</h3>
+      <pre><code>&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 اسمك. جميع الحقوق محفوظة.&lt;/p&gt;
+  &lt;address&gt;
+    للتواصل: &lt;a href="mailto:you@example.com"&gt;you@example.com&lt;/a&gt;
+  &lt;/address&gt;
+  &lt;p&gt;
+    تجدني على
+    &lt;a href="https://github.com/username"&gt;GitHub&lt;/a&gt;،
+    &lt;a href="https://linkedin.com/in/username"&gt;LinkedIn&lt;/a&gt;.
+  &lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+      <p>
+        استخدمنا <code>address</code> لبيانات التواصل، والروابط في التذييل بنصوصها واضحة. هذا تطبيق درس «الإتاحة» و«SEO».
+      </p>
+    </section>
+
+    <!-- هيكل كامل -->
+    <section id="full-structure">
+      <h2>الهيكل الكامل (بدون CSS)</h2>
+      <p>هذا ملف <code>index.html</code> كاملًا، جاهز للنسخ والتعديل:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;اسمك - مطوّر ويب&lt;/title&gt;
+  &lt;meta name="description" content="صفحة تعريف شخصية لـ اسمك، مطوّر ويب مبتدئ."&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;اسمك الكامل&lt;/h1&gt;
+    &lt;p&gt;مطوّر ويب مبتدئ&lt;/p&gt;
+    &lt;nav aria-label="القائمة الرئيسية"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;نبذة عني&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#skills"&gt;مهاراتي&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#work"&gt;أعمالي&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;تواصل معي&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+
+    &lt;section id="about"&gt;
+      &lt;h2&gt;نبذة عني&lt;/h2&gt;
+      &lt;img src="images/me.jpg" alt="صورة شخصية لـ اسمك" width="200"&gt;
+      &lt;p&gt;مرحبًا! أنا مطوّر ويب مبتدئ، أنهيت كورس HTML وأعمل على أول مشاريعي.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="skills"&gt;
+      &lt;h2&gt;مهاراتي&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML: عناصر دلالية، نماذج، إتاحة.&lt;/li&gt;
+        &lt;li&gt;CSS: أساسيات التنسيق والصندوق.&lt;/li&gt;
+        &lt;li&gt;JavaScript: أساسيات قادمة قريبًا.&lt;/li&gt;
+        &lt;li&gt;Git: أساسيات التحكم في الإصدارات.&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section id="work"&gt;
+      &lt;h2&gt;أعمالي&lt;/h2&gt;
+
+      &lt;article&gt;
+        &lt;h3&gt;صفحة تعريف شخصية&lt;/h3&gt;
+        &lt;p&gt;مشروع هذا الدرس.&lt;/p&gt;
+        &lt;a href="https://github.com/username/portfolio"&gt;عرض المشروع على GitHub&lt;/a&gt;
+      &lt;/article&gt;
+
+      &lt;article&gt;
+        &lt;h3&gt;صفحة «تواصل معنا»&lt;/h3&gt;
+        &lt;p&gt;نموذج تواصل مع تحقق.&lt;/p&gt;
+        &lt;a href="https://github.com/username/contact"&gt;عرض المشروع على GitHub&lt;/a&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact"&gt;
+      &lt;h2&gt;تواصل معي&lt;/h2&gt;
+      &lt;form action="mailto:you@example.com" method="POST"&gt;
+        &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+        &lt;input type="text" id="name" name="name" required&gt;
+
+        &lt;label for="email"&gt;بريدك الإلكتروني:&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+
+        &lt;label for="message"&gt;رسالتك:&lt;/label&gt;
+        &lt;textarea id="message" name="message" rows="4" required&gt;&lt;/textarea&gt;
+
+        &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 اسمك. جميع الحقوق محفوظة.&lt;/p&gt;
+    &lt;address&gt;
+      للتواصل: &lt;a href="mailto:you@example.com"&gt;you@example.com&lt;/a&gt;
+    &lt;/address&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> هذا هيكل فقط. الشكل الجميل سيأتي من <code>css/style.css</code>، وهذا موضوع
+        مسار CSS الكامل.
+      </p>
+    </section>
+
+    <!-- نصائح -->
+    <section id="tips">
+      <h2>نصائح لجعل مشروعك ممتازًا</h2>
+      <ul>
+        <li><strong>قواعد الإتاحة:</strong> كل صورة لها <code>alt</code>، وكل حقل له <code>label</code>، وروابط واضحة النص.</li>
+        <li><strong>قواعد SEO:</strong> <code>title</code> فريد 50–60 حرفًا، و<code dir="ltr">meta description</code> 150–160 حرفًا.</li>
+        <li><strong>بنية العناوين:</strong> <code>h1</code> واحد (اسمك)، ثم <code>h2</code> لكل قسم، ثم <code>h3</code> داخل الأقسام.</li>
+        <li><strong>النصوص:</strong> فقرات قصيرة، وجُمل واضحة، بدون حشو.</li>
+        <li><strong>روابط داخلية:</strong> روابط التنقل تستهدف <code>id</code> كل قسم، فيصبح الانتقال سلسًا.</li>
+        <li><strong>لا تعقّد:</strong> صفحة واحدة نظيفة أفضل من صفحة مزدحمة بالأقسام.</li>
+        <li><strong>اختبر بلوحة المفاتيح:</strong> <code>Tab</code> للتنقل، وتأكد أن كل شيء يعمل.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>تقسيم كل شيء بـ <code>div</code>:</strong> استخدم العناصر الدلالية بدلًا منها.</li>
+        <li><strong>عدة <code>h1</code>:</strong> اسمك في <code>h1</code> واحد، ثم <code>h2</code> للأقسام.</li>
+        <li><strong>روابط تنقل لا تعمل:</strong> نسيت <code>id</code> على الأقسام أو كتبته مختلفًا.</li>
+        <li><strong>صور بلا <code>alt</code>:</strong> تفقد الإتاحة و SEO.</li>
+        <li><strong>حقول نموذج بلا <code>label</code>:</strong> نفس المشكلة.</li>
+        <li><strong>عنوان <code>title</code> عام</strong> مثل «صفحة» بدل اسمك ومهنتك.</li>
+        <li><strong>نسيان <code>viewport</code>:</strong> ستبدو الصفحة صغيرة على الموبايل.</li>
+        <li><strong>روابط خارجية تفتح في نفس التبويب:</strong> استخدم <code dir="ltr">target="_blank" rel="noopener"</code> للروابط الخارجية.</li>
+        <li><strong>الإفراط في الزخرفة:</strong> صفحة نظيفة أفضل من صفحة مليئة بالحركات.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>أنشئ مجلد المشروع بالشكل المذكور أعلاه.</li>
+        <li>اكتب <code>index.html</code> كاملًا بالهيكل الموضح، وعدّل الأسماء والروابط باسمك ومشاريعك.</li>
+        <li>افتح الصفحة في المتصفح. ستظهر بلا تنسيق جميل، وهذا طبيعي — الشكل من CSS.</li>
+        <li>جرّب التنقل بين الأقسام من روابط القائمة الرئيسية.</li>
+        <li>تنقّل بـ <code>Tab</code> بين العناصر، وتأكد أن كل حقل يمكن الوصول إليه.</li>
+        <li>افحص الصفحة في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: طوّر صفحتك</h2>
+      <p>بعد أن تكتب الهيكل الأساسي، أضف:</p>
+      <ol>
+        <li><strong>قسم «تعليمي»:</strong> قائمة <code>ol</code> بالدورات التي أنهيتها.</li>
+        <li><strong>جدول «خبراتي»:</strong> عمودان (المهارة + المستوى: مبتدئ/متوسط/متقدم).</li>
+        <li><strong>تفاصيل مشروع:</strong> استخدم <code>details</code> و<code>summary</code> لإخفاء تفاصيل مشروع ثانوي.</li>
+        <li><strong>صورة إضافية:</strong> اسكرين شوت لمشروعك مع <code>alt</code> وصفي.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;section id="education"&gt;
+  &lt;h2&gt;تعليمي&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;كورس HTML الكامل - موقعنا.&lt;/li&gt;
+    &lt;li&gt;كورس CSS المقدم - موقعنا.&lt;/li&gt;
+    &lt;li&gt;كورس JavaScript - قريبًا.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/section&gt;
+
+&lt;section id="experience"&gt;
+  &lt;h2&gt;خبراتي&lt;/h2&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope="col"&gt;المهارة&lt;/th&gt;
+        &lt;th scope="col"&gt;المستوى&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;HTML&lt;/th&gt;
+        &lt;td&gt;متقدم&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;CSS&lt;/th&gt;
+        &lt;td&gt;مبتدئ&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope="row"&gt;JavaScript&lt;/th&gt;
+        &lt;td&gt;مبتدئ&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;
+
+&lt;section id="projects"&gt;
+  &lt;h2&gt;مشاريعي&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;مشروع صفحة تعريف&lt;/h3&gt;
+    &lt;details&gt;
+      &lt;summary&gt;عرض التفاصيل&lt;/summary&gt;
+      &lt;p&gt;مشروع جمع كل مهارات HTML: عناصر دلالية، جداول، نماذج، إتاحة.&lt;/p&gt;
+      &lt;img src="images/portfolio-screenshot.png" alt="لقطة شاشة لمشروع صفحة التعريف"&gt;
+    &lt;/details&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الصفحة النموذجية: <code>header</code> + <code>main</code> فيه أقسام + <code>footer</code>.</li>
+        <li>استخدم العناصر الدلالية لكل جزء، و<code>article</code> للعناصر المستقلة.</li>
+        <li>روابط التنقل تستهدف <code>id</code> الأقسام، فتنتقل إليها تلقائيًا.</li>
+        <li>كل صورة لها <code>alt</code>، وكل حقل له <code>label</code>، وهذه إتاحة و SEO معًا.</li>
+        <li><code>title</code> فريد، و<code dir="ltr">meta description</code> وصفي، وتدرّج عناوين سليم.</li>
+        <li>الشكل الجميل من CSS (مسار مستقل)، والهيكل النظيف من HTML.</li>
+        <li>صفحة واحدة نظيفة أفضل من صفحة معقدة.</li>
+      </ul>
+      <p>في الدرس القادم نأخذ هذه الصفحة ونجعلها موقعًا من عدة صفحات: المشروع النهائي.</p>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-26.html">الدرس السابق: ربط HTML بـ CSS وJavaScript</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-28.html">الدرس التالي: مشروع نهائي: موقع صغير</a>
+    </nav>
+  </main>
+
+</body>
+</html>

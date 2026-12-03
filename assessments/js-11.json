@@ -1,0 +1,102 @@
+[
+  {
+    "q": "ما نوع السكربت المطلوب لاستخدام import/export في المتصفح؟",
+    "options": [
+      "script عادي",
+      "script type=\"module\"",
+      "script type=\"text/javascript\""
+    ],
+    "answer": 1,
+    "explain": "import/export تحتاج script type=\"module\"."
+  },
+  {
+    "q": "ما وظيفة constructor في class؟",
+    "options": [
+      "تعريف methods",
+      "تهيئة الكائن عند إنشائه بـ new",
+      "حذف class"
+    ],
+    "answer": 1,
+    "explain": "constructor يُنفَّذ عند new، لتهيئة الخصائص."
+  },
+  {
+    "q": "ما وظيفة extends؟",
+    "options": [
+      "إنشاء كائن",
+      "وراثة class من class آخر",
+      "حذف class"
+    ],
+    "answer": 1,
+    "explain": "extends للوراثة. super() لاستدعاء constructor الأب."
+  },
+  {
+    "q": "ما الفرق الرئيسي بين Map وObject؟",
+    "options": [
+      "لا فرق",
+      "Map تسمح بمفاتيح أي نوع وترتيب مضمون",
+      "Object أسرع"
+    ],
+    "answer": 1,
+    "explain": "Map مفاتيحها أي نوع، والترتيب مضمون. Object مفاتيح نصوص/رموز."
+  },
+  {
+    "q": "كيف نزيل التكرار من مصفوفة؟",
+    "options": [
+      "arr.unique()",
+      "[...new Set(arr)]",
+      "arr.removeDuplicates()"
+    ],
+    "answer": 1,
+    "explain": "new Set(arr) يُزيل التكرار، ثم [...] يحوّله إلى مصفوفة."
+  },
+  {
+    "q": "كيف نحفظ المهام في localStorage؟",
+    "options": [
+      "localStorage.setItem('tasks', tasks)",
+      "localStorage.setItem('tasks', JSON.stringify(tasks))",
+      "localStorage.tasks = tasks"
+    ],
+    "answer": 1,
+    "explain": "localStorage يخزن نصوصًا. JSON.stringify للمصفوفة."
+  },
+  {
+    "q": "لماذا نستخدم Event Delegation في قائمة المهام؟",
+    "options": [
+      "لتزيين القائمة",
+      "لمستمع واحد على القائمة يعالج الأحداث، حتى العناصر المضافة لاحقًا",
+      "لتقليل حجم الملف"
+    ],
+    "answer": 1,
+    "explain": "Delegation: مستمع واحد على ul، يعمل مع العناصر المضافة ديناميكيًا."
+  },
+  {
+    "q": "كيف نولّد رقمًا سريًا بين 1 و100؟",
+    "options": [
+      "Math.random() * 100",
+      "Math.floor(Math.random() * 100) + 1",
+      "Math.round(Math.random() * 100)"
+    ],
+    "answer": 1,
+    "explain": "Math.floor(Math.random() * 100) + 1 يعطي 1-100 بتوزيع متساوٍ."
+  },
+  {
+    "q": "لماذا نحول input.value إلى Number؟",
+    "options": [
+      "لتزيين الرقم",
+      "لأن input.value نص، والمقارنة برقم قد تفشل",
+      "لأنه أسرع"
+    ],
+    "answer": 1,
+    "explain": "قيم الحقول نصوص. Number يحولها للمقارنة العددية."
+  },
+  {
+    "q": "كيف نعالج القسمة على صفر؟",
+    "options": [
+      "نتجاهلها",
+      "نتحقق قبل القسمة، ونعرض رسالة",
+      "نستخدم Infinity"
+    ],
+    "answer": 1,
+    "explain": "تحقق أن b !== 0، واعرض رسالة بدل Infinity."
+  }
+]

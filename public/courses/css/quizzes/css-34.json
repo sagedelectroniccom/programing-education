@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة justify-content في Flexbox؟",
+    "options": [
+      "محاذاة العناصر على المحور المتقاطع",
+      "محاذاة العناصر على المحور الرئيسي (أفقي في row)",
+      "تغيير حجم العناصر"
+    ],
+    "answer": 1,
+    "explain": "justify-content توزع العناصر على المحور الرئيسي. مع flex-direction: row، هذا المحور أفقي. align-items للمحور المتقاطع."
+  },
+  {
+    "q": "كيف نوسّط عنصرًا أفقيًا ورأسيًا داخل حاوية Flexbox؟",
+    "options": [
+      "justify-content: flex-start و align-items: stretch",
+      "justify-content: center و align-items: center",
+      "align-content: center فقط"
+    ],
+    "answer": 1,
+    "explain": "justify-content: center يوسّط أفقيًا (المحور الرئيسي)، وalign-items: center يوسّط عموديًا (المحور المتقاطع). معًا يعطيان التوسيط الكامل."
+  },
+  {
+    "q": "ماذا يحدث عند flex-direction: column؟",
+    "options": [
+      "لا شيء",
+      "ينقلب المحوران، فيصبح justify-content عموديًا وalign-items أفقيًا",
+      "يختفي التخطيط"
+    ],
+    "answer": 1,
+    "explain": "flex-direction يقلب المحاور: مع column، المحور الرئيسي عمودي (justify-content يوزع عموديًا)، والمحور المتقاطع أفقي (align-items يوسّط أفقيًا)."
+  }
+]

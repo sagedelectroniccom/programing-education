@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الثالث عشر: تضمين المحتوى بـ iframe</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-13">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الثالث عشر: تضمين المحتوى بـ iframe</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم كيف نعرض صفحة أخرى أو فيديو يوتيوب أو خريطة داخل نافذة في صفحتنا
+        بالوسم <code>iframe</code>، وما الخصائص المهمة له، وكيف نحافظ على الأمان والإتاحة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو iframe -->
+    <section id="what">
+      <h2>ما هو الوسم iframe؟</h2>
+      <p>
+        الوسم <code>iframe</code> (من Inline Frame) يصنع <strong>نافذة داخل صفحتك</strong> تعرض صفحة أخرى،
+        تكون من موقعك أو من موقع آخر. تستخدمه عندما تريد عرض محتوى جاهز دون أن تنسخه، مثل:
+      </p>
+      <ul>
+        <li>فيديو من YouTube.</li>
+        <li>خريطة من Google Maps.</li>
+        <li>صفحة أخرى من موقعك، أو محتوى من خدمة خارجية.</li>
+      </ul>
+      <pre><code>&lt;iframe src="https://www.youtube.com/embed/VIDEO_ID" title="عنوان الفيديو" width="560" height="315"&gt;&lt;/iframe&gt;</code></pre>
+
+      <!-- صورة 1: فكرة iframe -->
+      <figure>
+        <svg viewBox="0 0 640 270" role="img" aria-label="رسم يوضح صفحة فيها نافذة iframe تعرض محتوى قادمًا من موقع آخر عبر الخاصية src"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- صفحتك -->
+          <rect x="290" y="15" width="330" height="240" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="310" y="35" width="180" height="12" rx="6" fill="#cbd5e1"/>
+          <rect x="310" y="58" width="290" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="310" y="74" width="250" height="8" rx="4" fill="#e2e8f0"/>
+
+          <!-- نافذة iframe -->
+          <rect x="310" y="96" width="290" height="104" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="318" y="99" width="80" height="15" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+          <text x="358" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;iframe&gt;</text>
+          <rect x="318" y="120" width="274" height="72" rx="4" fill="#0f172a"/>
+          <circle cx="455" cy="156" r="16" fill="#ffffff" fill-opacity="0.85"/>
+          <polygon points="449,146 449,166 465,156" fill="#0f172a"/>
+
+          <rect x="310" y="212" width="290" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="310" y="228" width="200" height="8" rx="4" fill="#e2e8f0"/>
+          <text x="605" y="46" text-anchor="end" font-size="12" font-weight="bold" fill="#475569">صفحتك</text>
+
+          <!-- الموقع الآخر -->
+          <rect x="20" y="80" width="180" height="130" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="110" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">موقع آخر</text>
+          <text x="110" y="142" text-anchor="middle" font-size="13" fill="#0f172a">مثل YouTube</text>
+          <text x="110" y="172" text-anchor="middle" font-size="12" fill="#92400e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">youtube.com</text>
+
+          <!-- السهم -->
+          <line x1="200" y1="148" x2="298" y2="148" stroke="#475569" stroke-width="3"/>
+          <polygon points="309,148 297,141 297,155" fill="#475569"/>
+          <text x="252" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#5b21b6"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">src</text>
+
+          <text x="110" y="238" text-anchor="middle" font-size="13" fill="#334155">المحتوى من موقع آخر</text>
+          <text x="110" y="258" text-anchor="middle" font-size="13" fill="#334155">ويظهر داخل صفحتك</text>
+        </svg>
+        <figcaption>الـ iframe نافذة داخل صفحتك، تعرض محتوى عنوانه في الخاصية src.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الخصائص -->
+    <section id="attributes">
+      <h2>خصائص iframe</h2>
+
+      <!-- صورة 2: الخصائص -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="جدول خصائص iframe: src عنوان الصفحة، title وصف المحتوى، width وheight الأبعاد، allowfullscreen ملء الشاشة، loading التحميل المؤجل، sandbox تقييد الصلاحيات"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <g font-size="14" font-weight="bold" fill="#0f172a">
+            <text x="24" y="30">الخاصية</text>
+            <text x="616" y="30" text-anchor="end">وظيفتها</text>
+          </g>
+          <line x1="16" y1="40" x2="624" y2="40" stroke="#cbd5e1" stroke-width="2"/>
+
+          <g font-size="15" font-weight="bold" text-anchor="start"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="24" y="70" fill="#1e3a8a">src</text>
+            <text x="24" y="110" fill="#9a3412">title</text>
+            <text x="24" y="150" fill="#166534">width / height</text>
+            <text x="24" y="190" fill="#5b21b6">allowfullscreen</text>
+            <text x="24" y="230" fill="#be185d">loading="lazy"</text>
+            <text x="24" y="270" fill="#0f766e">sandbox</text>
+          </g>
+          <g font-size="15" text-anchor="end" fill="#334155">
+            <text x="616" y="70">عنوان الصفحة المراد عرضها</text>
+            <text x="616" y="110">وصف المحتوى (مهم لقارئات الشاشة)</text>
+            <text x="616" y="150">أبعاد النافذة بالبكسل</text>
+            <text x="616" y="190">يسمح بعرض المحتوى ملء الشاشة</text>
+            <text x="616" y="230">يؤجل التحميل حتى يقترب الزائر</text>
+            <text x="616" y="270">يقيّد صلاحيات المحتوى (للأمان)</text>
+          </g>
+
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="16" y1="82" x2="624" y2="82"/>
+            <line x1="16" y1="122" x2="624" y2="122"/>
+            <line x1="16" y1="162" x2="624" y2="162"/>
+            <line x1="16" y1="202" x2="624" y2="202"/>
+            <line x1="16" y1="242" x2="624" y2="242"/>
+          </g>
+        </svg>
+        <figcaption>أهم خصائص الوسم iframe.</figcaption>
+      </figure>
+
+      <dl>
+        <dt><code dir="ltr">src</code></dt>
+        <dd>عنوان الصفحة التي تظهر داخل النافذة.</dd>
+
+        <dt><code dir="ltr">title</code></dt>
+        <dd>
+          وصف قصير لما بداخل النافذة، مثل «فيديو شرح الدرس الأول». هذه الخاصية <strong>مهمة جدًا</strong>،
+          لأن قارئات الشاشة لا ترى ما بداخل النافذة، وتعتمد على الـ <code dir="ltr">title</code> لتخبر المستخدم عنها.
+        </dd>
+
+        <dt><code dir="ltr">width</code> و <code dir="ltr">height</code></dt>
+        <dd>أبعاد النافذة بالبكسل. وللتحكم الأفضل (وجعلها مناسبة للموبايل) نستخدم CSS لاحقًا.</dd>
+
+        <dt><code dir="ltr">allowfullscreen</code></dt>
+        <dd>خاصية بلا قيمة تسمح للزائر بتكبير المحتوى إلى ملء الشاشة، مفيدة للفيديو.</dd>
+
+        <dt><code dir="ltr">loading="lazy"</code></dt>
+        <dd>لا يحمّل الـ iframe إلا عندما يقترب الزائر منه، فيسرّع تحميل الصفحة.</dd>
+
+        <dt><code dir="ltr">sandbox</code></dt>
+        <dd>يقيّد ما يستطيع المحتوى المضمّن فعله، ونتكلم عنه في قسم الأمان.</dd>
+      </dl>
+    </section>
+
+    <!-- يوتيوب -->
+    <section id="youtube">
+      <h2>تضمين فيديو من YouTube</h2>
+      <p>لا تكتب العنوان بنفسك، بل انسخ الكود الجاهز من يوتيوب:</p>
+      <ol>
+        <li>افتح الفيديو الذي تريده على يوتيوب.</li>
+        <li>اضغط على زر <strong>مشاركة</strong> (Share).</li>
+        <li>اختر <strong>تضمين</strong> (Embed).</li>
+        <li>انسخ الكود وألصقه في صفحتك داخل <code>body</code>.</li>
+      </ol>
+      <p>سيكون شكله قريبًا من هذا:</p>
+      <pre><code>&lt;iframe width="560" height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="عنوان الفيديو"
+  allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+      <p>
+        حيث <code dir="ltr">VIDEO_ID</code> رمز الفيديو. وقد يضيف يوتيوب خصائص أخرى مثل <code dir="ltr">allow</code>
+        و<code dir="ltr">referrerpolicy</code>، فانسخ كل ما يعطيه لك كما هو. وغيّر الـ <code dir="ltr">title</code> إلى وصف مناسب بالعربي.
+      </p>
+    </section>
+
+    <!-- خرائط -->
+    <section id="maps">
+      <h2>تضمين خريطة</h2>
+      <p>
+        بالطريقة نفسها، افتح المكان في Google Maps واضغط <strong>مشاركة</strong> ثم <strong>تضمين خريطة</strong>
+        (Embed a map) وانسخ الكود:
+      </p>
+      <pre><code>&lt;iframe
+  src="https://www.google.com/maps/embed?pb=..."
+  title="موقعنا على الخريطة"
+  width="600" height="450"
+  loading="lazy"
+  style="border:0"&gt;&lt;/iframe&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">style="border:0"</code> تزيل الإطار حول النافذة، وسنتعلمها في مسار CSS.
+      </p>
+    </section>
+
+    <!-- صفحة أخرى -->
+    <section id="own-page">
+      <h2>تضمين صفحة أخرى</h2>
+      <p>يمكنك عرض صفحة من موقعك داخل صفحة أخرى بمسار نسبي:</p>
+      <pre><code>&lt;iframe src="about.html" title="صفحة من نحن" width="500" height="300"&gt;&lt;/iframe&gt;</code></pre>
+      <p>
+        وهناك خاصية <code dir="ltr">srcdoc</code> تكتب فيها كود HTML مباشرة بدل ملف، وهي مفيدة للتجربة:
+      </p>
+      <pre><code>&lt;iframe srcdoc="&lt;h2&gt;صفحة داخل صفحة&lt;/h2&gt;&lt;p&gt;هذا المحتوى داخل iframe.&lt;/p&gt;"
+  title="مثال على iframe" width="320" height="140"&gt;&lt;/iframe&gt;</code></pre>
+
+      <h3>لا تعمل كل المواقع داخل iframe</h3>
+      <p>
+        كثير من المواقع (مثل محرك بحث جوجل ومواقع البنوك والتواصل الاجتماعي) <strong>تمنع</strong>
+        عرض صفحاتها داخل iframe لحماية مستخدميها، فتظهر النافذة فارغة أو برسالة مثل
+        «رفض الاتصال» (refused to connect). وهذا ليس خطأ في كودك.
+      </p>
+    </section>
+
+    <!-- الأمان -->
+    <section id="security">
+      <h2>الأمان: الخاصية sandbox</h2>
+      <p>
+        المحتوى داخل الـ iframe قد يكون من مصدر لا تثق فيه بالكامل. الخاصية <code dir="ltr">sandbox</code>
+        (أي «صندوق الرمل») تضع المحتوى في بيئة معزولة، فتمنعه من أشياء كتشغيل السكربتات وفتح النوافذ وإرسال النماذج.
+        وتفتح الصلاحيات واحدة واحدة بقيم، مثل:
+      </p>
+      <ul>
+        <li><code dir="ltr">sandbox</code> بدون قيمة: أقصى تقييد.</li>
+        <li><code dir="ltr">allow-scripts</code>: يسمح بتشغيل JavaScript.</li>
+        <li><code dir="ltr">allow-forms</code>: يسمح بإرسال النماذج.</li>
+        <li><code dir="ltr">allow-popups</code>: يسمح بفتح نوافذ جديدة.</li>
+      </ul>
+      <pre><code>&lt;iframe src="https://example.com" title="موقع تجريبي" sandbox="allow-scripts"&gt;&lt;/iframe&gt;</code></pre>
+      <p>
+        هذه هي الطريقة التي يشتغل بها <strong>معمل الأكواد</strong> في موقعنا: نافذة النتيجة
+        <code>iframe</code> بخاصية <code dir="ltr">sandbox="allow-scripts"</code>، فكود الطالب يعمل بداخلها
+        ولا يستطيع المساس بباقي الموقع.
+      </p>
+      <ul>
+        <li>لا تضمّن إلا مواقع تثق بها.</li>
+        <li>صفحة تعمل على <code dir="ltr">https</code> لا تستطيع عرض <code dir="ltr">http</code> داخل iframe، فاستخدم عناوين <code dir="ltr">https</code>.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">title</code>:</strong> فلا يعرف مستخدم قارئ الشاشة ما بداخل النافذة.</li>
+        <li><strong>نسيان وسم الإغلاق <code>&lt;/iframe&gt;</code>:</strong> الـ iframe ليس عنصرًا فارغًا، ويحتاج وسم إغلاق.</li>
+        <li><strong>محاولة تضمين موقع يمنع ذلك:</strong> تظهر نافذة فارغة. جرّب موقعًا يسمح، أو استخدم رابطًا عاديًا.</li>
+        <li><strong>أبعاد ثابتة كبيرة:</strong> قد تتجاوز عرض شاشة الموبايل، وسنعالجها بـ CSS.</li>
+        <li><strong>إضافة عدد كبير من الـ iframes:</strong> كل واحد يحمّل صفحة كاملة ويبطئ موقعك. استخدم <code dir="ltr">loading="lazy"</code>.</li>
+        <li><strong>الاستخدام بدل الروابط:</strong> لو تريد فقط توجيه الزائر لصفحة، استخدم الرابط العادي <code>a</code>.</li>
+        <li><strong>تضمين مصدر غير موثوق بدون <code dir="ltr">sandbox</code>.</strong></li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a> والصق هذا المثال
+          (يعمل بدون إنترنت):
+          <pre><code>&lt;iframe srcdoc="&lt;h2&gt;صفحة داخل صفحة&lt;/h2&gt;&lt;p&gt;هذا المحتوى داخل iframe.&lt;/p&gt;"
+  title="مثال على iframe" width="320" height="140"&gt;&lt;/iframe&gt;</code></pre>
+        </li>
+        <li>غيّر <code dir="ltr">width</code> و<code dir="ltr">height</code> وشوف تأثيرهم على النافذة.</li>
+        <li>أضف الخاصية <code dir="ltr">sandbox</code> وشوف أن المحتوى ما زال يظهر.</li>
+        <li>على جهازك: انسخ كود تضمين فيديو من يوتيوب وضعه في صفحة <code dir="ltr">index.html</code>، وافتحها بـ Live Server (تحتاج إنترنت).</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: صفحة «مكاني وفيديو»</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>عنوان رئيسي، وتحته عنوان <code>h2</code> «فيديو».</li>
+        <li>كود تضمين فيديو يوتيوب (انسخه من الموقع)، مع <code dir="ltr">title</code> عربي مناسب.</li>
+        <li>عنوان <code>h2</code> «موقعنا»، وتحته خريطة مدينتك مضمّنة، مع <code dir="ltr">loading="lazy"</code>.</li>
+        <li>عنوان <code>h2</code> «مثال»، وتحته iframe بخاصية <code dir="ltr">srcdoc</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;h1&gt;مكاني وفيديو&lt;/h1&gt;
+
+&lt;h2&gt;فيديو&lt;/h2&gt;
+&lt;iframe width="560" height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="فيديو شرح الدرس"
+  allowfullscreen&gt;&lt;/iframe&gt;
+
+&lt;h2&gt;موقعنا&lt;/h2&gt;
+&lt;iframe
+  src="https://www.google.com/maps/embed?pb=..."
+  title="موقعنا على الخريطة"
+  width="600" height="450"
+  loading="lazy"&gt;&lt;/iframe&gt;
+
+&lt;h2&gt;مثال&lt;/h2&gt;
+&lt;iframe srcdoc="&lt;p&gt;أنا صفحة داخل صفحة&lt;/p&gt;"
+  title="مثال على srcdoc" width="300" height="100"&gt;&lt;/iframe&gt;</code></pre>
+        <p>استبدل <code dir="ltr">VIDEO_ID</code> وعنوان الخريطة بما تنسخه من يوتيوب وجوجل ماب.</p>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>iframe</code> نافذة داخل صفحتك تعرض صفحة أخرى، وعنوانها في الخاصية <code dir="ltr">src</code>.</li>
+        <li>اكتب دائمًا <code dir="ltr">title</code> يصف المحتوى، وحدّد <code dir="ltr">width</code> و<code dir="ltr">height</code>.</li>
+        <li>لتضمين يوتيوب أو الخرائط: مشاركة ثم تضمين، وانسخ الكود الجاهز.</li>
+        <li><code dir="ltr">allowfullscreen</code> لملء الشاشة، و<code dir="ltr">loading="lazy"</code> للتحميل المؤجل.</li>
+        <li><code dir="ltr">sandbox</code> يقيّد المحتوى المضمّن للأمان، وهكذا يعمل معمل الأكواد.</li>
+        <li>بعض المواقع تمنع تضمينها، وتضمّن فقط ما تثق فيه.</li>
+        <li>بهذا الدرس تنتهي الوحدة الثالثة: الروابط والوسائط.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-12.html">الدرس السابق: الصوت والفيديو</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-14.html">الدرس التالي: الجداول الأساسية</a>
+    </nav>
+  </main>
+
+</body>
+</html>

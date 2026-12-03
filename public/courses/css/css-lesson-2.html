@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثاني: طرق إضافة CSS</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-2">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثاني: طرق إضافة CSS</h1>
+      <p class="lead">
+        كتبنا في الدرس السابق أول قاعدة CSS. في هذا الدرس نتعلم الطرق الثلاث لربط CSS بصفحة HTML،
+        ولماذا الملف الخارجي هو الأفضل، وكيف نكتب التعليقات.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ثلاث طرق -->
+    <section id="three-ways">
+      <h2>ثلاث طرق لإضافة CSS</h2>
+      <p>
+        لكي يطبّق المتصفح قواعد CSS على صفحتك، لازم يعرف أين هي. وهناك ثلاثة أماكن نكتبها فيها:
+      </p>
+
+      <!-- صورة 1: الطرق الثلاث -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="مقارنة بين ثلاث طرق لإضافة CSS: داخل الوسم بالخاصية style للتجارب فقط، وداخل الصفحة بوسم style لصفحة واحدة، وفي ملف خارجي بوسم link وهي الأفضل للمواقع"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- inline -->
+          <rect x="450" y="16" width="170" height="268" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+          <text x="535" y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">داخل الوسم</text>
+          <text x="535" y="62" text-anchor="middle" font-size="11" fill="#64748b" style="font-family:Consolas,monospace">Inline</text>
+          <rect x="462" y="76" width="146" height="64" rx="6" fill="#0f172a"/>
+          <g font-size="11" fill="#e2e8f0" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="470" y="100">&lt;h1 style="</text>
+            <text x="470" y="116">color: red;"&gt;</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#334155">
+            <text x="535" y="168">الخاصية style</text>
+            <text x="535" y="188">تؤثر على عنصر واحد</text>
+          </g>
+          <rect x="468" y="236" width="134" height="30" rx="15" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="535" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">للتجارب فقط</text>
+
+          <!-- internal -->
+          <rect x="235" y="16" width="170" height="268" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+          <text x="320" y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">داخل الصفحة</text>
+          <text x="320" y="62" text-anchor="middle" font-size="11" fill="#64748b" style="font-family:Consolas,monospace">Internal</text>
+          <rect x="247" y="76" width="146" height="64" rx="6" fill="#0f172a"/>
+          <g font-size="11" fill="#e2e8f0" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="255" y="94">&lt;style&gt;</text>
+            <text x="255" y="109">h1 { color: red }</text>
+            <text x="255" y="124">&lt;/style&gt;</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#334155">
+            <text x="320" y="168">وسم style داخل head</text>
+            <text x="320" y="188">تؤثر على صفحة واحدة</text>
+          </g>
+          <rect x="253" y="236" width="134" height="30" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="320" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">لصفحة واحدة</text>
+
+          <!-- external -->
+          <rect x="20" y="16" width="170" height="268" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="3"/>
+          <text x="105" y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">ملف خارجي</text>
+          <text x="105" y="62" text-anchor="middle" font-size="11" fill="#64748b" style="font-family:Consolas,monospace">External</text>
+          <rect x="32" y="76" width="146" height="64" rx="6" fill="#0f172a"/>
+          <g font-size="11" fill="#e2e8f0" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="40" y="94">&lt;link rel="stylesheet"</text>
+            <text x="40" y="110">href="style.css"&gt;</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#334155">
+            <text x="105" y="168">ملف .css منفصل</text>
+            <text x="105" y="188">يؤثر على كل الصفحات</text>
+          </g>
+          <rect x="38" y="236" width="134" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="105" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">الأفضل ✓</text>
+        </svg>
+        <figcaption>الطرق الثلاث لإضافة CSS، والأفضل منها الملف الخارجي.</figcaption>
+      </figure>
+    </section>
+
+    <!-- inline -->
+    <section id="inline">
+      <h2>الطريقة الأولى: داخل الوسم (Inline)</h2>
+      <p>
+        نكتب CSS في الخاصية <code dir="ltr">style</code> داخل وسم HTML نفسه. وهنا لا نحتاج محددًا، لأن العنصر هو المقصود:
+      </p>
+      <pre><code>&lt;h1 style="color: red; font-size: 32px;"&gt;مرحبًا&lt;/h1&gt;
+&lt;p style="color: gray;"&gt;فقرة رمادية&lt;/p&gt;</code></pre>
+      <ul>
+        <li>كل إعلان ينتهي بفاصلة منقوطة، وكلها داخل علامتي تنصيص.</li>
+        <li>تؤثر على <strong>هذا العنصر فقط</strong>.</li>
+      </ul>
+      <p><strong>عيوبها:</strong></p>
+      <ul>
+        <li>تخلط الشكل بالمحتوى، وهو عكس ما تعلمناه في الدرس الأول.</li>
+        <li>لو أردت تغيير اللون في عشرين عنصرًا لازم تعدّل عشرين مكانًا.</li>
+        <li>لا تدعم بعض الإمكانيات، مثل تنسيق حالة التمرير بالفأرة (<code dir="ltr">hover</code>) والتجاوب مع الشاشات.</li>
+        <li>صعبة التعديل لاحقًا، وتتغلب على أغلب القواعد الأخرى فيصعب تجاوزها.</li>
+      </ul>
+      <p>
+        نستخدمها فقط للتجربة السريعة، أو عندما يغيّر JavaScript شكل عنصر واحد بحسب تفاعل الزائر.
+      </p>
+    </section>
+
+    <!-- internal -->
+    <section id="internal">
+      <h2>الطريقة الثانية: داخل الصفحة (Internal)</h2>
+      <p>
+        نكتب قواعد CSS داخل وسم <code>&lt;style&gt;</code> في <code>head</code> الصفحة:
+      </p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+
+  &lt;style&gt;
+    h1 {
+      color: teal;
+    }
+
+    p {
+      font-size: 18px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;عنوان&lt;/h1&gt;
+  &lt;p&gt;فقرة&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <ul>
+        <li>تؤثر على <strong>كل عناصر هذه الصفحة</strong>، بخلاف الـ inline.</li>
+        <li>مناسبة لصفحة واحدة مستقلة، أو لعرض مثال سريع.</li>
+        <li>لكن لو الموقع عشر صفحات فسننسخ نفس الـ <code>style</code> في كل صفحة، ونعدلها عشر مرات.</li>
+      </ul>
+    </section>
+
+    <!-- external -->
+    <section id="external">
+      <h2>الطريقة الثالثة: ملف خارجي (External)</h2>
+      <p>
+        هذه الطريقة الأفضل والأكثر استخدامًا. نكتب CSS في ملف منفصل بامتداد <code dir="ltr">.css</code>،
+        ثم نربطه بكل صفحة بالوسم <code>link</code> داخل <code>head</code>:
+      </p>
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;</code></pre>
+      <p>وملف <code dir="ltr">css/style.css</code> فيه القواعد فقط، من غير أي وسوم HTML:</p>
+      <pre><code>h1 {
+    color: teal;
+}
+
+p {
+    font-size: 18px;
+}</code></pre>
+      <dl>
+        <dt><code dir="ltr">rel="stylesheet"</code></dt>
+        <dd>تخبر المتصفح أن الملف المربوط هو ورقة أنماط (علاقة الملف بالصفحة).</dd>
+
+        <dt><code dir="ltr">href</code></dt>
+        <dd>مسار ملف CSS، ونكتبه كما تعلمنا في الدرس التاسع من كورس HTML (نسبي أو مطلق).</dd>
+      </dl>
+      <p>
+        وفي مشروعك يكون الملف في مجلد <code dir="ltr">css</code> كما رتّبنا ملفات موقع المشروع:
+      </p>
+      <pre><code>my-site/
+├── index.html
+├── about.html
+├── contact.html
+└── css/
+    └── style.css</code></pre>
+
+      <!-- صورة 2: ملف واحد لكل الصفحات -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح ثلاث صفحات HTML كلها مرتبطة بملف CSS واحد بالوسم link، فتغيير الملف يغير شكل كل الصفحات"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- الصفحات -->
+          <g stroke-width="2">
+            <rect x="470" y="20" width="150" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="470" y="95" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+            <rect x="470" y="170" width="150" height="60" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+          </g>
+          <g font-size="15" font-weight="bold" text-anchor="middle" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="545" y="56" fill="#1e3a8a">index.html</text>
+            <text x="545" y="131" fill="#166534">about.html</text>
+            <text x="545" y="206" fill="#9a3412">contact.html</text>
+          </g>
+
+          <!-- ملف CSS -->
+          <rect x="20" y="62" width="180" height="136" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="110" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#5b21b6" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">style.css</text>
+          <g font-size="12" fill="#4c1d95" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="116">h1 { color: teal }</text>
+            <text x="36" y="136">p  { font-size: 18px }</text>
+            <text x="36" y="156">button { ... }</text>
+            <text x="36" y="176">...</text>
+          </g>
+
+          <!-- الأسهم -->
+          <g stroke="#475569" stroke-width="2.5">
+            <line x1="470" y1="50" x2="206" y2="105"/>
+            <line x1="470" y1="125" x2="206" y2="130"/>
+            <line x1="470" y1="200" x2="206" y2="155"/>
+          </g>
+          <g fill="#475569">
+            <circle cx="203" cy="106" r="4.5"/>
+            <circle cx="203" cy="130" r="4.5"/>
+            <circle cx="203" cy="154" r="4.5"/>
+          </g>
+          <text x="335" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;link&gt;</text>
+
+          <text x="320" y="250" text-anchor="middle" font-size="13" fill="#334155">تعدّل ملفًا واحدًا فيتغير شكل كل الصفحات</text>
+        </svg>
+        <figcaption>كل الصفحات تربط نفس ملف CSS.</figcaption>
+      </figure>
+
+      <p>فوائد الملف الخارجي:</p>
+      <ul>
+        <li><strong>إعادة الاستخدام:</strong> ملف واحد لكل الصفحات، وتغيير واحد يطبَّق على الموقع كله.</li>
+        <li><strong>كود نظيف:</strong> HTML للمحتوى فقط، وCSS في مكان خاص.</li>
+        <li><strong>أداء أفضل:</strong> يحمّل المتصفح الملف مرة واحدة ويحفظه (Cache) ويستخدمه في بقية الصفحات.</li>
+        <li><strong>سهولة العمل:</strong> نفتح ملف CSS ونعدل دون أن نلمس HTML.</li>
+      </ul>
+    </section>
+
+    <!-- مقارنة -->
+    <section id="compare">
+      <h2>أي طريقة أستخدم؟</h2>
+      <table>
+        <caption>مقارنة بين طرق إضافة CSS</caption>
+        <thead>
+          <tr>
+            <th scope="col">الطريقة</th>
+            <th scope="col">تؤثر على</th>
+            <th scope="col">متى نستخدمها؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline (<code dir="ltr">style</code>)</th>
+            <td>عنصر واحد</td>
+            <td>تجربة سريعة فقط</td>
+          </tr>
+          <tr>
+            <th scope="row">Internal (<code>&lt;style&gt;</code>)</th>
+            <td>صفحة واحدة</td>
+            <td>صفحة مستقلة أو مثال</td>
+          </tr>
+          <tr>
+            <th scope="row">External (<code>&lt;link&gt;</code>)</th>
+            <td>كل الصفحات المرتبطة</td>
+            <td>المواقع الحقيقية (الأفضل)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        ونستخدم في هذا المسار الملف الخارجي لمشروعنا، وصندوق CSS في معمل الأكواد للتجارب
+        (يشبه الداخلي لأنه يُطبَّق على صفحة واحدة).
+      </p>
+    </section>
+
+    <!-- ترتيب -->
+    <section id="order">
+      <h2>ماذا لو تعارضت القواعد؟</h2>
+      <p>
+        لو وصلت للعنصر قاعدتان متعارضتان (مثلًا واحدة تجعل لون <code>h1</code> أحمر وأخرى أزرق)، تتدخل قواعد «التتالي»
+        (Cascade) التي تعطي اسم CSS، ونفصّلها في درس «الأولوية والوراثة». وللآن تكفي معرفة هذين الأمرين:
+      </p>
+      <ul>
+        <li>لو تساوت الأولوية يفوز <strong>الأحدث</strong>، أي القاعدة الأقرب لآخر الكود.</li>
+        <li>تنسيق <code dir="ltr">style</code> المكتوب في الوسم يتغلب على القواعد الخارجية والداخلية.</li>
+      </ul>
+      <pre><code>&lt;link rel="stylesheet" href="base.css"&gt;
+&lt;link rel="stylesheet" href="theme.css"&gt;
+&lt;!-- لو تعارض ما في الملفين، يفوز theme.css لأنه جاء بعده --&gt;</code></pre>
+    </section>
+
+    <!-- تعليقات -->
+    <section id="comments">
+      <h2>تعليقات CSS</h2>
+      <p>
+        مثل HTML، يمكننا كتابة ملاحظات لا يقرؤها المتصفح. لكن شكل التعليق في CSS مختلف:
+        يبدأ بـ <code dir="ltr">/*</code> وينتهي بـ <code dir="ltr">*/</code>، ويصلح لسطر أو لعدة أسطر:
+      </p>
+      <pre><code>/* ألوان العناوين */
+h1 {
+    color: teal;   /* أخضر مزرق */
+}
+
+/*
+  هذا تعليق طويل
+  على عدة أسطر
+*/
+p {
+    font-size: 18px;
+}
+
+/* h2 { color: red; }   قاعدة معطّلة مؤقتًا */</code></pre>
+      <ul>
+        <li>لا تكتب تعليقات HTML <code dir="ltr">&lt;!-- --&gt;</code> داخل ملف CSS، فهي لا تعمل هناك.</li>
+        <li>استخدم التعليقات لتقسيم الملف إلى أقسام وتوضيح الأجزاء المهمة، ولتعطيل قاعدة مؤقتًا.</li>
+        <li>في VS Code اضغط <kbd>Ctrl</kbd> + <kbd>/</kbd> على السطر لتحويله لتعليق.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>مسار خاطئ في <code dir="ltr">href</code>:</strong> فلا يجد المتصفح الملف وتظهر الصفحة بدون تنسيق. وهو أشهر خطأ.</li>
+        <li><strong>نسيان <code dir="ltr">rel="stylesheet"</code>:</strong> فلا يعتبر المتصفح الملف ورقة أنماط.</li>
+        <li><strong>وضع <code>link</code> في <code>body</code>:</strong> مكانه <code>head</code>.</li>
+        <li><strong>كتابة وسم <code>&lt;style&gt;</code> داخل ملف <code dir="ltr">.css</code>:</strong> الملف الخارجي فيه قواعد CSS فقط.</li>
+        <li><strong>كتابة قواعد CSS داخل HTML بدون وسم <code>style</code>:</strong> فتظهر كنص في الصفحة.</li>
+        <li><strong>استخدام تعليق HTML في CSS:</strong> التعليق الصحيح <code dir="ltr">/* */</code>.</li>
+        <li><strong>نسيان علامة التنصيص أو الفاصلة المنقوطة في الـ inline:</strong> مثل <code dir="ltr">style="color: red"</code> من غير إغلاق.</li>
+        <li><strong>عدم ظهور التعديلات:</strong> احفظ الملف، ثم حدّث الصفحة تحديثًا كاملًا بـ <kbd>Ctrl</kbd> + <kbd>F5</kbd> لأن المتصفح يحتفظ بنسخة قديمة من ملف CSS.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، واكتب في صندوق HTML:
+          <pre><code>&lt;h1&gt;عنوان&lt;/h1&gt;
+&lt;p&gt;فقرة أولى&lt;/p&gt;
+&lt;p&gt;فقرة ثانية&lt;/p&gt;</code></pre>
+        </li>
+        <li>جرّب الـ inline: أضف <code dir="ltr">style="color: red;"</code> إلى الفقرة الأولى فقط، وشغّل. ما الذي تغيّر؟</li>
+        <li>اترك صندوق HTML بدون <code dir="ltr">style</code>، واكتب في صندوق CSS قاعدة <code>p</code> تجعل اللون أزرق، وشغّل. الآن تغيّرت الفقرتان معًا. وهذا فرق الطريقتين.</li>
+        <li>اكتب تعليقًا <code dir="ltr">/* ... */</code> في صندوق CSS، وأضف قاعدة داخل تعليق وتأكد أنها لا تعمل.</li>
+        <li>
+          <strong>على جهازك:</strong> في مشروع <code dir="ltr">my-site</code> اصنع مجلد <code dir="ltr">css</code> وفيه <code dir="ltr">style.css</code>
+          بقاعدة <code>h1</code>، واربطه في الصفحات الثلاث بالوسم <code>link</code>، ثم غيّر لون <code>h1</code> وشاهده يتغير في كل الصفحات.
+        </li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: موقع من صفحتين بملف CSS واحد</h2>
+      <p>على جهازك، اصنع مجلدًا اسمه <code dir="ltr">css-practice</code> فيه:</p>
+      <ol>
+        <li>صفحتان <code dir="ltr">index.html</code> و<code dir="ltr">about.html</code> بهيكل HTML صحيح وفيهما <code>h1</code> وفقرة وقائمة.</li>
+        <li>مجلد <code dir="ltr">css</code> فيه ملف <code dir="ltr">style.css</code>، به قواعد: لون خلفية <code>body</code>، ولون <code>h1</code>، وحجم <code>p</code>.</li>
+        <li>رابط بين الصفحتين، وكل صفحة تربط ملف CSS بالوسم <code>link</code>.</li>
+        <li>تعليق في أول <code dir="ltr">style.css</code> يشرح الملف، وتعليق آخر يعطّل قاعدة.</li>
+        <li>اكتب في أحد العناصر خاصية <code dir="ltr">style</code> تغيّر لونه، وانتبه أنها تتغلب على قاعدة الملف.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;الرئيسية&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;الرئيسية&lt;/h1&gt;
+  &lt;p&gt;أهلًا بك في موقعي.&lt;/p&gt;
+  &lt;p style="color: crimson;"&gt;هذه الفقرة بتنسيق inline.&lt;/p&gt;
+  &lt;a href="about.html"&gt;من أنا&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <pre><code>&lt;!-- about.html: نفس الهيكل، وعنوان مختلف، ورابط للرئيسية --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;من أنا&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;من أنا&lt;/h1&gt;
+  &lt;p&gt;أتعلم تطوير الويب.&lt;/p&gt;
+  &lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <pre><code>/* css/style.css: التنسيق المشترك لكل صفحات الموقع */
+
+body {
+    background-color: #f0fdfa;
+}
+
+h1 {
+    color: #0f766e;
+}
+
+p {
+    font-size: 18px;
+}
+
+/* a { color: red; }   معطّلة مؤقتًا */</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>ثلاث طرق لإضافة CSS: <strong>Inline</strong> بالخاصية <code dir="ltr">style</code>، و<strong>Internal</strong> بوسم <code>style</code>، و<strong>External</strong> بملف <code dir="ltr">.css</code> ووسم <code>link</code>.</li>
+        <li>الملف الخارجي الأفضل للمواقع: يتحكم في كل الصفحات، ويبقي الكود نظيفًا.</li>
+        <li>وسم <code>link</code> يُكتب داخل <code>head</code> بالخاصيتين <code dir="ltr">rel="stylesheet"</code> و<code dir="ltr">href</code>.</li>
+        <li>ملف CSS فيه قواعد فقط، بلا وسوم HTML.</li>
+        <li>تعليق CSS هو <code dir="ltr">/* ... */</code>.</li>
+        <li>عند التعارض: الـ inline أقوى، ولو تساوت الأولوية يفوز الأحدث.</li>
+        <li>أشهر الأخطاء: مسار <code dir="ltr">href</code> خاطئ، وعدم تحديث الصفحة تحديثًا كاملًا بعد التعديل.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-1.html">الدرس السابق: ما هي CSS؟</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-3.html">الدرس التالي: بنية القاعدة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

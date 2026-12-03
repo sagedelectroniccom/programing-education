@@ -1,0 +1,28 @@
+[
+  {
+    "q": "أي دالة تُرجع أول عنصر يطابق محدد CSS؟",
+    "options": ["getElementById", "querySelector", "querySelectorAll"],
+    "answer": 1,
+    "explain": "querySelector تُرجع أول عنصر يطابق محدد CSS (مثل \".card\" أو \"#intro\"). querySelectorAll تُرجع كل المطابقات."
+  },
+  {
+    "q": "ما الفرق بين querySelector وquerySelectorAll؟",
+    "options": [
+      "لا فرق",
+      "querySelector تُرجع أول عنصر، querySelectorAll تُرجع NodeList",
+      "querySelectorAll تُرجع نصًا"
+    ],
+    "answer": 1,
+    "explain": "querySelector تُرجع العنصر الأول المطابق (أو null). querySelectorAll تُرجع NodeList بكل العناصر المطابقة."
+  },
+  {
+    "q": "ماذا نستخدم لاختيار عنصر بمعرّفه (id) فقط؟",
+    "options": [
+      "querySelector",
+      "getElementById",
+      "getElementsByClassName"
+    ],
+    "answer": 1,
+    "explain": "getElementById أسرع وأوضح لاختيار عنصر بالـ id. querySelector تعمل أيضًا بـ #id، لكن getElementById هي الأنسب."
+  }
+]

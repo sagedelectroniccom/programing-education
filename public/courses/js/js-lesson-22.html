@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثاني والعشرون: الدوال التعبيرية والسهمية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-22">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثاني والعشرون: الدوال التعبيرية والسهمية</h1>
+      <p class="lead">
+        تعلمنا الدوال العادية. في هذا الدرس نتعلم طريقتين أخريين: <strong>الدوال التعبيرية</strong>
+        التي تُسند إلى متغير، و<strong>الدوال السهمية</strong> التي تُكتب بصيغة أقصر.
+        ونفهم الفروق المهمة بينها وبين الدالة العادية، خصوصًا في <code dir="ltr">this</code>
+        و<code dir="ltr">arguments</code>.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="expression">
+      <h2>الدوال التعبيرية</h2>
+      <p>
+        هي دالة تُسند إلى متغير. لا يُعرَّف لها اسم مستقل، بل تُستدعى عبر المتغير:
+      </p>
+      <pre><code>const greet = function(name) {
+  return "مرحبًا " + name;
+};
+
+console.log(greet("ليلى"));</code></pre>
+      <p>
+        <strong>الفرق من الدالة العادية:</strong> لا تُرفع (no hoisting)، فلا يمكن استدعاؤها قبل تعريفها:
+      </p>
+      <pre><code>sayHi();   // ReferenceError
+
+const sayHi = function() {
+  console.log("مرحبًا");
+};</code></pre>
+      <p>
+        لكن الدالة العادية تُرفع:
+      </p>
+      <pre><code>hello();   // يعمل
+function hello() {
+  console.log("مرحبًا");
+}</code></pre>
+    </section>
+
+    <section id="arrow">
+      <h2>الدوال السهمية</h2>
+      <p>
+        صيغة مختصرة من الدوال التعبيرية، تستخدم <code dir="ltr">=&gt;</code>:
+      </p>
+      <pre><code>const greet = (name) => {
+  return "مرحبًا " + name;
+};
+
+// أو أقصر:
+const greet2 = name => "مرحبًا " + name;</code></pre>
+      <p>
+        إذا كانت الدالة تعبيرًا واحدًا، يمكن حذف الأقواس المعقوفة و<code>return</code>
+        (يُسمَّى الإرجاع الضمني):
+      </p>
+      <pre><code>const add = (a, b) => a + b;
+const square = n => n * n;
+const isEven = n => n % 2 === 0;</code></pre>
+      <p>
+        أما إذا كان جسمها أكثر من تعبير، فنستخدم <code dir="ltr">{ }</code> و<code>return</code>:
+      </p>
+      <pre><code>const greet = name => {
+  const message = "مرحبًا " + name;
+  console.log(message);
+  return message;
+};</code></pre>
+      <p>
+        <strong>ملاحظات على الصيغة:</strong>
+      </p>
+      <ul>
+        <li>معامل واحد بلا أقواس: <code dir="ltr">n =&gt; ...</code>.</li>
+        <li>بدون معاملات: <code dir="ltr">() =&gt; ...</code>.</li>
+        <li>عدة معاملات: <code dir="ltr">(a, b) =&gt; ...</code>.</li>
+        <li>لإرجاع كائن مباشرةً، ضعه بين قوسين: <code dir="ltr">n =&gt; ({ value: n })</code>.</li>
+      </ul>
+    </section>
+
+    <section id="differences">
+      <h2>الفروق المهمة</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">الدالة العادية / التعبيرية</th>
+            <th scope="col">الدالة السهمية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">this</th>
+            <td>يعتمد على سياق الاستدعاء</td>
+            <td>يأخذ this من السياق المحيط (لا يُعاد ربطه)</td>
+          </tr>
+          <tr>
+            <th scope="row">arguments</th>
+            <td>متاح</td>
+            <td>غير متاح (استخدم Rest Parameters)</td>
+          </tr>
+          <tr>
+            <th scope="row">new</th>
+            <td>يمكن استخدامها كدالة بناء (constructor)</td>
+            <td>لا تصلح كـ constructor</td>
+          </tr>
+          <tr>
+            <th scope="row">hoisting</th>
+            <td>الدالة العادية تُرفع، التعبيرية لا</td>
+            <td>لا تُرفع</td>
+          </tr>
+          <tr>
+            <th scope="row">الصيغة</th>
+            <td>function (...) { ... }</td>
+            <td>(...) =&gt; ...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="مقارنة بين الدالة العادية والدالة السهمية"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">عادية مقابل سهمية</text>
+
+          <rect x="330" y="46" width="290" height="170" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">عادية</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="102" fill="#0f172a">function add(a, b) {</text>
+            <text x="362" y="122" fill="#0f172a">return a + b;</text>
+            <text x="346" y="142" fill="#0f172a">}</text>
+            <text x="346" y="170" fill="#166534">this: حسب الاستدعاء</text>
+            <text x="346" y="190" fill="#166534">arguments: متاح</text>
+            <text x="346" y="210" fill="#166534">new: مسموح</text>
+          </g>
+
+          <rect x="20" y="46" width="290" height="170" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">سهمية</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="102" fill="#0f172a">const add = (a, b) =&gt;</text>
+            <text x="52" y="122" fill="#0f172a">  a + b;</text>
+            <text x="36" y="170" fill="#166534">this: من المحيط</text>
+            <text x="36" y="190" fill="#166534">arguments: غير متاح</text>
+            <text x="36" y="210" fill="#166534">new: غير مسموح</text>
+          </g>
+
+          <text x="320" y="244" text-anchor="middle" font-size="12" fill="#334155">الأساس: نفس المهمة، اختلاف في التفاصيل</text>
+          <text x="320" y="264" text-anchor="middle" font-size="11" fill="#64748b">استخدم السهمية للدوال الصغيرة وCallbacks</text>
+        </svg>
+        <figcaption>مقارنة سريعة بين الدالتين.</figcaption>
+      </figure>
+    </section>
+
+    <section id="when">
+      <h2>متى نستخدم كلًّا منهما؟</h2>
+      <ul>
+        <li><strong>السهمية:</strong> للدوال القصيرة، وCallbacks، والوظائف التي لا تحتاج this مستقلًا.</li>
+        <li><strong>العادية:</strong> للدوال المستقلة، وللدوال التي تحتاج this مرتبطًا بها، وكـ constructor.</li>
+        <li><strong>التعبيرية:</strong> بين الاثنين، وتُستخدم عندما تحتاج تعريفًا محليًا مرتبطًا بمتغير.</li>
+      </ul>
+      <p>
+        <strong>قاعدة عملية:</strong> استخدم السهمية افتراضيًا، إلا إذا كنت تحتاج this أو arguments أو constructor.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نستخدم الدوال السهمية في Callbacks:
+      </p>
+      <pre><code>document.querySelectorAll('pre').forEach(function (pre) {
+  // دالة عادية
+});
+
+// أو:
+document.querySelectorAll('pre').forEach((pre) => {
+  // سهمية
+});
+
+btn.addEventListener('click', () => {
+  copyText(code.textContent).then(() => {
+    btn.textContent = 'تم النسخ ✓';
+  });
+});</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام الدالة السهمية كـ method في كائن:</strong> this لا يرتبط بالكائن.</li>
+        <li><strong>استخدام <code dir="ltr">arguments</code> في دالة سهمية:</strong> غير متاح.</li>
+        <li><strong>محاولة <code dir="ltr">new</code> على دالة سهمية:</strong> يظهر خطأ.</li>
+        <li><strong>نسيان <code>return</code> في جسم <code dir="ltr">{ }</code>:</strong> الدالة ترجع undefined.</li>
+        <li><strong>إرجاع كائن مباشرةً دون أقواس:</strong> <code dir="ltr">n =&gt; { value: n }</code> خطأ، الصحيح <code dir="ltr">n =&gt; ({ value: n })</code>.</li>
+        <li><strong>الاعتماد على hoisting للدوال السهمية:</strong> غير ممكن.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">const add = (a, b) =&gt; a + b; console.log(add(3, 4));</code>.</li>
+        <li>جرّب <code dir="ltr">const square = n =&gt; n * n;</code>.</li>
+        <li>جرّب دالة سهمية بجسم <code dir="ltr">{ }</code>، وتأكد من <code>return</code>.</li>
+        <li>جرّب <code dir="ltr">const obj = { value: 5, getValue: () =&gt; this.value };</code>، لاحظ أن this لا تعمل.</li>
+        <li>جرّب نفس المثال بـ function عادية.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تحويل الدوال</h2>
+      <p>حوّل الدوال التالية إلى سهمية:</p>
+      <pre><code>function square(n) {
+  return n * n;
+}
+
+function isEven(n) {
+  return n % 2 === 0;
+}
+
+function greet(name) {
+  return "مرحبًا " + name;
+}</code></pre>
+      <p>ثم جرّب استخدامها مع <code dir="ltr">.map</code> و<code dir="ltr">.filter</code>.</p>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const square = n => n * n;
+const isEven = n => n % 2 === 0;
+const greet = name => "مرحبًا " + name;
+
+console.log(square(5));           // 25
+console.log([1, 2, 3, 4].map(square));    // [1, 4, 9, 16]
+console.log([1, 2, 3, 4].filter(isEven)); // [2, 4]</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الدالة التعبيرية: <code dir="ltr">const f = function() {...}</code>، لا تُرفع.</li>
+        <li>الدالة السهمية: <code dir="ltr">const f = () =&gt; ...</code>، أقصر وأكثر حداثة.</li>
+        <li>السهمية لا تربط this خاصًا بها، ولا تملك arguments، ولا تعمل كـ constructor.</li>
+        <li>استخدم السهمية افتراضيًا، وارجع للعادية عند الحاجة.</li>
+        <li>السهمية مثالية للـ Callbacks والدوال القصيرة.</li>
+        <li>احذر إرجاع الكائن مباشرة (يحتاج أقواسًا).</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-21.html">الدرس السابق: النطاق (Scope)</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-23.html">الدرس التالي: Callbacks</a>
+    </nav>
+  </main>
+</body>
+</html>

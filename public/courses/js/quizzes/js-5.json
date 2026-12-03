@@ -1,0 +1,20 @@
+[
+  {
+    "q": "ما نوع البيانات في \"مرحبًا\"؟",
+    "options": ["Number", "String", "Boolean"],
+    "answer": 1,
+    "explain": "أي نص بين علامات تنصيص هو String. 42 مثلاً Number، وtrue Boolean."
+  },
+  {
+    "q": "ماذا يعيد typeof null؟",
+    "options": ["null", "undefined", "object"],
+    "answer": 2,
+    "explain": "typeof null يعيد 'object'، وهو خطأ تاريخي في JavaScript. لا يعني أن null كائن فعليًا."
+  },
+  {
+    "q": "ما قيمة \"5\" + 3؟",
+    "options": ["8", "\"53\"", "خطأ"],
+    "answer": 1,
+    "explain": "علامة + مع نص تعني دمج: '5' + 3 = '53'. أما 5 + 3 (بلا علامات تنصيص) فتعطي 8."
+  }
+]

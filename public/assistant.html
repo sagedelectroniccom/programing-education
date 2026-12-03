@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | المساعد الشخصي</title>
+
+    <meta name="description" content="[حط الوصف المناسب هنا]">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="home.css">
+
+    <!-- Keep this order: the sidebar first, then the shared site script -->
+    <script src="sidebar.js" defer></script>
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menu button (mobile only) -->
+        <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar"
+        >
+            ☰ القائمة
+        </button>
+
+        <!-- Sidebar (built by sidebar.js) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <header class="page-header">
+                <h1>المساعد الشخصي</h1>
+                <p>اختر اللغة والصق كودك، وسيفحصه المساعد ويشرح لك الأخطاء وطريقة حلها.</p>
+            </header>
+
+            <section class="assistant" aria-labelledby="assistant-title">
+                <h2 id="assistant-title">افحص كودك</h2>
+
+                <div class="assistant-form">
+
+                    <label for="assistant-language">اللغة</label>
+                    <select id="assistant-language" name="assistant-language">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+
+                    <label for="assistant-code">الكود</label>
+                    <textarea
+                        id="assistant-code"
+                        name="assistant-code"
+                        dir="ltr"
+                        rows="12"
+                        spellcheck="false"
+                        autocomplete="off"
+                        placeholder="Paste your code here..."
+                    ></textarea>
+
+                    <button type="button" id="assistant-check">افحص الكود</button>
+
+                </div>
+
+                <div id="assistant-output" aria-live="polite">
+                    <p id="assistant-placeholder">اضغط على «افحص الكود» وسيظهر هنا تقرير المساعد.</p>
+                    <ul id="assistant-issues"></ul>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+<!-- Footer -->
+<footer style="text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #D7E6EF; color: #4A5568; font-size: 0.9rem; width: 100%;">
+    <p style="margin: 0 0 10px;">جميع الحقوق محفوظة &copy; 2026 Programming Education</p>
+    <p style="margin: 0;">
+        <a href="privacy.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">سياسة الخصوصية</a> |
+        <a href="terms.html" style="margin: 0 8px; color: #1F6F66; font-weight: bold; text-decoration: none;">شروط الاستخدام</a>
+    </p>
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "q": "كيف نحذف عنصرًا من DOM؟",
+    "options": [
+      "el.remove()",
+      "el.delete()",
+      "document.delete(el)"
+    ],
+    "answer": 0,
+    "explain": "el.remove() يحذف العنصر. بديل: parent.removeChild(el)."
+  },
+  {
+    "q": "ما وظيفة addEventListener؟",
+    "options": [
+      "تحذف مستمعًا",
+      "تُضيف دالة تُنفَّذ عند حدث معين",
+      "تنشئ عنصرًا"
+    ],
+    "answer": 1,
+    "explain": "addEventListener تُضيف دالة عند حدوث حدث. يمكن إضافة مستمعين متعددين."
+  },
+  {
+    "q": "ما وظيفة preventDefault في كائن الحدث؟",
+    "options": [
+      "تمنع انتشار الحدث",
+      "تمنع السلوك الافتراضي (مثل إعادة تحميل النموذج)",
+      "تحذف الحدث"
+    ],
+    "answer": 1,
+    "explain": "preventDefault تمنع السلوك الافتراضي: إعادة تحميل النموذج، فتح رابط. للانتشار: stopPropagation."
+  },
+  {
+    "q": "ما فائدة Event Delegation؟",
+    "options": [
+      "تحذف المستمعين",
+      "مستمع واحد على الأب يعالج أحداث الأبناء، حتى المضافين لاحقًا",
+      "تزيد عدد المستمعين"
+    ],
+    "answer": 1,
+    "explain": "Delegation: مستمع واحد على الأب، يستفيد من bubbling. يعمل مع العناصر الجديدة."
+  },
+  {
+    "q": "كيف نقرأ قيمة حقل نصي؟",
+    "options": [
+      "input.checked",
+      "input.value",
+      "input.text"
+    ],
+    "answer": 1,
+    "explain": "input.value تُرجع القيمة. checked للـ checkbox/radio."
+  },
+  {
+    "q": "كيف نعرف هل checkbox محدد؟",
+    "options": [
+      "checkbox.value === \"on\"",
+      "checkbox.checked",
+      "checkbox.selected"
+    ],
+    "answer": 1,
+    "explain": "checkbox.checked تُرجع true/false. value قيمة ثابتة."
+  },
+  {
+    "q": "ما أفضل طريقة لقراءة كل حقول النموذج مرة واحدة؟",
+    "options": [
+      "form.getAll()",
+      "new FormData(form)",
+      "form.data()"
+    ],
+    "answer": 1,
+    "explain": "FormData تجمع كل الحقول. يمكن تحويلها إلى كائن بـ Object.fromEntries."
+  },
+  {
+    "q": "ما وظيفة preventDefault في حدث submit؟",
+    "options": [
+      "منع الإرسال",
+      "منع السلوك الافتراضي (إعادة التحميل) للتعامل يدويًا",
+      "إلغاء الحدث"
+    ],
+    "answer": 1,
+    "explain": "preventDefault يمنع إعادة تحميل الصفحة، فنتمكن من معالجة البيانات يدويًا."
+  },
+  {
+    "q": "أي مستوى تحقق هو الأمان الحقيقي؟",
+    "options": ["HTML", "JavaScript", "الخادم"],
+    "answer": 2,
+    "explain": "الخادم هو الأمان، لأن HTML وJavaScript يمكن تجاوزهما."
+  },
+  {
+    "q": "كيف نعلن رسالة الخطأ لقارئ الشاشة؟",
+    "options": [
+      "بـ aria-live=\"polite\"",
+      "بـ style.color = \"red\"",
+      "بـ alert()"
+    ],
+    "answer": 0,
+    "explain": "aria-live=\"polite\" يجعل القارئ يقرأ الرسالة عند ظهورها. ضروري للإتاحة."
+  }
+]

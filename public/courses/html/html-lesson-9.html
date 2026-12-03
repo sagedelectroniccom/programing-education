@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس التاسع: تنظيم ملفات المشروع والمسارات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-9">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس التاسع: تنظيم ملفات المشروع والمسارات</h1>
+      <p class="lead">
+        الموقع الحقيقي ليس صفحة واحدة، بل صفحات وصور وملفات تنسيق وسكربتات.
+        في هذا الدرس نتعلم كيف ننظمها في مجلدات، وكيف نكتب «المسار» الذي يدل المتصفح على مكان أي ملف.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- تنظيم المجلدات -->
+    <section id="structure">
+      <h2>تنظيم ملفات المشروع</h2>
+      <p>
+        كلما كبر الموقع زاد عدد الملفات، فنرتبها في مجلدات (Folders) بحسب نوعها.
+        هذا ترتيب شائع لموقع صغير:
+      </p>
+      <pre><code>my-site/
+├── index.html
+├── about.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+└── images/
+    ├── logo.png
+    └── team/
+        └── ali.jpg</code></pre>
+
+      <!-- صورة 1: شجرة المشروع -->
+      <figure>
+        <svg viewBox="0 0 640 340" role="img" aria-label="شجرة ملفات موقع: مجلد my-site فيه index.html وabout.html ومجلدات css وjs وimages، وبداخل images الملف logo.png ومجلد team فيه ali.jpg"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- مجلد my-site -->
+          <rect x="30" y="31" width="18" height="13" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <text x="56" y="43" font-size="15" font-weight="bold" fill="#92400e" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">my-site/</text>
+          <text x="612" y="43" text-anchor="end" font-size="13" fill="#334155">مجلد المشروع (جذر الموقع)</text>
+
+          <!-- index.html -->
+          <rect x="54" y="60" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="80" y="72" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">index.html</text>
+          <text x="612" y="72" text-anchor="end" font-size="13" fill="#334155">الصفحة الرئيسية</text>
+
+          <!-- about.html -->
+          <rect x="54" y="87" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="80" y="99" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">about.html</text>
+
+          <!-- css -->
+          <rect x="54" y="115" width="18" height="13" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <text x="80" y="126" font-size="15" font-weight="bold" fill="#92400e" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">css/</text>
+          <text x="612" y="126" text-anchor="end" font-size="13" fill="#334155">ملفات التنسيق</text>
+
+          <rect x="78" y="141" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="104" y="153" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">style.css</text>
+
+          <!-- js -->
+          <rect x="54" y="169" width="18" height="13" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <text x="80" y="180" font-size="15" font-weight="bold" fill="#92400e" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">js/</text>
+          <text x="612" y="180" text-anchor="end" font-size="13" fill="#334155">ملفات JavaScript</text>
+
+          <rect x="78" y="195" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="104" y="207" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">main.js</text>
+
+          <!-- images -->
+          <rect x="54" y="223" width="18" height="13" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <text x="80" y="234" font-size="15" font-weight="bold" fill="#92400e" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">images/</text>
+          <text x="612" y="234" text-anchor="end" font-size="13" fill="#334155">الصور</text>
+
+          <rect x="78" y="249" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="104" y="261" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">logo.png</text>
+
+          <rect x="78" y="277" width="18" height="13" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+          <text x="104" y="288" font-size="15" font-weight="bold" fill="#92400e" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">team/</text>
+          <text x="612" y="288" text-anchor="end" font-size="13" fill="#334155">مجلد داخل مجلد images</text>
+
+          <rect x="102" y="303" width="13" height="16" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="128" y="315" font-size="15" fill="#1e3a8a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">ali.jpg</text>
+        </svg>
+        <figcaption>المجلدات (الصفراء) تحتوي على ملفات (الزرقاء) وعلى مجلدات أخرى.</figcaption>
+      </figure>
+
+      <h3>قواعد تسمية الملفات والمجلدات</h3>
+      <ul>
+        <li><strong>أحرف إنجليزية صغيرة:</strong> مثل <code dir="ltr">logo.png</code>، وليس <code dir="ltr">Logo.PNG</code>. بعض الخوادم تفرّق بين الأحرف الكبيرة والصغيرة.</li>
+        <li><strong>بلا مسافات:</strong> استخدم الشرطة بدلًا منها، مثل <code dir="ltr">my-logo.png</code> وليس <code dir="ltr">my logo.png</code>.</li>
+        <li><strong>أسماء إنجليزية واضحة:</strong> الأسماء العربية والرموز الغريبة قد تسبب مشاكل في الروابط.</li>
+        <li><strong>اسم يعبّر عن المحتوى:</strong> مثل <code dir="ltr">contact.html</code> وليس <code dir="ltr">page2.html</code>.</li>
+        <li><strong>لا تنسَ الامتداد:</strong> مثل <code dir="ltr">.html</code> و<code dir="ltr">.png</code> و<code dir="ltr">.css</code>.</li>
+      </ul>
+      <p>
+        <strong>ملاحظة عن <code dir="ltr">index.html</code>:</strong> هذا اسم خاص. عندما يفتح الزائر موقعك
+        (مثل <code dir="ltr">example.com</code>) يبحث الخادم تلقائيًا عن الملف <code dir="ltr">index.html</code> ويعرضه،
+        فاجعل صفحتك الرئيسية بهذا الاسم.
+      </p>
+    </section>
+
+    <!-- ما هو المسار -->
+    <section id="path">
+      <h2>ما هو المسار (Path)؟</h2>
+      <p>
+        المسار هو «عنوان» الملف، يخبر المتصفح أين يجد ملفًا نريد استخدامه، كصورة أو صفحة أخرى أو ملف تنسيق.
+        سنكتبه في خصائص مثل <code dir="ltr">src</code> و<code dir="ltr">href</code> في الدروس القادمة:
+      </p>
+      <pre><code>&lt;img src="images/logo.png" alt="الشعار"&gt;
+&lt;a href="about.html"&gt;من نحن&lt;/a&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;</code></pre>
+      <p>
+        لا تقلق من الوسوم نفسها الآن، سنتعلمها بعد قليل. المهم أن تفهم كيف نكتب القيم الموجودة بين علامتي التنصيص.
+      </p>
+      <p>
+        <strong>تنبيه مهم:</strong> نكتب المسارات دائمًا بالشرطة المائلة للأمام <code dir="ltr">/</code>،
+        حتى لو كنت تستخدم ويندوز (الذي يستخدم <code dir="ltr">\</code> في مساراته).
+      </p>
+    </section>
+
+    <!-- المسار النسبي -->
+    <section id="relative">
+      <h2>المسار النسبي (Relative Path)</h2>
+      <p>
+        المسار النسبي يصف مكان الملف <strong>بالنسبة للملف الحالي</strong> (الصفحة التي تكتب فيها). وله ثلاث حالات:
+      </p>
+      <dl>
+        <dt>1. ملف في نفس المجلد</dt>
+        <dd>نكتب اسمه فقط: <code dir="ltr">about.html</code></dd>
+
+        <dt>2. ملف في مجلد فرعي</dt>
+        <dd>نكتب اسم المجلد ثم <code dir="ltr">/</code> ثم الملف: <code dir="ltr">images/logo.png</code></dd>
+
+        <dt>3. ملف في مجلد أعلى</dt>
+        <dd>نصعد مجلدًا بكتابة <code dir="ltr">../</code>، ويمكن تكرارها للصعود أكثر: <code dir="ltr">../index.html</code> أو <code dir="ltr">../../index.html</code></dd>
+      </dl>
+
+      <!-- صورة 2: أمثلة المسارات -->
+      <figure>
+        <svg viewBox="0 0 640 310" role="img" aria-label="جدول أمثلة للمسارات النسبية: من الصفحة index.html إلى about.html وimages/logo.png وimages/team/ali.jpg، ومن blog/post1.html إلى ../index.html و../images/logo.png"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="310" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- القسم الأول -->
+          <rect x="20" y="16" width="600" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="610" y="37" text-anchor="end" font-size="15" font-weight="bold" fill="#1e3a8a">أنت في الصفحة index.html (في مجلد my-site)</text>
+
+          <g font-size="17" font-weight="bold" fill="#166534" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="30" y="76">about.html</text>
+            <text x="30" y="112">images/logo.png</text>
+            <text x="30" y="148">images/team/ali.jpg</text>
+          </g>
+          <g font-size="14" text-anchor="end" fill="#334155">
+            <text x="612" y="76">الملف في نفس المجلد</text>
+            <text x="612" y="112">الملف داخل مجلد فرعي</text>
+            <text x="612" y="148">الملف داخل مجلد داخل مجلد</text>
+          </g>
+
+          <!-- القسم الثاني -->
+          <rect x="20" y="170" width="600" height="30" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="610" y="191" text-anchor="end" font-size="15" font-weight="bold" fill="#9a3412">أنت في الصفحة post1.html (داخل مجلد blog)</text>
+
+          <g font-size="17" font-weight="bold" fill="#9a3412" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="30" y="230">../index.html</text>
+            <text x="30" y="266">../images/logo.png</text>
+          </g>
+          <g font-size="14" text-anchor="end" fill="#334155">
+            <text x="612" y="230">اطلع مجلدًا لفوق ثم الملف</text>
+            <text x="612" y="266">اطلع مجلدًا ثم انزل لمجلد الصور</text>
+          </g>
+
+          <!-- فواصل -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="20" y1="90" x2="620" y2="90"/>
+            <line x1="20" y1="126" x2="620" y2="126"/>
+            <line x1="20" y1="244" x2="620" y2="244"/>
+          </g>
+
+          <text x="320" y="297" text-anchor="middle" font-size="13" fill="#475569"
+                style="font-family:Tahoma,Arial,sans-serif">../ تعني: اصعد مجلدًا واحدًا إلى المجلد الأب</text>
+        </svg>
+        <figcaption>شكل المسار يعتمد على مكان الصفحة التي تكتب منها.</figcaption>
+      </figure>
+
+      <p>
+        <strong>طريقة تفكير سهلة:</strong> قف في مكان الصفحة الحالية، واسأل: هل الملف المطلوب
+        في نفس المجلد؟ أم تحت؟ أم محتاج أصعد لفوق؟
+      </p>
+    </section>
+
+    <!-- المسار المطلق -->
+    <section id="absolute">
+      <h2>المسار المطلق (Absolute Path)</h2>
+      <p>
+        المسار المطلق هو العنوان الكامل للملف، ويبدأ باسم الموقع. نستخدمه عند الإشارة إلى
+        <strong>موقع آخر</strong> على الإنترنت:
+      </p>
+      <pre><code>https://www.wikipedia.org/
+https://example.com/images/logo.png</code></pre>
+      <ul>
+        <li>يبدأ بـ <code dir="ltr">https://</code> (أو <code dir="ltr">http://</code>)، ثم اسم الموقع، ثم مسار الملف.</li>
+        <li>يعمل من أي صفحة وأي مكان، لأنه لا يعتمد على مكان الصفحة الحالية.</li>
+        <li>لملفات موقعك أنت، الأفضل استخدام المسار النسبي، فلو نقلت الموقع لعنوان جديد يستمر كل شيء بالعمل.</li>
+      </ul>
+
+      <h3>المسار من جذر الموقع</h3>
+      <p>
+        هناك نوع ثالث يبدأ بـ <code dir="ltr">/</code>، مثل <code dir="ltr">/images/logo.png</code>،
+        ويعني «من أعلى مجلد في الموقع». يعمل من أي صفحة داخل الموقع، لكن لا يعمل لو فتحت الملف بنقرتين من جهازك،
+        إنما على خادم أو عبر Live Server. فنبدأ بالمسارات النسبية.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>مسافات أو حروف عربية في أسماء الملفات:</strong> مثل <code dir="ltr">my logo.png</code>. استخدم <code dir="ltr">my-logo.png</code>.</li>
+        <li><strong>اختلاف حالة الأحرف:</strong> الملف اسمه <code dir="ltr">logo.png</code> وكتبت <code dir="ltr">Logo.png</code>، فلا يعمل على بعض الخوادم.</li>
+        <li><strong>الشرطة المائلة الخلفية:</strong> كتابة <code dir="ltr">images\logo.png</code>. الصحيح <code dir="ltr">images/logo.png</code>.</li>
+        <li><strong>استخدام مسار جهازك:</strong> مثل <code dir="ltr">C:\Users\Ali\Desktop\logo.png</code>. يعمل على جهازك فقط، وليس على أي جهاز آخر.</li>
+        <li><strong>نسيان الامتداد:</strong> كتابة <code dir="ltr">images/logo</code> بدل <code dir="ltr">images/logo.png</code>.</li>
+        <li><strong>نقل الملفات بعد كتابة المسارات:</strong> لو غيّرت مكان ملف، لازم تحدّث كل مسار يشير إليه.</li>
+        <li><strong>نسيان <code dir="ltr">../</code>:</strong> الصفحة داخل مجلد فرعي تحتاج الصعود لفوق للوصول لملفات المجلد الرئيسي.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <p>هذا الدرس تطبّقه على جهازك، لأن معمل الأكواد لا يقرأ ملفات من جهازك:</p>
+      <ol>
+        <li>في VS Code أنشئ مجلدًا اسمه <code dir="ltr">my-site</code>، وافتحه بـ <code dir="ltr">File &gt; Open Folder</code>.</li>
+        <li>أنشئ بداخله <code dir="ltr">index.html</code> و<code dir="ltr">about.html</code> بهيكل الصفحة الذي تعلمناه، ومجلدًا اسمه <code dir="ltr">blog</code> فيه <code dir="ltr">post1.html</code>.</li>
+        <li>اكتب في كل صفحة عنوانًا <code>h1</code> مختلفًا، حتى تعرف أنت أي صفحة فتحت.</li>
+        <li>جهّز ورقة وقلمًا واكتب بنفسك: ما مسار <code dir="ltr">about.html</code> من <code dir="ltr">index.html</code>؟ وما مسار <code dir="ltr">index.html</code> من <code dir="ltr">post1.html</code>؟ (سنستخدم هذه المسارات فعليًا في الدرس القادم.)</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: اكتب المسارات</h2>
+      <p>هذا مشروع متجر صغير:</p>
+      <pre><code>shop/
+├── index.html
+├── products/
+│   ├── shoes.html
+│   └── bags.html
+├── images/
+│   └── logo.png
+└── css/
+    └── main.css</code></pre>
+      <p>اكتب المسار النسبي في كل حالة:</p>
+      <ol>
+        <li>من <code dir="ltr">index.html</code> إلى <code dir="ltr">shoes.html</code>.</li>
+        <li>من <code dir="ltr">shoes.html</code> إلى <code dir="ltr">bags.html</code>.</li>
+        <li>من <code dir="ltr">shoes.html</code> إلى <code dir="ltr">index.html</code>.</li>
+        <li>من <code dir="ltr">shoes.html</code> إلى <code dir="ltr">logo.png</code>.</li>
+        <li>من <code dir="ltr">index.html</code> إلى <code dir="ltr">main.css</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض الحل</summary>
+        <ol>
+          <li><code dir="ltr">products/shoes.html</code> (ننزل لمجلد products).</li>
+          <li><code dir="ltr">bags.html</code> (نفس المجلد، فنكتب الاسم فقط).</li>
+          <li><code dir="ltr">../index.html</code> (نصعد مجلدًا من products).</li>
+          <li><code dir="ltr">../images/logo.png</code> (نصعد مجلدًا ثم ننزل إلى images).</li>
+          <li><code dir="ltr">css/main.css</code> (ننزل لمجلد css).</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>ننظم ملفات الموقع في مجلدات، ونسمّيها بأحرف إنجليزية صغيرة وبلا مسافات.</li>
+        <li>الصفحة الرئيسية اسمها <code dir="ltr">index.html</code>.</li>
+        <li>المسار هو عنوان الملف، ونكتبه بالشرطة المائلة للأمام <code dir="ltr">/</code>.</li>
+        <li>المسار النسبي يعتمد على مكان الصفحة الحالية: <code dir="ltr">file.html</code> و<code dir="ltr">folder/file.html</code> و<code dir="ltr">../file.html</code>.</li>
+        <li>المسار المطلق عنوان كامل يبدأ بـ <code dir="ltr">https://</code>، ونستخدمه مع المواقع الأخرى.</li>
+        <li>تجنّب مسارات جهازك مثل <code dir="ltr">C:\...</code>.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-8.html">الدرس السابق: الاقتباسات والكود والرموز الخاصة</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-10.html">الدرس التالي: الروابط</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس التاسع والخمسون: sessionStorage</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-59">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس التاسع والخمسون: sessionStorage</h1>
+      <p class="lead">
+        <code>sessionStorage</code> مشابه لـ localStorage، لكن البيانات تُمسح عند إغلاق
+        التبويب. مناسب لجلسة مستخدم واحدة: بيانات مؤقتة، نماذج قيد التعبئة، حالة تنقّل.
+        في هذا الدرس نقارن بينهما ومتى نستخدم كلًّا.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="differences">
+      <h2>localStorage مقابل sessionStorage</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">localStorage</th>
+            <th scope="col">sessionStorage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">العمر</th>
+            <td>دائم حتى المسح</td>
+            <td>حتى إغلاق التبويب</td>
+          </tr>
+          <tr>
+            <th scope="row">النطاق</th>
+            <td>الأصل كله</td>
+            <td>التبويب/الإطار فقط</td>
+          </tr>
+          <tr>
+            <th scope="row">التبويبات</th>
+            <td>مشتركة بين التبويبات</td>
+            <td>معزولة لكل تبويب</td>
+          </tr>
+          <tr>
+            <th scope="row">الاستخدام</th>
+            <td>تفضيلات، تقدم طويل</td>
+            <td>بيانات جلسة، نموذج مؤقت</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="methods">
+      <h2>العمليات</h2>
+      <pre><code>// نفس واجهة localStorage
+sessionStorage.setItem("step", "2");
+sessionStorage.getItem("step");
+sessionStorage.removeItem("step");
+sessionStorage.clear();
+
+sessionStorage.length;
+sessionStorage.key(0);</code></pre>
+    </section>
+
+    <section id="use-cases">
+      <h2>حالات استخدام</h2>
+      <ul>
+        <li>حفظ خطوة المستخدم في نموذج متعدد الصفحات.</li>
+        <li>تخزين مؤقت للبيانات أثناء التنقل داخل الموقع.</li>
+        <li>حفظ حالة مؤقتة (سلة مشتريات قبل تأكيد الطلب).</li>
+        <li>بيانات جلسة تسجيل دخول (بحذر).</li>
+        <li>المسودة التلقائية للنماذج الطويلة.</li>
+      </ul>
+    </section>
+
+    <section id="example">
+      <h2>مثال: حفظ خطوة النموذج</h2>
+      <pre><code>// عند حفظ الخطوة
+function saveStep(step, data) {
+  sessionStorage.setItem("step", step);
+  sessionStorage.setItem("data", JSON.stringify(data));
+}
+
+// عند العودة للصفحة:
+const step = sessionStorage.getItem("step");
+const data = JSON.parse(sessionStorage.getItem("data") || "{}");
+
+if (step) {
+  console.log(`المستخدم في الخطوة ${step}، البيانات:`, data);
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين localStorage وsessionStorage"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="46" width="290" height="160" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">localStorage</text>
+          <text x="165" y="106" text-anchor="middle" font-size="11" fill="#0f172a">دائم</text>
+          <text x="165" y="130" text-anchor="middle" font-size="11" fill="#0f172a">مشترك بين التبويبات</text>
+          <text x="165" y="154" text-anchor="middle" font-size="11" fill="#0f172a">للبيانات الطويلة</text>
+          <text x="165" y="184" text-anchor="middle" font-size="11" fill="#1e3a8a">تفضيلات، تقدم</text>
+
+          <rect x="330" y="46" width="290" height="160" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">sessionStorage</text>
+          <text x="475" y="106" text-anchor="middle" font-size="11" fill="#0f172a">حتى إغلاق التبويب</text>
+          <text x="475" y="130" text-anchor="middle" font-size="11" fill="#0f172a">معزول لكل تبويب</text>
+          <text x="475" y="154" text-anchor="middle" font-size="11" fill="#0f172a">للبيانات المؤقتة</text>
+          <text x="475" y="184" text-anchor="middle" font-size="11" fill="#166534">نموذج، خطوة، جلسة</text>
+        </svg>
+        <figcaption>اختيار التخزين حسب عمر البيانات.</figcaption>
+      </figure>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في موقعنا، يمكن استخدامه لحفظ خطوة الطالب داخل كويز متعدد الصفحات (لو أردنا):
+      </p>
+      <pre><code>sessionStorage.setItem("currentQuiz", "html-1");
+sessionStorage.setItem("answers", JSON.stringify([1, 0, 2]));</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الاعتماد عليه للبيانات الدائمة:</strong> تُمسح عند إغلاق التبويب.</li>
+        <li><strong>توقع مشاركته بين التبويبات:</strong> معزول.</li>
+        <li><strong>تخزين بيانات حساسة:</strong> نفس مخاطر localStorage.</li>
+        <li><strong>نسيان JSON عند حفظ الكائنات.</strong></li>
+        <li><strong>الخلط بينه وبين localStorage في نفس الميزة:</strong> قد تختلط البيانات.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>احفظ قيمة بـ sessionStorage.</li>
+        <li>أعد تحميل الصفحة، وشوف القيمة باقية.</li>
+        <li>أغلق التبويب وافتحه، وشوف القيمة اختفت.</li>
+        <li>افحص Application → Session Storage في أدوات المطوّر.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: مسودة نموذج</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>أنشئ حقل إدخال.</li>
+        <li>عند كل كتابة (input)، احفظ القيمة في sessionStorage.</li>
+        <li>عند تحميل الصفحة، اقرأ القيمة وضعها في الحقل.</li>
+        <li>أغلق التبويب وأعد فتحه، وشوف المسودة اختفت.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const input = document.createElement("input");
+document.body.appendChild(input);
+
+input.value = sessionStorage.getItem("draft") || "";
+
+input.addEventListener("input", () => {
+  sessionStorage.setItem("draft", input.value);
+});</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>sessionStorage</code> يشبه localStorage، لكنه مؤقت لكل تبويب.</li>
+        <li>نفس الواجهة: setItem، getItem، removeItem، clear.</li>
+        <li>يُمسح عند إغلاق التبويب.</li>
+        <li>مناسب للبيانات المؤقتة، النماذج متعددة الصفحات، حالة الجلسة.</li>
+        <li>لا تُخزّن فيه بيانات حساسة.</li>
+        <li>الفرق الأساسي: عمر البيانات ونطاقها.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-58.html">الدرس السابق: localStorage</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-60.html">الدرس التالي: مشروع حفظ بيانات التطبيق</a>
+    </nav>
+  </main>
+</body>
+</html>

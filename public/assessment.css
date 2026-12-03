@@ -1,0 +1,165 @@
+/* Assessment pages (used with home.css and track.css) */
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 26px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--mint);
+    color: #174F48;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #70D6B8;
+}
+
+.btn-secondary {
+    background: var(--light-blue);
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+}
+
+/* ---------- List page ---------- */
+.assessment-note {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--light-blue);
+}
+
+/* ---------- Exam page ---------- */
+.exam-status:empty {
+    display: none;
+}
+
+.exam-question {
+    min-width: 0;
+    margin-bottom: 18px;
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.exam-question legend {
+    padding: 0 8px;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.exam-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.exam-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+
+    background: #FAFDFF;
+    cursor: pointer;
+
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.exam-option:hover {
+    border-color: var(--mint-dark);
+}
+
+.exam-option input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--mint-dark);
+}
+
+.exam-option.selected {
+    border-color: var(--mint-dark);
+    background: #EAFBF5;
+}
+
+.exam-option.correct {
+    border-color: #1F7A4D;
+    background: rgba(31, 122, 77, 0.12);
+}
+
+.exam-option.wrong {
+    border-color: var(--error);
+    background: rgba(197, 48, 48, 0.1);
+}
+
+.content section .exam-feedback {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.exam-feedback:empty {
+    display: none;
+}
+
+.content section .exam-feedback.ok {
+    color: #1F7A4D;
+}
+
+.content section .exam-feedback.no {
+    color: var(--error);
+}
+
+.exam-message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.exam-message.error {
+    color: var(--error);
+}
+
+.exam-result {
+    margin-top: 20px;
+    padding: 20px;
+
+    border-radius: 14px;
+    background: var(--light-blue);
+    text-align: center;
+}
+
+.exam-result strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 26px;
+}
+
+.content section .exam-result p {
+    margin: 4px 0;
+    color: var(--navy);
+}
+
+.exam-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+}

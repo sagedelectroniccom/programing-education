@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما ترتيب طبقات نموذج الصندوق من الداخل إلى الخارج؟",
+    "options": [
+      "margin → border → padding → content",
+      "content → padding → border → margin",
+      "padding → content → border → margin"
+    ],
+    "answer": 1,
+    "explain": "من الداخل: المحتوى (content)، ثم الحشو (padding)، ثم الحدود (border)، ثم الهوامش (margin) في الخارج."
+  },
+  {
+    "q": "ما فائدة box-sizing: border-box؟",
+    "options": [
+      "يحذف الحدود نهائيًا",
+      "يجعل العرض والارتفاع يشملان الحشو والحدود، فتحصل على القيمة التي كتبتها",
+      "يجعل العنصر دائريًا"
+    ],
+    "answer": 1,
+    "explain": "border-box يجعل width وheight يشملان الحشو والحدود. فتكتب width: 300px وتحصل على 300px إجمالًا، بدل 348px في content-box (الافتراضي)."
+  },
+  {
+    "q": "ما معنى padding: 10px 20px؟",
+    "options": [
+      "كل الحشو 10px",
+      "أعلى وأسفل 10px، ويمين ويسار 20px",
+      "يمين ويسار 10px، وأعلى وأسفل 20px"
+    ],
+    "answer": 1,
+    "explain": "بقيمتين: الأولى أعلى/أسفل (10px)، والثانية يمين/يسار (20px). وباتجاه عقارب الساعة عند أربع قيم."
+  }
+]

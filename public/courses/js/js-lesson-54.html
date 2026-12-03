@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الرابع والخمسون: حدث submit</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-54">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الرابع والخمسون: حدث submit</h1>
+      <p class="lead">
+        عند إرسال نموذج، يحدث الحدث <code>submit</code>. في هذا الدرس نتعلم التعامل معه،
+        منعه بـ <code>preventDefault</code>، قراءة البيانات، إرسالها لخادم (fetch)، عرض نتائج للمستخدم.
+        هذا الدرس يربط النماذج بـ JavaScript ويعطيك نموذجًا تفاعليًا كاملًا.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="submit-event">
+      <h2>حدث submit</h2>
+      <p>
+        يُطلق عند إرسال النموذج (بضغط زر submit، أو Enter في حقل):
+      </p>
+      <pre><code>const form = document.querySelector("#my-form");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();   // امنع الإرسال الافتراضي
+  console.log("سيتم معالجة النموذج يدويًا");
+});</code></pre>
+      <p>
+        <strong>لماذا preventDefault؟</strong> لأن السلوك الافتراضي يعيد تحميل الصفحة،
+        ونحن نريد التعامل معها بـ JavaScript.
+      </p>
+    </section>
+
+    <section id="read-submit">
+      <h2>قراءة البيانات عند الإرسال</h2>
+      <pre><code>form.addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  console.log(data);
+});</code></pre>
+      <p>
+        أو الحقل بحقل:
+      </p>
+      <pre><code>const name = form.elements.name.value.trim();
+const email = form.elements.email.value.trim();</code></pre>
+    </section>
+
+    <section id="validate">
+      <h2>التحقق قبل المعالجة</h2>
+      <pre><code>form.addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+
+  if (!data.name || data.name.trim().length < 2) {
+    showError("الاسم قصير جدًا");
+    return;
+  }
+
+  if (!data.email.includes("@")) {
+    showError("البريد غير صالح");
+    return;
+  }
+
+  // كل شيء صحيح:
+  processData(data);
+});</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مخطط: submit → preventDefault → validate → send/feedback"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">دورة الإرسال</text>
+
+          <rect x="20" y="46" width="120" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="80" y="76" text-anchor="middle" font-size="11" fill="#1e3a8a">submit</text>
+
+          <line x1="140" y1="76" x2="170" y2="76" stroke="#475569" stroke-width="2"/>
+          <polygon points="170,76 160,72 160,80" fill="#475569"/>
+
+          <rect x="170" y="46" width="120" height="60" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="230" y="76" text-anchor="middle" font-size="11" fill="#854d0e">preventDefault</text>
+
+          <line x1="290" y1="76" x2="320" y2="76" stroke="#475569" stroke-width="2"/>
+          <polygon points="320,76 310,72 310,80" fill="#475569"/>
+
+          <rect x="320" y="46" width="120" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="380" y="76" text-anchor="middle" font-size="11" fill="#166534">validate</text>
+
+          <line x1="440" y1="76" x2="470" y2="76" stroke="#475569" stroke-width="2"/>
+          <polygon points="470,76 460,72 460,80" fill="#475569"/>
+
+          <rect x="470" y="46" width="140" height="60" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="540" y="76" text-anchor="middle" font-size="11" fill="#991b1b">send / feedback</text>
+
+          <text x="320" y="160" text-anchor="middle" font-size="11" fill="#334155">preventDefault يمنع إعادة التحميل</text>
+          <text x="320" y="182" text-anchor="middle" font-size="11" fill="#334155">التحقق يحمي البيانات</text>
+          <text x="320" y="204" text-anchor="middle" font-size="11" fill="#334155">الإرسال أو عرض النتيجة</text>
+        </svg>
+        <figcaption>دورة معالجة submit.</figcaption>
+      </figure>
+    </section>
+
+    <section id="send">
+      <h2>إرسال البيانات بـ fetch</h2>
+      <p>
+        بعد التحقق، نرسل البيانات لخادم:
+      </p>
+      <pre><code>form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      showSuccess("تم الإرسال!");
+      form.reset();
+    } else {
+      showError("فشل الإرسال");
+    }
+  } catch (err) {
+    showError("خطأ في الاتصال");
+  }
+});</code></pre>
+    </section>
+
+    <section id="reset">
+      <h2>إعادة تعيين النموذج</h2>
+      <pre><code>form.reset();   // يعيد الحقول لقيمها الأصلية</code></pre>
+      <p>
+        مفيد بعد الإرسال الناجح.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        صفحة تسجيل الدخول تستخدم submit:
+      </p>
+      <pre><code>loginForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(loginForm));
+
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  if (res.ok) window.location.href = "home.html";
+  else showError("بيانات غير صحيحة");
+});</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان preventDefault:</strong> الصفحة تُعاد تحميلها وتفقد البيانات.</li>
+        <li><strong>عدم التحقق من البيانات قبل الإرسال:</strong> خطأ شائع، وخطر أمني.</li>
+        <li><strong>إرسال كلمة المرور في URL:</strong> خطر، استخدم POST.</li>
+        <li><strong>نسيان معالجة الأخطاء:</strong> Try/catch مطلوب.</li>
+        <li><strong>عدم مسح النموذج بعد النجاح:</strong> مربك للمستخدم.</li>
+        <li><strong>استخدام <code>alert</code> للرسائل:</strong> تجربة سيئة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح Console في هذه الصفحة.</li>
+        <li>أرسل النموذج في درس ٥٣، وشوف البيانات.</li>
+        <li>جرّب إضافة مستمع submit، اطبع البيانات مع preventDefault.</li>
+        <li>جرّب إضافة تحقق بسيط.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: نموذج اتصال</h2>
+      <p>أنشئ:</p>
+      <ol>
+        <li>نموذج contact فيه: name، email، message.</li>
+        <li>مستمع submit مع preventDefault.</li>
+        <li>تحقق: اسم غير فارغ، بريد يحتوي @، رسالة غير فارغة.</li>
+        <li>عرض رسالة خطأ داخل الصفحة (لا alert).</li>
+        <li>عند النجاح، أفرغ النموذج واعرض رسالة شكر.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const form = document.querySelector("#contact");
+const message = document.querySelector("#message");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+
+  if (!data.name.trim()) {
+    message.textContent = "الاسم مطلوب";
+    return;
+  }
+  if (!data.email.includes("@")) {
+    message.textContent = "البريد غير صالح";
+    return;
+  }
+  if (!data.message.trim()) {
+    message.textContent = "الرسالة فارغة";
+    return;
+  }
+
+  message.textContent = "شكرًا، تم الإرسال!";
+  form.reset();
+});</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>حدث submit يُطلق عند إرسال النموذج.</li>
+        <li><code>preventDefault</code> يمنع الإرسال الافتراضي (إعادة التحميل).</li>
+        <li>قراءة البيانات: FormData أو form.elements.</li>
+        <li>تحقق قبل المعالجة.</li>
+        <li>إرسال بـ fetch مع POST وJSON.</li>
+        <li>معالجة الأخطاء، وإعادة تعيين النموذج بعد النجاح.</li>
+        <li>عرض رسائل داخل الصفحة، لا alert.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-53.html">الدرس السابق: قراءة قيم النماذج</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-55.html">الدرس التالي: التحقق من المدخلات</a>
+    </nav>
+  </main>
+</body>
+</html>

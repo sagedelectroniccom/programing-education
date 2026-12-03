@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة fetch؟",
+    "options": [
+      "تنفيذ JavaScript",
+      "إرسال طلب HTTP وإرجاع Promise",
+      "تخزين البيانات"
+    ],
+    "answer": 1,
+    "explain": "fetch(url, options) ترسل طلب HTTP وتعيد Promise بـ Response. تستخدم للتواصل مع APIs."
+  },
+  {
+    "q": "ماذا يحدث عندما يعيد fetch استجابة 404؟",
+    "options": [
+      "يفشل Promise",
+      "ينجح Promise، لكن res.ok = false",
+      "يتوقف التنفيذ"
+    ],
+    "answer": 1,
+    "explain": "fetch ينجح مع 404، لكن res.ok = false وstatus = 404. تحقق من ok دائمًا."
+  },
+  {
+    "q": "كيف نرسل JSON في POST؟",
+    "options": [
+      "fetch(url, { body: data })",
+      "fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })",
+      "fetch(url, { json: data })"
+    ],
+    "answer": 1,
+    "explain": "POST يحتاج method وContent-Type header وbody كـ JSON.stringify. الخادم يقرأ Body حسب Content-Type."
+  }
+]

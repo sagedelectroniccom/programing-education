@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثالث والستون: أخطاء شائعة وحلولها</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-63">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثالث والستون: أخطاء شائعة وحلولها</h1>
+      <p class="lead">
+        كثير من الأخطاء تتكرر مع المبتدئين. في هذا الدرس نستعرض أشهرها وأسبابها وحلولها،
+        حتى توفّر ساعات تصحيح. هذا الدرس مرجع سريع، احفظه وارجع له عند الحاجة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="undefined">
+      <h2>1. Cannot read property of undefined</h2>
+      <p>
+        أكثر خطأ شائع. تحاول الوصول إلى خاصية على قيمة فارغة (undefined أو null).
+      </p>
+      <pre><code>const user = users.find(u => u.id === 5);
+console.log(user.name);   // user قد تكون undefined</code></pre>
+      <p>
+        <strong>الحل:</strong> تحقق قبل الوصول، أو استخدم optional chaining:
+      </p>
+      <pre><code>const name = user?.name ?? "زائر";</code></pre>
+    </section>
+
+    <section id="selection">
+      <h2>2. Element is null</h2>
+      <p>
+        <code>document.querySelector</code> أعادت null، غالبًا لأن العنصر غير موجود أو أن الكود يعمل قبل تحميل الصفحة.
+      </p>
+      <pre><code>const btn = document.querySelector(".btn");
+btn.addEventListener("click", ...);   // btn قد تكون null</code></pre>
+      <p>
+        <strong>الحل:</strong> تحقق من null، أو استخدم defer، أو ضع السكربت في نهاية body.
+      </p>
+      <pre><code>if (btn) {
+  btn.addEventListener("click", ...);
+}</code></pre>
+    </section>
+
+    <section id="comparison">
+      <h2>3. مقارنة خاطئة</h2>
+      <p>
+        استخدام <code>=</code> بدل <code>==</code> أو <code>===</code>:
+      </p>
+      <pre><code>if (x = 5) { }   // تعيين، ليس مقارنة</code></pre>
+      <p>
+        أو استخدام <code>==</code> بدل <code>===</code>، فينتج تحويل نوع مفاجئ:
+      </p>
+      <pre><code>if (0 == "") { }   // true (تحويل)
+if (0 === "") { }  // false (الأنواع)</code></pre>
+    </section>
+
+    <section id="async">
+      <h2>4. Async/await منسي</h2>
+      <p>
+        نسيان <code>await</code> أو <code>.then</code>:
+      </p>
+      <pre><code>// خطأ
+const data = fetch("/api/data");
+console.log(data);   // Promise، ليس البيانات
+
+// صح
+const data = await fetch("/api/data").then(r => r.json());</code></pre>
+    </section>
+
+    <section id="this">
+      <h2>5. this في place غير مناسب</h2>
+      <pre><code>const obj = {
+  name: "ليلى",
+  greet: () => "مرحبًا " + this.name   // this ليست obj
+};
+obj.greet();   // "مرحبًا undefined"</code></pre>
+      <p>
+        <strong>الحل:</strong> استخدم دالة عادية (method syntax) عندما تحتاج this:
+      </p>
+      <pre><code>const obj = {
+  name: "ليلى",
+  greet() { return "مرحبًا " + this.name; }
+};</code></pre>
+    </section>
+
+    <section id="loop">
+      <h2>6. حلقة لا نهائية</h2>
+      <pre><code>while (i < 10) {
+  console.log(i);
+  // نسينا i++
+}</code></pre>
+      <p>
+        <strong>الحل:</strong> تأكد أن شيئًا يحرك الشرط نحو false. راقب الحلقات في الكود.
+      </p>
+    </section>
+
+    <section id="return">
+      <h2>7. نسِيان return</h2>
+      <pre><code>function double(n) {
+  n * 2;   // بدون return
+}
+console.log(double(5));   // undefined</code></pre>
+      <p>
+        <strong>الحل:</strong> تأكد أن الدالة ترجع قيمة صريحة. راقب الدوال السهمية بجسم <code dir="ltr">{}</code>.
+      </p>
+    </section>
+
+    <section id="mutate">
+      <h2>8. تعديل مصفوفة أثناء المرور</h2>
+      <pre><code>const arr = [1, 2, 3];
+arr.forEach(x => {
+  if (x === 2) arr.push(4);   // سلوك غير موثوق
+});</code></pre>
+      <p>
+        <strong>الحل:</strong> اعمل على نسخة، أو اجمع التغييرات وأضفها بعد المرور.
+      </p>
+    </section>
+
+    <section id="json">
+      <h2>9. JSON.parse على غير نص</h2>
+      <pre><code>JSON.parse({ a: 1 });   // خطأ: ليس نصًا</code></pre>
+      <p>
+        <strong>الحل:</strong> تأكد أن المدخل نص. استخدم try/catch عند التحليل من مصادر خارجية.
+      </p>
+    </section>
+
+    <section id="async-loop">
+      <h2>10. async داخل map</h2>
+      <pre><code>const results = items.map(async item => await fetch(item));
+// results = [Promise, Promise, ...]</code></pre>
+      <p>
+        <strong>الحل:</strong> استخدم <code>Promise.all</code>:
+      </p>
+      <pre><code>const results = await Promise.all(items.map(item => fetch(item)));</code></pre>
+    </section>
+
+    <section id="equality">
+      <h2>11. NaN و 0 و "" في الشروط</h2>
+      <pre><code>if (count) { ... }   // لا يعمل عندما count = 0</code></pre>
+      <p>
+        <strong>الحل:</strong> كن صريحًا:
+      </p>
+      <pre><code>if (count !== undefined && count !== null) { ... }
+// أو:
+if (Number.isFinite(count)) { ... }</code></pre>
+    </section>
+
+    <section id="dom">
+      <h2>12. تعديل DOM بعد حذفه</h2>
+      <pre><code>const el = document.querySelector(".box");
+el.remove();
+el.textContent = "جديد";   // لا تأثير</code></pre>
+      <p>
+        <strong>الحل:</strong> تحقق من أن العنصر لا يزال في DOM:
+      </p>
+      <pre><code>if (el.isConnected) {
+  el.textContent = "جديد";
+}</code></pre>
+    </section>
+
+    <section id="checklist">
+      <h2>قائمة تحقق سريعة</h2>
+      <ul>
+        <li>افتح Console، اقرأ الأخطاء.</li>
+        <li>تحقق من العناصر قبل الاستخدام (null).</li>
+        <li>استخدم === بدل ==.</li>
+        <li>تحقق من undefined/null قبل الخاصية.</li>
+        <li>await المطلوب؟</li>
+        <li>this في السياق الصحيح؟</li>
+        <li>حلقات لها نهاية؟</li>
+        <li>return موجود؟</li>
+        <li>لا تعديل المصفوفة أثناء المرور.</li>
+        <li>JSON على نصوص فقط.</li>
+        <li>Promise.all لـ async داخل حلقات.</li>
+        <li>كن صريحًا في شروط 0 و"".</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>أخطاء شائعة ولها حلول.</li>
+        <li>null/undefined أكثرها.</li>
+        <li>=== بدل ==.</li>
+        <li>await لـ Promise.</li>
+        <li>this يعتمد على السياق.</li>
+        <li>return ضروري.</li>
+        <li>لا تعدل المصفوفة أثناء المرور.</li>
+        <li>JSON على نصوص فقط.</li>
+        <li>Promise.all مع async في map.</li>
+        <li>افحص، اقرأ، وأصلح.</li>
+        <li>بهذا الدرس تنتهي وحدة الأخطاء.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-62.html">الدرس السابق: تنقيح الأخطاء</a>
+               <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-64.html">الدرس التالي: المؤقتات</a>
+    </nav>
+  </main>
+</body>
+</html>

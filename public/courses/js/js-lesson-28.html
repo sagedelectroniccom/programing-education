@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثامن والعشرون: الأرقام وكائن Math</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-28">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثامن والعشرون: الأرقام وكائن Math</h1>
+      <p class="lead">
+        نتعلم في هذا الدرس التعامل مع الأرقام: التحقق من صحتها، تحويلها، تقريبها،
+        وتحويلها إلى نص منسق. ونتعرف على كائن <code>Math</code> الذي يوفّر دوالًا رياضية:
+        <code>round</code>، <code>floor</code>، <code>ceil</code>، <code>abs</code>،
+        <code>min</code>، <code>max</code>، <code>pow</code>، <code>sqrt</code>، وغيرها.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="numbers">
+      <h2>الأرقام في JavaScript</h2>
+      <p>
+        كل الأرقام من نوع Number: صحيحة أو عشرية:
+      </p>
+      <pre><code>let a = 42;
+let b = 3.14;
+let c = -100;
+let d = 1e6;         // 1000000
+let e = 0xff;        // 255 (سادس عشري)
+let f = 0b1010;      // 10 (ثنائي)</code></pre>
+      <p>
+        قيم خاصة: <code dir="ltr">Infinity</code>، <code dir="ltr">-Infinity</code>،
+        <code dir="ltr">NaN</code>، وحدود الدقة:
+      </p>
+      <pre><code>Number.MAX_SAFE_INTEGER;    // 9007199254740991
+Number.MIN_SAFE_INTEGER;    // -9007199254740991
+Number.EPSILON;             // أصغر فرق دقيق
+</code></pre>
+    </section>
+
+    <section id="validation">
+      <h2>التحقق والتحويل</h2>
+      <pre><code>Number.isInteger(42);       // true
+Number.isInteger(3.14);     // false
+
+Number.isFinite(42);        // true
+Number.isFinite(Infinity);  // false
+
+Number.isNaN(NaN);          // true
+isNaN("نص");                // true (يحوّل أولًا)
+
+Number("42");               // 42
+Number("3.14");             // 3.14
+parseInt("42px");           // 42
+parseFloat("3.14abc");      // 3.14</code></pre>
+    </section>
+
+    <section id="conversion">
+      <h2>التحويل إلى نص</h2>
+      <pre><code>(42).toString();        // "42"
+(3.14).toString();      // "3.14"
+(255).toString(16);     // "ff" (سادس عشري)
+(255).toString(2);      // "11111111" (ثنائي)
+
+(42).toFixed(2);        // "42.00"
+(3.14159).toFixed(2);   // "3.14"</code></pre>
+      <p>
+        <code>toFixed</code> مفيدة لعرض الأسعار: <code dir="ltr">price.toFixed(2)</code>.
+      </p>
+    </section>
+
+    <section id="math">
+      <h2>كائن Math</h2>
+      <p>
+        كائن مدمج يوفّر دوالًا وثوابت رياضية:
+      </p>
+      <h3>ثوابت</h3>
+      <pre><code>Math.PI;      // 3.141592653589793
+Math.E;       // 2.718281828459045</code></pre>
+
+      <h3>تقريب</h3>
+      <pre><code>Math.round(4.5);    // 5
+Math.round(4.4);    // 4
+Math.floor(4.9);    // 4 (لأسفل)
+Math.ceil(4.1);     // 5 (لأعلى)
+Math.trunc(4.9);    // 4 (حذف الكسر)</code></pre>
+
+      <h3>عمليات</h3>
+      <pre><code>Math.abs(-5);       // 5
+Math.pow(2, 3);     // 8
+Math.sqrt(16);      // 4
+Math.cbrt(27);      // 3
+Math.min(3, 7, 2);  // 2
+Math.max(3, 7, 2);  // 7
+Math.sign(-5);      // -1
+Math.sign(5);       // 1
+Math.sign(0);       // 0</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين round وfloor وceil على رقم عشري"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Math.round / floor / ceil</text>
+
+          <g font-size="13" fill="#0f172a" text-anchor="middle">
+            <rect x="30" y="60" width="180" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="120" y="86" font-size="12" font-weight="bold" fill="#1e3a8a">round</text>
+            <text x="120" y="120" font-size="14" fill="#0f172a">4.5 → 5</text>
+            <text x="120" y="146" font-size="14" fill="#0f172a">4.4 → 4</text>
+            <text x="120" y="170" font-size="11" fill="#475569">الأقرب</text>
+
+            <rect x="230" y="60" width="180" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="320" y="86" font-size="12" font-weight="bold" fill="#166534">floor</text>
+            <text x="320" y="120" font-size="14" fill="#0f172a">4.9 → 4</text>
+            <text x="320" y="146" font-size="14" fill="#0f172a">-4.1 → -5</text>
+            <text x="320" y="170" font-size="11" fill="#475569">لأسفل</text>
+
+            <rect x="430" y="60" width="180" height="120" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <text x="520" y="86" font-size="12" font-weight="bold" fill="#854d0e">ceil</text>
+            <text x="520" y="120" font-size="14" fill="#0f172a">4.1 → 5</text>
+            <text x="520" y="146" font-size="14" fill="#0f172a">-4.9 → -4</text>
+            <text x="520" y="170" font-size="11" fill="#475569">لأعلى</text>
+          </g>
+
+          <text x="320" y="210" text-anchor="middle" font-size="12" fill="#334155">round = الأقرب — floor = أسفل — ceil = أعلى</text>
+        </svg>
+        <figcaption>دوال التقريب الثلاث الأكثر استخدامًا.</figcaption>
+      </figure>
+    </section>
+
+    <section id="random">
+      <h2>Math.random</h2>
+      <p>
+        تُرجع رقمًا عشريًا بين 0 (شامل) و1 (غير شامل):
+      </p>
+      <pre><code>Math.random();                // 0.234...
+
+// عدد صحيح من 0 إلى 9
+Math.floor(Math.random() * 10);
+
+// عدد من 1 إلى 10
+Math.floor(Math.random() * 10) + 1;
+
+// من min إلى max
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+randomInt(1, 6);   // نرد 1-6</code></pre>
+      <p>
+        <strong>تنبيه:</strong> <code>Math.random</code> ليست آمنة تشفيريًا. للاستخدامات الأمنية،
+        استخدم <code dir="ltr">crypto.getRandomValues()</code>.
+      </p>
+    </section>
+
+    <section id="precision">
+      <h2>دقة الأرقام العشرية</h2>
+      <p>
+        تذكر: JavaScript لا تمثّل كل الأعداد العشرية بدقة:
+      </p>
+      <pre><code>0.1 + 0.2;   // 0.30000000000000004
+0.1 + 0.2 === 0.3;   // false</code></pre>
+      <p>
+        الحل: قرّب عند الحاجة:
+      </p>
+      <pre><code>(0.1 + 0.2).toFixed(2);   // "0.30"
+Number((0.1 + 0.2).toFixed(2));   // 0.3</code></pre>
+      <p>
+        أو استخدم أعدادًا صحيحة (بالسنتات بدل الجنيهات).
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم <code>Math.min</code> و<code>Math.max</code>
+        لتقييد نسبة تقدم القراءة بين 0 و100:
+      </p>
+      <pre><code>bar.style.width = Math.min(100, Math.max(0, percent)) + '%';</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>مقارنة أرقام عشرية بـ ===:</strong> النتائج غير موثوقة، استخدم epsilon.</li>
+        <li><strong>نسيان أن <code dir="ltr">Math.random()</code> يبدأ من 0 ولا يشمل 1:</strong> استخدم <code dir="ltr">Math.floor(Math.random() * n)</code>.</li>
+        <li><strong>استخدام <code>toFixed</code> قبل الحساب:</strong> تُرجع نصًا، لا رقمًا.</li>
+        <li><strong>الاعتماد على <code>Math.random</code> للأمان:</strong> ليست آمنة.</li>
+        <li><strong>نسيان أن parseInt يقطع الرقم:</strong> "3.14" تصبح 3.</li>
+        <li><strong>استخدام Math.round بدل floor في الحلقات العشوائية:</strong> قد يعطي نتيجة خارج المدى.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">Math.round(4.5)</code>، ثم <code dir="ltr">Math.floor(4.5)</code>، ثم <code dir="ltr">Math.ceil(4.5)</code>.</li>
+        <li>جرّب <code dir="ltr">(3.14159).toFixed(2)</code>.</li>
+        <li>جرّب <code dir="ltr">Math.max(3, 7, 2)</code>.</li>
+        <li>جرّب <code dir="ltr">Math.floor(Math.random() * 10) + 1</code>، عدة مرات.</li>
+        <li>جرّب <code dir="ltr">Number.isInteger(42)</code>، ثم <code dir="ltr">Number.isInteger(3.14)</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: نرد عشوائي</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف دالة <code dir="ltr">rollDice()</code> ترجع عددًا من 1 إلى 6.</li>
+        <li>استدعها 10 مرات، واطبع النتائج.</li>
+        <li>استخدم <code dir="ltr">Math.max</code> لإيجاد أكبر نتيجة.</li>
+        <li>استخدم <code dir="ltr">Math.min</code> لإيجاد أصغر نتيجة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function rollDice() {
+  return Math.floor(Math.random() * 6) + 1;
+}
+
+const rolls = [];
+for (let i = 0; i < 10; i++) {
+  rolls.push(rollDice());
+}
+console.log(rolls);
+console.log("الأكبر:", Math.max(...rolls));
+console.log("الأصغر:", Math.min(...rolls));</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>كل الأرقام في JavaScript من نوع Number (بما فيها العشرية).</li>
+        <li>التحقق: <code>Number.isInteger</code>، <code>isFinite</code>، <code>isNaN</code>.</li>
+        <li>التحويل إلى نص: <code>toString</code>، <code>toFixed</code> (لتنسيق الأسعار).</li>
+        <li>Math: <code>round/floor/ceil/trunc</code>، <code>abs</code>، <code>min/max</code>، <code>pow</code>، <code>sqrt</code>، <code>random</code>.</li>
+        <li><code>Math.random</code> للأرقام العشوائية غير الأمنية.</li>
+        <li>الأعداد العشرية غير دقيقة، استخدم التقريب.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-27.html">الدرس السابق: Template Literals</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-29.html">الدرس التالي: الأرقام العشوائية</a>
+    </nav>
+  </main>
+</body>
+</html>

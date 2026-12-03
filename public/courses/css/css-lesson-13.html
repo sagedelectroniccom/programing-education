@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثالث عشر: زخرفة النص وظلاله وتحويله</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-13">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثالث عشر: زخرفة النص وظلاله وتحويله</h1>
+      <p class="lead">
+        في هذا الدرس نضيف اللمسات الأخيرة على النص: <code>text-decoration</code> للخطوط تحت النص
+        وفوقه، و<code>text-shadow</code> للظل، و<code>text-transform</code> لتحويل حالة الأحرف
+        (رأيناه في درس سابق ونعيده هنا في سياق الزخرفة)، وبعض الخصائص المساعدة مثل
+        <code>text-overflow</code> و<code>overflow-wrap</code>. ونحرص على ألا تتحول الزخرفة إلى إزعاج.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- text-decoration -->
+    <section id="text-decoration">
+      <h2>زخرفة النص: text-decoration</h2>
+      <p>
+        تضيف خطًا تحت النص أو فوقه أو خلاله. الأشهر هي إزالة الخط من الروابط:
+      </p>
+      <pre><code>a {
+    text-decoration: none;          /* إزالة الخط */
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.strike {
+    text-decoration: line-through;
+}
+
+.overline {
+    text-decoration: overline;
+}</code></pre>
+      <p>
+        يمكن جمع عدة قيم: نوع الخط، ولونه، ونمطه:
+      </p>
+      <pre><code>.fancy {
+    text-decoration: underline wavy #dc2626;
+}
+
+.dashed {
+    text-decoration: underline dashed #2563eb;
+}</code></pre>
+      <dl>
+        <dt>الأنماط</dt>
+        <dd><code dir="ltr">solid</code> (افتراضي)، <code dir="ltr">dashed</code>، <code dir="ltr">dotted</code>، <code dir="ltr">double</code>، <code dir="ltr">wavy</code>.</dd>
+
+        <dt>السماكة</dt>
+        <dd><code dir="ltr">auto</code>، أو <code dir="ltr">from-font</code>، أو طول مثل <code dir="ltr">2px</code>.</dd>
+
+        <dt>المسافة عن النص</dt>
+        <dd><code dir="ltr">text-underline-offset: 4px</code> لتحسين المظهر.</dd>
+      </dl>
+      <p>
+        <strong>تنبيه إتاحة:</strong> الخط تحت النص هو الإشارة الأساسية للروابط. لو أزلته، يجب أن يكون
+        الرابط مميزًا بلون أو سياق. لا تعتمد على اللون وحده، فمن لا يميز الألوان لن يعرف أن الكلمة رابط.
+      </p>
+
+      <!-- صورة 1: أنواع الزخرفة -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="أمثلة على زخرفة النص: خط تحت النص، خط فوقه، خط خلاله، وخط مموج"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="475" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">underline</text>
+          <text x="475" y="70" text-anchor="middle" font-size="18" fill="#0f172a" text-decoration="underline">نص بخط تحته</text>
+          <text x="475" y="94" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">text-decoration: underline</text>
+
+          <text x="165" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">overline</text>
+          <text x="165" y="70" text-anchor="middle" font-size="18" fill="#0f172a" text-decoration="overline">نص بخط فوقه</text>
+          <text x="165" y="94" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">text-decoration: overline</text>
+
+          <text x="475" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">line-through</text>
+          <text x="475" y="186" text-anchor="middle" font-size="18" fill="#0f172a" text-decoration="line-through">نص بخط خلاله</text>
+          <text x="475" y="210" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">text-decoration: line-through</text>
+
+          <text x="165" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">wavy</text>
+          <text x="165" y="186" text-anchor="middle" font-size="18" fill="#0f172a" text-decoration="underline wavy">نص بخط مموج</text>
+          <text x="165" y="210" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">text-decoration: underline wavy</text>
+
+          <text x="320" y="244" text-anchor="middle" font-size="12" fill="#334155">الخط تحت النص هو إشارة الرابط الأساسية — لا تعتمد على اللون وحده</text>
+        </svg>
+        <figcaption>أشكال text-decoration المختلفة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- text-shadow -->
+    <section id="text-shadow">
+      <h2>ظل النص: text-shadow</h2>
+      <p>
+        تضيف ظلًا خلف النص، يمنحه عمقًا أو يبرزه على خلفية. الصيغة:
+      </p>
+      <pre><code>text-shadow: offset-x offset-y blur-color;</code></pre>
+      <dl>
+        <dt><code dir="ltr">offset-x</code></dt>
+        <dd>الإزاحة الأفقية. موجبة = يمين، سالبة = يسار.</dd>
+
+        <dt><code dir="ltr">offset-y</code></dt>
+        <dd>الإزاحة الرأسية. موجبة = أسفل، سالبة = أعلى.</dd>
+
+        <dt><code dir="ltr">blur</code> (اختياري)</dt>
+        <dd>درجة التمويه. صفر = حاد، أكبر = ناعم.</dd>
+
+        <dt><code dir="ltr">color</code> (اختياري)</dt>
+        <dd>لون الظل. لو حذفته، يأخذ لون النص.</dd>
+      </dl>
+      <pre><code>h1 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-title {
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);  /* لقراءة أعلى على صورة */
+}
+
+.neon {
+    color: #fde68a;
+    text-shadow:
+        0 0 6px #fef3c7,
+        0 0 12px #fbbf24,
+        0 0 24px #f59e0b;   /* ظلال متعددة */
+}</code></pre>
+      <ul>
+        <li>يمكن كتابة أكثر من ظل، مفصولة بفاصلة.</li>
+        <li>ظل خفيف تحسين للقراءة على صورة خلفية.</li>
+        <li>ظل قوي يعطي تأثيرات رقمية (نيون، توهج).</li>
+      </ul>
+      <p>
+        <strong>تنبيه إتاحة:</strong> لا تعتمد على الظل وحده للقراءة، فهو ليس بديلًا عن التباين.
+        أضف طبقة تعتيم على الصورة، أو لون خلفية غامق.
+      </p>
+    </section>
+
+    <!-- text-overflow -->
+    <section id="text-overflow">
+      <h2>النص الطويل: text-overflow و overflow-wrap</h2>
+      <p>
+        عندما يكون النص أطول من العنصر، يمكننا:
+      </p>
+
+      <h3>1. القصّ بثلاث نقاط</h3>
+      <pre><code>.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</code></pre>
+      <p>
+        يُقصّ النص بسطر واحد وينتهي بـ <code>...</code>. شائع في القوائم والعناوين.
+        ولاحظ أن الخصائص الثلاث تعمل معًا، ولا تكفي واحدة.
+      </p>
+
+      <h3>2. كسر الكلمات الطويلة</h3>
+      <pre><code>p {
+    overflow-wrap: break-word;  /* يكسر الكلمة لو لم تجد مساحة */
+    word-break: break-word;     /* بديل أقدم */
+}</code></pre>
+      <p>
+        مفيد للروابط الطويلة والكلمات التي لا تحتوي مسافات، فتمنع تمدد الصفحة أفقياً.
+      </p>
+
+      <h3>3. القصّ على عدة أسطر</h3>
+      <pre><code>.clamp-3-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}</code></pre>
+      <p>
+        يقصّ بعد 3 أسطر مع <code>...</code>. مدعوم في المتصفحات الحديثة، رغم البادئة <code dir="ltr">-webkit-</code>.
+      </p>
+
+      <!-- صورة 2: قصّ بـ ellipsis -->
+      <figure>
+        <svg viewBox="0 0 640 200" role="img" aria-label="رسم يوضح نصًا طويلًا يُقصّ بثلاث نقاط داخل صندوق بعرض محدود"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">text-overflow: ellipsis</text>
+
+          <rect x="20" y="44" width="600" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="600" y="69" text-anchor="end" font-size="14" fill="#0f172a">هذا عنوان طويل جدًا لن يتسع داخل الصندوق فيُقصّ...</text>
+
+          <rect x="20" y="104" width="600" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="600" y="129" text-anchor="end" font-size="14" fill="#0f172a">عنوان قصير يتسع كاملًا</text>
+
+          <text x="320" y="176" text-anchor="middle" font-size="12" fill="#334155">النص الطويل يُقصّ بثلاث نقاط، والقصر يظهر كما هو</text>
+        </svg>
+        <figcaption>القص بثلاث نقاط داخل صندوق بعرض محدود.</figcaption>
+      </figure>
+    </section>
+
+    <!-- text-transform -->
+    <section id="text-transform">
+      <h2>تحويل حالة الأحرف: text-transform</h2>
+      <p>
+        رأيناها في درس الحجم، ونعيدها في سياق الزخرفة لتكتمل الصورة:
+      </p>
+      <pre><code>.nav-link {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.title {
+    text-transform: capitalize;
+}</code></pre>
+      <p>
+        <strong>للنص العربي:</strong> <code>text-transform</code> لا تؤثر عليه (لا حالة أحرف فيه)،
+        وهي مفيدة للنصوص المختلطة والكلمات الإنجليزية.
+      </p>
+    </section>
+
+    <!-- text-emphasis -->
+    <section id="text-emphasis">
+      <h2>تأكيد النص: text-emphasis (خاصية حديثة)</h2>
+      <p>
+        تضيف علامة فوق أو تحت كل حرف (تشبه التأكيد في اللغة اليابانية).
+        <strong>لا تُستخدم مع العربية عادة</strong>، لكن نذكرها لأنك ستراها في توثيق CSS:
+      </p>
+      <pre><code>.emphasis {
+    text-emphasis: dot;
+}</code></pre>
+      <p>
+        وللتأكيد في العربية، استخدم <code>font-weight: 700</code> أو لونًا، لا هذه الخاصية.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> في هذا الموقع يستخدم هذه الخصائص:</p>
+      <pre><code>.nav-link {
+    text-decoration: none;
+    font-weight: 700;
+}
+
+#toc a:hover, #toc a.active {
+    text-decoration: underline;
+}
+
+#toc a {
+    text-decoration: none;
+}
+
+.copy-btn {
+    text-decoration: none;
+}</code></pre>
+      <ul>
+        <li><strong>إزالة الخط من الروابط الرئيسية</strong> لأنها أزرار واضحة بلون وخلفية، فالخط ليس ضروريًا.</li>
+        <li><strong>إظهار الخط عند التحويم في الفهرس</strong> ليعرف المستخدم أن الرابط تفاعلي.</li>
+        <li><strong>الخط ليس الإشارة الوحيدة</strong> في كل الحالات: اللون والخلفية والإطار تشارك في التمييز.</li>
+        <li>لم نستخدم <code>text-shadow</code> في هذا الموقع لأنه غير ضروري، والتصميم يعتمد على التباين والمساحات.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>إزالة الخط من كل الروابط دون بديل:</strong> يخلط الروابط بالنص العادي.</li>
+        <li><strong>الاعتماد على الظل بدل التباين:</strong> الظل تحسين لا حل.</li>
+        <li><strong>الإفراط في الظلال:</strong> النص الثقيل الظلال يبدو غير احترافي.</li>
+        <li><strong>تطبيق <code dir="ltr">text-overflow: ellipsis</code> بدون <code dir="ltr">overflow: hidden</code>:</strong> لا يعمل.</li>
+        <li><strong>نسيان <code dir="ltr">white-space: nowrap</code> مع <code dir="ltr">text-overflow</code>:</strong> لا يُقصّ النص.</li>
+        <li><strong>وضع خط مموج على نصوص طويلة:</strong> يصعّب القراءة ويسبب إجهادًا.</li>
+        <li><strong>استخدام <code dir="ltr">text-emphasis</code> مع العربية:</strong> غير مناسب.</li>
+        <li><strong>استخدام <code dir="ltr">line-through</code> للمعلومة المهمة:</strong> يوحي بأنها محذوفة أو غير صحيحة.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;h1&gt;عنوان بتأثير&lt;/h1&gt;
+&lt;p&gt;هذا &lt;a href="#"&gt;رابط&lt;/a&gt; و&lt;span class="deleted"&gt;نص محذوف&lt;/span&gt;.&lt;/p&gt;
+&lt;div class="truncate"&gt;هذا عنوان طويل جدًا لن يتسع داخل الصندوق وسيُقصّ بثلاث نقاط.&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">h1 { text-shadow: 2px 2px 6px rgba(0,0,0,0.3); }</code>، وشغّل.</li>
+        <li>أضف <code dir="ltr">a { text-decoration: underline wavy #dc2626; }</code>، وشغّل.</li>
+        <li>أضف <code dir="ltr">.deleted { text-decoration: line-through; }</code>.</li>
+        <li>أضف <code dir="ltr">.truncate { width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</code>، وشغّل.</li>
+        <li>جرّب حذف <code dir="ltr">overflow: hidden</code>، وشوف الفرق.</li>
+        <li>جرّب ظلًا متعددًا مثل النيون: <code dir="ltr">text-shadow: 0 0 6px #fbbf24, 0 0 12px #f59e0b;</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة عنوان جميلة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>div</code> بـ <code dir="ltr">class="hero"</code> فيه <code>h1</code> وفقرة.</li>
+        <li>خلفية <code dir="ltr">class="hero"</code> داكنة، ونص أبيض.</li>
+        <li><code>h1</code> عليه <code dir="ltr">text-shadow: 2px 2px 6px rgba(0,0,0,0.6);</code> لتحسين القراءة.</li>
+        <li>داخل الفقرة رابط بـ <code dir="ltr">text-decoration: underline dashed #fbbf24</code>.</li>
+        <li>تحت الفقرة سطر بـ <code dir="ltr">class="truncate"</code> طويل يُقصّ بثلاث نقاط (بعرض ثابت).</li>
+        <li>لاحظ أن الظل والزخرفة يخدمان الغرض، لا العكس.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.hero {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero a {
+    color: #fbbf24;
+    text-decoration: underline dashed;
+}
+
+.truncate {
+    width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}</code></pre>
+        <pre><code>&lt;div class="hero"&gt;
+  &lt;h1&gt;عنوان بتأثير جميل&lt;/h1&gt;
+  &lt;p&gt;هذه فقرة، وفيها &lt;a href="#"&gt;رابط&lt;/a&gt; بخط منقّط.&lt;/p&gt;
+  &lt;div class="truncate"&gt;هذا نص طويل جدًا لن يتسع وسيُقصّ تلقائيًا.&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>text-decoration</code>: الخط تحت أو فوق أو خلال النص. ويمكن جمعه بنمط (solid/dashed/wavy) ولون.</li>
+        <li>لا تزل الخط من الروابط دون بديل (لون وخلفية وسياق). الخط تحت النص إشارة أساسية.</li>
+        <li><code>text-shadow</code>: ظل النص بصيغة <code dir="ltr">offset-x offset-y blur color</code>، ويمكن عدة ظلال بفاصلة.</li>
+        <li>لا تعتمد على الظل بدل التباين، فهو تحسين لا حل.</li>
+        <li><code>text-overflow: ellipsis</code> يحتاج <code dir="ltr">overflow: hidden</code> و<code dir="ltr">white-space: nowrap</code> معًا.</li>
+        <li><code dir="ltr">-webkit-line-clamp</code> لقصّ بعد عدد أسطر.</li>
+        <li><code>text-transform</code> مفيدة للنصوص اللاتينية، وتأثيرها على العربية محدود.</li>
+        <li>الزخرفة تخدم القراءة، لا العكس: البساطة أفضل.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-12.html">الدرس السابق: محاذاة النص والمسافات</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-14.html">الدرس التالي: خطوط جوجل والخطوط العربية</a>
+    </nav>
+  </main>
+
+</body>
+</html>

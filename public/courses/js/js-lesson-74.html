@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الرابع والسبعون: Map وSet</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-74">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الرابع والسبعون: Map وSet</h1>
+      <p class="lead">
+        Map وSet هما مجموعتان حديثتان (ES6). Map بديل للكائنات للمفاتيح المتنوعة،
+        Set مجموعة قيم فريدة. في هذا الدرس نتعلم استخداماتهما ومتى يفضلان على الكائنات والمصفوفات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="map">
+      <h2>Map</h2>
+      <p>
+        مجموعة مفاتيح-قيم، لكن المفاتيح يمكن أن تكون أي شيء (حتى كائنات):
+      </p>
+      <pre><code>const map = new Map();
+
+map.set("name", "ليلى");
+map.set(42, "رقم");
+map.set(true, "نعم");
+
+console.log(map.get("name"));   // ليلى
+console.log(map.has(42));       // true
+console.log(map.size);          // 3
+
+map.delete(42);
+map.clear();</code></pre>
+
+      <h3>Map من مصفوفة</h3>
+      <pre><code>const m = new Map([
+  ["a", 1],
+  ["b", 2]
+]);</code></pre>
+
+      <h3>المرور</h3>
+      <pre><code>for (const [key, value] of map) {
+  console.log(key, value);
+}
+
+map.forEach((value, key) => console.log(key, value));</code></pre>
+    </section>
+
+    <section id="map-vs-object">
+      <h2>Map مقابل Object</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">Map</th>
+            <th scope="col">Object</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">أنواع المفاتيح</th>
+            <td>أي شيء</td>
+            <td>نصوص/رموز</td>
+          </tr>
+          <tr>
+            <th scope="row">الترتيب</th>
+            <td>مضمون</td>
+            <td>غير مضمون كليًا</td>
+          </tr>
+          <tr>
+            <th scope="row">size</th>
+            <td>خاصية</td>
+            <td>يدويًا</td>
+          </tr>
+          <tr>
+            <th scope="row">الأداء</th>
+            <td>أفضل للإضافة/الحذف المتكرر</td>
+            <td>جيد للثوابت</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="set">
+      <h2>Set</h2>
+      <p>
+        مجموعة قيم <strong>فريدة</strong> (تجاهل التكرار):
+      </p>
+      <pre><code>const set = new Set([1, 2, 2, 3, 3, 3]);
+console.log(set);   // Set {1, 2, 3}
+
+set.add(4);
+set.has(2);         // true
+set.delete(2);
+set.size;           // 3
+
+set.clear();</code></pre>
+
+      <h3>Set من مصفوفة</h3>
+      <pre><code>const unique = [...new Set([1, 2, 2, 3])];
+// [1, 2, 3]</code></pre>
+
+      <h3>المرور</h3>
+      <pre><code>for (const v of set) console.log(v);</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين Map وSet"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="46" width="290" height="160" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Map</text>
+          <text x="165" y="106" text-anchor="middle" font-size="11" fill="#0f172a">مفاتيح-قيم</text>
+          <text x="165" y="130" text-anchor="middle" font-size="11" fill="#0f172a">مفاتيح أي نوع</text>
+          <text x="165" y="154" text-anchor="middle" font-size="11" fill="#0f172a">ترتيب مضمون</text>
+          <text x="165" y="184" text-anchor="middle" font-size="11" fill="#1e3a8a">get/set/has/delete</text>
+
+          <rect x="330" y="46" width="290" height="160" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Set</text>
+          <text x="475" y="106" text-anchor="middle" font-size="11" fill="#0f172a">قيم فريدة</text>
+          <text x="475" y="130" text-anchor="middle" font-size="11" fill="#0f172a">لا مفاتيح</text>
+          <text x="475" y="154" text-anchor="middle" font-size="11" fill="#0f172a">تجاهل التكرار</text>
+          <text x="475" y="184" text-anchor="middle" font-size="11" fill="#166534">add/has/delete</text>
+        </svg>
+        <figcaption>Map للزوج، Set للفريد.</figcaption>
+      </figure>
+    </section>
+
+    <section id="weak">
+      <h2>WeakMap وWeakSet (نظرة)</h2>
+      <p>
+        نسخ ضعيفة من Map/Set. لا تمنع جمع القيم، لكن المفاتيح كائنات فقط:
+      </p>
+      <pre><code>const wm = new WeakMap();
+const obj = {};
+wm.set(obj, "data");
+// obj يمكن جمعها عندما لا مراجع أخرى</code></pre>
+    </section>
+
+    <section id="uses">
+      <h2>استخدامات</h2>
+      <ul>
+        <li><strong>Map:</strong> قاموس، تخزين مؤقت، بيانات تحتاج مفاتيح غير نصية.</li>
+        <li><strong>Set:</strong> إزالة تكرار، تتبع عناصر فريدة، عضوية سريعة.</li>
+        <li><strong>WeakMap:</strong> بيانات خاصة مرتبطة بكائنات، منع تسرب الذاكرة.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط مع الكائن/المصفوفة:</strong> واجهات مختلفة.</li>
+        <li><strong>محاولة الوصول بـ map["key"]:</strong> يجب get/set.</li>
+        <li><strong>نسيان أن Set لا تكرر:</strong> لا فائدة من add مكرر.</li>
+        <li><strong>استخدام Map لمفاتيح نصية ثابتة:</strong> object أوضح.</li>
+        <li><strong>نسيان أن المفاتيح كائنات في Map تُقارن بالمرجع.</strong></li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>Map</code>: مفاتيح-قيم، مفاتيح أي نوع، ترتيب مضمون.</li>
+        <li><code>Set</code>: قيم فريدة.</li>
+        <li>العمليات: get/set/has/delete/clear/size.</li>
+        <li>المرور: for...of، forEach.</li>
+        <li>WeakMap/WeakSet للكائنات.</li>
+        <li>اختيار بحسب الحالة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-73.html">الدرس السابق: الوراثة</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-75.html">الدرس التالي: مشروع قائمة مهام</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس السادس عشر: مقدمة النماذج</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="demo-form.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-16">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس السادس عشر: مقدمة النماذج</h1>
+      <p class="lead">
+        نبدأ الوحدة الخامسة: النماذج. نتعلم كيف نسمح للزائر بإدخال بياناته وإرسالها، من خلال
+        الوسوم <code>form</code> و<code>input</code> و<code>label</code> وزر الإرسال.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- مقدمة -->
+    <section id="introduction">
+      <h2>مقدمة إلى نماذج HTML</h2>
+      <p>
+        النماذج (Forms) من أهم عناصر صفحات الويب التفاعلية. فهي تسمح للمستخدم بإدخال بياناته
+        وإرسالها إلى الموقع، بدلًا من أن تكون الصفحة نصوصًا وصورًا يقرأها فقط.
+      </p>
+      <p>توجد النماذج في مواقع كثيرة، مثل:</p>
+      <ul>
+        <li>صفحات تسجيل الدخول وإنشاء حساب جديد.</li>
+        <li>نماذج التواصل مع إدارة الموقع.</li>
+        <li>نماذج البحث عن المعلومات.</li>
+        <li>استطلاعات الرأي والتقييمات.</li>
+        <li>نماذج التسجيل في الدورات التعليمية.</li>
+      </ul>
+      <p>
+        وصفحة تسجيل الدخول في موقعنا هذا (<strong>Programming Education</strong>) نموذج HTML أيضًا،
+        فيه حقل للبريد الإلكتروني وحقل لكلمة المرور وزر.
+      </p>
+    </section>
+
+    <!-- form -->
+    <section id="form-tag">
+      <h2>الوسم form</h2>
+      <p>
+        نستخدم الوسم <code>&lt;form&gt;</code> لإنشاء النموذج، وتوضع بداخله عناصر إدخال البيانات والأزرار والتسميات.
+      </p>
+      <pre><code>&lt;form&gt;
+
+  &lt;!-- عناصر النموذج توضع هنا --&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        الوسم <code>form</code> هو الحاوية الأساسية التي تجمع عناصر النموذج معًا، وتحدد كيفية إرسال البيانات.
+      </p>
+    </section>
+
+    <!-- input -->
+    <section id="input-tag">
+      <h2>حقل الإدخال input</h2>
+      <p>
+        الوسم <code>&lt;input&gt;</code> هو المكان الذي يكتب فيه الزائر بياناته. وهو عنصر فارغ (بلا وسم إغلاق)،
+        ويعتمد على خصائصه:
+      </p>
+      <pre><code>&lt;input type="text" id="username" name="username" placeholder="اكتب اسمك"&gt;</code></pre>
+      <dl>
+        <dt><code dir="ltr">type</code></dt>
+        <dd>نوع الحقل. القيمة <code dir="ltr">text</code> لحقل النص (وهي الافتراضية). وسنتعلم أنواعًا كثيرة في الدرس القادم.</dd>
+
+        <dt><code dir="ltr">id</code></dt>
+        <dd>اسم فريد للعنصر داخل الصفحة، نربطه بالتسمية label.</dd>
+
+        <dt><code dir="ltr">name</code></dt>
+        <dd>اسم البيانات التي تُرسل إلى الخادم.</dd>
+
+        <dt><code dir="ltr">placeholder</code></dt>
+        <dd>نص إرشادي يظهر داخل الحقل الفارغ ويختفي عند الكتابة.</dd>
+      </dl>
+    </section>
+
+    <!-- label -->
+    <section id="label">
+      <h2>استخدام label مع حقول الإدخال</h2>
+      <p>
+        نستخدم الوسم <code>&lt;label&gt;</code> لإضافة وصف واضح لحقل الإدخال، مثل الاسم أو البريد الإلكتروني.
+      </p>
+      <pre><code>&lt;label for="username"&gt;اسم المستخدم:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">for</code> تربط التسمية بحقل الإدخال الذي له نفس القيمة في الخاصية <code dir="ltr">id</code>.
+      </p>
+      <p>أهمية هذا الربط:</p>
+      <ul>
+        <li>يساعد المستخدم على معرفة البيانات المطلوبة.</li>
+        <li>يجعل الضغط على التسمية يحدد حقل الإدخال المرتبط بها، فيسهل الضغط على الموبايل.</li>
+        <li>يساعد قارئات الشاشة على فهم عناصر النموذج.</li>
+      </ul>
+      <p>
+        <strong>تنبيه:</strong> النص الإرشادي <code dir="ltr">placeholder</code> لا يغني عن <code>label</code>،
+        فهو يختفي عند الكتابة ولا تعتمد عليه قارئات الشاشة وحده.
+      </p>
+    </section>
+
+    <!-- name -->
+    <section id="name-attribute">
+      <h2>أهمية الخاصية name</h2>
+      <p>
+        الخاصية <code dir="ltr">name</code> تحدد اسم البيانات التي يرسلها المتصفح إلى الخادم.
+      </p>
+      <pre><code>&lt;input type="text" id="username" name="username"&gt;</code></pre>
+      <p>
+        هنا اسم الحقل هو <code dir="ltr">username</code>. وعندما يرسل المستخدم النموذج، يتعرف الخادم على
+        قيمة هذا الحقل باستخدام هذا الاسم. <strong>والحقل الذي بلا <code dir="ltr">name</code> لا تُرسل قيمته.</strong>
+      </p>
+      <dl>
+        <dt><code dir="ltr">id</code></dt>
+        <dd>للتعرف على العنصر داخل الصفحة وربطه بعناصر أخرى (مثل <code>label</code> وCSS وJavaScript).</dd>
+
+        <dt><code dir="ltr">name</code></dt>
+        <dd>اسم البيانات المرسلة مع النموذج.</dd>
+      </dl>
+    </section>
+
+    <!-- action و method -->
+    <section id="form-attributes">
+      <h2>خصائص form الأساسية: action و method</h2>
+
+      <h3>الخاصية action</h3>
+      <p>
+        تحدد الوجهة التي تُرسل إليها بيانات النموذج، وغالبًا تكون عنوان مسار في الخادم (Backend):
+      </p>
+      <pre><code>&lt;form action="/register"&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>لو حذفتها يُرسل النموذج إلى نفس الصفحة الحالية.</p>
+
+      <h3>الخاصية method</h3>
+      <p>تحدد الطريقة التي يرسل بها المتصفح البيانات. أشهر قيمها:</p>
+      <ul>
+        <li><strong>GET:</strong> تُرسل البيانات ضمن عنوان الصفحة (URL)، وتُستخدم غالبًا في عمليات البحث.</li>
+        <li><strong>POST:</strong> تُرسل البيانات ضمن جسم الطلب، وتُستخدم كثيرًا في التسجيل وإرسال الرسائل.</li>
+      </ul>
+      <pre><code>&lt;form action="/register" method="POST"&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        اختيار الطريقة يعتمد على طبيعة البيانات والعملية. واستخدام POST وحده لا يعني أن البيانات أصبحت مشفرة،
+        فلحماية الاتصال لازم الموقع يعمل بـ HTTPS. وسنشرح الفرق بين الطريقتين بتفصيل في الدرس 19.
+      </p>
+    </section>
+
+    <!-- الزر -->
+    <section id="submit-button">
+      <h2>زر إرسال النموذج</h2>
+      <p>نستخدم الزر الذي يحمل النوع <code dir="ltr">submit</code> لإرسال بيانات النموذج:</p>
+      <pre><code>&lt;button type="submit"&gt;إرسال البيانات&lt;/button&gt;</code></pre>
+      <p>وهناك أنواع أخرى للأزرار:</p>
+      <ul>
+        <li><code dir="ltr">submit</code>: إرسال النموذج.</li>
+        <li><code dir="ltr">button</code>: زر عادي لا يرسل النموذج تلقائيًا (نستخدمه مع JavaScript).</li>
+        <li><code dir="ltr">reset</code>: إعادة حقول النموذج إلى قيمها الافتراضية.</li>
+      </ul>
+      <p>
+        ومن الجيد دائمًا كتابة <code dir="ltr">type</code> لكل زر داخل النموذج، فالزر الذي بلا نوع يعمل كزر إرسال افتراضيًا.
+      </p>
+    </section>
+
+    <!-- ماذا يرسل -->
+    <section id="what-is-sent">
+      <h2>ماذا يحدث عند الإرسال؟</h2>
+      <p>
+        عند الضغط على زر الإرسال، يجمع المتصفح كل الحقول التي لها <code dir="ltr">name</code> على شكل أزواج
+        <strong>اسم=قيمة</strong>، ويرسلها إلى الوجهة المحددة في <code dir="ltr">action</code>. فلو كتب الزائر
+        «ليلى» في حقل اسمه <code dir="ltr">name</code> وكانت الطريقة GET يصير العنوان:
+      </p>
+      <pre><code>/register?name=ليلى&amp;email=laila@example.com</code></pre>
+      <p>
+        وما بعد علامة <code dir="ltr">?</code> هي البيانات، وتفصل بينها علامة <code dir="ltr">&amp;</code>.
+        وسنتعمق في هذا في الدرس 19.
+      </p>
+    </section>
+
+    <!-- أول نموذج -->
+    <section id="first-form">
+      <h2>إنشاء أول نموذج عملي</h2>
+      <p>لننشئ نموذجًا بسيطًا يطلب من المستخدم اسمه وبريده الإلكتروني:</p>
+      <pre><code>&lt;form action="/register" method="POST"&gt;
+
+  &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+
+  &lt;label for="email"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>يتكون النموذج من:</p>
+      <ul>
+        <li><code>form</code>: الحاوية الرئيسية للنموذج.</li>
+        <li><code>label</code>: وصف كل حقل.</li>
+        <li><code>input</code>: المكان الذي يكتب فيه المستخدم البيانات.</li>
+        <li><code>button</code>: الزر الذي يرسل النموذج.</li>
+      </ul>
+      <p>
+        <strong>ملاحظة:</strong> لو جرّبته على جهازك بدون خادم، فلن يحدث شيء مفيد عند الإرسال،
+        لأن استقبال البيانات يحتاج Backend. هنا نتعلم بناء النموذج نفسه.
+      </p>
+    </section>
+
+    <!-- required -->
+    <section id="required">
+      <h2>التحقق البسيط: required و placeholder</h2>
+      <p>
+        توفر HTML خصائص تساعد على التحقق من البيانات قبل الإرسال. من أهمها <code dir="ltr">required</code>
+        التي تجعل إدخال قيمة الحقل مطلوبًا، وهي خاصية بلا قيمة:
+      </p>
+      <pre><code>&lt;label for="name"&gt;الاسم:&lt;/label&gt;
+&lt;input type="text" id="name" name="name" placeholder="اكتب اسمك هنا" required&gt;</code></pre>
+      <p>
+        لو حاول المستخدم إرسال النموذج دون كتابة الاسم، يعرض المتصفح رسالة تطلب منه إدخال البيانات.
+        وسنتوسع في التحقق من البيانات في الدرس 18.
+      </p>
+    </section>
+
+    <!-- تطبيق -->
+    <section id="practical-example">
+      <h2>تطبيق عملي: نموذج «تواصل معنا»</h2>
+      <p>نجمع ما تعلمناه في نموذج تواصل بسيط فيه الاسم والبريد والرسالة:</p>
+      <pre><code>&lt;form action="/contact" method="POST"&gt;
+
+  &lt;label for="contact-name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="contact-name" name="name" placeholder="اكتب اسمك" required&gt;
+
+  &lt;label for="contact-email"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input type="email" id="contact-email" name="email" placeholder="example@email.com" required&gt;
+
+  &lt;label for="message"&gt;رسالتك:&lt;/label&gt;
+  &lt;textarea id="message" name="message" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;إرسال الرسالة&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      <p>
+        استخدمنا هنا <code>textarea</code> لكتابة نص طويل، وسنتعلمه في الدرس القادم.
+        وهذا المثال يوضح شكل النموذج، لكن استقبال الرسالة وحفظها يحتاجان مسار Backend يتعامل مع البيانات المرسلة.
+      </p>
+    </section>
+
+    <!-- تجربة -->
+    <section id="live-example">
+      <h2>جرّب نموذجًا تفاعليًا</h2>
+      <p>
+        اكتب بيانات تجريبية واضغط على زر الإرسال. لن تُرسل البيانات إلى خادم ولن تُخزّن. وجرّب
+        الضغط على كلمة «الاسم» وانتبه أن المؤشر ينتقل للحقل، وهذا عمل <code dir="ltr">for</code>.
+      </p>
+
+      <form class="demo-form"
+            onsubmit="event.preventDefault(); this.querySelector('.demo-result').textContent = 'تمت التجربة بنجاح! لم تُرسل أي بيانات إلى خادم.';">
+
+        <label for="demo-name">الاسم:</label>
+        <input type="text" id="demo-name" name="name" placeholder="اكتب اسمك" required>
+
+        <label for="demo-email">البريد الإلكتروني:</label>
+        <input type="email" id="demo-email" name="email" placeholder="example@email.com" required>
+
+        <label for="demo-message">رسالتك:</label>
+        <textarea id="demo-message" name="message" placeholder="اكتب رسالتك هنا" required></textarea>
+
+        <button type="submit">تجربة الإرسال</button>
+        <p class="demo-result" aria-live="polite"></p>
+      </form>
+
+      <p>
+        <small>
+          ملاحظة: الكود في الخاصية <code dir="ltr">onsubmit</code> هو JavaScript يمنع الإرسال الحقيقي لأننا لا نملك خادمًا هنا،
+          وستتعلمه في مسار JavaScript.
+        </small>
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>عدم تطابق <code dir="ltr">for</code> مع <code dir="ltr">id</code>:</strong> فلا ترتبط التسمية بالحقل.</li>
+        <li><strong>نسيان <code dir="ltr">name</code>:</strong> فلا تُرسل قيمة الحقل.</li>
+        <li><strong>الاكتفاء بـ <code dir="ltr">placeholder</code> بدل <code>label</code>.</strong></li>
+        <li><strong>تكرار نفس <code dir="ltr">id</code> في أكثر من حقل.</strong></li>
+        <li><strong>كتابة نموذج داخل نموذج:</strong> غير مسموح.</li>
+        <li><strong>نسيان زر الإرسال:</strong> فلا يستطيع الزائر إرسال البيانات (إلا بضغط Enter في بعض الحالات).</li>
+        <li><strong>توقع أن النموذج يعمل وحده بدون خادم:</strong> الإرسال يحتاج Backend.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، والصق نموذج الاسم والبريد في مربع HTML، وشغّله.</li>
+        <li>غيّر <code dir="ltr">for="name"</code> لقيمة مختلفة وانتبه أن الضغط على التسمية لم يعد يحدد الحقل.</li>
+        <li>أضف <code dir="ltr">required</code> واضغط الإرسال والحقل فارغ.</li>
+        <li>افحص النموذج في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: الاشتراك في نشرة بريدية</h2>
+      <p>اكتب نموذجًا فيه:</p>
+      <ol>
+        <li>حقل للاسم (مطلوب)، وحقل للبريد الإلكتروني (مطلوب)، ولكل حقل <code>label</code> مرتبطة به.</li>
+        <li>نص إرشادي <code dir="ltr">placeholder</code> في كل حقل.</li>
+        <li>زر إرسال وزر لمسح الحقول.</li>
+        <li><code dir="ltr">action="/subscribe"</code> والطريقة POST.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;form action="/subscribe" method="POST"&gt;
+
+  &lt;label for="sub-name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="sub-name" name="name" placeholder="اكتب اسمك" required&gt;
+
+  &lt;label for="sub-email"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input type="email" id="sub-email" name="email" placeholder="example@email.com" required&gt;
+
+  &lt;button type="submit"&gt;اشترك&lt;/button&gt;
+  &lt;button type="reset"&gt;مسح الحقول&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>النموذج <code>form</code> يجمع حقول الإدخال ويرسل بياناتها.</li>
+        <li><code>input</code> للإدخال، و<code>label</code> لوصفه ويربط بينهما <code dir="ltr">for</code> و<code dir="ltr">id</code>.</li>
+        <li><code dir="ltr">name</code> هي اسم البيانات المرسلة، والحقل بلا name لا تُرسل قيمته.</li>
+        <li><code dir="ltr">action</code> وجهة الإرسال، و<code dir="ltr">method</code> طريقته (GET أو POST).</li>
+        <li>زر <code dir="ltr">submit</code> يرسل، و<code dir="ltr">reset</code> يمسح، و<code dir="ltr">button</code> للاستخدام مع JavaScript.</li>
+        <li><code dir="ltr">required</code> و<code dir="ltr">placeholder</code> أبسط أدوات التحقق والإرشاد.</li>
+        <li>استقبال البيانات ومعالجتها يحتاج Backend.</li>
+      </ul>
+      <p>في الدرس القادم نتعرف على أنواع حقول الإدخال المختلفة.</p>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-15.html">الدرس السابق: جداول متقدمة</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-17.html">الدرس التالي: أنواع حقول الإدخال</a>
+    </nav>
+  </main>
+
+</body>
+</html>

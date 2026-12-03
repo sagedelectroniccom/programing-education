@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة addEventListener؟",
+    "options": [
+      "تحذف مستمعًا",
+      "تُضيف دالة تُنفَّذ عند حدث معين",
+      "تنشئ عنصرًا"
+    ],
+    "answer": 1,
+    "explain": "addEventListener(event, handler) تُضيف دالة تُنفَّذ عند حدوث الحدث. يمكن إضافة أكثر من مستمع لنفس الحدث."
+  },
+  {
+    "q": "ما الفرق بين addEventListener وonclick؟",
+    "options": [
+      "لا فرق",
+      "addEventListener يسمح بمستمعين متعددين، onclick يستبدل السابق",
+      "onclick أحدث"
+    ],
+    "answer": 1,
+    "explain": "onclick يعين خاصية واحدة، فيستبدل أي مستمع سابق. addEventListener يمكن إضافة عدة مستمعين، وترتيبهم محفوظ."
+  },
+  {
+    "q": "متى يُستخدم حدث DOMContentLoaded؟",
+    "options": [
+      "عندما يكتمل تحميل جميع الصور",
+      "عندما يكتمل تحميل HTML (قبل الصور)",
+      "عند إغلاق الصفحة"
+    ],
+    "answer": 1,
+    "explain": "DOMContentLoaded يحدث عندما يكتمل HTML، فتكون العناصر جاهزة للتفاعل. load يحدث بعد اكتمال كل شيء (صور، إلخ)."
+  }
+]

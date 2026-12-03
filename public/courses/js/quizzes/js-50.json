@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نحذف عنصرًا من DOM؟",
+    "options": [
+      "el.remove()",
+      "el.delete()",
+      "document.delete(el)"
+    ],
+    "answer": 0,
+    "explain": "el.remove() يحذف العنصر من DOM. بديل: parent.removeChild(el). delete لا تعمل على DOM."
+  },
+  {
+    "q": "ما الفرق بين children وchildNodes؟",
+    "options": [
+      "لا فرق",
+      "children تُرجع عناصر فقط، childNodes تُرجع كل العقد (عناصر + نصوص + تعليقات)",
+      "children تُرجع نصوصًا، childNodes عناصر"
+    ],
+    "answer": 1,
+    "explain": "children HTMLCollection للعناصر فقط. childNodes NodeList تشمل النصوص والتعليقات أيضًا. استخدم children للتعامل مع العناصر."
+  },
+  {
+    "q": "ما وظيفة closest؟",
+    "options": [
+      "تبحث صعودًا في الآباء حتى تجد عنصرًا يطابق المحدد",
+      "تحذف العنصر",
+      "تنسخ العنصر"
+    ],
+    "answer": 0,
+    "explain": "closest(selector) تبحث صعودًا من العنصر (بما فيه هو) في الآباء حتى تجد مطابقة. مفيدة في Event Delegation."
+  }
+]

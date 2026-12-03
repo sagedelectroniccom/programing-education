@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الخامس والسبعون: مشروع قائمة مهام</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-75">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الخامس والسبعون: مشروع قائمة مهام</h1>
+      <p class="lead">
+        مشروع كامل: تطبيق قائمة مهام. نجمع ما تعلمناه: DOM، الأحداث، التخزين، JSON،
+        وأفضل الممارسات. النتيجة تطبيق يعمل ويحفظ مهامك بين الزيارات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>الميزات</h2>
+      <ul>
+        <li>إضافة مهمة.</li>
+        <li>تحديد كمكتملة.</li>
+        <li>حذف مهمة.</li>
+        <li>تصفية (الكل / النشطة / المكتملة).</li>
+        <li>حفظ تلقائي في localStorage.</li>
+        <li>إتاحة كاملة.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل</h2>
+      <pre><code>&lt;div class="app"&gt;
+  &lt;h1&gt;قائمة مهامي&lt;/h1&gt;
+
+  &lt;form id="task-form"&gt;
+    &lt;input type="text" id="task-input" placeholder="مهمة جديدة..." aria-label="مهمة جديدة" required&gt;
+    &lt;button type="submit"&gt;إضافة&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;ul id="task-list"&gt;&lt;/ul&gt;
+
+  &lt;div class="filters" role="group" aria-label="تصفية المهام"&gt;
+    &lt;button data-filter="all" class="active"&gt;الكل&lt;/button&gt;
+    &lt;button data-filter="active"&gt;النشطة&lt;/button&gt;
+    &lt;button data-filter="completed"&gt;المكتملة&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;p id="counter" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;button id="clear-completed"&gt;مسح المكتملة&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 40px 16px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+h1 { margin: 0 0 20px; font-size: 1.5rem; }
+
+#task-form { display: flex; gap: 8px; margin-bottom: 16px; }
+#task-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+#task-form button {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#task-list { list-style: none; padding: 0; margin: 0 0 16px; }
+#task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+#task-list li.done .task-text { text-decoration: line-through; color: #94a3b8; }
+#task-list input[type=checkbox] { width: 18px; height: 18px; }
+.task-text { flex: 1; }
+
+.delete-btn {
+  background: transparent;
+  border: 0;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px 8px;
+}
+.delete-btn:hover { color: #991b1b; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 12px; }
+.filters button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.filters button.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+#counter { color: #475569; font-size: 0.9rem; margin: 0 0 12px; }
+
+#clear-completed {
+  padding: 8px 16px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق</h2>
+      <pre><code>const STORAGE_KEY = "tasks";
+let tasks = loadTasks();
+let filter = "all";
+
+function loadTasks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.error("فشل تحميل المهام:", e);
+    return [];
+  }
+}
+
+function saveTasks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (e) {
+    console.error("فشل حفظ المهام:", e);
+  }
+}
+
+function addTask(text) {
+  tasks.push({ id: Date.now(), text, done: false });
+  saveTasks();
+  render();
+}
+
+function toggleTask(id) {
+  const task = tasks.find(t => t.id === id);
+  if (task) {
+    task.done = !task.done;
+    saveTasks();
+    render();
+  }
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  saveTasks();
+  render();
+}
+
+function clearCompleted() {
+  tasks = tasks.filter(t => !t.done);
+  saveTasks();
+  render();
+}
+
+function getFiltered() {
+  if (filter === "active") return tasks.filter(t => !t.done);
+  if (filter === "completed") return tasks.filter(t => t.done);
+  return tasks;
+}
+
+function render() {
+  const list = document.getElementById("task-list");
+  const counter = document.getElementById("counter");
+  const filtered = getFiltered();
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "لا مهام.";
+    li.style.color = "#94a3b8";
+    list.appendChild(li);
+  } else {
+    filtered.forEach(task => {
+      const li = document.createElement("li");
+      if (task.done) li.classList.add("done");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.done;
+      checkbox.dataset.id = task.id;
+      checkbox.setAttribute("aria-label", `إكمال ${task.text}`);
+
+      const span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = task.text;
+
+      const del = document.createElement("button");
+      del.className = "delete-btn";
+      del.dataset.id = task.id;
+      del.textContent = "✕";
+      del.setAttribute("aria-label", `حذف ${task.text}`);
+
+      li.append(checkbox, span, del);
+      list.appendChild(li);
+    });
+  }
+
+  const activeCount = tasks.filter(t => !t.done).length;
+  counter.textContent = `${activeCount} من ${tasks.length} مهمة غير مكتملة.`;
+}
+
+// أحداث
+const form = document.getElementById("task-form");
+const input = document.getElementById("task-input");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  addTask(text);
+  input.value = "";
+  input.focus();
+});
+
+document.getElementById("task-list").addEventListener("click", e => {
+  const id = Number(e.target.dataset.id);
+  if (e.target.matches("input[type=checkbox]")) toggleTask(id);
+  if (e.target.matches(".delete-btn")) deleteTask(id);
+});
+
+document.querySelectorAll(".filters button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+document.getElementById("clear-completed").addEventListener("click", clearCompleted);
+
+render();</code></pre>
+    </section>
+
+    <section id="extensions">
+      <h2>توسيعات</h2>
+      <ul>
+        <li>تعديل نص المهمة.</li>
+        <li>ترتيب حسب الأحدث/الأقدم.</li>
+        <li>تاريخ الإنشاء.</li>
+        <li>فئات (عمل، شخصي).</li>
+        <li>الوضع الداكن.</li>
+        <li>تصدير/استيراد JSON.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء شائعة</h2>
+      <ul>
+        <li><strong>نسيان إعادة البناء بعد كل تغيير:</strong> الشاشة لا تتحدث.</li>
+        <li><strong>استخدام innerHTML مع بيانات المستخدم:</strong> XSS.</li>
+        <li><strong>عدم حفظ بعد كل تغيير:</strong> يفقد عند الإغلاق.</li>
+        <li><strong>عدم إعطاء aria-label للأزرار:</strong> إتاحة ضعيفة.</li>
+        <li><strong>عدم اختبار الحالة الفارغة.</strong></li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>مشروع كامل: CRUD + تخزين + تصفية.</li>
+        <li>بنية بيانات: {id, text, done}.</li>
+        <li>render() لإعادة البناء من البيانات.</li>
+        <li>Event Delegation للقائمة.</li>
+        <li>localStorage للحفظ.</li>
+        <li>الإتاحة: aria-labels وaria-live.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-74.html">الدرس السابق: Map وSet</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-76.html">الدرس التالي: لعبة تخمين</a>
+    </nav>
+  </main>
+</body>
+</html>

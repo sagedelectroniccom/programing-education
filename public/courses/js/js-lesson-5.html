@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الخامس: أنواع البيانات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-5">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الخامس: أنواع البيانات</h1>
+      <p class="lead">
+        لكل قيمة في JavaScript نوع. في هذا الدرس نتعرف على الأنواع الأساسية: النصوص، والأرقام،
+        والقيم المنطقية، و<code>undefined</code>، و<code>null</code>، والكائنات، والمصفوفات.
+        ونكتشف نوع أي قيمة بـ <code>typeof</code>.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="types">
+      <h2>الأنواع الأساسية</h2>
+      <dl>
+        <dt><strong>String (نص)</strong></dt>
+        <dd>سلسلة حروف بين علامات تنصيص مفردة أو مزدوجة أو خلفية.</dd>
+
+        <dt><strong>Number (رقم)</strong></dt>
+        <dd>أعداد صحيحة أو عشرية، موجبة أو سالبة.</dd>
+
+        <dt><strong>Boolean (منطقي)</strong></dt>
+        <dd><code dir="ltr">true</code> أو <code dir="ltr">false</code>.</dd>
+
+        <dt><strong>undefined</strong></dt>
+        <dd>قيمة لم تُعرَّف بعد.</dd>
+
+        <dt><strong>null</strong></dt>
+        <dd>قيمة فارغة متعمّدة.</dd>
+
+        <dt><strong>Object (كائن)</strong></dt>
+        <dd>مجموعة خصائص وقيم.</dd>
+
+        <dt><strong>Array (مصفوفة)</strong></dt>
+        <dd>قائمة قيم، وهي في الأصل كائن.</dd>
+      </dl>
+    </section>
+
+    <section id="string">
+      <h2>النصوص (String)</h2>
+      <p>
+        النص بين علامات تنصيص. يمكن استخدام علامات مفردة أو مزدوجة:
+      </p>
+      <pre><code>let name = "ليلى";
+let city = 'القاهرة';
+let greeting = "مرحبًا بالعالم";
+
+console.log(name);    // ليلى</code></pre>
+      <p>
+        ويمكن استخدام النص الخلفي (Backticks) لكتابة نصوص متعددة الأسطر ودمج القيم:
+      </p>
+      <pre><code>let msg = `مرحبًا ${name}`;
+console.log(msg);     // مرحبًا ليلى</code></pre>
+    </section>
+
+    <section id="number">
+      <h2>الأرقام (Number)</h2>
+      <p>
+        كل الأرقام في JavaScript من نوع واحد (Number)، سواء صحيحة أو عشرية:
+      </p>
+      <pre><code>let age = 20;
+let price = 99.99;
+let temperature = -5;
+let big = 1000000;
+
+console.log(age + price);   // 119.99</code></pre>
+      <p>
+        وهناك قيم خاصة مثل <code>Infinity</code> و<code>NaN</code>:
+      </p>
+      <pre><code>console.log(1 / 0);           // Infinity
+console.log("نص" * 2);        // NaN (Not a Number)</code></pre>
+    </section>
+
+    <section id="boolean">
+      <h2>القيم المنطقية (Boolean)</h2>
+      <p>
+        قيمتان فقط: <code dir="ltr">true</code> و<code dir="ltr">false</code>. تُستخدم في الشروط:
+      </p>
+      <pre><code>let isLoggedIn = true;
+let isAdmin = false;
+
+if (isLoggedIn) {
+  console.log("مرحبًا");
+}</code></pre>
+    </section>
+
+    <section id="undefined-null">
+      <h2>undefined و null</h2>
+      <dl>
+        <dt><code>undefined</code></dt>
+        <dd>يظهر تلقائيًا لمتغير لم يُعرَّف بعد بقيمة، أو دالة لا تُرجع شيئًا.</dd>
+
+        <dt><code>null</code></dt>
+        <dd>قيمة فارغة متعمّدة، يعطيها المطوّر.</dd>
+      </dl>
+      <pre><code>let x;
+console.log(x);          // undefined
+
+let user = null;
+console.log(user);       // null</code></pre>
+    </section>
+
+    <section id="objects">
+      <h2>الكائنات (Objects)</h2>
+      <p>
+        كائن هو مجموعة خصائص (key-value):
+      </p>
+      <pre><code>let person = {
+  name: "ليلى",
+  age: 20,
+  isStudent: true
+};
+
+console.log(person.name);    // ليلى
+console.log(person["age"]);  // 20</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مثال على كائن يحوي خصائص: name وage وisStudent"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">كائن (Object)</text>
+
+          <rect x="40" y="46" width="560" height="170" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">person</text>
+          <line x1="40" y1="90" x2="600" y2="90" stroke="#cbd5e1"/>
+
+          <g font-size="13" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="60" y="120" fill="#2563eb">name</text>
+            <text x="280" y="120" fill="#334155">:</text>
+            <text x="300" y="120" fill="#166534">"ليلى"</text>
+
+            <text x="60" y="152" fill="#2563eb">age</text>
+            <text x="280" y="152" fill="#334155">:</text>
+            <text x="300" y="152" fill="#9a3412">20</text>
+
+            <text x="60" y="184" fill="#2563eb">isStudent</text>
+            <text x="280" y="184" fill="#334155">:</text>
+            <text x="300" y="184" fill="#7c3aed">true</text>
+          </g>
+        </svg>
+        <figcaption>كائن: مجموعة خصائص (مفاتيح وقيم).</figcaption>
+      </figure>
+    </section>
+
+    <section id="arrays">
+      <h2>المصفوفات (Arrays)</h2>
+      <p>
+        مصفوفة هي قائمة قيم، بأرقام فهرس تبدأ من 0:
+      </p>
+      <pre><code>let scores = [90, 85, 95];
+console.log(scores[0]);    // 90
+console.log(scores.length); // 3
+
+let mixed = ["ليلى", 20, true];
+console.log(mixed);</code></pre>
+    </section>
+
+    <section id="typeof">
+      <h2>معرفة النوع: typeof</h2>
+      <p>
+        لمعرفة نوع قيمة:
+      </p>
+      <pre><code>typeof "مرحبًا";         // "string"
+typeof 42;              // "number"
+typeof true;            // "boolean"
+typeof undefined;       // "undefined"
+typeof null;            // "object" (خطأ تاريخي في JavaScript)
+typeof {a: 1};          // "object"
+typeof [1, 2];          // "object"
+typeof console.log;     // "function"</code></pre>
+      <p>
+        ملاحظة طريفة: <code dir="ltr">typeof null</code> يعطي <code dir="ltr">"object"</code>،
+        وهذا خطأ تاريخي في اللغة، يتذكره المبرمجون.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نتعامل مع أنواع كثيرة:
+      </p>
+      <pre><code>const LESSON_ID = document.body.getAttribute('data-lesson');   // string
+let answered = 0;                                               // number
+let finished = false;                                           // boolean
+const headings = document.querySelectorAll("section[id] > h2"); // NodeList (شبيه بالمصفوفة)</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>خلط النص والرقم:</strong> <code dir="ltr">"5" + 3 = "53"</code>، و<code>5 + 3 = 8</code>.</li>
+        <li><strong>الظن أن <code>typeof null</code> يعطي "null":</strong> يعطي "object".</li>
+        <li><strong>الاعتماد على <code>null</code> و<code>undefined</code> بالتبادل:</strong> لكل منهما معنى مختلف.</li>
+        <li><strong>استخدام أرقام كأسماء متغيرات:</strong> <code dir="ltr">let 2x = 5;</code> خطأ.</li>
+        <li><strong>نسيان أن المصفوفة كائن أيضًا:</strong> <code dir="ltr">typeof [1,2]</code> = "object".</li>
+        <li><strong>الخلط بين النص "5" والرقم 5.</strong></li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">typeof "مرحبًا";</code>.</li>
+        <li>جرّب <code dir="ltr">typeof 42;</code> ثم <code dir="ltr">typeof true;</code>.</li>
+        <li>جرّب <code dir="ltr">typeof null;</code> لاحظ النتيجة.</li>
+        <li>جرّب <code dir="ltr">typeof [1, 2];</code>.</li>
+        <li>جرّب <code dir="ltr">console.log("5" + 3);</code> ثم <code dir="ltr">console.log(5 + 3);</code>.</li>
+        <li>عرّف كائنًا ومصفوفة، واطبعهما.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تعريف شخصي</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف متغيرًا للنص اسمه <code dir="ltr">firstName</code> بقيمة اسمك.</li>
+        <li>عرّف متغيرًا للعمر <code dir="ltr">age</code>.</li>
+        <li>عرّف متغيرًا منطقيًا <code dir="ltr">isStudent</code>.</li>
+        <li>اطبع نوع كل متغير بـ <code>typeof</code>.</li>
+        <li>عرّف كائنًا <code dir="ltr">me</code> يجمع الثلاثة، واطبعه.</li>
+        <li>عرّف مصفوفة <code dir="ltr">hobbies</code> بثلاث هوايات، واطبعها.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let firstName = "ليلى";
+let age = 20;
+let isStudent = true;
+
+console.log(typeof firstName);  // string
+console.log(typeof age);        // number
+console.log(typeof isStudent);  // boolean
+
+const me = {
+  name: firstName,
+  age: age,
+  isStudent: isStudent
+};
+console.log(me);
+
+const hobbies = ["قراءة", "رسم", "برمجة"];
+console.log(hobbies);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الأنواع الأساسية: String، Number، Boolean، undefined، null، Object (بما فيه Array).</li>
+        <li>النص بين علامات تنصيص، والأرقام بلا علامات.</li>
+        <li>Boolean قيمتان: <code>true</code> و<code>false</code>.</li>
+        <li><code>undefined</code> تلقائي، و<code>null</code> متعمّد.</li>
+        <li>الكائن مجموعة خصائص، والمصفوفة قائمة قيم.</li>
+        <li><code>typeof</code> يكشف النوع (مع ملاحظة <code>typeof null</code> = "object").</li>
+        <li>خلط النصوص والأرقام يعطي نتائج غير متوقعة، انتبه.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-4.html">الدرس السابق: المتغيرات</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-6.html">الدرس التالي: الصياغة والتعليقات وأخطاء المبتدئين</a>
+    </nav>
+  </main>
+</body>
+</html>

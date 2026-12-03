@@ -1,0 +1,28 @@
+[
+  {
+    "q": "ما الفرق بين setTimeout وsetInterval؟",
+    "options": [
+      "لا فرق",
+      "setTimeout ينفذ مرة، setInterval متكرر",
+      "setInterval مرة، setTimeout متكرر"
+    ],
+    "answer": 1,
+    "explain": "setTimeout يؤجل التنفيذ مرة واحدة. setInterval ينفذ دالة كل مدة حتى إلغائه."
+  },
+  {
+    "q": "كيف نوقف setInterval؟",
+    "options": [
+      "clearTimeout(id)",
+      "clearInterval(id)",
+      "stop(id)"
+    ],
+    "answer": 1,
+    "explain": "clearInterval(id) يوقف المؤقت. clearTimeout لـ setTimeout."
+  },
+  {
+    "q": "ماذا يطبع: console.log(1); setTimeout(() => console.log(2), 0); console.log(3)؟",
+    "options": ["1 2 3", "1 3 2", "2 1 3"],
+    "answer": 1,
+    "explain": "setTimeout ينفّذ بعد المهام الحالية. لذا 1 ثم 3 ثم 2. setTimeout لا يوقف التنفيذ."
+  }
+]

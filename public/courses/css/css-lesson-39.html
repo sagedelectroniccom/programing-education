@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس التاسع والثلاثون: viewport وMedia Queries</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-39">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس التاسع والثلاثون: viewport وMedia Queries</h1>
+      <p class="lead">
+        نبدأ وحدة «التجاوب». في هذا الدرس نتعلم أساس التصميم المتجاوب: وسم
+        <code dir="ltr">meta viewport</code> الذي يخبر المتصفح أن يعرض الصفحة بعرض الجهاز، و
+        <code dir="ltr">media queries</code> التي تطبق قواعد CSS مختلفة بحسب حجم الشاشة.
+        هما مفتاح ظهور الموقع بشكل صحيح على الموبايل والتابلت والكمبيوتر.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="viewport">
+      <h2>وسم viewport</h2>
+      <p>
+        بدونه، يعرض الموبايل الصفحة كأنها شاشة كمبيوتر ثم يصغرها. النتيجة: نص صغير ومحتوى غير قابل للقراءة.
+        الحل: هذا الوسم في <code>head</code> كل صفحة:
+      </p>
+      <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">width=device-width</code>: اجعل عرض الصفحة = عرض شاشة الجهاز.</li>
+        <li><code dir="ltr">initial-scale=1</code>: مستوى التكبير الافتراضي = 100%.</li>
+        <li>لا تضع <code dir="ltr">user-scalable=no</code>، فهو يمنع المستخدم من التكبير (سيئ للإتاحة).</li>
+      </ul>
+      <p>
+        <strong>ملاحظة:</strong> هذا الوسم لا يغيّر شيئًا في التخطيط؛ هو يخبر المتصفح فقط بالعرض الصحيح
+        الذي تبني عليه CSS.
+      </p>
+    </section>
+
+    <section id="media-queries">
+      <h2>Media Queries: القواعد المشروطة</h2>
+      <p>
+        نطبق قواعد CSS فقط عند تحقق شرط معين (عرض الشاشة، نوع الوسائط):
+      </p>
+      <pre><code>@media (max-width: 600px) {
+    .container {
+        padding: 12px;
+    }
+}</code></pre>
+      <ul>
+        <li>كل ما بداخل <code dir="ltr">@media</code> يطبَّق عندما يتحقق الشرط.</li>
+        <li><code dir="ltr">max-width: 600px</code>: عندما يكون عرض الشاشة 600px أو أقل.</li>
+        <li><code dir="ltr">min-width: 601px</code>: عندما يكون العرض 601px أو أكثر.</li>
+      </ul>
+
+      <h3>أنواع شائعة</h3>
+      <pre><code>/* شاشات صغيرة */
+@media (max-width: 599px) { ... }
+
+/* شاشات متوسطة */
+@media (min-width: 600px) and (max-width: 1023px) { ... }
+
+/* شاشات كبيرة */
+@media (min-width: 1024px) { ... }
+
+/* اتجاه الشاشة */
+@media (orientation: landscape) { ... }
+
+/* وضع الطباعة */
+@media print { ... }
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) { ... }
+
+/* الوضع الداكن */
+@media (prefers-color-scheme: dark) { ... }</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح media queries: عرض كبير، متوسط، صغير، مع تغيير عدد الأعمدة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="560" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">شاشة كبيرة</text>
+          <rect x="480" y="40" width="150" height="100" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="484" y="44" width="46" height="92" fill="#dbeafe" stroke="#2563eb"/>
+          <rect x="534" y="44" width="46" height="92" fill="#dbeafe" stroke="#2563eb"/>
+          <rect x="584" y="44" width="42" height="92" fill="#dbeafe" stroke="#2563eb"/>
+
+          <text x="345" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">شاشة متوسطة</text>
+          <rect x="270" y="40" width="150" height="100" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="274" y="44" width="70" height="92" fill="#dcfce7" stroke="#16a34a"/>
+          <rect x="348" y="44" width="68" height="92" fill="#dcfce7" stroke="#16a34a"/>
+
+          <text x="130" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">شاشة صغيرة</text>
+          <rect x="40" y="40" width="180" height="100" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+          <rect x="44" y="44" width="172" height="92" fill="#fef9c3" stroke="#ca8a04"/>
+
+          <text x="320" y="180" text-anchor="middle" font-size="12" fill="#334155">media queries تغيّر التخطيط بحسب عرض الشاشة</text>
+          <text x="320" y="210" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">@media (max-width: 600px) { ... }</text>
+        </svg>
+        <figcaption>media queries: قواعد مشروطة بحجم الشاشة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="breakpoints">
+      <h2>اختيار نقاط الانكسار (Breakpoints)</h2>
+      <p>
+        لا توجد نقاط «سحرية». اختر بناءً على التصميم نفسه: عندما يبدو التصميم مزدحمًا، هذه نقطة انكسار.
+        وأشهر قيم البداية:
+      </p>
+      <ul>
+        <li><strong>599px</strong> أو أقل: موبايل.</li>
+        <li><strong>600–1023px</strong>: تابلت.</li>
+        <li><strong>1024px+</strong>: كمبيوتر.</li>
+      </ul>
+      <p>
+        وتجنّب نقاط كثيرة جدًا. ثلاث نقاط تكفي 90% من التصاميم.
+      </p>
+    </section>
+
+    <section id="order">
+      <h2>ترتيب الـ media queries</h2>
+      <p>
+        الترتيب مهم: القواعد الأحدث تتغلب على الأقدم لو تساوت الأولوية.
+      </p>
+      <p>
+        <strong>الأفضل:</strong> اكتب قواعد الجوال أولًا، ثم الشاشات الأكبر بـ <code dir="ltr">min-width</code>.
+        تُسمى هذه الطريقة «Mobile-first»، وسنراها في الدرس القادم بالتفصيل.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <pre><code>@media (max-width: 600px) {
+    body {
+        font-size: 1rem;
+    }
+    main {
+        padding: 14px 10px 60px;
+    }
+    header {
+        padding: 20px 16px;
+    }
+    section {
+        padding: 16px 14px;
+    }
+    .lesson-nav {
+        flex-direction: column;
+    }
+}</code></pre>
+      <p>
+        على الشاشات الصغيرة: حشو أقل، خط أصغر، أزرار التنقل عمودية.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان وسم viewport:</strong> فيبدو الموقع مصغّرًا على الموبايل.</li>
+        <li><strong>إضافة <code dir="ltr">user-scalable=no</code>:</strong> يمنع التكبير، مخالف للإتاحة.</li>
+        <li><strong>نقاط انكسار كثيرة:</strong> صعوبة صيانة.</li>
+        <li><strong>ترتيب عكسي:</strong> قواعد الموبايل بعد قواعد الكمبيوتر تسبب تعارضًا.</li>
+        <li><strong>الاعتماد على العرض فقط:</strong> بعض الحالات تحتاج <code dir="ltr">orientation</code> أو <code dir="ltr">prefers-reduced-motion</code>.</li>
+        <li><strong>عدم اختبار التصميم في المتصفح على أجهزة حقيقية:</strong> استخدم Device Mode في أدوات المطور.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>ضع <code>div.box</code> بخلفية، حشو، ونص.</li>
+        <li>جرّب: <code dir="ltr">.box { background: #dbeafe; padding: 24px; }</code>.</li>
+        <li>أضف: <code dir="ltr">@media (max-width: 600px) { .box { background: #dcfce7; } }</code>.</li>
+        <li>صغّر النافذة تحت 600px، وشوف اللون يتغير تلقائيًا.</li>
+        <li>جرّب <code dir="ltr">@media (min-width: 1024px) { .box { padding: 48px; } }</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: بطاقة متجاوبة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>بطاقة بعرض 100%، حشو 16px، حدود خفيفة.</li>
+        <li>على الشاشات &gt; 600px: عرض أقصى 400px، توسيط.</li>
+        <li>على الشاشات &lt; 600px: عرض 100% بلا توسيط (تملأ الأب)، حشو 12px.</li>
+        <li>أضف وسم viewport في head.</li>
+        <li>اختبرها في Device Mode.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.card {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+@media (min-width: 600px) {
+    .card {
+        max-width: 400px;
+        padding: 16px;
+        margin: 0 auto;
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>وسم <code dir="ltr">meta viewport</code> ضروري في كل صفحة.</li>
+        <li><code dir="ltr">@media</code> يطبق قواعد CSS بحسب شرط (عرض، اتجاه، وضع).</li>
+        <li>استخدم نقاط انكسار قليلة (٢–٣).</li>
+        <li>ترتيب media queries مهم؛ Mobile-first (min-width) أنظف.</li>
+        <li>لا تمنع التكبير (<code dir="ltr">user-scalable=no</code>).</li>
+        <li>جرّب في Device Mode، والأفضل على جهاز حقيقي.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-38.html">الدرس السابق: Grid: التجاوب التلقائي</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-40.html">الدرس التالي: التصميم للموبايل أولاً</a>
+    </nav>
+  </main>
+</body>
+</html>

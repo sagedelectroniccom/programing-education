@@ -1,0 +1,231 @@
+/* Account page styles (used together with home.css) */
+
+/* ---------- My info ---------- */
+.info-list {
+    display: grid;
+    gap: 12px;
+}
+
+.info-list div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--light-blue);
+}
+
+.info-list dt {
+    font-weight: bold;
+}
+
+.info-list dd {
+    color: var(--gray);
+    overflow-wrap: anywhere;
+}
+
+.info-list .ltr-value {
+    direction: ltr;
+    text-align: right;
+}
+
+/* ---------- Progress per track ---------- */
+.track-progress {
+    margin-top: 14px;
+}
+
+.track-progress label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.track-progress label span {
+    font-weight: normal;
+    color: var(--gray);
+}
+
+/* ---------- Forms ---------- */
+.account-form {
+    max-width: 420px;
+}
+
+.account-form .field {
+    margin-bottom: 16px;
+}
+
+.account-form label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.account-form input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #FAFDFF;
+    color: var(--navy);
+
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Passwords are typed left-to-right, but stay aligned to the right */
+.account-form input[type="password"] {
+    direction: ltr;
+    text-align: right;
+}
+
+.account-form input:focus {
+    border-color: var(--mint-dark);
+    box-shadow: 0 0 0 3px rgba(69, 191, 165, 0.15);
+}
+
+.account-form input.invalid {
+    border-color: #E55353;
+}
+
+.account-form .error {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--error);
+}
+
+.account-form .error:empty {
+    display: none;
+}
+
+.content .account-form .form-message {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.content .account-form .form-message:empty,
+.confirm-panel .form-message:empty {
+    display: none;
+}
+
+.account-form .form-message.success {
+    color: #1F7A4D;
+}
+
+.account-form .form-message.fail {
+    color: var(--error);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    background: var(--mint);
+    color: #174F48;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #70D6B8;
+}
+
+.btn-secondary {
+    background: var(--light-blue);
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--border);
+}
+
+.btn-danger {
+    background: var(--error);
+    color: var(--white);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #9B2323;
+}
+
+/* ---------- Danger zone ---------- */
+.content section.danger-zone {
+    border: 2px solid #F5B5B5;
+}
+
+.danger-zone h2 {
+    color: var(--error);
+}
+
+.danger-zone p {
+    margin-bottom: 14px;
+}
+
+/* ---------- Delete confirmation popup ---------- */
+.confirm-dialog {
+    margin: auto;
+    padding: 0;
+
+    width: min(460px, calc(100% - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+
+    border: none;
+    border-radius: 20px;
+
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 20px 60px rgba(32, 59, 99, 0.3);
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(32, 59, 99, 0.45);
+}
+
+.confirm-panel {
+    max-width: none;
+    padding: 24px;
+}
+
+.confirm-panel h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: var(--error);
+}
+
+.confirm-panel > p {
+    margin-bottom: 16px;
+    color: var(--gray);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.confirm-panel .form-message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--error);
+}
+
+@media (max-width: 800px) {
+    .confirm-panel {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثاني والعشرون: الظلال box-shadow</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-22">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثاني والعشرون: الظلال box-shadow</h1>
+      <p class="lead">
+        الظلال تمنح العناصر عمقًا، وتفصلها عن الخلفية، وتلفت الانتباه. في هذا الدرس نتعلم
+        <code>box-shadow</code> التي تضيف ظلًا حول أي عنصر. ونعرف أجزاءها الخمسة، والفرق بين الظل الخارجي
+        والداخلي، والظلال المتعددة، وكيف نستخدمها باعتدال دون إثقال التصميم.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو -->
+    <section id="what">
+      <h2>ما هو box-shadow؟</h2>
+      <p>
+        خاصية CSS تضيف ظلًا حول صندوق العنصر. فائدتها:
+      </p>
+      <ul>
+        <li>إضافة <strong>عمق بصري</strong> للصفحة المسطحة.</li>
+        <li><strong>فصل العناصر</strong> عن الخلفية (مثل البطاقات على خلفية بيضاء).</li>
+        <li><strong>لفت الانتباه</strong> لعنصر مهم (زر أساسي، نافذة منبثقة).</li>
+        <li><strong>إبراز الحالة</strong> عند التحويم أو التركيز.</li>
+      </ul>
+      <p>
+        الظل لا يؤثر في تخطيط العنصر ولا في حجمه، فهو مجرد رسم بصري. ولا يزيح أي عنصر آخر.
+      </p>
+    </section>
+
+    <!-- الأجزاء -->
+    <section id="parts">
+      <h2>أجزاء الظل الخمسة</h2>
+      <p>
+        صيغة <code>box-shadow</code>:
+      </p>
+      <pre><code>box-shadow: offset-x offset-y blur spread color;</code></pre>
+      <dl>
+        <dt><code dir="ltr">offset-x</code> (إلزامي)</dt>
+        <dd>الإزاحة الأفقية. موجبة = يمين، سالبة = يسار.</dd>
+
+        <dt><code dir="ltr">offset-y</code> (إلزامي)</dt>
+        <dd>الإزاحة الرأسية. موجبة = أسفل، سالبة = أعلى.</dd>
+
+        <dt><code dir="ltr">blur</code> (اختياري)</dt>
+        <dd>درجة التمويه. صفر = حاد، أكبر = ناعم. الافتراضي 0.</dd>
+
+        <dt><code dir="ltr">spread</code> (اختياري)</dt>
+        <dd>تمدّد الظل أو تقلصه. موجب = أكبر، سالب = أصغر. الافتراضي 0.</dd>
+
+        <dt><code dir="ltr">color</code> (اختياري)</dt>
+        <dd>لون الظل. الافتراضي: لون النص الحالي. استخدم <code dir="ltr">rgba()</code> أو <code dir="ltr">hsla()</code> للشفافية.</dd>
+      </dl>
+
+      <!-- صورة 1: أجزاء الظل -->
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="رسم يوضح أجزاء box-shadow: الإزاحة الأفقية والرأسية، والتمويه، والتمدد، واللون"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">أجزاء box-shadow</text>
+
+          <!-- العنصر الأصلي -->
+          <rect x="270" y="70" width="200" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+
+          <!-- الظل -->
+          <rect x="285" y="90" width="200" height="80" rx="8" fill="rgba(15, 23, 42, 0.15)" filter="url(#blur)"/>
+
+          <!-- الأسهم -->
+          <line x1="470" y1="110" x2="510" y2="110" stroke="#ea580c" stroke-width="2"/>
+          <polygon points="510,110 500,105 500,115" fill="#ea580c"/>
+          <text x="520" y="114" text-anchor="start" font-size="11" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">offset-x</text>
+
+          <line x1="380" y1="150" x2="380" y2="190" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="380,190 374,180 386,180" fill="#16a34a"/>
+          <text x="380" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">offset-y</text>
+
+          <text x="145" y="80" text-anchor="start" font-size="11" fill="#334155">كلما زاد blur، صار الظل ناعمًا</text>
+          <text x="145" y="100" text-anchor="start" font-size="11" fill="#334155">spread يكبّر أو يصغّر الظل</text>
+          <text x="145" y="120" text-anchor="start" font-size="11" fill="#334155">color مع rgba للشفافية</text>
+
+          <!-- الصيغة -->
+          <rect x="20" y="228" width="600" height="36" rx="8" fill="#0f172a"/>
+          <text x="320" y="252" text-anchor="middle" font-size="13" fill="#e2e8f0"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">box-shadow: 0 4px 8px 0 rgba(0,0,0,0.1);</text>
+        </svg>
+        <figcaption>أجزاء box-shadow الخمسة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- أمثلة -->
+    <section id="examples">
+      <h2>أمثلة شائعة</h2>
+      <h3>ظل خفيف للبطاقات</h3>
+      <pre><code>.card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}</code></pre>
+
+      <h3>ظل متوسط</h3>
+      <pre><code>.panel {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}</code></pre>
+
+      <h3>ظل عائم (نافذة منبثقة)</h3>
+      <pre><code>.modal {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}</code></pre>
+
+      <h3>ظل ملون</h3>
+      <pre><code>.button {
+    background: #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}</code></pre>
+
+      <h3>ظل داخلي (inset)</h3>
+      <pre><code>.field {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}</code></pre>
+      <p>
+        كلمة <code dir="ltr">inset</code> تجعل الظل <strong>داخل</strong> العنصر بدلًا من خارجه.
+        تُستخدم في حقول الإدخال لإعطاء إحساس بالعمق.
+      </p>
+
+      <!-- صورة 2: أنواع ظلال -->
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="مقارنة بين أربعة ظلال: خفيف، متوسط، عائم، وداخلي"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <defs>
+            <filter id="shadow-soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+            <filter id="shadow-medium" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="6"/>
+            </filter>
+            <filter id="shadow-float" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="10"/>
+            </filter>
+          </defs>
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- خفيف -->
+          <text x="560" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">خفيف</text>
+          <rect x="500" y="50" width="120" height="70" rx="6" fill="rgba(15,23,42,0.06)" filter="url(#shadow-soft)" transform="translate(0 4)"/>
+          <rect x="500" y="50" width="120" height="70" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="560" y="90" text-anchor="middle" font-size="11" fill="#0f172a">2px 8px</text>
+
+          <!-- متوسط -->
+          <text x="390" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">متوسط</text>
+          <rect x="330" y="50" width="120" height="70" rx="6" fill="rgba(15,23,42,0.12)" filter="url(#shadow-medium)" transform="translate(0 6)"/>
+          <rect x="330" y="50" width="120" height="70" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="390" y="90" text-anchor="middle" font-size="11" fill="#0f172a">4px 12px</text>
+
+          <!-- عائم -->
+          <text x="220" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">عائم</text>
+          <rect x="160" y="50" width="120" height="70" rx="6" fill="rgba(15,23,42,0.2)" filter="url(#shadow-float)" transform="translate(0 14)"/>
+          <rect x="160" y="50" width="120" height="70" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="220" y="90" text-anchor="middle" font-size="11" fill="#0f172a">20px 40px</text>
+
+          <!-- داخلي -->
+          <text x="55" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">داخلي</text>
+          <rect x="20" y="50" width="100" height="70" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="20" y="50" width="100" height="70" rx="6" fill="none" stroke="rgba(15,23,42,0.2)" stroke-width="4"/>
+          <text x="70" y="90" text-anchor="middle" font-size="11" fill="#0f172a">inset</text>
+
+          <!-- الشرح -->
+          <text x="320" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">الظل يعطي عُمقًا، لكن الإفراط يفسد التصميم</text>
+
+          <rect x="20" y="188" width="600" height="76" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="210" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">نصيحة</text>
+          <text x="320" y="232" text-anchor="middle" font-size="12" fill="#0f172a">اختر ظلًا واحدًا لكل تصميم، والتزم به</text>
+          <text x="320" y="252" text-anchor="middle" font-size="12" fill="#0f172a">استخدم rgba بلون العنصر أو #0f172a للظلال</text>
+        </svg>
+        <figcaption>أمثلة على ظلال من خفيفة إلى عائمة، وظل داخلي.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ظلال متعددة -->
+    <section id="multiple">
+      <h2>ظلال متعددة</h2>
+      <p>
+        يمكن إضافة أكثر من ظل بفاصلة. الظل الأول هو الأعلى (فوق غيره):
+      </p>
+      <pre><code>.layered {
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.06),
+        0 4px 8px rgba(0, 0, 0, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.1);
+}</code></pre>
+      <p>
+        الظلال المتعددة تخلق تأثير «عمق واقعي» أكثر من ظل واحد ثقيل. فكل ظل بدرجة تمويه مختلفة
+        يعطي طبقة من العمق.
+      </p>
+    </section>
+
+    <!-- الظل والنص -->
+    <section id="text-vs-box">
+      <h2>الفرق بين box-shadow وtext-shadow</h2>
+      <dl>
+        <dt><code>box-shadow</code></dt>
+        <dd>ظل حول <strong>صندوق العنصر</strong>. يقبل <code dir="ltr">spread</code> و<code dir="ltr">inset</code>.</dd>
+
+        <dt><code>text-shadow</code></dt>
+        <dd>ظل حول <strong>كل حرف من النص</strong> (تعلمناه في الدرس ١٣). لا يقبل <code dir="ltr">spread</code> ولا <code dir="ltr">inset</code>.</dd>
+      </dl>
+      <pre><code>.card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}</code></pre>
+    </section>
+
+    <!-- استخدامات -->
+    <section id="uses">
+      <h2>متى نستخدم الظلال؟</h2>
+      <ul>
+        <li><strong>البطاقات:</strong> ظل خفيف يفصلها عن الخلفية.</li>
+        <li><strong>الأزرار:</strong> ظل ملون يعطي إحساسًا بالحيوية.</li>
+        <li><strong>النوافذ المنبثقة:</strong> ظل ثقيل يجعلها «تطفو» فوق المحتوى.</li>
+        <li><strong>حقول الإدخال:</strong> ظل داخلي يوحي بالعمق.</li>
+        <li><strong>حالات hover:</strong> زيادة الظل عند التحويم لتفاعل واضح.</li>
+      </ul>
+      <pre><code>.card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}</code></pre>
+      <p>
+        <strong>تنبيه إتاحة:</strong> التغيير بـ hover وحده لا يعمل على الموبايل ولا مع لوحة المفاتيح.
+        أضف حالة <code dir="ltr">:focus-visible</code> لتحسين الإتاحة:
+      </p>
+      <pre><code>.card:hover,
+.card:focus-visible {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}</code></pre>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم الظلال:</p>
+      <pre><code>:root {
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+section {
+    box-shadow: var(--shadow);
+}
+
+#toc {
+    box-shadow: var(--shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --shadow: none;
+    }
+}</code></pre>
+      <ul>
+        <li><strong>ظل واحد خفيف</strong> لكل الأقسام، متسق في كل الصفحات.</li>
+        <li><strong>متغير <code dir="ltr">--shadow</code></strong> يمكن تغييره من مكان واحد.</li>
+        <li><strong>في الوضع الداكن:</strong> نلغيه، لأن الظل الفاتح على خلفية داكنة لا يبدو طبيعيًا.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>ظل ثقيل جدًا:</strong> يجعل التصميم ثقيلًا ومزعجًا. الظلال الهادئة أفضل.</li>
+        <li><strong>ظل في كل عنصر:</strong> يفقد التصميم تمايزه. احفظها للعناصر المهمة.</li>
+        <li><strong>لون ظل أسود 100%:</strong> صعب أن يبدو طبيعيًا. استخدم <code dir="ltr">rgba(0,0,0,0.1)</code> أو لونًا قريبًا من العنصر.</li>
+        <li><strong>استخدام الظل للتأكيد بدل الحدود:</strong> أحيانًا يكون الحد أنسب.</li>
+        <li><strong>نسيان <code dir="ltr">inset</code> في بداية الظل:</strong> فيصبح خارجيًا.</li>
+        <li><strong>عدم مراعاة الوضع الداكن:</strong> الظل الداكن على خلفية داكنة غير مرئي.</li>
+        <li><strong>الاعتماد على hover للتفاعل:</strong> لا يعمل على الموبايل ولا مع لوحة المفاتيح.</li>
+        <li><strong>أداء على عناصر متحركة:</strong> الظل الثقيل على عنصر متحرك يسبب تهنيجًا في بعض المتصفحات.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;عنوان البطاقة&lt;/h2&gt;
+  &lt;p&gt;نص داخل البطاقة.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.card { padding: 24px; border-radius: 12px; background: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }</code>، وشغّل.</li>
+        <li>جرّب تغيير <code dir="ltr">offset-y</code> من 2 إلى 8. لاحظ كم أصبح الظل أوضح.</li>
+        <li>جرّب <code dir="ltr">spread: 4px</code> بعد blur: <code dir="ltr">box-shadow: 0 4px 8px 4px rgba(0,0,0,0.15);</code>.</li>
+        <li>أضف ظلًا داخليًا: <code dir="ltr">box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);</code>.</li>
+        <li>جرّب ظلالًا متعددة (ظلين أو ثلاثة) بفاصلة.</li>
+        <li>جرّب ظلًا بلون مختلف، مثل أزرق شفاف، على زر.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة بظل احترافي</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>div</code> بـ <code dir="ltr">class="card"</code> فيه عنوان <code>h2</code> وفقرة.</li>
+        <li>البطاقة: خلفية بيضاء، حشو 24px، زوايا مستديرة 12px.</li>
+        <li>ظل خفيف: <code dir="ltr">0 2px 8px rgba(0, 0, 0, 0.08)</code>.</li>
+        <li><code dir="ltr">transition: box-shadow 0.2s;</code> لتغيير ناعم.</li>
+        <li>عند <code dir="ltr">:hover</code> و<code dir="ltr">:focus-visible</code>: ظل أعمق <code dir="ltr">0 8px 24px rgba(0, 0, 0, 0.15)</code>.</li>
+        <li>البطاقة <code>tabindex="0"</code> لتكون قابلة للتركيز بلوحة المفاتيح (اختياري).</li>
+        <li>جرّبها على الموبايل، وشوف كيف يبدو الظل.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.card {
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover,
+.card:focus-visible {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    outline: none;
+}</code></pre>
+        <pre><code>&lt;div class="card" tabindex="0"&gt;
+  &lt;h2&gt;عنوان البطاقة&lt;/h2&gt;
+  &lt;p&gt;نص داخل البطاقة.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>box-shadow</code> تضيف ظلًا حول صندوق العنصر، ولا تؤثر في حجمه ولا في التخطيط.</li>
+        <li>الصيغة: <code dir="ltr">offset-x offset-y blur spread color</code>.</li>
+        <li>الأوليان إلزاميتان، والبواقي اختيارية.</li>
+        <li><code dir="ltr">inset</code> في بداية الظل تجعله داخليًا.</li>
+        <li>يمكن إضافة ظلال متعددة بفاصلة، لعمق أكثر واقعية.</li>
+        <li>استخدم <code dir="ltr">rgba()</code> للشفافية، والألوان الهادئة.</li>
+        <li>لا تُفرط في الظلال: ظل واحد لكل تصميم، والتزم به.</li>
+        <li>لا تعتمد على <code dir="ltr">hover</code> وحده، أضف <code dir="ltr">:focus-visible</code> للإتاحة.</li>
+        <li>في الوضع الداكن، قد تحتاج إلغاء الظل أو تغيير لونه.</li>
+        <li>هي مختلفة عن <code>text-shadow</code> التي تظلّل الحروف، لا الصندوق.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-21.html">الدرس السابق: الحدود والزوايا المستديرة</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-23.html">الدرس التالي: العرض والارتفاع وoverflow وbox-sizing</a>
+    </nav>
+  </main>
+
+</body>
+</html>

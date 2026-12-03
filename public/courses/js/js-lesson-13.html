@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثالث عشر: else if والشروط المتداخلة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-13">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثالث عشر: else if والشروط المتداخلة</h1>
+      <p class="lead">
+        في الدرس السابق تعلمنا if وelse. في هذا الدرس نتعمق في <code dir="ltr">else if</code>
+        لبناء قرارات متعددة المستويات، وفي الشروط المتداخلة (شرط داخل شرط). ونتعلم كيف نبني منطقًا
+        واضحًا، ونتجنب الأخطاء الشائعة في ترتيب الشروط.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="else-if">
+      <h2>else if: شروط متتالية</h2>
+      <p>
+        عندما تحتاج أكثر من حالتين، استخدم <code dir="ltr">else if</code>:
+      </p>
+      <pre><code>let score = 85;
+
+if (score >= 90) {
+  console.log("A");
+} else if (score >= 80) {
+  console.log("B");
+} else if (score >= 70) {
+  console.log("C");
+} else if (score >= 60) {
+  console.log("D");
+} else {
+  console.log("F");
+}</code></pre>
+      <p>
+        سيُنفَّذ أول شرط يتحقق فقط. عندما تصل إلى 85، يتحقق الشرط الثاني (score &gt;= 80)،
+        ويُنفَّذ كوده، ثم يتوقف.
+      </p>
+    </section>
+
+    <section id="order">
+      <h2>ترتيب الشروط</h2>
+      <p>
+        <strong>القاعدة:</strong> ابدأ بالشروط الأضيق أو الأعلى قيمة، ثم الأوسع.
+      </p>
+      <p>
+        <strong>خطأ شائع:</strong>
+      </p>
+      <pre><code>if (score >= 50) {
+  console.log("ناجح");
+} else if (score >= 90) {
+  console.log("ممتاز");  // لن يُنفَّذ أبدًا!
+}</code></pre>
+      <p>
+        لأن كل درجة أعلى من 90 تحقق الشرط الأول أيضًا، فلن يصل التنفيذ إلى else if الثاني.
+      </p>
+      <p>
+        <strong>الصحيح:</strong>
+      </p>
+      <pre><code>if (score >= 90) {
+  console.log("ممتاز");
+} else if (score >= 50) {
+  console.log("ناجح");
+} else {
+  console.log("راسب");
+}</code></pre>
+    </section>
+
+    <section id="nested">
+      <h2>الشروط المتداخلة</h2>
+      <p>
+        يمكن وضع if داخل if. مفيد عندما نتحقق من شيء، ثم من شيء آخر:
+      </p>
+      <pre><code>let age = 25;
+let hasLicense = true;
+
+if (age >= 18) {
+  if (hasLicense) {
+    console.log("يمكنك القيادة");
+  } else {
+    console.log("تحتاج رخصة");
+  }
+} else {
+  console.log("لم تبلغ السن القانونية");
+}</code></pre>
+      <p>
+        هذا الكود يعبّر عن:
+      </p>
+      <ul>
+        <li>إذا كان العمر ≥ 18، فتحقق من الرخصة.</li>
+        <li>إذا كان أقل من 18، لا يمكن القيادة أصلًا.</li>
+      </ul>
+    </section>
+
+    <section id="simplify">
+      <h2>تبسيط الشروط المتداخلة</h2>
+      <p>
+        أحيانًا يمكن استخدام <code dir="ltr">&amp;&amp;</code> بدل التداخل:
+      </p>
+      <pre><code>// متداخل
+if (age >= 18) {
+  if (hasLicense) {
+    console.log("يمكنك القيادة");
+  }
+}
+
+// مبسّط
+if (age >= 18 && hasLicense) {
+  console.log("يمكنك القيادة");
+}</code></pre>
+      <p>
+        متى نستخدم كل شكل؟
+      </p>
+      <ul>
+        <li><strong>التداخل:</strong> عندما تحتاج رسالة خطأ مختلفة لكل حالة (تحت السن / بدون رخصة).</li>
+        <li><strong>التبسيط:</strong> عندما يكفي ردّ فعل واحد.</li>
+      </ul>
+    </section>
+
+    <section id="guard-clauses">
+      <h2>الجمل الحارسة (Guard Clauses)</h2>
+      <p>
+        نمط شائع لتبسيط الكود: تحقق من الشروط السلبية أولًا وارجع مبكرًا.
+      </p>
+      <pre><code>function canDrive(age, hasLicense) {
+  if (age < 18) return "لم تبلغ السن القانونية";
+  if (!hasLicense) return "تحتاج رخصة";
+  return "يمكنك القيادة";
+}</code></pre>
+      <p>
+        هذا أوضح من التداخل العميق، ويُقرأ من أعلى إلى أسفل.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="مقارنة بين شروط متداخلة وشروط متسلسلة بالحارس"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">متداخل مقابل حارس</text>
+
+          <!-- متداخل -->
+          <text x="500" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">متداخل</text>
+          <rect x="330" y="66" width="290" height="180" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="90">if (age &gt;= 18) {</text>
+            <text x="362" y="108">if (hasLicense) {</text>
+            <text x="378" y="126">return "يمكنك القيادة";</text>
+            <text x="362" y="144">} else {</text>
+            <text x="378" y="162">return "بدون رخصة";</text>
+            <text x="362" y="180">}</text>
+            <text x="346" y="198">} else {</text>
+            <text x="362" y="216">return "تحت السن";</text>
+            <text x="346" y="234">}</text>
+          </g>
+
+          <!-- حارس -->
+          <text x="180" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">حارس</text>
+          <rect x="20" y="66" width="290" height="180" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="94">if (age &lt; 18) {</text>
+            <text x="52" y="112">return "تحت السن";</text>
+            <text x="36" y="130">}</text>
+            <text x="36" y="154">if (!hasLicense) {</text>
+            <text x="52" y="172">return "بدون رخصة";</text>
+            <text x="36" y="190">}</text>
+            <text x="36" y="214">return "يمكنك القيادة";</text>
+          </g>
+        </svg>
+        <figcaption>الحارس يقرأ من أعلى لأسفل، بلا تداخل.</figcaption>
+      </figure>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نستخدم <code dir="ltr">else if</code> لرسائل الكويز:
+      </p>
+      <pre><code>if (optionIndex === item.answer) {
+  feedback.className = 'quiz-feedback ok';
+  feedback.textContent = '✓ إجابة صحيحة';
+} else {
+  feedback.className = 'quiz-feedback no';
+  feedback.textContent = '✗ إجابة خاطئة، جرّب إجابة أخرى.';
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>ترتيب شروط غير مناسب:</strong> شرط واسع أولًا يمنع الشروط الأضيق.</li>
+        <li><strong>الإفراط في التداخل:</strong> يصعب القراءة. استخدم الحارس أو <code dir="ltr">&amp;&amp;</code>.</li>
+        <li><strong>نسيان <code dir="ltr">else</code>:</strong> في بعض الحالات، الأفضل إضافة حالة افتراضية.</li>
+        <li><strong>تكرار الشروط:</strong> نفس الشرط في else if مختلف.</li>
+        <li><strong>عدم اختبار جميع الحالات:</strong> جرّب شروطًا مختلفة (حدود، قيم متوسطة).</li>
+        <li><strong>استخدام <code dir="ltr">=</code> بدل <code dir="ltr">===</code>:</strong> خطأ منطقي صامت.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب if-else if للدرجات: 95، 85، 75، 65، 45.</li>
+        <li>جرّب التداخل: <code dir="ltr">if (age &gt;= 18) { if (hasLicense) {...} }</code>.</li>
+        <li>أعد كتابتها بـ <code dir="ltr">&amp;&amp;</code> وشوف الفرق.</li>
+        <li>جرّب الحارس: <code dir="ltr">if (age &lt; 18) return "قاصر";</code> ثم باقي الشروط.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: نظام تسجيل</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">let isLoggedIn = true;</code> و<code dir="ltr">let isVerified = false;</code>.</li>
+        <li>اطبع:
+          <ul>
+            <li>إذا لم يسجل: «سجّل الدخول».</li>
+            <li>إذا سجّل ولم يوثّق: «وثّق حسابك».</li>
+            <li>إذا سجّل ووثّق: «مرحبًا بك في حسابك».</li>
+          </ul>
+        </li>
+        <li>جرّب القيم الثلاثة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let isLoggedIn = true;
+let isVerified = false;
+
+if (!isLoggedIn) {
+  console.log("سجّل الدخول");
+} else if (!isVerified) {
+  console.log("وثّق حسابك");
+} else {
+  console.log("مرحبًا بك في حسابك");
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code dir="ltr">else if</code> لشروط متعددة، ويُنفَّذ أول شرط يتحقق فقط.</li>
+        <li>ترتيب الشروط مهم: الأضيق أولًا، ثم الأوسع.</li>
+        <li>الشروط المتداخلة تعطي تفصيلًا أكثر، لكن قد تصعب القراءة.</li>
+        <li>الحارس (return مبكر) يبسط التداخل.</li>
+        <li>استخدم <code dir="ltr">&amp;&amp;</code> لتبسيط الشروط المتداخلة عند عدم الحاجة للتفصيل.</li>
+        <li>اختبر جميع الحالات، خصوصًا الحدود.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-12.html">الدرس السابق: if وelse</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-14.html">الدرس التالي: switch</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما حالات Promise؟",
+    "options": [
+      "pending، fulfilled، rejected",
+      "new، old، done",
+      "start، middle، end"
+    ],
+    "answer": 0,
+    "explain": "Promise له ثلاث حالات: pending (قيد الانتظار)، fulfilled (نجح)، rejected (فشل). بعد النجاح أو الفشل، لا يتغير."
+  },
+  {
+    "q": "ما وظيفة .then؟",
+    "options": [
+      "تنفّذ عند الفشل",
+      "تنفّذ عند النجاح، وتستقبل القيمة",
+      "تحذف Promise"
+    ],
+    "answer": 1,
+    "explain": ".then يُنفَّذ عند النجاح، ويستقبل القيمة. .catch عند الفشل. .finally دائمًا."
+  },
+  {
+    "q": "ما الفرق بين Promise.all وPromise.allSettled؟",
+    "options": [
+      "لا فرق",
+      "all يفشل عند فشل أي واحد، allSettled يعطي نتائج كلها مع حالاتها",
+      "allSettled أسرع"
+    ],
+    "answer": 1,
+    "explain": "Promise.all يفشل عند فشل أول Promise. allSettled ينتظر الكل ويعطي مصفوفة بحالة كل واحدة وقيمتها/سببها."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "q": "ما نوع البيانات الذي يخزنه localStorage؟",
+    "options": ["أي نوع", "النصوص (strings) فقط", "الصور"],
+    "answer": 1,
+    "explain": "localStorage يخزن نصوصًا فقط. للكائنات والمصفوفات، استخدم JSON.stringify قبل الحفظ."
+  },
+  {
+    "q": "كيف نحفظ كائنًا في localStorage؟",
+    "options": [
+      "localStorage.setItem('user', user)",
+      "localStorage.setItem('user', JSON.stringify(user))",
+      "localStorage.save('user', user)"
+    ],
+    "answer": 1,
+    "explain": "يجب تحويل الكائن إلى نص JSON قبل الحفظ. عند القراءة، استخدم JSON.parse."
+  },
+  {
+    "q": "هل نضع كلمة مرور في localStorage؟",
+    "options": [
+      "نعم، إنها آمنة",
+      "لا، يمكن لأي سكربت أو مستخدم رؤيتها",
+      "فقط في HTTPS"
+    ],
+    "answer": 1,
+    "explain": "localStorage مكشوفة للمستخدم ولأي سكربت. لا تُخزّن فيها بيانات حساسة مثل كلمات المرور أو بطاقات الائتمان."
+  }
+]

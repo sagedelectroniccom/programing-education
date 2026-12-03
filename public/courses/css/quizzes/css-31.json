@@ -1,0 +1,28 @@
+[
+  {
+    "q": "ما القيمة الافتراضية لـ position؟",
+    "options": ["relative", "static", "absolute"],
+    "answer": 1,
+    "explain": "static هو الافتراضي، ولا تستجيب خصائص الإزاحة (top/right/bottom/left) معه. تحتاج position مختلفًا لتستخدمها."
+  },
+  {
+    "q": "لماذا نضع position: relative على الأب قبل استخدام absolute في الابن؟",
+    "options": [
+      "لتزيين الأب",
+      "ليتحدد موضع الابن المطلق بالنسبة للأب بدل الصفحة",
+      "لأن absolute يعمل فقط داخل relative"
+    ],
+    "answer": 1,
+    "explain": "absolute يتحدد بالنسبة لأقرب أب position غير static. لو لم يوجد، يطير إلى الصفحة. relative على الأب يضمن تحديد الموضع المناسب."
+  },
+  {
+    "q": "ما الفرق بين relative وabsolute في التدفق؟",
+    "options": [
+      "relative يخرج من التدفق، وabsolute يبقى",
+      "relative يبقى في مكانه الأصلي (المساحة محفوظة)، وabsolute يخرج من التدفق",
+      "لا فرق بينهما"
+    ],
+    "answer": 1,
+    "explain": "relative يبقي المساحة الأصلية حتى لو أُزيح. absolute يخرج تمامًا من التدفق، ولا يشغل مساحة."
+  }
+]

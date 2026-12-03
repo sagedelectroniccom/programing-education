@@ -1,0 +1,32 @@
+[
+  {
+    "q": "أي خاصية تحدد وجود خط تحت النص أو فوقه أو خلاله؟",
+    "options": [
+      "text-shadow",
+      "text-decoration",
+      "text-overflow"
+    ],
+    "answer": 1,
+    "explain": "text-decoration تتحكم في الخط: underline (تحت)، overline (فوق)، line-through (خلال)، ويمكن جمعها بنمط ولون مثل underline wavy red."
+  },
+  {
+    "q": "ما ترتيب قيم text-shadow؟",
+    "options": [
+      "blur color offset-x offset-y",
+      "color blur offset-x offset-y",
+      "offset-x offset-y blur color"
+    ],
+    "answer": 2,
+    "explain": "الترتيب: الإزاحة الأفقية (offset-x)، ثم الرأسية (offset-y)، ثم التمويه (blur)، ثم اللون. الثلاثة الأخيرة قد تكون اختيارية."
+  },
+  {
+    "q": "لاستخدام text-overflow: ellipsis بشكل صحيح، ماذا نحتاج أيضًا؟",
+    "options": [
+      "لا نحتاج شيئًا آخر",
+      "overflow: hidden و white-space: nowrap",
+      "text-shadow"
+    ],
+    "answer": 1,
+    "explain": "text-overflow: ellipsis لا يعمل وحده. يحتاج overflow: hidden لقصّ ما يخرج، وwhite-space: nowrap لمنع النص من الالتفاف."
+  }
+]

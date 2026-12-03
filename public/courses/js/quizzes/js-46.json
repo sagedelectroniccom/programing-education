@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما الفرق بين textContent وinnerHTML؟",
+    "options": [
+      "لا فرق",
+      "textContent نص خالص، وinnerHTML تفسّر HTML",
+      "textContent تفسّر HTML، وinnerHTML لا"
+    ],
+    "answer": 1,
+    "explain": "textContent تعرض الوسوم كنص عادي، آمنة. innerHTML تفسّر HTML وتُنشئ عناصر، لكنها خطر XSS مع مدخلات المستخدم."
+  },
+  {
+    "q": "لماذا textContent أكثر أمانًا من innerHTML؟",
+    "options": [
+      "لأنها أسرع",
+      "لأنها لا تفسّر HTML، فلا يمكن حقن سكريبتات",
+      "لأنها تعمل فقط مع النصوص"
+    ],
+    "answer": 1,
+    "explain": "textContent تعرض النص كما هو. مع innerHTML، يمكن لمحتوى المستخدم أن يتضمن <script> أو img onerror ويُنفَّذ. XSS ثغرة خطيرة."
+  },
+  {
+    "q": "متى نستخدم innerText بدل textContent؟",
+    "options": [
+      "دائمًا",
+      "عندما نريد النص المرئي فقط (يحترم CSS)",
+      "عندما نحتاج سرعة"
+    ],
+    "answer": 1,
+    "explain": "innerText تحترم CSS (تستبعد النص المخفي)، لكنها أبطأ. استخدمها عندما يهم النص المرئي. textContent أسرع وأفضل للنص الخالص."
+  }
+]

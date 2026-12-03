@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثامن والسبعون: مشروع مؤقت وساعة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-78">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثامن والسبعون: مشروع مؤقت وساعة</h1>
+      <p class="lead">
+        في هذا المشروع نبني تطبيقين في صفحة واحدة: ساعة رقمية تعرض الوقت الحالي، ومؤقت تنازلي
+        (Countdown) يمكن للمستخدم ضبطه. نستخدم Date، setInterval، الأحداث، وDOM.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>الميزات</h2>
+      <ul>
+        <li>ساعة رقمية تعرض الوقت الحالي (ساعة:دقيقة:ثانية).</li>
+        <li>تحديث كل ثانية.</li>
+        <li>مؤقت تنازلي: يبدأ من دقائق وثوانٍ يحددها المستخدم.</li>
+        <li>أزرار: بدء، إيقاف مؤقت، إعادة تعيين.</li>
+        <li>تنبيه عند الانتهاء.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل</h2>
+      <pre><code>&lt;div class="app"&gt;
+  &lt;section class="clock-section"&gt;
+    &lt;h2&gt;الساعة الآن&lt;/h2&gt;
+    &lt;div class="clock" id="clock" aria-live="off"&gt;--:--:--&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="timer-section"&gt;
+    &lt;h2&gt;مؤقت تنازلي&lt;/h2&gt;
+    &lt;div class="timer-display" id="timer-display" aria-live="polite"&gt;00:00&lt;/div&gt;
+    &lt;div class="inputs"&gt;
+      &lt;label for="minutes"&gt;دقائق:&lt;/label&gt;
+      &lt;input type="number" id="minutes" min="0" max="60" value="0"&gt;
+      &lt;label for="seconds"&gt;ثوانٍ:&lt;/label&gt;
+      &lt;input type="number" id="seconds" min="0" max="59" value="0"&gt;
+    &lt;/div&gt;
+    &lt;div class="buttons"&gt;
+      &lt;button id="start"&gt;بدء&lt;/button&gt;
+      &lt;button id="pause" disabled&gt;إيقاف مؤقت&lt;/button&gt;
+      &lt;button id="reset"&gt;إعادة تعيين&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 40px 16px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+h2 { margin: 0 0 16px; color: #1e3a8a; font-size: 1.2rem; }
+
+.clock, .timer-display {
+  font-family: Consolas, monospace;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 16px;
+  direction: ltr;
+}
+
+.timer-display.running { color: #16a34a; }
+.timer-display.done { color: #dc2626; }
+
+.inputs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+input[type=number] {
+  width: 70px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  text-align: center;
+}
+
+.buttons { display: flex; gap: 8px; justify-content: center; }
+button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+#reset { background: #64748b; }</code></pre>
+    </section>
+
+    <section id="clock-js">
+      <h2>الساعة</h2>
+      <pre><code>const clockEl = document.getElementById("clock");
+
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  clockEl.textContent = `${hh}:${mm}:${ss}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> <code dir="ltr">aria-live="off"</code> على الساعة، لأن تحديثها
+        كل ثانية سيزعج قارئ الشاشة. المستخدم يمكنه قراءتها عند الحاجة.
+      </p>
+    </section>
+
+    <section id="timer-js">
+      <h2>المؤقت التنازلي</h2>
+      <pre><code>const display = document.getElementById("timer-display");
+const minutesInput = document.getElementById("minutes");
+const secondsInput = document.getElementById("seconds");
+const startBtn = document.getElementById("start");
+const pauseBtn = document.getElementById("pause");
+const resetBtn = document.getElementById("reset");
+
+let totalSeconds = 0;
+let remaining = 0;
+let intervalId = null;
+
+function formatTime(secs) {
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateDisplay() {
+  display.textContent = formatTime(remaining);
+}
+
+function start() {
+  const mins = Math.max(0, parseInt(minutesInput.value) || 0);
+  const secs = Math.max(0, Math.min(59, parseInt(secondsInput.value) || 0));
+  totalSeconds = mins * 60 + secs;
+
+  if (totalSeconds <= 0) return;
+
+  remaining = totalSeconds;
+  updateDisplay();
+  display.classList.add("running");
+  display.classList.remove("done");
+  startBtn.disabled = true;
+  pauseBtn.disabled = false;
+  minutesInput.disabled = true;
+  secondsInput.disabled = true;
+
+  intervalId = setInterval(tick, 1000);
+}
+
+function tick() {
+  remaining--;
+  updateDisplay();
+
+  if (remaining <= 0) {
+    clearInterval(intervalId);
+    intervalId = null;
+    display.classList.remove("running");
+    display.classList.add("done");
+    display.textContent = "انتهى!";
+    startBtn.disabled = false;
+    pauseBtn.disabled = true;
+    minutesInput.disabled = false;
+    secondsInput.disabled = false;
+    alert("انتهى الوقت!");
+  }
+}
+
+function pause() {
+  if (intervalId) {
+    clearInterval(intervalId);
+    intervalId = null;
+    display.classList.remove("running");
+    pauseBtn.disabled = true;
+    startBtn.disabled = false;
+    startBtn.textContent = "متابعة";
+  }
+}
+
+function reset() {
+  clearInterval(intervalId);
+  intervalId = null;
+  remaining = 0;
+  totalSeconds = 0;
+  updateDisplay();
+  display.classList.remove("running", "done");
+  startBtn.disabled = false;
+  startBtn.textContent = "بدء";
+  pauseBtn.disabled = true;
+  minutesInput.disabled = false;
+  secondsInput.disabled = false;
+}
+
+startBtn.addEventListener("click", () => {
+  if (intervalId) return;
+  if (remaining > 0 && startBtn.textContent === "متابعة") {
+    display.classList.add("running");
+    pauseBtn.disabled = false;
+    startBtn.disabled = true;
+    startBtn.textContent = "بدء";
+    intervalId = setInterval(tick, 1000);
+  } else {
+    start();
+  }
+});
+
+pauseBtn.addEventListener("click", pause);
+resetBtn.addEventListener("click", reset);
+
+reset();</code></pre>
+    </section>
+
+    <section id="extensions">
+      <h2>توسيعات</h2>
+      <ul>
+        <li>صوت تنبيه عند الانتهاء.</li>
+        <li>عرض الوقت المتبقي كشريط تقدم.</li>
+        <li>حفظ آخر مدة في localStorage.</li>
+        <li>عرض التاريخ الهجري أو الميلادي.</li>
+        <li>مؤقت بومودورو (25 دقيقة عمل + 5 راحة).</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء شائعة</h2>
+      <ul>
+        <li><strong>نسيان clearInterval:</strong> مؤقتات متراكمة.</li>
+        <li><strong>تحديث الساعة بـ setInterval مع تأخير:</strong> قد تنحرف قليلًا، والـ Date.now دقيق.</li>
+        <li><strong>عدم التحقق من صحة المدخلات:</strong> قيم سالبة أو NaN.</li>
+        <li><strong>عدم تعطيل الحقول أثناء التشغيل.</strong></li>
+        <li><strong>aria-live على الساعة:</strong> يزعج القارئ.</li>
+        <li><strong>عدم إعادة التهيئة:</strong> المؤقت لا يبدأ من جديد.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الساعة: Date + setInterval.</li>
+        <li>المؤقت: حالة + intervalId.</li>
+        <li>الإيقاف والاستئناف.</li>
+        <li>تعطيل الحقول أثناء التشغيل.</li>
+        <li>aria-live للمؤقت فقط.</li>
+        <li>إعادة التهيئة في reset.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-77.html">الدرس السابق: آلة حاسبة</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-79.html">الدرس التالي: تطبيق ملاحظات</a>
+    </nav>
+  </main>
+</body>
+</html>

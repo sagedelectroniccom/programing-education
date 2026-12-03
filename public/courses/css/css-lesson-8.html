@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثامن: الخلفيات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-8">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثامن: الخلفيات</h1>
+      <p class="lead">
+        تعلمنا <code>background-color</code> للون الخلفية. في هذا الدرس نتعلم باقي خصائص الخلفية:
+        إضافة صورة خلفية، وتكرارها أو منع تكرارها، وموضعها، وحجمها، وتثبيتها أثناء التمرير،
+        والتحكم في مكان رسم الخلفية داخل العنصر. هذه الخصائص تُستخدم في كل تصميم حديث.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- الخاصية المختصرة -->
+    <section id="shorthand">
+      <h2>خاصية background المختصرة</h2>
+      <p>
+        يمكنك ضبط كل خصائص الخلفية في سطر واحد بـ <code>background</code>، أو ضبط كل خاصية على حدة.
+        الأول أسرع، والثاني أوضح. نبدأ بالتفصيل لنعرف كل خاصية، ثم نجمعها.
+      </p>
+      <pre><code>/* مختصر */
+background: #f1f5f9 url("bg.png") no-repeat center / cover;
+
+/* مفصّل */
+background-color: #f1f5f9;
+background-image: url("bg.png");
+background-repeat: no-repeat;
+background-position: center;
+background-size: cover;</code></pre>
+    </section>
+
+    <!-- background-color -->
+    <section id="bg-color">
+      <h2>لون الخلفية: background-color</h2>
+      <p>
+        القاعدة الأساسية. تُقبل فيها كل صيغ الألوان التي تعلمناها:
+      </p>
+      <pre><code>body {
+    background-color: #f1f5f9;
+}
+
+header {
+    background-color: #1e3a8a;
+}
+
+.box {
+    background-color: hsl(220, 50%, 95%);
+}</code></pre>
+      <p>
+        الخلفية تظهر خلف المحتوى (النص والصور)، فاحرص على أن يكون النص مقروءًا فوقها بتباين كافٍ.
+      </p>
+    </section>
+
+    <!-- background-image -->
+    <section id="bg-image">
+      <h2>صورة الخلفية: background-image</h2>
+      <p>
+        نضع صورة باستخدام <code dir="ltr">url()</code> التي تحتوي المسار بين علامات تنصيص:
+      </p>
+      <pre><code>.hero {
+    background-image: url("images/hero.jpg");
+}</code></pre>
+      <ul>
+        <li>المسار نسبي من مكان ملف CSS (كما تعلمنا في درس المسارات).</li>
+        <li>يمكن أن تكون الصورة ملفًا محليًا، أو رابطًا خارجيًا: <code dir="ltr">url("https://example.com/bg.jpg")</code>.</li>
+        <li>لو فشل تحميل الصورة، يظهر لون الخلفية (لو ضبطته) تحتها.</li>
+      </ul>
+      <p>
+        <strong>نصيحة:</strong> اجعل مع الصورة <code>background-color</code> احتياطيًا بنفس اللون السائد في الصورة.
+        لو تأخر تحميلها، لا يرى الزائر فراغًا.
+      </p>
+    </section>
+
+    <!-- repeat -->
+    <section id="repeat">
+      <h2>تكرار الصورة: background-repeat</h2>
+      <p>
+        افتراضيًا تتكرر الصورة لتغطية العنصر. القيم المتاحة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">repeat</code> (الافتراضي)</dt>
+        <dd>تتكرر أفقيًا ورأسيًا.</dd>
+
+        <dt><code dir="ltr">no-repeat</code></dt>
+        <dd>تظهر مرة واحدة فقط.</dd>
+
+        <dt><code dir="ltr">repeat-x</code></dt>
+        <dd>تتكرر أفقيًا فقط.</dd>
+
+        <dt><code dir="ltr">repeat-y</code></dt>
+        <dd>تتكرر رأسيًا فقط.</dd>
+      </dl>
+      <pre><code>.pattern {
+    background-image: url("pattern.png");
+    background-repeat: repeat;   /* نمط هندسي متكرر */
+}
+
+.hero {
+    background-image: url("hero.jpg");
+    background-repeat: no-repeat; /* صورة واحدة كبيرة */
+}</code></pre>
+
+      <!-- صورة 1: repeat -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مقارنة بين أربع حالات لتكرار الخلفية: repeat، وno-repeat، وrepeat-x، وrepeat-y"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- repeat -->
+          <text x="475" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">repeat</text>
+          <rect x="360" y="34" width="230" height="90" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <g fill="#93c5fd" opacity="0.7">
+            <rect x="360" y="34" width="30" height="30"/><rect x="390" y="34" width="30" height="30"/><rect x="420" y="34" width="30" height="30"/><rect x="450" y="34" width="30" height="30"/><rect x="480" y="34" width="30" height="30"/><rect x="510" y="34" width="30" height="30"/><rect x="540" y="34" width="30" height="30"/><rect x="570" y="34" width="20" height="30"/>
+            <rect x="360" y="64" width="30" height="30"/><rect x="390" y="64" width="30" height="30"/><rect x="420" y="64" width="30" height="30"/><rect x="450" y="64" width="30" height="30"/><rect x="480" y="64" width="30" height="30"/><rect x="510" y="64" width="30" height="30"/><rect x="540" y="64" width="30" height="30"/><rect x="570" y="64" width="20" height="30"/>
+            <rect x="360" y="94" width="30" height="30"/><rect x="390" y="94" width="30" height="30"/><rect x="420" y="94" width="30" height="30"/><rect x="450" y="94" width="30" height="30"/><rect x="480" y="94" width="30" height="30"/><rect x="510" y="94" width="30" height="30"/><rect x="540" y="94" width="30" height="30"/><rect x="570" y="94" width="20" height="30"/>
+          </g>
+
+          <!-- no-repeat -->
+          <text x="165" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">no-repeat</text>
+          <rect x="50" y="34" width="230" height="90" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="160" y="64" width="40" height="40" fill="#93c5fd" opacity="0.7"/>
+
+          <!-- repeat-x -->
+          <text x="475" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">repeat-x</text>
+          <rect x="360" y="154" width="230" height="90" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <g fill="#93c5fd" opacity="0.7">
+            <rect x="360" y="174" width="30" height="40"/><rect x="390" y="174" width="30" height="40"/><rect x="420" y="174" width="30" height="40"/><rect x="450" y="174" width="30" height="40"/><rect x="480" y="174" width="30" height="40"/><rect x="510" y="174" width="30" height="40"/><rect x="540" y="174" width="30" height="40"/><rect x="570" y="174" width="20" height="40"/>
+          </g>
+
+          <!-- repeat-y -->
+          <text x="165" y="144" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">repeat-y</text>
+          <rect x="50" y="154" width="230" height="90" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <g fill="#93c5fd" opacity="0.7">
+            <rect x="145" y="154" width="40" height="20"/>
+            <rect x="145" y="174" width="40" height="20"/>
+            <rect x="145" y="194" width="40" height="20"/>
+            <rect x="145" y="214" width="40" height="20"/>
+            <rect x="145" y="234" width="40" height="10"/>
+          </g>
+        </svg>
+        <figcaption>repeat تكرار كامل، no-repeat مرة واحدة، repeat-x أفقي، repeat-y رأسي.</figcaption>
+      </figure>
+    </section>
+
+    <!-- position -->
+    <section id="position">
+      <h2>موضع الصورة: background-position</h2>
+      <p>
+        تحدد مكان الصورة داخل العنصر. القيم الأساسية:
+      </p>
+      <ul>
+        <li>كلمات: <code dir="ltr">center</code>، <code dir="ltr">top</code>، <code dir="ltr">bottom</code>، <code dir="ltr">left</code>، <code dir="ltr">right</code>.</li>
+        <li>مزيج من كلمتين: <code dir="ltr">top right</code>، <code dir="ltr">bottom left</code>.</li>
+        <li>نسب مئوية: <code dir="ltr">50% 50%</code> (في المنتصف).</li>
+        <li>أطوال: <code dir="ltr">20px 40px</code> (من اليسار 20، من الأعلى 40).</li>
+      </ul>
+      <pre><code>.hero {
+    background-image: url("hero.jpg");
+    background-repeat: no-repeat;
+    background-position: center;   /* في المنتصف */
+}
+
+.icon {
+    background-image: url("icon.png");
+    background-repeat: no-repeat;
+    background-position: top right; /* أعلى اليمين */
+}</code></pre>
+    </section>
+
+    <!-- size -->
+    <section id="size">
+      <h2>حجم الصورة: background-size</h2>
+      <p>
+        تتحكم في حجم صورة الخلفية داخل العنصر. القيم المهمة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">auto</code> (الافتراضي)</dt>
+        <dd>الحجم الطبيعي للصورة.</dd>
+
+        <dt><code dir="ltr">cover</code></dt>
+        <dd>تمدّ الصورة لتغطي العنصر كاملًا، وقد تُقصّ أجزاء منها. هذا هو الأكثر استخدامًا لصور الهيرو.</dd>
+
+        <dt><code dir="ltr">contain</code></dt>
+        <dd>تُظهر الصورة كاملة داخل العنصر، لكن قد تبقى مساحات فارغة حولها.</dd>
+
+        <dt>أبعاد محددة</dt>
+        <dd>مثل <code dir="ltr">200px 100px</code> أو <code dir="ltr">50% auto</code>.</dd>
+      </dl>
+      <pre><code>.hero {
+    background-image: url("hero.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; /* تغطي العنصر كاملًا */
+}
+
+.logo {
+    background-image: url("logo.png");
+    background-repeat: no-repeat;
+    background-size: contain; /* الصورة كاملة، قد تبقى فراغات */
+}</code></pre>
+
+      <!-- صورة 2: cover و contain -->
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين background-size: cover الذي يغطي العنصر كاملًا مع قص الأطراف، وcontain الذي يعرض الصورة كاملة مع فراغات"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- cover -->
+          <text x="475" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">cover</text>
+          <rect x="360" y="42" width="230" height="120" rx="8" fill="#0f172a" stroke="#2563eb" stroke-width="2"/>
+          <rect x="360" y="42" width="230" height="120" fill="#60a5fa" opacity="0.5"/>
+          <text x="475" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">تغطي العنصر كاملًا</text>
+          <text x="475" y="130" text-anchor="middle" font-size="11" fill="#e0e7ff">قد تُقصّ الأطراف</text>
+
+          <!-- contain -->
+          <text x="165" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">contain</text>
+          <rect x="50" y="42" width="230" height="120" rx="8" fill="#f1f5f9" stroke="#16a34a" stroke-width="2"/>
+          <rect x="105" y="62" width="120" height="80" fill="#60a5fa" opacity="0.7"/>
+          <text x="165" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">تظهر كاملة</text>
+          <text x="165" y="130" text-anchor="middle" font-size="11" fill="#1e3a8a">مع فراغات</text>
+
+          <text x="320" y="196" text-anchor="middle" font-size="12" fill="#334155">cover مثالي لصور الهيرو، وcontain للأيقونات والشعارات</text>
+          <text x="320" y="218" text-anchor="middle" font-size="11" fill="#64748b">القاعدة: هل المهم تغطية العنصر، أم إظهار الصورة كاملة؟</text>
+        </svg>
+        <figcaption>cover يغطي العنصر وقد يقصّ أطراف الصورة، وcontain يُظهرها كاملة مع فراغات.</figcaption>
+      </figure>
+    </section>
+
+    <!-- attachment -->
+    <section id="attachment">
+      <h2>تثبيت الصورة: background-attachment</h2>
+      <p>
+        تحدد هل تتحرك صورة الخلفية مع تمرير الصفحة أم تبقى ثابتة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">scroll</code> (الافتراضي)</dt>
+        <dd>تتحرك مع العنصر عند تمرير الصفحة.</dd>
+
+        <dt><code dir="ltr">fixed</code></dt>
+        <dd>تبقى ثابتة في مكانها من الشاشة أثناء التمرير. تخلق تأثير «parallax» جذابًا.</dd>
+
+        <dt><code dir="ltr">local</code></dt>
+        <dd>تتحرك مع محتوى العنصر نفسه (لو كان له تمرير داخلي).</dd>
+      </dl>
+      <pre><code>.hero {
+    background-image: url("hero.jpg");
+    background-attachment: fixed;
+    background-size: cover;
+}</code></pre>
+      <p>
+        <strong>تنبيه:</strong> <code dir="ltr">fixed</code> قد يسبب مشاكل في الأداء على الموبايل، ولا يعمل كما تتوقع في كل المتصفحات.
+        استخدمه بحذر.
+      </p>
+    </section>
+
+    <!-- clip وorigin -->
+    <section id="clip-origin">
+      <h2>أين تبدأ الخلفية وأين تنتهي: origin و clip</h2>
+      <p>
+        تتحكم في المنطقة التي تشملها الخلفية داخل العنصر. العنصر له ثلاث مناطق:
+      </p>
+      <ul>
+        <li><strong>border-box:</strong> تشمل الحدود.</li>
+        <li><strong>padding-box:</strong> تشمل الحشو دون الحدود.</li>
+        <li><strong>content-box:</strong> المحتوى فقط دون حشو ولا حدود.</li>
+      </ul>
+      <pre><code>.box {
+    border: 6px solid rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    background-image: url("pattern.png");
+
+    background-origin: content-box; /* أين تبدأ الصورة؟ */
+    background-clip: content-box;   /* إلى أين تمتد؟ */
+}</code></pre>
+      <p>
+        <code>background-origin</code> تحدد نقطة البداية (content أو padding أو border)،
+        و<code>background-clip</code> تحدد المنطقة التي تُرسم فيها.
+      </p>
+    </section>
+
+    <!-- خصائص متعددة -->
+    <section id="multiple">
+      <h2>أكثر من خلفية على نفس العنصر</h2>
+      <p>
+        يمكن وضع طبقات متعددة، ونفصل بينها بفاصلة. أول خلفية في القائمة هي الأعلى:
+      </p>
+      <pre><code>.hero {
+    background-image:
+        url("overlay.png"),
+        url("hero.jpg");
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, center;
+    background-size: cover, cover;
+}</code></pre>
+      <p>
+        هنا <code dir="ltr">overlay.png</code> طبقة شفافة فوق صورة الهيرو. مفيد لإضافة تعتيم خفيف يجعل النص مقروءًا.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>صفحات هذا الموقع تستخدم الخلفيات:</p>
+      <ul>
+        <li>خلفية <code>body</code> لون فاتح <code dir="ltr">--bg</code>، في الوضع الفاتح، وداكن في الوضع الداكن.</li>
+        <li>رأس الصفحة <code>header</code> له <code dir="ltr">background: linear-gradient(...)</code>، وهي خلفية متدرجة (نراها في الدرس القادم).</li>
+        <li>الأقسام <code>section</code> لها خلفية بيضاء مع ظل خفيف لإبرازها.</li>
+        <li>مربعات الأكواد <code>pre</code> لها خلفية داكنة <code dir="ltr">--code-bg</code>.</li>
+        <li>كل هذه الألوان متغيرات في <code>:root</code>، تتغير تلقائيًا في الوضع الداكن.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">no-repeat</code>:</strong> فتتكرر الصورة بشكل مزعج. لو أردت صورة واحدة، اكتبها دائمًا.</li>
+        <li><strong>نسيان <code dir="ltr">background-size</code>:</strong> فتظهر الصورة بحجمها الطبيعي، أو تختفي إذا لم تتناسب.</li>
+        <li><strong>مسار صورة خطأ:</strong> فلا تظهر الصورة. تحقق من Network في أدوات المطوّر.</li>
+        <li><strong>صور ثقيلة:</strong> تُبطئ تحميل الصفحة. اضغطها وحوّلها إلى WebP.</li>
+        <li><strong>نص فوق صورة مزدحمة:</strong> فيصعب قراءته. استخدم طبقة تعتيم، أو صورة خلفية هادئة.</li>
+        <li><strong>استخدام <code dir="ltr">background</code> بدل <code dir="ltr">background-color</code> مع خصائص أخرى:</strong> قد تختفي إعدادات أخرى بالخطأ.</li>
+        <li><strong>الاعتماد على <code dir="ltr">background-attachment: fixed</code> في الموبايل:</strong> لا يعمل كما تتوقع.</li>
+        <li><strong>نص بلا لون احتياطي:</strong> لو فشل تحميل الصورة، يبقى النص فوق خلفية غير معروفة. ضع <code>background-color</code> احتياطيًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="hero"&gt;
+  &lt;h1&gt;مرحبًا&lt;/h1&gt;
+  &lt;p&gt;هذه صورة خلفية.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في صندوق CSS اكتب <code dir="ltr">.hero { background-color: #1e3a8a; color: #ffffff; padding: 60px 20px; }</code> وشغّل.</li>
+        <li>أضف صورة خلفية: <code dir="ltr">background-image: url("https://picsum.photos/800/400");</code> مع <code dir="ltr">background-size: cover;</code> و<code dir="ltr">background-repeat: no-repeat;</code>.</li>
+        <li>جرّب <code dir="ltr">background-position: center;</code> ثم <code dir="ltr">top right</code>، وشوف الفرق.</li>
+        <li>جرّب <code dir="ltr">background-attachment: fixed;</code> ومرّر الصفحة.</li>
+        <li>أضف طبقة تعتيم: <code dir="ltr">background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("https://picsum.photos/800/400");</code>.</li>
+        <li>افحص صفحتك في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة بصورة خلفية</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>div</code> يحمل <code dir="ltr">class="card"</code>، بداخله عنوان <code>h2</code> وفقرة.</li>
+        <li>صورة خلفية في البطاقة، بـ <code dir="ltr">background-size: cover</code> و<code dir="ltr">background-position: center</code>.</li>
+        <li>طبقة تعتيم فوق الصورة، باستخدام <code dir="ltr">linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(...)</code>.</li>
+        <li>لون نص أبيض، وحشو مناسب.</li>
+        <li>ارتفاع محدد للبطاقة (مثل <code dir="ltr">300px</code>).</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;بطاقة بصورة خلفية&lt;/h2&gt;
+  &lt;p&gt;نص فوق الصورة.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        <pre><code>.card {
+    height: 300px;
+    padding: 24px;
+    color: #ffffff;
+    background-color: #1e3a8a; /* احتياطي */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://picsum.photos/800/400");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>background-color</code> للون الخلفية، و<code>background-image</code> للصورة.</li>
+        <li><code>background-repeat</code> تتحكم في التكرار: <code dir="ltr">repeat</code> / <code dir="ltr">no-repeat</code> / <code dir="ltr">repeat-x</code> / <code dir="ltr">repeat-y</code>.</li>
+        <li><code>background-position</code> تحدد الموضع: كلمات (<code dir="ltr">center</code>)، أو نسب، أو أطوال.</li>
+        <li><code>background-size</code> تحدد الحجم: <code dir="ltr">cover</code> للتغطية، <code dir="ltr">contain</code> للإظهار الكامل.</li>
+        <li><code>background-attachment</code> تحدد التثبيت أثناء التمرير: <code dir="ltr">scroll</code> / <code dir="ltr">fixed</code>.</li>
+        <li><code>background-origin</code> و<code>background-clip</code> تتحكما في منطقة رسم الخلفية.</li>
+        <li>يمكن تركيب أكثر من خلفية بفاصلة، الأولى في الأعلى.</li>
+        <li>احرص على التباين بين النص والخلفية، وضع لونًا احتياطيًا مع الصور.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-7.html">الدرس السابق: الشفافية</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-9.html">الدرس التالي: التدرجات</a>
+    </nav>
+  </main>
+
+</body>
+</html>

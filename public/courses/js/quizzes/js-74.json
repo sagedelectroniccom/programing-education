@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما الفرق الرئيسي بين Map وObject؟",
+    "options": [
+      "لا فرق",
+      "Map تسمح بمفاتيح أي نوع وترتيب مضمون",
+      "Object أسرع"
+    ],
+    "answer": 1,
+    "explain": "Map مفاتيحها أي نوع (حتى كائنات)، والترتيب مضمون. Object مفاتيحه نصوص/رموز فقط."
+  },
+  {
+    "q": "كيف نضيف قيمة إلى Set؟",
+    "options": [
+      "set.push(value)",
+      "set.add(value)",
+      "set.set(value)"
+    ],
+    "answer": 1,
+    "explain": "set.add(value) يُضيف. set.delete(value) يحذف. set.has(value) يتحقق. push/set غير موجودة في Set."
+  },
+  {
+    "q": "كيف نزيل التكرار من مصفوفة؟",
+    "options": [
+      "arr.unique()",
+      "[...new Set(arr)]",
+      "arr.removeDuplicates()"
+    ],
+    "answer": 1,
+    "explain": "new Set(arr) يُزيل التكرار، ثم [...] يحوّله إلى مصفوفة. Set لا يسمح بالتكرار."
+  }
+]

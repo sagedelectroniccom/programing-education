@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الرابع عشر: الجداول الأساسية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-14">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الرابع عشر: الجداول الأساسية</h1>
+      <p class="lead">
+        في هذا الدرس نبدأ الوحدة الرابعة: الجداول. نتعلم متى نستخدم الجدول، وكيف نبنيه من صفوف وخلايا
+        بالوسوم <code>table</code> و<code>tr</code> و<code>th</code> و<code>td</code>، وكيف نضع له عنوانًا.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- متى نستخدم الجداول -->
+    <section id="when">
+      <h2>متى نستخدم الجدول؟</h2>
+      <p>
+        الجدول مخصص لعرض <strong>بيانات منظمة في صفوف وأعمدة</strong>، مثل جدول الحصص وقائمة الأسعار
+        ونتائج مباراة ومقارنة بين منتجات.
+      </p>
+      <p>
+        قديمًا كان بعض المطورين يستخدمون الجداول لتقسيم شكل الصفحة (صورة هنا وقائمة هناك)،
+        وهذا <strong>خطأ</strong> في HTML الحديث. للتخطيط نستخدم CSS، وللجداول نستخدم البيانات الجدولية فقط.
+      </p>
+    </section>
+
+    <!-- بنية الجدول -->
+    <section id="structure">
+      <h2>بنية الجدول</h2>
+      <p>الجدول يُبنى من أربعة وسوم:</p>
+      <dl>
+        <dt><code>&lt;table&gt;</code></dt>
+        <dd>الجدول كله.</dd>
+
+        <dt><code>&lt;tr&gt;</code></dt>
+        <dd>صف (Table Row). والخلايا تُكتب داخل الصف.</dd>
+
+        <dt><code>&lt;th&gt;</code></dt>
+        <dd>خلية عنوان (Table Header): يعرضها المتصفح بخط عريض وفي المنتصف.</dd>
+
+        <dt><code>&lt;td&gt;</code></dt>
+        <dd>خلية بيانات (Table Data).</dd>
+      </dl>
+      <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;الاسم&lt;/th&gt;
+    &lt;th&gt;العمر&lt;/th&gt;
+    &lt;th&gt;المدينة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;ليلى&lt;/td&gt;
+    &lt;td&gt;12&lt;/td&gt;
+    &lt;td&gt;القاهرة&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;عمر&lt;/td&gt;
+    &lt;td&gt;13&lt;/td&gt;
+    &lt;td&gt;الإسكندرية&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+      <!-- صورة 1: أجزاء الجدول -->
+      <figure>
+        <svg viewBox="0 0 640 270" role="img" aria-label="رسم يوضح أجزاء الجدول: عنصر table يحتوي على ثلاثة صفوف tr، الأول خلاياه th والباقي خلاياه td"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- الجدول كله -->
+          <rect x="250" y="14" width="370" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="262" y="34" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;table&gt;</text>
+          <text x="610" y="34" text-anchor="end" font-size="13" fill="#166534">الجدول كله</text>
+
+          <!-- خلايا الصف الأول: th -->
+          <g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+            <rect x="500" y="56" width="120" height="44"/>
+            <rect x="380" y="56" width="120" height="44"/>
+            <rect x="260" y="56" width="120" height="44"/>
+          </g>
+          <g font-size="16" font-weight="bold" text-anchor="middle" fill="#1e3a8a">
+            <text x="560" y="84">الاسم</text>
+            <text x="440" y="84">العمر</text>
+            <text x="320" y="84">المدينة</text>
+          </g>
+
+          <!-- الصف الثاني: td -->
+          <g fill="#ffffff" stroke="#94a3b8" stroke-width="2">
+            <rect x="500" y="100" width="120" height="44"/>
+            <rect x="380" y="100" width="120" height="44"/>
+            <rect x="260" y="100" width="120" height="44"/>
+            <rect x="500" y="144" width="120" height="44"/>
+            <rect x="380" y="144" width="120" height="44"/>
+            <rect x="260" y="144" width="120" height="44"/>
+          </g>
+          <g font-size="15" text-anchor="middle" fill="#0f172a">
+            <text x="560" y="128">ليلى</text>
+            <text x="440" y="128">12</text>
+            <text x="320" y="128">القاهرة</text>
+            <text x="560" y="172">عمر</text>
+            <text x="440" y="172">13</text>
+            <text x="320" y="172">الإسكندرية</text>
+          </g>
+
+          <!-- تسميات الصفوف -->
+          <g stroke="#94a3b8" stroke-width="2" fill="none">
+            <path d="M246 56 H240 V100 H246"/>
+            <path d="M246 100 H240 V144 H246"/>
+            <path d="M246 144 H240 V188 H246"/>
+          </g>
+          <g text-anchor="end">
+            <text x="232" y="74" font-size="14" font-weight="bold" fill="#1e3a8a"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;tr&gt;</text>
+            <text x="232" y="92" font-size="12" fill="#334155">صف العناوين</text>
+            <text x="232" y="118" font-size="14" font-weight="bold" fill="#9a3412"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;tr&gt;</text>
+            <text x="232" y="136" font-size="12" fill="#334155">صف بيانات</text>
+            <text x="232" y="162" font-size="14" font-weight="bold" fill="#9a3412"
+                  style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;tr&gt;</text>
+            <text x="232" y="180" font-size="12" fill="#334155">صف بيانات</text>
+          </g>
+
+          <!-- مفتاح الخلايا -->
+          <rect x="500" y="208" width="120" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="560" y="225" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;th&gt;</text>
+          <text x="490" y="225" text-anchor="end" font-size="13" fill="#334155">خلية عنوان</text>
+
+          <rect x="500" y="238" width="120" height="24" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="560" y="255" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;td&gt;</text>
+          <text x="490" y="255" text-anchor="end" font-size="13" fill="#334155">خلية بيانات</text>
+        </svg>
+        <figcaption>الجدول يتكوّن من صفوف <code>tr</code>، وكل صف من خلايا <code>th</code> أو <code>td</code>.</figcaption>
+      </figure>
+
+      <p>
+        لاحظ أن HTML لا فيها وسم للعمود. <strong>الأعمدة تنتج تلقائيًا</strong> من ترتيب الخلايا:
+        الخلية الأولى في كل صف تكوّن العمود الأول، والثانية تكوّن الثاني، وهكذا.
+        ولذلك لازم يكون عدد الخلايا متساويًا في كل الصفوف.
+      </p>
+    </section>
+
+    <!-- من الكود إلى الجدول -->
+    <section id="read">
+      <h2>من الكود إلى الجدول</h2>
+      <p>كل وسم <code>tr</code> يصنع صفًا، وكل خلية بداخله تصبح عمودًا. والصفحة العربية تعرض العمود الأول من اليمين:</p>
+
+      <!-- صورة 2: من الكود إلى الجدول -->
+      <figure>
+        <svg viewBox="0 0 640 230" role="img" aria-label="رسم يوضح أن كل سطر tr في الكود يصنع صفًا في الجدول: صف عناوين وصفان للبيانات"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="230" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="170" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الكود</text>
+          <text x="500" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">الجدول الناتج</text>
+
+          <!-- الكود -->
+          <g font-size="12" font-weight="bold"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <rect x="20" y="46" width="300" height="38" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="30" y="70" fill="#1e3a8a">&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;</text>
+            <rect x="20" y="90" width="300" height="38" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+            <text x="30" y="114" fill="#9a3412">&lt;tr&gt;&lt;td&gt;Tea&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;</text>
+            <rect x="20" y="134" width="300" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="30" y="158" fill="#166534">&lt;tr&gt;&lt;td&gt;Cake&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;</text>
+          </g>
+
+          <!-- أرقام الصفوف -->
+          <g font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">
+            <circle cx="338" cy="65" r="11" fill="#2563eb"/><text x="338" y="70">1</text>
+            <circle cx="338" cy="109" r="11" fill="#ea580c"/><text x="338" y="114">2</text>
+            <circle cx="338" cy="153" r="11" fill="#16a34a"/><text x="338" y="158">3</text>
+          </g>
+
+          <!-- الجدول -->
+          <g stroke-width="2">
+            <rect x="500" y="46" width="120" height="38" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="380" y="46" width="120" height="38" fill="#dbeafe" stroke="#2563eb"/>
+            <rect x="500" y="84" width="120" height="44" fill="#ffffff" stroke="#ea580c"/>
+            <rect x="380" y="84" width="120" height="44" fill="#ffffff" stroke="#ea580c"/>
+            <rect x="500" y="128" width="120" height="44" fill="#ffffff" stroke="#16a34a"/>
+            <rect x="380" y="128" width="120" height="44" fill="#ffffff" stroke="#16a34a"/>
+          </g>
+          <g font-size="15" text-anchor="middle" fill="#0f172a">
+            <text x="560" y="70" font-weight="bold" fill="#1e3a8a">السلعة</text>
+            <text x="440" y="70" font-weight="bold" fill="#1e3a8a">السعر</text>
+            <text x="560" y="111">شاي</text>
+            <text x="440" y="111">10</text>
+            <text x="560" y="155">كيكة</text>
+            <text x="440" y="155">25</text>
+          </g>
+
+          <text x="320" y="210" text-anchor="middle" font-size="13" fill="#334155">لكل tr صف واحد، ولكل خلية عمود.</text>
+        </svg>
+        <figcaption>كل <code>tr</code> في الكود يصبح صفًا في الجدول.</figcaption>
+      </figure>
+    </section>
+
+    <!-- th و scope -->
+    <section id="th">
+      <h2>خلايا العنوان th</h2>
+      <p>
+        استخدم <code>th</code> لكل خلية عنوان، لأن المتصفح وقارئات الشاشة يفهمون بها أن هذه الخلية
+        تصف ما تحتها. وتستطيع تحديد اتجاه العنوان بالخاصية <code dir="ltr">scope</code>:
+      </p>
+      <pre><code>&lt;tr&gt;
+  &lt;th scope="col"&gt;المشروب&lt;/th&gt;
+  &lt;th scope="col"&gt;السعر&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;th scope="row"&gt;شاي&lt;/th&gt;
+  &lt;td&gt;10 جنيه&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">scope="col"</code>: العنوان يصف العمود كله.</li>
+        <li><code dir="ltr">scope="row"</code>: العنوان يصف الصف كله، مثل اسم الصف في أول خلية.</li>
+      </ul>
+    </section>
+
+    <!-- caption -->
+    <section id="caption">
+      <h2>عنوان الجدول: caption</h2>
+      <p>
+        الوسم <code>caption</code> يضع <strong>عنوانًا للجدول كله</strong>، ويجب أن يكون
+        <strong>أول شيء</strong> داخل <code>table</code>. يعرضه المتصفح فوق الجدول، ويقرؤه قارئ الشاشة قبل الخلايا:
+      </p>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;أسعار المشروبات&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;المشروب&lt;/th&gt;
+    &lt;th scope="col"&gt;السعر&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;شاي&lt;/td&gt;
+    &lt;td&gt;10 جنيه&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;قهوة&lt;/td&gt;
+    &lt;td&gt;20 جنيه&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+    </section>
+
+    <!-- الشكل -->
+    <section id="style">
+      <h2>شكل الجدول</h2>
+      <p>
+        ستلاحظ أن الجدول يظهر بلا خطوط (حدود) افتراضيًا، فتظهر الأرقام والكلمات متقاربة.
+        هذا طبيعي: HTML تصف البنية فقط، وتجميل الجدول مسؤولية CSS التي سنتعلمها في مسارها.
+        لكن لتشاهد حدود الخلايا أثناء التعلم، ضع هذا الكود في صندوق CSS في معمل الأكواد:
+      </p>
+      <pre><code>table, th, td {
+    border: 1px solid #333;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px 14px;
+}</code></pre>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>كتابة <code>td</code> خارج <code>tr</code>:</strong> الخلايا لازم تكون داخل صفوف.</li>
+        <li><strong>عدد خلايا غير متساوٍ بين الصفوف:</strong> فيظهر الجدول مشوهًا أو ناقصًا.</li>
+        <li><strong>استخدام <code>td</code> بدل <code>th</code> للعناوين:</strong> فلا تعرف قارئات الشاشة أنها عناوين.</li>
+        <li><strong>استخدام الجدول لتنسيق الصفحة:</strong> الجدول للبيانات فقط.</li>
+        <li><strong>نسيان وسم إغلاق:</strong> مثل <code>&lt;/tr&gt;</code> أو <code>&lt;/td&gt;</code>، فيتشوه الجدول كله.</li>
+        <li><strong>وضع <code>caption</code> في غير مكانه:</strong> يجب أن يكون أول عنصر داخل <code>table</code>.</li>
+        <li><strong>توقع أن يظهر الجدول بحدود:</strong> الحدود من CSS.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a> والصق جدول المشروبات في مربع HTML، وشغّله.</li>
+        <li>الصق كود الحدود (من قسم «شكل الجدول») في مربع CSS وشغّل مرة تانية، وشوف الفرق.</li>
+        <li>احذف خلية من صف واحد وشوف كيف يتشوه الجدول.</li>
+        <li>غيّر <code>th</code> الأولى إلى <code>td</code> وانتبه: الشكل تغيّر لأنها لم تعد عنوانًا.</li>
+        <li>افحص جدولك في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a> للتأكد أن وسومه مغلقة.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: جدول الحصص</h2>
+      <p>اكتب جدولًا لحصص ثلاثة أيام، فيه:</p>
+      <ol>
+        <li>عنوان للجدول بالوسم <code>caption</code>: «جدول الحصص».</li>
+        <li>صف عناوين فيه: اليوم، الحصة الأولى، الحصة الثانية.</li>
+        <li>ثلاثة صفوف بيانات (السبت والأحد والاثنين)، وفي كل صف مادتان.</li>
+        <li>خلية اليوم في كل صف تكون <code>th</code> بالخاصية <code dir="ltr">scope="row"</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;جدول الحصص&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;اليوم&lt;/th&gt;
+    &lt;th scope="col"&gt;الحصة الأولى&lt;/th&gt;
+    &lt;th scope="col"&gt;الحصة الثانية&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;السبت&lt;/th&gt;
+    &lt;td&gt;رياضيات&lt;/td&gt;
+    &lt;td&gt;عربي&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;الأحد&lt;/th&gt;
+    &lt;td&gt;علوم&lt;/td&gt;
+    &lt;td&gt;إنجليزي&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;الاثنين&lt;/th&gt;
+    &lt;td&gt;تاريخ&lt;/td&gt;
+    &lt;td&gt;حاسب&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الجدول لعرض بيانات منظمة في صفوف وأعمدة، وليس لتنسيق شكل الصفحة.</li>
+        <li><code>table</code> الجدول كله، و<code>tr</code> الصف، و<code>th</code> خلية عنوان، و<code>td</code> خلية بيانات.</li>
+        <li>الأعمدة تنتج من ترتيب الخلايا، فلازم يتساوى عدد الخلايا في كل الصفوف.</li>
+        <li><code>caption</code> عنوان الجدول، ويكون أول عنصر داخله.</li>
+        <li><code dir="ltr">scope="col"</code> و<code dir="ltr">scope="row"</code> تساعدان قارئات الشاشة على فهم العناوين.</li>
+        <li>حدود الجدول وشكله من اختصاص CSS.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-13.html">الدرس السابق: تضمين المحتوى بـ iframe</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="html-lesson-15.html">الدرس التالي: جداول متقدمة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الخامس والثلاثون: map</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-35">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الخامس والثلاثون: map</h1>
+      <p class="lead">
+        <code>map</code> من أهم دوال المصفوفات: تحوّل كل عنصر إلى قيمة جديدة، وتُرجع مصفوفة جديدة.
+        في هذا الدرس نتعلمها بالتفصيل، ونقارنها بـ forEach، ونرى استخداماتها في تحويل البيانات،
+        والتفاعل مع DOM، والجمع مع الدوال الأخرى.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي map؟</h2>
+      <p>
+        <code>map</code> تمر على كل عنصر من المصفوفة، وتستدعي Callback، وتجمع النتائج في مصفوفة جديدة:
+      </p>
+      <pre><code>const nums = [1, 2, 3, 4];
+const doubled = nums.map(n => n * 2);
+console.log(doubled);   // [2, 4, 6, 8]
+
+// الأصل لم يتغير:
+console.log(nums);      // [1, 2, 3, 4]</code></pre>
+      <ul>
+        <li>تُرجع مصفوفة جديدة بنفس الطول.</li>
+        <li>لا تعدّل الأصل.</li>
+        <li>Callback تستقبل (value, index, array).</li>
+      </ul>
+    </section>
+
+    <section id="examples">
+      <h2>أمثلة</h2>
+      <h3>تحويل النصوص</h3>
+      <pre><code>const names = ["ليلى", "أحمد", "سارة"];
+const greetings = names.map(name => "مرحبًا " + name);
+// ["مرحبًا ليلى", "مرحبًا أحمد", "مرحبًا سارة"]</code></pre>
+
+      <h3>استخراج خاصية من كائنات</h3>
+      <pre><code>const users = [
+  { id: 1, name: "ليلى" },
+  { id: 2, name: "أحمد" }
+];
+
+const names = users.map(user => user.name);
+// ["ليلى", "أحمد"]</code></pre>
+
+      <h3>استخدام الفهرس</h3>
+      <pre><code>const letters = ["a", "b", "c"];
+const indexed = letters.map((letter, i) => `${i}: ${letter}`);
+// ["0: a", "1: b", "2: c"]</code></pre>
+
+      <h3>بناء عناصر DOM</h3>
+      <pre><code>const items = ["تفاح", "موز", "عنب"];
+const html = items.map(item => `&lt;li&gt;${item}&lt;/li&gt;`).join("");
+// "&lt;li&gt;تفاح&lt;/li&gt;&lt;li&gt;موز&lt;/li&gt;&lt;li&gt;عنب&lt;/li&gt;"
+
+document.querySelector("ul").innerHTML = html;</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح map: مصفوفة أصلية، ثم دالة التحويل، ثم مصفوفة جديدة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">map</text>
+
+          <!-- الأصل -->
+          <rect x="60" y="46" width="520" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="74" text-anchor="middle" font-size="13" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">[1, 2, 3, 4]</text>
+
+          <text x="320" y="112" text-anchor="middle" font-size="12" fill="#475569">↓ map(n =&gt; n * 2)</text>
+
+          <!-- النتيجة -->
+          <rect x="60" y="130" width="520" height="46" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="158" text-anchor="middle" font-size="13" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">[2, 4, 6, 8]</text>
+
+          <text x="320" y="200" text-anchor="middle" font-size="12" fill="#334155">نفس الطول، قيم جديدة</text>
+          <text x="320" y="220" text-anchor="middle" font-size="11" fill="#64748b">الأصل لم يتغير</text>
+        </svg>
+        <figcaption>map تحوّل كل عنصر إلى قيمة جديدة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="map-vs-foreach">
+      <h2>map مقابل forEach</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الجانب</th>
+            <th scope="col">map</th>
+            <th scope="col">forEach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">القيمة المُرجعة</th>
+            <td>مصفوفة جديدة</td>
+            <td>undefined</td>
+          </tr>
+          <tr>
+            <th scope="row">الغرض</th>
+            <td>تحويل عناصر</td>
+            <td>تنفيذ إجراء لكل عنصر</td>
+          </tr>
+          <tr>
+            <th scope="row">الطول</th>
+            <td>نفس طول الأصل</td>
+            <td>لا ينطبق</td>
+          </tr>
+          <tr>
+            <th scope="row">التعديل على الأصل</th>
+            <td>لا</td>
+            <td>لا (لكن يمكنك تعديله يدويًا)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>قاعدة:</strong> إذا أردت إنشاء مصفوفة جديدة بتحويل، استخدم map. إذا كنت تريد فقط تنفيذ إجراء، forEach.
+      </p>
+    </section>
+
+    <section id="chain">
+      <h2>السلاسل: map مع دوال أخرى</h2>
+      <pre><code>const nums = [1, 2, 3, 4, 5];
+
+const result = nums
+  .filter(n => n % 2 === 0)   // [2, 4]
+  .map(n => n * 10);          // [20, 40]
+
+console.log(result);</code></pre>
+      <p>
+        الدمج بين map وfilter وreduce (الدرس القادم) أساس البرمجة الوظيفية في JavaScript.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم map لبناء عناصر:
+      </p>
+      <pre><code>const tocLinks = headings.map(h2 => {
+  const a = document.createElement('a');
+  a.href = '#' + h2.parentElement.id;
+  a.textContent = h2.textContent;
+  return a;
+});</code></pre>
+      <p>
+        كل عنصر h2 يتحول إلى رابط في الفهرس.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام map بلا return:</strong> النتيجة مصفوفة undefined.</li>
+        <li><strong>استخدام map لتنفيذ إجراء لا لتحويل:</strong> استخدم forEach.</li>
+        <li><strong>توقع تعديل الأصل:</strong> map لا تعدّل.</li>
+        <li><strong>نسيان أن Callback قد تستخدم (value, index, array).</strong></li>
+        <li><strong>الإفراط في السلاسل:</strong> قد تصعب القراءة، قسّمها إلى خطوات.</li>
+        <li><strong>استخدام map مع <code dir="ltr">async</code> دون Promise.all:</strong> النتيجة مصفوفة Promises.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">[1,2,3,4].map(n =&gt; n * 2)</code>.</li>
+        <li>جرّب <code dir="ltr">["a","b"].map((x,i) =&gt; i + x)</code>.</li>
+        <li>جرّب استخراج خاصية من كائنات.</li>
+        <li>جرّب سلسلة filter ثم map.</li>
+        <li>لاحظ الفرق بين map وforEach في النتيجة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تحويل بيانات</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">const products = [{name:"كتاب", price:100}, {name:"قلم", price:5}];</code>.</li>
+        <li>استخرج أسماء المنتجات بـ map.</li>
+        <li>أنشئ مصفوفة جديدة بأسعار مع ضريبة 15% (map).</li>
+        <li>أنشئ مصفوفة جمل "منتج: سعر" لكل منتج.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const products = [
+  { name: "كتاب", price: 100 },
+  { name: "قلم", price: 5 }
+];
+
+const names = products.map(p => p.name);           // ["كتاب", "قلم"]
+const pricesWithTax = products.map(p => p.price * 1.15);
+const labels = products.map(p => `${p.name}: ${p.price}`);
+
+console.log(names);
+console.log(pricesWithTax);
+console.log(labels);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>map</code> تحوّل كل عنصر، وتُرجع مصفوفة جديدة بنفس الطول.</li>
+        <li>لا تعدّل الأصل.</li>
+        <li>لإجراء لا لتحويل: forEach.</li>
+        <li>للبحث: find، filter. للتحويل: map. للتجميع: reduce (الدرس القادم).</li>
+        <li>يمكن دمج map مع filter وreduce في سلاسل.</li>
+        <li>احذر async في map دون Promise.all.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-34.html">الدرس السابق: forEach وfor...of</a>
+       <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-36.html">الدرس التالي: filter وreduce</a>
+    </nav>
+  </main>
+</body>
+</html>

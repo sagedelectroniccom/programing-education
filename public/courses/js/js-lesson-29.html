@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس التاسع والعشرون: الأرقام العشوائية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-29">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس التاسع والعشرون: الأرقام العشوائية</h1>
+      <p class="lead">
+        الأرقام العشوائية أساس الألعاب، والاختيار العشوائي، والتجارب، والاختبارات. في هذا الدرس
+        نتعلم <code>Math.random</code> بالتفصيل: كيف نولّد رقمًا عشريًا، أو صحيحًا في مدى،
+        أو نختار عنصرًا من مصفوفة، أو نخلط مصفوفة. ونحرص على عدم استخدامها في الأمان.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="random">
+      <h2>Math.random</h2>
+      <p>
+        تُرجع رقمًا عشريًا بين 0 (شامل) و1 (غير شامل):
+      </p>
+      <pre><code>Math.random();   // 0.123456...
+Math.random();   // 0.987654...</code></pre>
+      <p>
+        النتيجة دائمًا بين 0 و0.999...، لا تصل إلى 1.
+      </p>
+    </section>
+
+    <section id="integer">
+      <h2>عدد صحيح عشوائي</h2>
+      <p>
+        لتوليد عدد صحيح في مدى، نستخدم الصيغة:
+      </p>
+      <pre><code>// 0 إلى 9
+Math.floor(Math.random() * 10);
+
+// 1 إلى 10
+Math.floor(Math.random() * 10) + 1;
+
+// min إلى max
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+randomInt(1, 6);    // 1-6 (نرد)
+randomInt(10, 20);  // 10-20</code></pre>
+      <p>
+        <strong>تفسير الصيغة:</strong>
+      </p>
+      <ul>
+        <li><code dir="ltr">Math.random() * (max - min + 1)</code>: يعطي 0 إلى <code dir="ltr">(max - min + 1)</code>.</li>
+        <li><code dir="ltr">Math.floor(...)</code>: يحوّله إلى عدد صحيح من 0 إلى <code dir="ltr">max - min</code>.</li>
+        <li><code dir="ltr">+ min</code>: يزحزح المدى للبدء من min.</li>
+      </ul>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح توليد عدد عشوائي صحيح من 1 إلى 6"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">من 0-1 إلى 1-6</text>
+
+          <rect x="40" y="46" width="560" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="320" y="70" text-anchor="middle" font-size="12" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">Math.random() → 0.6234</text>
+
+          <text x="320" y="102" text-anchor="middle" font-size="12" fill="#475569">↓ × 6</text>
+
+          <rect x="40" y="116" width="560" height="36" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="140" text-anchor="middle" font-size="12" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">3.7404</text>
+
+          <text x="320" y="172" text-anchor="middle" font-size="12" fill="#475569">↓ Math.floor</text>
+
+          <rect x="40" y="186" width="560" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="320" y="210" text-anchor="middle" font-size="12" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">3 + 1 = 4</text>
+        </svg>
+        <figcaption>توليد عدد صحيح 1-6 خطوة بخطوة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="pick">
+      <h2>اختيار عنصر عشوائي</h2>
+      <pre><code>const colors = ["أحمر", "أخضر", "أزرق", "أصفر"];
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+pick(colors);   // عنصر عشوائي
+pick(colors);   // عنصر آخر</code></pre>
+    </section>
+
+    <section id="shuffle">
+      <h2>خلط مصفوفة (Fisher-Yates)</h2>
+      <p>
+        لخلط عناصر مصفوفة بشكل عشوائي:
+      </p>
+      <pre><code>function shuffle(arr) {
+  const copy = [...arr];   // نسخ حتى لا نعدّل الأصل
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+shuffle([1, 2, 3, 4, 5]);   // ترتيب عشوائي</code></pre>
+      <p>
+        هذه الطريقة (Fisher-Yates) عادلة: كل ترتيب له نفس الاحتمال.
+      </p>
+    </section>
+
+    <section id="not-secure">
+      <h2>تنبيه: ليست آمنة تشفيريًا</h2>
+      <p>
+        <code>Math.random</code> جيدة للألعاب والتجارب، لكنها ليست آمنة لكلمات المرور، أو الرموز،
+        أو التشفير. للاستخدامات الأمنية:
+      </p>
+      <pre><code>const array = new Uint32Array(1);
+crypto.getRandomValues(array);
+console.log(array[0]);   // عدد عشوائي آمن</code></pre>
+      <p>
+        <strong>استخدم Math.random للأغراض غير الأمنية فقط.</strong>
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في درس المشاريع القادمة، سنبني لعبة تخمين تعتمد على <code>Math.random</code>:
+      </p>
+      <pre><code>const secret = Math.floor(Math.random() * 100) + 1;
+// اللعبة: خمّن الرقم بين 1 و100</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">Math.floor</code>:</strong> فيظهر عدد عشري بدل صحيح.</li>
+        <li><strong>خطأ في المدى:</strong> <code dir="ltr">Math.random() * 10</code> يعطي 0-9 لا 1-10.</li>
+        <li><strong>استخدام <code dir="ltr">Math.round</code>:</strong> يعطي توزيعًا غير متساوٍ (الأطراف أقل احتمالًا).</li>
+        <li><strong>استخدام <code>Math.random</code> للأمان:</strong> غير آمن.</li>
+        <li><strong>خلط المصفوفة الأصلية دون قصد:</strong> استخدم نسخة <code dir="ltr">[...arr]</code>.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">Math.random()</code> عدة مرات.</li>
+        <li>جرّب <code dir="ltr">Math.floor(Math.random() * 10)</code>.</li>
+        <li>جرّب <code dir="ltr">Math.floor(Math.random() * 10) + 1</code>.</li>
+        <li>عرّف دالة <code dir="ltr">randomInt(min, max)</code>، وجرّبها.</li>
+        <li>جرّب اختيار عنصر عشوائي من مصفوفة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: لعبة نرد</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اكتب دالة <code dir="ltr">rollDice(sides)</code> ترجع عددًا من 1 إلى sides (افتراضيًا 6).</li>
+        <li>استدعها 5 مرات، واطبع كل نتيجة.</li>
+        <li>احسب مجموع النتائج.</li>
+        <li>اطبع النتيجة النهائية.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function rollDice(sides = 6) {
+  return Math.floor(Math.random() * sides) + 1;
+}
+
+let total = 0;
+for (let i = 0; i < 5; i++) {
+  const roll = rollDice();
+  console.log("رمية " + (i+1) + ": " + roll);
+  total += roll;
+}
+console.log("المجموع: " + total);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>Math.random</code> تعطي رقمًا عشريًا [0, 1).</li>
+        <li>لعدد صحيح: <code dir="ltr">Math.floor(Math.random() * n)</code>.</li>
+        <li>لمدى min-max: <code dir="ltr">Math.floor(Math.random() * (max - min + 1)) + min</code>.</li>
+        <li>اختيار عنصر: <code dir="ltr">arr[Math.floor(Math.random() * arr.length)]</code>.</li>
+        <li>Fisher-Yates للخلط العادل.</li>
+        <li>Math.random ليست آمنة تشفيريًا.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-28.html">الدرس السابق: الأرقام وكائن Math</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-30.html">الدرس التالي: التواريخ (Date)</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programming Education | الحساب</title>
+    <meta name="description" content="سجل دخولك أو أنشئ حساباً جديداً لتبدأ رحلتك في تعلم البرمجة.">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+
+    <main class="account-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div id="signup-welcome">
+                <h1>أهلاً بك يا صديقي!</h1>
+                <p>أنشئ حسابك وابدأ رحلتك في تعلّم البرمجة معنا!</p>
+                <button type="button" id="show-login">تسجيل الدخول</button>
+            </div>
+
+            <div id="login-welcome" hidden>
+                <h1>مرحباً بعودتك!</h1>
+                <p>سجّل دخولك لتكمل رحلتك في تعلّم البرمجة.</p>
+                <button type="button" id="show-signup">إنشاء حساب</button>
+            </div>
+        </section>
+
+        <!-- Forms Section -->
+        <section class="form-section">
+
+            <form id="signup-form" novalidate>
+                <h2>إنشاء حساب</h2>
+                <p>انضم إلى Programming Education اليوم!</p>
+
+                <div class="field">
+                    <label for="signup-username">اسم المستخدم</label>
+                    <input type="text" id="signup-username" name="username" placeholder="اكتب اسم المستخدم" autocomplete="username">
+                    <p class="error" id="signup-username-error" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label for="signup-email">البريد الإلكتروني</label>
+                    <input type="email" id="signup-email" name="email" placeholder="اكتب بريدك الإلكتروني" autocomplete="email">
+                    <p class="error" id="signup-email-error" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label for="signup-password">كلمة المرور</label>
+                    <input type="password" id="signup-password" name="password" placeholder="8 أحرف على الأقل" autocomplete="new-password">
+                    <p class="error" id="signup-password-error" aria-live="polite"></p>
+                </div>
+
+                <button type="submit">إنشاء الحساب</button>
+
+                <p class="form-message" id="signup-message" aria-live="polite"></p>
+
+                <p class="switch-text">
+                    لديك حساب بالفعل؟ <button type="button" id="login-link">تسجيل الدخول</button>
+                </p>
+            </form>
+
+            <form id="login-form" hidden novalidate>
+                <h2>مرحباً بعودتك!</h2>
+                <p>سجّل دخولك لتكمل التعلّم.</p>
+
+                <div class="field">
+                    <label for="login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" name="email" placeholder="اكتب بريدك الإلكتروني" autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" name="password" placeholder="اكتب كلمة المرور" autocomplete="current-password">
+                </div>
+
+                <button type="submit">تسجيل الدخول</button>
+
+                <p class="form-message" id="login-message" aria-live="polite"></p>
+
+                <p class="switch-text">
+                    ليس لديك حساب؟ <button type="button" id="signup-link">إنشاء حساب</button>
+                </p>
+            </form>
+
+            <!-- Links to policies -->
+            <div style="text-align: center; font-size: 0.85rem; color: #4A5568; margin-top: 30px; width: 100%;">
+                باستخدامك الموقع، أنت توافق على
+                <a href="terms.html" style="color: #1F6F66;">شروط الاستخدام</a> و
+                <a href="privacy.html" style="color: #1F6F66;">سياسة الخصوصية</a>.
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

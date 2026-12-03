@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس السابع والعشرون: nth-child وأخواتها</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-27">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس السابع والعشرون: nth-child وأخواتها</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم محددات «الترتيب» التي تستهدف العناصر بحسب موقعها بين أشقائها:
+        <code dir="ltr">:first-child</code> و<code dir="ltr">:last-child</code>
+        و<code dir="ltr">:nth-child()</code> و<code dir="ltr">:nth-of-type()</code> وغيرها.
+        هذه المحددات تتيح تنسيقًا دقيقًا دون classes إضافية، وتُستخدم كثيرًا في القوائم والجداول
+        والأعمدة المتناوبة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- أوائل وأواخر -->
+    <section id="first-last">
+      <h2>الأول والأخير: first-child و last-child</h2>
+      <p>
+        <code dir="ltr">:first-child</code> يستهدف العنصر الذي يكون <strong>أول ابن</strong> لأبيه،
+        و<code dir="ltr">:last-child</code> الأخير:
+      </p>
+      <pre><code>li:first-child {
+    font-weight: 700;
+}
+
+li:last-child {
+    border-bottom: 0;
+}
+
+p:first-child {
+    margin-top: 0;
+}</code></pre>
+      <p>
+        <strong>تنبيه:</strong> «الأول» يعني الأول بين <strong>كل</strong> أبناء الأب، وليس الأول من نوعه.
+        فلو كان الأب يحتوي على <code>h2</code> ثم <code>p</code>، فإن <code dir="ltr">p:first-child</code>
+        لن يستهدف شيئًا، لأن الفقرة ليست أول ابن (الـ h2 هو الأول).
+      </p>
+      <p>
+        لحل ذلك نستخدم <code dir="ltr">:first-of-type</code> الذي يستهدف أول عنصر <strong>من نوعه</strong>:
+      </p>
+      <pre><code>p:first-of-type {
+    margin-top: 0;
+}</code></pre>
+    </section>
+
+    <!-- only-child -->
+    <section id="only">
+      <h2>الابن الوحيد: only-child</h2>
+      <p>
+        يستهدف العنصر إذا كان <strong>الابن الوحيد</strong> لأبيه (لا أشقاء له):
+      </p>
+      <pre><code>p:only-child {
+    margin: 0;
+}</code></pre>
+      <p>
+        مفيد في البطاقات التي تحتوي فقرة واحدة فقط. ويوجد أيضًا <code dir="ltr">:only-of-type</code>
+        الذي يستهدف العنصر الوحيد من نوعه بين أشقائه.
+      </p>
+    </section>
+
+    <!-- nth-child -->
+    <section id="nth-child">
+      <h2>nth-child(): الترتيب الدقيق</h2>
+      <p>
+        <code dir="ltr">:nth-child(n)</code> يستهدف العنصر الذي ترتيبه <code dir="ltr">n</code>
+        بين أشقائه. و<code dir="ltr">n</code> يمكن أن يكون:
+      </p>
+      <ul>
+        <li><strong>رقمًا:</strong> <code dir="ltr">:nth-child(3)</code> العنصر الثالث.</li>
+        <li><strong>كلمة مفتاحية:</strong> <code dir="ltr">odd</code> (الفردي)، <code dir="ltr">even</code> (الزوجي).</li>
+        <li><strong>تعبيرًا رياضيًا:</strong> <code dir="ltr">2n</code>، <code dir="ltr">2n+1</code>، <code dir="ltr">3n</code>، <code dir="ltr">-n+3</code>.</li>
+      </ul>
+      <pre><code>/* العنصر الثالث */
+li:nth-child(3) {
+    background: #fef9c3;
+}
+
+/* الصفوف الزوجية */
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* الصفوف الفردية */
+tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+/* كل ثالث عنصر */
+li:nth-child(3n) {
+    color: #ea580c;
+}
+
+/* العناصر من الرابع فصاعدًا */
+li:nth-child(n+4) {
+    border-top: 1px solid #cbd5e1;
+}
+
+/* أول ثلاثة عناصر */
+li:nth-child(-n+3) {
+    font-weight: 700;
+}</code></pre>
+
+      <!-- صورة 1: nth-child -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="رسم يوضح nth-child: قائمة عناصر، بعضها يستهدف بحسب الترتيب"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">قائمة بها 6 عناصر</text>
+
+          <!-- العناصر -->
+          <rect x="150" y="50" width="340" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="170" y="72" font-size="12" fill="#0f172a">1. العنصر الأول</text>
+          <text x="475" y="72" text-anchor="end" font-size="11" font-weight="bold" fill="#166534">first-child</text>
+
+          <rect x="150" y="86" width="340" height="32" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="170" y="108" font-size="12" fill="#0f172a">2. العنصر الثاني (even)</text>
+          <text x="475" y="108" text-anchor="end" font-size="11" font-weight="bold" fill="#854d0e">nth-child(even)</text>
+
+          <rect x="150" y="122" width="340" height="32" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="170" y="144" font-size="12" fill="#0f172a">3. العنصر الثالث (nth-child(3))</text>
+          <text x="475" y="144" text-anchor="end" font-size="11" font-weight="bold" fill="#1e3a8a">nth-child(3)</text>
+
+          <rect x="150" y="158" width="340" height="32" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="170" y="180" font-size="12" fill="#0f172a">4. العنصر الرابع (even)</text>
+          <text x="475" y="180" text-anchor="end" font-size="11" font-weight="bold" fill="#854d0e">nth-child(even)</text>
+
+          <rect x="150" y="194" width="340" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="170" y="216" font-size="12" fill="#0f172a">5. العنصر الخامس</text>
+
+          <rect x="150" y="230" width="340" height="32" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="170" y="252" font-size="12" fill="#0f172a">6. العنصر السادس (even)</text>
+          <text x="475" y="252" text-anchor="end" font-size="11" font-weight="bold" fill="#854d0e">last-child</text>
+
+          <text x="320" y="284" text-anchor="middle" font-size="11" fill="#334155">nth-child(n) يستهدف العنصر بحسب ترتيبه بين الأشقاء</text>
+        </svg>
+        <figcaption>nth-child يستهدف العناصر بحسب موقعها.</figcaption>
+      </figure>
+
+      <h3>الصيغة الرياضية</h3>
+      <p>
+        <code dir="ltr">:nth-child(An+B)</code> حيث <code dir="ltr">n</code> عدد صحيح يبدأ من 0 ويزيد.
+        أمثلة:
+      </p>
+      <ul>
+        <li><code dir="ltr">2n</code>: العناصر 2، 4، 6 (الزوجي).</li>
+        <li><code dir="ltr">2n+1</code>: 1، 3، 5 (الفردي).</li>
+        <li><code dir="ltr">3n</code>: 3، 6، 9.</li>
+        <li><code dir="ltr">3n+2</code>: 2، 5، 8.</li>
+        <li><code dir="ltr">-n+3</code>: 3، 2، 1 (الأول ثلاثة).</li>
+        <li><code dir="ltr">n+4</code>: من الرابع فصاعدًا.</li>
+      </ul>
+    </section>
+
+    <!-- nth-of-type -->
+    <section id="nth-of-type">
+      <h2>nth-of-type(): الترتيب بين النوع</h2>
+      <p>
+        <code dir="ltr">:nth-of-type()</code> يستهدف العنصر بحسب ترتيبه بين العناصر <strong>من نفس نوعه</strong>،
+        لا بين كل الأشقاء. هذا يفرق عن nth-child.
+      </p>
+      <pre><code>/* أول فقرة في القسم، لا يهم ما قبلها */
+p:nth-of-type(1) {
+    margin-top: 0;
+}
+
+/* آخر فقرة */
+p:nth-of-type(last) {  /* غير صحيح، استخدم last-of-type */ }
+
+/* الصحيح */
+p:last-of-type {
+    margin-bottom: 0;
+}</code></pre>
+      <p>
+        <strong>مثال يوضح الفرق:</strong>
+      </p>
+      <pre><code>&lt;div&gt;
+  &lt;h2&gt;عنوان&lt;/h2&gt;
+  &lt;p&gt;فقرة 1&lt;/p&gt;
+  &lt;p&gt;فقرة 2&lt;/p&gt;
+&lt;/div&gt;
+
+/* p:first-child لا يستهدف شيئًا (الأول هو h2) */
+/* p:first-of-type يستهدف «فقرة 1» */</code></pre>
+    </section>
+
+    <!-- last-of-type و only-of-type -->
+    <section id="of-type">
+      <h2>العائلة: first-of-type و last-of-type و only-of-type</h2>
+      <ul>
+        <li><code dir="ltr">:first-of-type</code>: أول عنصر من نوعه.</li>
+        <li><code dir="ltr">:last-of-type</code>: آخر عنصر من نوعه.</li>
+        <li><code dir="ltr">:only-of-type</code>: العنصر الوحيد من نوعه.</li>
+      </ul>
+      <p>
+        وهي النسخ «النوعية» من <code dir="ltr">:first-child</code> و<code dir="ltr">:last-child</code>
+        و<code dir="ltr">:only-child</code>.
+      </p>
+    </section>
+
+    <!-- nth-last-child -->
+    <section id="nth-last">
+      <h2>nth-last-child(): العدّ من النهاية</h2>
+      <p>
+        مثل <code dir="ltr">:nth-child</code>، لكن العدّ يبدأ من آخر عنصر:
+      </p>
+      <pre><code>/* العنصر قبل الأخير */
+li:nth-last-child(2) {
+    border-bottom: 0;
+}
+
+/* آخر ثلاثة عناصر */
+li:nth-last-child(-n+3) {
+    font-weight: 700;
+}</code></pre>
+      <p>
+        مفيد في القوائم التي تحتاج فيها إلى تمييز عناصر النهاية.
+      </p>
+    </section>
+
+    <!-- تطبيقات -->
+    <section id="uses">
+      <h2>تطبيقات عملية</h2>
+      <ul>
+        <li><strong>الصفوف المخططة في الجداول:</strong> <code dir="ltr">tr:nth-child(even)</code>.</li>
+        <li><strong>الفصل بين عناصر القائمة:</strong> حدود على كل عنصر ما عدا الأخير.</li>
+        <li><strong>الشبكات (Grid) المتناوبة:</strong> ألوان مختلفة للأعمدة.</li>
+        <li><strong>إخفاء أول عنصر أو آخر:</strong> <code dir="ltr">:first-child</code> و<code dir="ltr">:last-child</code>.</li>
+        <li><strong>إزالة الهامش العلوي من أول فقرة:</strong> <code dir="ltr">p:first-child { margin-top: 0 }</code>.</li>
+      </ul>
+
+      <!-- صورة 2: صفوف مخططة -->
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="جدول بصفوف مخططة باستخدام nth-child(even)"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">جدول بصفوف مخططة</text>
+
+          <rect x="40" y="40" width="560" height="30" fill="#1e3a8a"/>
+          <text x="320" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">رأس الجدول</text>
+
+          <rect x="40" y="70" width="560" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="320" y="90" text-anchor="middle" font-size="12" fill="#0f172a">الصف الأول (فردي)</text>
+
+          <rect x="40" y="100" width="560" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+          <text x="320" y="120" text-anchor="middle" font-size="12" fill="#0f172a">الصف الثاني (زوجي)</text>
+
+          <rect x="40" y="130" width="560" height="30" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="320" y="150" text-anchor="middle" font-size="12" fill="#0f172a">الصف الثالث (فردي)</text>
+
+          <rect x="40" y="160" width="560" height="30" fill="#f8fafc" stroke="#e2e8f0"/>
+          <text x="320" y="180" text-anchor="middle" font-size="12" fill="#0f172a">الصف الرابع (زوجي)</text>
+
+          <text x="320" y="218" text-anchor="middle" font-size="12" fill="#334155" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">tr:nth-child(even) { background: #f8fafc; }</text>
+        </svg>
+        <figcaption>صفوف متناوبة بـ nth-child(even).</figcaption>
+      </figure>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> لا يستخدم nth-child بكثرة، لكن يمكن استخدامه بسهولة لتحسين الجداول:</p>
+      <pre><code>/* مثال تطبيقي لو أضفناه: صفوف مخططة */
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* فصل عناصر القائمة بحدود ما عدا الأخير */
+li:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+}</code></pre>
+      <p>
+        الموقع يعتمد على classes بدلًا من nth-child حفاظًا على وضوح الكود، لكن nth-child مفيد
+        في الجداول والقوائم الطويلة.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين nth-child وnth-of-type:</strong> الأول يحسب كل الأشقاء، والثاني فقط من النوع.</li>
+        <li><strong>نطاق العدّ يبدأ من 1:</strong> <code dir="ltr">:nth-child(0)</code> غير صالح، والعدّ يبدأ من 1.</li>
+        <li><strong>صيغة رياضية خاطئة:</strong> <code dir="ltr">:nth-child(2n+)</code> غير صالح، يجب أن يكون <code dir="ltr">2n+1</code>.</li>
+        <li><strong>الاعتماد على nth-child مع عناصر تتغير:</strong> عند إضافة/حذف عناصر يتغير التنسيق.</li>
+        <li><strong>توقع أن nth-child يخص النوع:</strong> <code dir="ltr">p:nth-child(1)</code> لا يعني أول فقرة، بل «فقرة هي أول ابن».</li>
+        <li><strong>الإفراط في التعبيرات الرياضية:</strong> <code dir="ltr">-2n+7</code> صحيح لكنه صعب القراءة.</li>
+        <li><strong>استخدامه بدلًا من class:</strong> في بعض الحالات، class أوضح وأقل هشاشة.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;ul&gt;
+  &lt;li&gt;عنصر 1&lt;/li&gt;
+  &lt;li&gt;عنصر 2&lt;/li&gt;
+  &lt;li&gt;عنصر 3&lt;/li&gt;
+  &lt;li&gt;عنصر 4&lt;/li&gt;
+  &lt;li&gt;عنصر 5&lt;/li&gt;
+  &lt;li&gt;عنصر 6&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">li:nth-child(even) { background: #f8fafc; }</code>، وشغّل. العناصر 2، 4، 6.</li>
+        <li>جرّب <code dir="ltr">li:nth-child(odd) { background: #dbeafe; }</code>.</li>
+        <li>جرّب <code dir="ltr">li:nth-child(3n) { color: #ea580c; }</code>، وشغّل. العناصر 3، 6.</li>
+        <li>جرّب <code dir="ltr">li:first-child { font-weight: 700; }</code> و<code dir="ltr">li:last-child { color: red; }</code>.</li>
+        <li>جرّب <code dir="ltr">li:nth-child(-n+3) { background: #fef9c3; }</code>، وشغّل. أول 3 عناصر.</li>
+        <li>غيّر HTML: أضف <code>h2</code> قبل القائمة، وشوف كيف يتغير سلوك <code dir="ltr">li:first-child</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: جدول م striped</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>جدول <code>table</code> فيه <code>thead</code> و<code>tbody</code> بـ 5 صفوف.</li>
+        <li>رأس الجدول بخلفية داكنة ونص أبيض.</li>
+        <li>صفوف <code>tbody</code> المخططة: <code dir="ltr">tr:nth-child(even)</code> بخلفية فاتحة.</li>
+        <li>حدود خفيفة بين الصفوف.</li>
+        <li>حشو 8px 12px في الخلايا.</li>
+        <li>جرّب حذف صف من الجدول، وشوف كيف يتغير التخطيط.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Tahoma, sans-serif;
+}
+
+thead {
+    background: #1e3a8a;
+    color: #ffffff;
+}
+
+th, td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: start;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #dbeafe;
+}</code></pre>
+        <pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;الدرجة&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;أحمد&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;سارة&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;محمد&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;ليلى&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;عمر&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code dir="ltr">:first-child</code> و<code dir="ltr">:last-child</code> و<code dir="ltr">:only-child</code> للأول والأخير والوحيد.</li>
+        <li><code dir="ltr">:nth-child(n)</code> يستهدف بحسب الترتيب بين الأشقاء، بـ رقم أو <code dir="ltr">odd</code>/<code dir="ltr">even</code> أو صيغة رياضية.</li>
+        <li><code dir="ltr">:nth-of-type()</code> يستهدف بحسب الترتيب بين العناصر من نفس النوع فقط.</li>
+        <li><code dir="ltr">:first-of-type</code> و<code dir="ltr">:last-of-type</code> و<code dir="ltr">:only-of-type</code> النسخ النوعية.</li>
+        <li><code dir="ltr">:nth-last-child()</code> العدّ من النهاية.</li>
+        <li>الصيغة الرياضية: <code dir="ltr">An+B</code>، مع n تبدأ من 0.</li>
+        <li>تطبيقات: جداول مخططة، فصل عناصر القوائم، تمييز أول/آخر عنصر.</li>
+        <li>حاذر من التغييرات في بنية HTML، فقد تتغير النتائج.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-26.html">الدرس السابق: hover وfocus وactive</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-28.html">الدرس التالي: ::before و::after</a>
+    </nav>
+  </main>
+
+</body>
+</html>

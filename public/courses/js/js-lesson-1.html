@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الأول: ما هي JavaScript؟</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-1">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الأول: ما هي JavaScript؟</h1>
+      <p class="lead">
+        في هذا الدرس نتعرف على لغة JavaScript: ما معناها، وأين تعمل، وما الفرق بينها وبين HTML وCSS،
+        وكيف تكتب أول سطر كود وتشغله في المتصفح. ونفهم لماذا تُعدُّ لغة الويب التفاعلية الأولى.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي -->
+    <section id="what">
+      <h2>ما هي JavaScript؟</h2>
+      <p>
+        JavaScript لغة برمجة تعمل داخل المتصفح (وفي الخادم أيضًا عبر Node.js). مهمتها أن تجعل الصفحة
+        <strong>تفاعلية</strong>: تستجيب لنقرات المستخدم، وتعدّل المحتوى، وتتحقق من المدخلات، وتتواصل مع الخوادم.
+      </p>
+      <p>
+        تُختصر أحيانًا <code dir="ltr">JS</code>، ولا علاقة لها بلغة Java رغم تشابه الاسم.
+        اسم JavaScript اختير لأسباب تسويقية في التسعينيات، لكن اللغتين مختلفتان تمامًا.
+      </p>
+      <pre><code>console.log("مرحبًا بالعالم!");</code></pre>
+      <p>
+        هذا أول سطر كود. عند تشغيله في المتصفح، يظهر «مرحبًا بالعالم!» في Console.
+      </p>
+    </section>
+
+    <!-- لماذا -->
+    <section id="why">
+      <h2>لماذا JavaScript؟</h2>
+      <p>
+        لأن HTML وCSS تصنعان صفحة <strong>ساكنة</strong>، لكن الويب الحديث يتفاعل:
+      </p>
+      <ul>
+        <li>زر يُظهر أو يُخفي محتوى.</li>
+        <li>نموذج يتحقق من البريد قبل الإرسال.</li>
+        <li>قائمة مهام تُحفظ في الجهاز.</li>
+        <li>بحث يُظهر نتائج فورية.</li>
+        <li>تطبيق يقرأ بيانات من API.</li>
+      </ul>
+      <p>
+        كل هذا بـ JavaScript. وهي اليوم تعمل في المتصفح، والهاتف، والخادم، وأدوات سطح المكتب.
+        هذا يجعلها من أكثر لغات البرمجة استخدامًا في العالم.
+      </p>
+    </section>
+
+    <!-- دور اللغات الثلاث -->
+    <section id="three-languages">
+      <h2>HTML وCSS وJavaScript: ثلاثة أدوار</h2>
+      <p>
+        لفهم JavaScript، تذكّر أن صفحات الويب تعتمد على ثلاث لغات، كل لها دور:
+      </p>
+      <dl>
+        <dt><strong>HTML</strong></dt>
+        <dd>الهيكل: العنوان، الفقرة، الصورة، الرابط، الجدول.</dd>
+
+        <dt><strong>CSS</strong></dt>
+        <dd>المظهر: الألوان، الأحجام، المسافات، التخطيط، الحركة.</dd>
+
+        <dt><strong>JavaScript</strong></dt>
+        <dd>السلوك: التفاعل، تعديل الصفحة، الاتصال بالخادم، التخزين، التحقق من البيانات.</dd>
+      </dl>
+      <p>
+        تشبيه: HTML هو الهيكل الخشبي للبيت، وCSS هو الدهان والأثاث، وJavaScript هو الكهرباء
+        والأبواب المتحركة والمفاتيح.
+      </p>
+
+      <!-- صورة 1: اللغات الثلاث -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="ثلاث بطاقات: HTML للهيكل، وCSS للمظهر، وJavaScript للسلوك"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- HTML -->
+          <rect x="430" y="40" width="180" height="180" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="520" y="70" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">HTML</text>
+          <text x="520" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">الهيكل</text>
+          <g font-size="12" fill="#1e3a8a" text-anchor="middle">
+            <text x="520" y="130">عنوان</text>
+            <text x="520" y="152">فقرة</text>
+            <text x="520" y="174">صورة</text>
+            <text x="520" y="196">زر</text>
+          </g>
+
+          <!-- CSS -->
+          <rect x="230" y="40" width="180" height="180" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="70" text-anchor="middle" font-size="20" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">CSS</text>
+          <text x="320" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">المظهر</text>
+          <g font-size="12" fill="#166534" text-anchor="middle">
+            <text x="320" y="130">ألوان</text>
+            <text x="320" y="152">أحجام</text>
+            <text x="320" y="174">تخطيط</text>
+            <text x="320" y="196">حركة</text>
+          </g>
+
+          <!-- JS -->
+          <rect x="30" y="40" width="180" height="180" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+          <text x="120" y="70" text-anchor="middle" font-size="20" font-weight="bold" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">JS</text>
+          <text x="120" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">السلوك</text>
+          <g font-size="12" fill="#854d0e" text-anchor="middle">
+            <text x="120" y="130">تفاعل</text>
+            <text x="120" y="152">تحقق</text>
+            <text x="120" y="174">تخزين</text>
+            <text x="120" y="196">طلبات</text>
+          </g>
+
+          <text x="320" y="244" text-anchor="middle" font-size="12" fill="#334155">ثلاث لغات، ثلاثة أدوار، تعمل معًا</text>
+        </svg>
+        <figcaption>HTML للهيكل، CSS للمظهر، JavaScript للسلوك.</figcaption>
+      </figure>
+    </section>
+
+    <!-- أين تعمل -->
+    <section id="where">
+      <h2>أين تعمل JavaScript؟</h2>
+      <p>
+        خلافًا للاعتقاد الشائع، JavaScript لا تعمل في المتصفح فقط:
+      </p>
+      <ul>
+        <li><strong>في المتصفح:</strong> للتفاعل مع الصفحة (وهو موضوع هذا المسار).</li>
+        <li><strong>في الخادم</strong> بـ Node.js (نستخدمه في موقعنا هذا).</li>
+        <li><strong>في تطبيقات الهاتف</strong> بـ React Native أو Capacitor.</li>
+        <li><strong>في تطبيقات سطح المكتب</strong> بـ Electron.</li>
+        <li><strong>في الأدوات</strong> مثل VS Code نفسه (مبني بـ Electron وJavaScript).</li>
+      </ul>
+      <p>
+        هذا التنوع يجعل JavaScript لغة واحدة لبناء أشياء كثيرة. لكن في هذا المسار نركّز على
+        <strong>المتصفح</strong> أولًا.
+      </p>
+    </section>
+
+    <!-- أول كود -->
+    <section id="first-code">
+      <h2>أول سطر JavaScript</h2>
+      <p>
+        أسهل طريقة لتشغيل JavaScript هي Console في المتصفح. جرّب:
+      </p>
+      <ol>
+        <li>افتح أي صفحة (حتى هذه الصفحة).</li>
+        <li>اضغط <kbd>F12</kbd> (أو <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>).</li>
+        <li>اذهب إلى تبويب <strong>Console</strong>.</li>
+        <li>اكتب السطر التالي واضغط <kbd>Enter</kbd>:</li>
+      </ol>
+      <pre><code>console.log("مرحبًا بالعالم!");</code></pre>
+      <p>
+        ستظهر الرسالة فورًا. هذه أول تجربة لك في JavaScript، وستكون أداتك المفضلة للفحص والتجربة
+        طوال المسار.
+      </p>
+      <p>
+        <strong>ملاحظة:</strong> لا يمكنك كتابة JavaScript مباشرة داخل HTML كنص عادي. تحتاج إلى وسم
+        <code>&lt;script&gt;</code> أو ملف خارجي. نتعلّمها في الدرس القادم.
+      </p>
+    </section>
+
+    <!-- مثال بسيط -->
+    <section id="example">
+      <h2>مثال: صفحة تتفاعل</h2>
+      <p>
+        لنتخيل صفحة فيها زر. عند النقر عليه، تظهر رسالة. هذا تفاعل بسيط يحتاج JavaScript:
+      </p>
+      <pre><code>&lt;button id="hello"&gt;اضغطني&lt;/button&gt;
+
+&lt;script&gt;
+  document.getElementById("hello").addEventListener("click", function () {
+    alert("مرحبًا!");
+  });
+&lt;/script&gt;</code></pre>
+      <p>
+        عند النقر، ينفّذ المتصفح الكود فيظهر التنبيه. هذا مثال بسيط على ما ستتعلمه:
+        اختيار عنصر، وإضافة حدث، وتنفيذ دالة.
+      </p>
+      <p>
+        لا تقلق إن لم تفهم كل السطر الآن؛ سنشرح كل جزء بالتفصيل في الدروس القادمة.
+      </p>
+
+      <!-- صورة 2: تفاعل -->
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="رسم يوضح زرًا، وعند النقر عليه يظهر تنبيه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">تفاعل بسيط</text>
+
+          <rect x="240" y="60" width="160" height="60" rx="10" fill="#2563eb"/>
+          <text x="320" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">اضغطني</text>
+
+          <text x="320" y="150" text-anchor="middle" font-size="11" fill="#475569">عند النقر، ينفّذ المتصفح JavaScript</text>
+
+          <rect x="220" y="162" width="200" height="40" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">مرحبًا!</text>
+        </svg>
+        <figcaption>زر يظهر تنبيهًا عند النقر: تفاعل بسيط.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ملاحظات -->
+    <section id="notes">
+      <h2>ملاحظات مهمة قبل أن تبدأ</h2>
+      <ul>
+        <li><strong>حساسية حالة الأحرف:</strong> <code>Console</code> و<code>console</code> مختلفان. التزم بالحروف الصغيرة في الكود.</li>
+        <li><strong>الفاصلة المنقوطة:</strong> ليست إلزامية دائمًا لكن يُفضّل كتابتها، تجنّبًا لأخطاء دقيقة.</li>
+        <li><strong>الأقواس:</strong> كل قوس مفتوح له قوس مغلق.</li>
+        <li><strong>لا تخف من الأخطاء:</strong> الأخطاء جزء من التعلم، وأدوات المطوّر تكشف مكانها وسببها.</li>
+        <li><strong>التجربة أهم من الحفظ:</strong> اكتب الكود بنفسك في Console، وجرّب.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>خلط JavaScript بـ Java:</strong> لغتان مختلفتان تمامًا.</li>
+        <li><strong>كتابة JavaScript في HTML بدون وسم <code>&lt;script&gt;</code>:</strong> لن تعمل.</li>
+        <li><strong>حساسية حالة الأحرف:</strong> <code>Console.log</code> خطأ، الصحيح <code>console.log</code>.</li>
+        <li><strong>نسيان الأقواس أو علامات التنصيص.</strong></li>
+        <li><strong>محاولة تشغيل الكود في محرّر بدل المتصفح:</strong> Console أو وسم <code>script</code> هو المكان.</li>
+        <li><strong>الاعتماد على <code>alert</code> فقط:</strong> استخدم <code>console.log</code> للفحص.</li>
+        <li><strong>الظن أن JavaScript ثابتة:</strong> هي لغة تتطور باستمرار، والنسخة الحالية (ES2023+).</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح صفحة الدرس هذه في المتصفح.</li>
+        <li>اضغط <kbd>F12</kbd>، وافتح تبويب Console.</li>
+        <li>اكتب <code dir="ltr">console.log("مرحبًا بالعالم!")</code> واضغط Enter.</li>
+        <li>جرّب كتابة <code dir="ltr">console.log(2 + 3)</code>، ستحصل على 5.</li>
+        <li>جرّب <code dir="ltr">console.log("اسمي: " + "سارة")</code>، لتلاحظ دمج النصوص.</li>
+        <li>جرّب خطأ: اكتب <code dir="ltr">Console.log("x")</code>، وشوف رسالة الخطأ في Console.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: تعرّف على لغة JavaScript</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اطبع اسمك: <code dir="ltr">console.log("اسمك")</code>.</li>
+        <li>اطبع ناتج جمع رقمين: <code dir="ltr">console.log(7 + 5)</code>.</li>
+        <li>اطبع جملة تحتوي على نص ورقم: <code dir="ltr">console.log("عمري " + 20 + " سنة")</code>.</li>
+        <li>جرّب إحداث خطأ (اكتب <code dir="ltr">console.log(</code>) وشوف رسالة الخطأ.</li>
+        <li>اكتب ما فهمته عن الفرق بين HTML وCSS وJavaScript في تعليق داخل الكود، وجرّبه.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>console.log("اسمي: ليلى");
+console.log(7 + 5);              // 12
+console.log("عمري " + 20 + " سنة");
+// HTML: الهيكل، CSS: المظهر، JS: السلوك</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>JavaScript لغة برمجة تجعل الصفحة تفاعلية.</li>
+        <li>HTML للهيكل، CSS للمظهر، JavaScript للسلوك.</li>
+        <li>تعمل في المتصفح، وفي الخادم (Node.js)، وفي تطبيقات أخرى.</li>
+        <li>أول سطر: <code dir="ltr">console.log("مرحبًا بالعالم!")</code>.</li>
+        <li>أدوات المطوّر (<kbd>F12</kbd>) وConsole هما مكانك للتجربة.</li>
+        <li>حساسية حالة الأحرف، الأقواس، وعلامات التنصيص ضرورية.</li>
+        <li>في الدرس القادم نتعلم كيف نربط JavaScript بصفحة HTML.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-2.html">الدرس التالي: ربط JavaScript بالصفحة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "q": "أي خاصية تتحكم في تكرار صورة الخلفية؟",
+    "options": [
+      "background-size",
+      "background-repeat",
+      "background-position"
+    ],
+    "answer": 1,
+    "explain": "background-repeat تحدد هل تتكرر الصورة أم لا: repeat / no-repeat / repeat-x / repeat-y. أما background-size فللحجم، وbackground-position للموضع."
+  },
+  {
+    "q": "أي قيمة لـ background-size تجعل الصورة تغطي العنصر كاملًا وقد تُقصّ أطرافها؟",
+    "options": [
+      "contain",
+      "auto",
+      "cover"
+    ],
+    "answer": 2,
+    "explain": "cover تمدّ الصورة لتغطي العنصر بالكامل، وقد تُقصّ أطرافها. أما contain فتُظهر الصورة كاملة مع احتمال فراغات."
+  },
+  {
+    "q": "ما وظيفة background-attachment: fixed؟",
+    "options": [
+      "تجعل صورة الخلفية ثابتة في مكانها أثناء تمرير الصفحة",
+      "تجعل الصورة تتكرر أفقيًا",
+      "تضيف صورة احتياطية"
+    ],
+    "answer": 0,
+    "explain": "background-attachment: fixed تثبّت الصورة في مكانها من الشاشة أثناء التمرير (تأثير parallax). القيمة الافتراضية scroll تجعلها تتحرك مع الصفحة."
+  }
+]

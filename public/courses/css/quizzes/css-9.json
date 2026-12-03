@@ -1,0 +1,32 @@
+[
+  {
+    "q": "أي نوع من التدرجات ينتقل من المركز إلى الأطراف؟",
+    "options": [
+      "linear-gradient",
+      "radial-gradient",
+      "repeating-linear-gradient"
+    ],
+    "answer": 1,
+    "explain": "radial-gradient ينتقل من مركز العنصر إلى أطرافه، أما linear-gradient فينتقل في خط مستقيم."
+  },
+  {
+    "q": "ما الذي يجب أن تكتبه مع خاصية background لاستخدام التدرج؟",
+    "options": [
+      "linear-gradient أو radial-gradient داخل الأقواس",
+      "اسم اللون فقط",
+      "الأرقام بدون وحدات"
+    ],
+    "answer": 0,
+    "explain": "التدرج يُكتب بصيغة linear-gradient(…) أو radial-gradient(…)، وليس باسم لون. ويُستخدم مع background أو background-image لا background-color."
+  },
+  {
+    "q": "كيف نصنع حدًّا حادًّا بين لونين في التدرج الخطي (نصف أحمر ونصف أزرق)؟",
+    "options": [
+      "linear-gradient(to right, red, blue)",
+      "linear-gradient(to right, red 50%, blue 50%)",
+      "linear-gradient(red)"
+    ],
+    "answer": 1,
+    "explain": "إعطاء اللونين نفس الموضع (50%) يجعل الانتقال بينهما حادًّا. لون واحد لا يصنع تدرجًا أصلًا."
+  }
+]

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثالث والعشرون: الدوال كقيم (Callbacks)</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-23">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثالث والعشرون: الدوال كقيم (Callbacks)</h1>
+      <p class="lead">
+        في JavaScript، الدوال قيم مثلها مثل الأرقام والنصوص. يمكن تخزينها في متغيرات، وتمريرها كوسائط،
+        وإرجاعها من دوال أخرى. <strong>Callback</strong> دالة تُمرَّر لدالة أخرى لتُنفَّذ لاحقًا.
+        في هذا الدرس نفهم هذا المفهوم المهم، ونرى استخداماته في <code dir="ltr">setTimeout</code>
+        و<code dir="ltr">forEach</code> و<code dir="ltr">addEventListener</code>.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="functions-as-values">
+      <h2>الدوال كقيم</h2>
+      <p>
+        يمكن تخزين دالة في متغير:
+      </p>
+      <pre><code>const greet = function(name) {
+  return "مرحبًا " + name;
+};
+
+const hello = greet;
+console.log(hello("ليلى"));   // مرحبًا ليلى</code></pre>
+      <p>
+        وهذا يعني أن الدالة ليست شيئًا خاصًا، بل قيمة يمكن تمريرها وإرجاعها.
+      </p>
+    </section>
+
+    <section id="callback">
+      <h2>ما هو Callback؟</h2>
+      <p>
+        هو دالة تُمرَّر إلى دالة أخرى كوسيط، وتُستدعى لاحقًا. مثال:
+      </p>
+      <pre><code>function greet(name, callback) {
+  console.log("مرحبًا " + name);
+  callback();
+}
+
+greet("ليلى", function() {
+  console.log("انتهت التحية");
+});</code></pre>
+      <p>
+        الدالة الداخلية هنا هي Callback. تُنفَّذ بعد الانتهاء من المهمة.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح Callback: دالة تستقبل دالة كوسيط وتستدعيها"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Callback</text>
+
+          <rect x="330" y="46" width="290" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">greet(name, callback)</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="104" fill="#0f172a">console.log(name);</text>
+            <text x="346" y="124" fill="#0f172a">callback();</text>
+          </g>
+
+          <rect x="20" y="46" width="290" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">الدالة الممررة</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="104" fill="#0f172a">function() {</text>
+            <text x="52" y="124" fill="#0f172a">console.log("تمت");</text>
+            <text x="36" y="142" fill="#0f172a">}</text>
+          </g>
+
+          <line x1="310" y1="96" x2="330" y2="96" stroke="#475569" stroke-width="2"/>
+          <polygon points="330,96 320,90 320,102" fill="#475569"/>
+
+          <text x="320" y="188" text-anchor="middle" font-size="12" fill="#334155">greet تنفّذ المهمة، ثم تستدعي Callback</text>
+
+          <rect x="20" y="204" width="600" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">شائع في setTimeout وforEach وaddEventListener</text>
+          <text x="320" y="240" text-anchor="middle" font-size="11" fill="#0f172a">ينتج كودًا مرنًا وقابلًا لإعادة الاستخدام</text>
+        </svg>
+        <figcaption>Callback: دالة تُمرَّر وتُستدعى لاحقًا.</figcaption>
+      </figure>
+    </section>
+
+    <section id="builtin">
+      <h2>أمثلة مدمجة في JavaScript</h2>
+      <h3>setTimeout</h3>
+      <pre><code>setTimeout(function() {
+  console.log("بعد ثانية");
+}, 1000);</code></pre>
+      <p>
+        الدالة الداخلية هي Callback تُنفَّذ بعد 1000 مللي ثانية.
+      </p>
+
+      <h3>forEach</h3>
+      <pre><code>const fruits = ["تفاح", "موز", "عنب"];
+fruits.forEach(function(fruit) {
+  console.log(fruit);
+});
+
+// بسهمية:
+fruits.forEach(fruit => console.log(fruit));</code></pre>
+
+      <h3>addEventListener</h3>
+      <pre><code>button.addEventListener("click", function() {
+  console.log("تم النقر");
+});</code></pre>
+    </section>
+
+    <section id="higher-order">
+      <h2>Higher-Order Functions</h2>
+      <p>
+        الدوال التي تستقبل دوالًا كوسائط، أو ترجع دوالًا، تسمى Higher-Order Functions:
+      </p>
+      <pre><code>function repeat(n, action) {
+  for (let i = 0; i < n; i++) {
+    action(i);
+  }
+}
+
+repeat(3, function(i) {
+  console.log("التكرار رقم " + i);
+});</code></pre>
+      <p>
+        ويمكن إرجاع دالة من دالة:
+      </p>
+      <pre><code>function multiplier(factor) {
+  return function(x) {
+    return x * factor;
+  };
+}
+
+const double = multiplier(2);
+console.log(double(5));   // 10
+
+const triple = multiplier(3);
+console.log(triple(5));   // 15</code></pre>
+      <p>
+        هذا النمط أساسي في JavaScript الحديثة.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نستخدم Callbacks كثيرًا:
+      </p>
+      <pre><code>copyText(code.textContent).then(
+  function () {
+    btn.textContent = 'تم النسخ ✓';
+  },
+  function () {
+    btn.textContent = 'تعذّر النسخ';
+  }
+);
+
+setupQuiz().then(buildToc);   // buildToc هي Callback</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استدعاء Callback بدلًا من تمريره:</strong> <code dir="ltr">setTimeout(fn(), 1000)</code> خطأ، الصحيح <code dir="ltr">setTimeout(fn, 1000)</code>.</li>
+        <li><strong>نسيان أن Callback قد تحتاج معاملات:</strong> مع forEach، المعامل الأول هو العنصر.</li>
+        <li><strong>الإفراط في التداخل (Callback Hell):</strong> كود صعب القراءة، الحل: Promises وasync/await.</li>
+        <li><strong>استخدام this داخل Callback:</strong> قد لا يكون كما تتوقع (السهمية أفضل أحيانًا).</li>
+        <li><strong>الإفراط في استخدام Callbacks لدوال بسيطة:</strong> قد تزيد التعقيد.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">setTimeout(() =&gt; console.log("تم"), 1000);</code>.</li>
+        <li>جرّب <code dir="ltr">[1, 2, 3].forEach(n =&gt; console.log(n * 2));</code>.</li>
+        <li>اكتب دالة <code dir="ltr">repeat(n, action)</code> تستدعي action n مرة.</li>
+        <li>جرّب <code dir="ltr">multiplier(5)</code> التي ترجع دالة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: معالج نتائج</h2>
+      <p>اكتب دالة <code dir="ltr">processArray(arr, callback)</code> تستدعي callback على كل عنصر.</p>
+      <ol>
+        <li>جرّبها مع دالة تطبع كل عنصر.</li>
+        <li>جرّبها مع دالة ترجع مربع العنصر.</li>
+        <li>لاحظ كيف تغيّر الدالة الرئيسية سلوكها بحسب Callback.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>function processArray(arr, callback) {
+  for (let i = 0; i < arr.length; i++) {
+    callback(arr[i], i);
+  }
+}
+
+processArray([1, 2, 3], function (n) {
+  console.log(n * 2);
+});
+
+processArray(["أ", "ب", "ج"], (letter, index) => {
+  console.log(index + ": " + letter);
+});</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الدوال قيم مثل الأرقام، يمكن تخزينها وتمريرها.</li>
+        <li>Callback: دالة تُمرَّر لدالة أخرى وتُنفَّذ لاحقًا.</li>
+        <li>أمثلة مدمجة: setTimeout، forEach، addEventListener.</li>
+        <li>Higher-Order Function: تستقبل دوالًا أو ترجع دوالًا.</li>
+        <li>تجنب Callback Hell بتقنيات أفضل مثل Promises وasync/await.</li>
+        <li>استخدم الدوال السهمية كثيرًا للـ Callbacks القصيرة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-22.html">الدرس السابق: الدوال التعبيرية والسهمية</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-24.html">الدرس التالي: الإغلاقات (Closures)</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[
+  {
+    "q": "أي مما يلي يدعم break داخل حلقة؟",
+    "options": ["forEach", "for...of", "map"],
+    "answer": 1,
+    "explain": "for...of يدعم break وcontinue. forEach وmap لا يدعمان break. للتحكم في التوقف، استخدم حلقة عادية."
+  },
+  {
+    "q": "كيف نحصل على الفهرس مع for...of؟",
+    "options": [
+      "for (const i = 0; ...)",
+      "عبر arr.entries() مع التفكيك",
+      "لا يمكن"
+    ],
+    "answer": 1,
+    "explain": "arr.entries() يُرجع كل عنصر كـ [index, value]. يمكن تفكيكه في الحلقة: for (const [i, v] of arr.entries())."
+  },
+  {
+    "q": "ما الفرق الرئيسي بين forEach و map؟",
+    "options": [
+      "لا فرق",
+      "forEach ينفّذ إجراءً لكل عنصر، map تُرجع مصفوفة جديدة بالنتائج",
+      "map أسرع"
+    ],
+    "answer": 1,
+    "explain": "forEach للتنفيذ فقط (لا تُرجع شيئًا مفيدًا). map تُرجع مصفوفة جديدة بنفس الطول فيها نتائج Callback."
+  }
+]

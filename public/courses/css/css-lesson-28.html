@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثامن والعشرون: ::before و::after</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-28">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثامن والعشرون: ::before و::after</h1>
+      <p class="lead">
+        تعلمنا في الدروس السابقة المحددات التي تستهدف عناصر موجودة في HTML. وفي هذا الدرس نتعلم
+        <strong>العناصر الوهمية (pseudo-elements)</strong>: عناصر ننشئها بـ CSS فقط قبل محتوى العنصر أو بعده،
+        دون أن نكتب لها وسمًا واحدًا في HTML. نستخدمها للزخارف والعلامات والأيقونات الصغيرة. وبه ينتهي
+        <strong>التقييم الأسبوعي الرابع</strong>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هي -->
+    <section id="what">
+      <h2>ما هو العنصر الوهمي؟</h2>
+      <p>
+        <strong>pseudo-element</strong> عنصر وهمي يصنعه CSS ويضعه داخل العنصر الأصلي، ويُكتب بنقطتين
+        <code dir="ltr">::</code>. أشهر اثنين منها:
+      </p>
+      <dl>
+        <dt><code dir="ltr">::before</code></dt>
+        <dd>عنصر وهمي يُضاف <strong>قبل</strong> محتوى العنصر.</dd>
+
+        <dt><code dir="ltr">::after</code></dt>
+        <dd>عنصر وهمي يُضاف <strong>بعد</strong> محتوى العنصر.</dd>
+      </dl>
+      <pre><code>.note::before {
+    content: "★ ";
+}
+
+.note::after {
+    content: " ←";
+}</code></pre>
+
+      <!-- صورة 1: تشريح -->
+      <figure>
+        <svg viewBox="0 0 640 250" role="img" aria-label="رسم يوضح أن ::before يضيف عنصرًا وهميًا قبل محتوى الفقرة، وأن ::after يضيف عنصرًا وهميًا بعده، وكلاهما داخل العنصر نفسه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="16" width="600" height="62" rx="8" fill="#0f172a"/>
+          <g font-size="12" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="34" y="38" fill="#86efac">p.note::before { content: "★ "; }</text>
+            <text x="34" y="62" fill="#fdba74">p.note::after { content: " ←"; }</text>
+          </g>
+
+          <text x="320" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">الفقرة p.note بعد التنسيق</text>
+
+          <rect x="60" y="120" width="520" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+
+          <rect x="455" y="136" width="110" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="510" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#166534">★</text>
+
+          <rect x="250" y="136" width="195" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="347" y="161" text-anchor="middle" font-size="14" fill="#1e3a8a">نص الفقرة الحقيقي</text>
+
+          <rect x="135" y="136" width="105" height="38" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="187" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#9a3412">←</text>
+
+          <g font-size="12" text-anchor="middle">
+            <text x="510" y="210" fill="#166534" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">::before</text>
+            <text x="347" y="210" fill="#1e3a8a">المحتوى (من HTML)</text>
+            <text x="187" y="210" fill="#9a3412" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">::after</text>
+          </g>
+          <text x="320" y="236" text-anchor="middle" font-size="12" fill="#334155">الوهميان داخل العنصر نفسه، ولا وجود لهما في كود HTML</text>
+        </svg>
+        <figcaption>::before قبل المحتوى، و::after بعده، وكلاهما يُصنع بـ CSS فقط.</figcaption>
+      </figure>
+
+      <h3>الفرق عن pseudo-class</h3>
+      <ul>
+        <li><strong>pseudo-class</strong> (نقطة واحدة، مثل <code dir="ltr">:hover</code>): تستهدف عنصرًا <strong>موجودًا</strong> وهو في حالة معينة.</li>
+        <li><strong>pseudo-element</strong> (نقطتان، مثل <code dir="ltr">::before</code>): تستهدف <strong>جزءًا</strong> من العنصر أو تنشئ جزءًا جديدًا فيه.</li>
+      </ul>
+      <p>
+        وكتابة نقطة واحدة <code dir="ltr">:before</code> تعمل أيضًا لأسباب قديمة، لكن الأفضل دائمًا كتابة النقطتين.
+      </p>
+    </section>
+
+    <!-- content -->
+    <section id="content">
+      <h2>الخاصية content: شرطها الأول</h2>
+      <p>
+        العنصر الوهمي <strong>لا يظهر أبدًا بدون الخاصية <code>content</code></strong>، حتى لو كانت قيمتها نصًا فارغًا:
+      </p>
+      <pre><code>/* لا يظهر شيء: لا يوجد content */
+.a::before {
+    color: red;
+}
+
+/* يظهر: نص */
+.b::before {
+    content: "ملاحظة: ";
+}
+
+/* يظهر كعنصر فارغ: مفيد للزخرفة */
+.c::after {
+    content: "";
+    display: block;
+    height: 4px;
+    background: #2563eb;
+}</code></pre>
+
+      <h3>ماذا نكتب في content؟</h3>
+      <dl>
+        <dt>نص بين علامتي تنصيص</dt>
+        <dd><code dir="ltr">content: "★ ";</code>. ويمكن كتابة رموز وإيموجي أيضًا.</dd>
+
+        <dt>نص فارغ</dt>
+        <dd><code dir="ltr">content: "";</code> لعنصر زخرفي بلا نص، نصنع شكله بالأبعاد والألوان.</dd>
+
+        <dt>قيمة خاصية من HTML</dt>
+        <dd><code dir="ltr">content: attr(data-label);</code> يقرأ قيمة الخاصية من العنصر نفسه.</dd>
+
+        <dt>عدّاد</dt>
+        <dd><code dir="ltr">content: counter(step);</code> للترقيم المخصص (نراه بعد قليل).</dd>
+
+        <dt>صورة</dt>
+        <dd><code dir="ltr">content: url("icon.png");</code></dd>
+
+        <dt>لا شيء</dt>
+        <dd><code dir="ltr">content: none;</code> يلغي العنصر الوهمي.</dd>
+      </dl>
+      <p>
+        ويمكن الجمع بين النص والدوال في قيمة واحدة بمسافة بينها: <code dir="ltr">content: "(" attr(href) ")";</code>.
+      </p>
+    </section>
+
+    <!-- تنسيق -->
+    <section id="styling">
+      <h2>تنسيق العنصر الوهمي</h2>
+      <p>
+        العنصر الوهمي يتصرف كعنصر <strong>سطري (inline)</strong> افتراضيًا، ويقبل أغلب خصائص CSS: اللون والخط
+        والخلفية والهوامش والحشو والحدود. لكن:
+      </p>
+      <ul>
+        <li><code>width</code> و<code>height</code> لا تعملان على العنصر السطري، فاكتب <code dir="ltr">display: block</code> أو <code dir="ltr">inline-block</code> لتعملا.</li>
+        <li>لوضعه فوق العنصر أو في زاوية منه نستخدم <code dir="ltr">position: absolute</code>، وسنتعلمها في وحدة التخطيط.</li>
+        <li>لا نكتب له خصائص حالة مثل <code dir="ltr">:hover</code> بعده، بل نضع الحالة على العنصر الأب: <code dir="ltr">a:hover::after</code> وليس <code dir="ltr">a::after:hover</code>. والعنصر الوهمي يكون دائمًا في <strong>آخر المحدد</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- أمثلة -->
+    <section id="examples">
+      <h2>أمثلة عملية</h2>
+
+      <!-- صورة 2: أربع استخدامات -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="أربعة استخدامات شائعة: نجمة بعد تسمية الحقل المطلوب، وسهم بعد الرابط الخارجي، وعلامتا اقتباس حول النص، وخط زخرفي تحت العنوان"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- 1: نجمة -->
+          <rect x="330" y="16" width="290" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="475" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">نجمة الحقول المطلوبة</text>
+          <text x="342" y="62" font-size="10" fill="#475569" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">label.required::after { content: " *"; }</text>
+          <rect x="350" y="80" width="250" height="44" rx="8" fill="#f1f5f9"/>
+          <text x="585" y="108" text-anchor="end" font-size="15" fill="#0f172a">الاسم</text>
+          <text x="545" y="110" text-anchor="end" font-size="18" font-weight="bold" fill="#dc2626">*</text>
+
+          <!-- 2: سهم -->
+          <rect x="20" y="16" width="290" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="165" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">سهم الروابط الخارجية</text>
+          <text x="32" y="62" font-size="10" fill="#475569" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">a[href^="https"]::after { content: " ↗"; }</text>
+          <rect x="40" y="80" width="250" height="44" rx="8" fill="#f1f5f9"/>
+          <text x="165" y="108" text-anchor="middle" font-size="15" fill="#2563eb" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">github.com ↗</text>
+
+          <!-- 3: اقتباس -->
+          <rect x="330" y="156" width="290" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="475" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">علامات الاقتباس</text>
+          <text x="342" y="202" font-size="10" fill="#475569" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">blockquote::before { content: "❝"; }</text>
+          <rect x="350" y="220" width="250" height="44" rx="8" fill="#f1f5f9"/>
+          <text x="475" y="248" text-anchor="middle" font-size="15" fill="#0f172a"><tspan fill="#2563eb" font-size="20">❝</tspan> العلم نور <tspan fill="#2563eb" font-size="20">❞</tspan></text>
+
+          <!-- 4: خط زخرفي -->
+          <rect x="20" y="156" width="290" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="165" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">خط زخرفي تحت العنوان</text>
+          <text x="32" y="202" font-size="10" fill="#475569" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">h2::after { content: ""; display: block; }</text>
+          <rect x="40" y="220" width="250" height="52" rx="8" fill="#f1f5f9"/>
+          <text x="275" y="244" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">عنوان القسم</text>
+          <rect x="215" y="252" width="60" height="4" rx="2" fill="#2563eb"/>
+        </svg>
+        <figcaption>أربعة استخدامات شائعة للعناصر الوهمية.</figcaption>
+      </figure>
+
+      <h3>1) علامة النجمة للحقول المطلوبة</h3>
+      <pre><code>&lt;label class="required" for="name"&gt;الاسم&lt;/label&gt;</code></pre>
+      <pre><code>label.required::after {
+    content: " *";
+    color: #dc2626;
+    font-weight: 700;
+}</code></pre>
+      <p>
+        بهذا تضيف النجمة لكل حقل مطلوب بإضافة class واحد، دون تكرارها في كل <code>label</code>.
+      </p>
+
+      <h3>2) سهم الروابط الخارجية</h3>
+      <pre><code>a[href^="https"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}</code></pre>
+      <p>وهنا جمعنا محدد الخاصية (الدرس 25) بالعنصر الوهمي.</p>
+
+      <h3>3) علامات الاقتباس</h3>
+      <pre><code>blockquote::before {
+    content: "❝";
+    color: #2563eb;
+    font-size: 1.6em;
+    margin-inline-end: 8px;
+}
+
+blockquote::after {
+    content: "❞";
+    color: #2563eb;
+    font-size: 1.6em;
+    margin-inline-start: 8px;
+}</code></pre>
+
+      <h3>4) خط زخرفي تحت العنوان</h3>
+      <pre><code>h2::after {
+    content: "";
+    display: block;       /* ليقبل الأبعاد ويأخذ سطرًا لنفسه */
+    width: 60px;
+    height: 4px;
+    margin-top: 8px;
+    background: #2563eb;
+    border-radius: 2px;
+}</code></pre>
+
+      <h3>5) عرض قيمة خاصية عند التمرير</h3>
+      <pre><code>&lt;span class="tip" data-tip="HyperText Markup Language"&gt;HTML&lt;/span&gt;</code></pre>
+      <pre><code>.tip:hover::after {
+    content: " (" attr(data-tip) ")";
+    color: #2563eb;
+}</code></pre>
+      <p>
+        الدالة <code dir="ltr">attr()</code> تقرأ <code dir="ltr">data-tip</code> من العنصر وتعرضه. وهذه النسخة بسيطة،
+        أما النوافذ الصغيرة (tooltips) الكاملة فتحتاج <code dir="ltr">position</code>.
+      </p>
+
+      <h3>6) ترقيم مخصص بالعدّادات</h3>
+      <pre><code>ol.steps {
+    counter-reset: step;       /* ابدأ العدّ من الصفر */
+    list-style: none;
+    padding: 0;
+}
+
+ol.steps li::before {
+    counter-increment: step;   /* زِد العدّاد مع كل عنصر */
+    content: counter(step) ". ";
+    font-weight: 700;
+    color: #2563eb;
+}</code></pre>
+    </section>
+
+    <!-- عناصر وهمية أخرى -->
+    <section id="others">
+      <h2>عناصر وهمية أخرى</h2>
+      <p>
+        هناك عناصر وهمية أخرى تستهدف جزءًا من العنصر الموجود دون إضافة محتوى:
+      </p>
+      <table>
+        <caption>أشهر العناصر الوهمية</caption>
+        <thead>
+          <tr>
+            <th scope="col">العنصر الوهمي</th>
+            <th scope="col">ما يستهدفه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code dir="ltr">::first-letter</code></th>
+            <td>الحرف الأول من النص</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">::first-line</code></th>
+            <td>السطر الأول من الفقرة</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">::selection</code></th>
+            <td>النص الذي يحدده المستخدم بالفأرة</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">::placeholder</code></th>
+            <td>النص الإرشادي داخل حقول الإدخال</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">::marker</code></th>
+            <td>رمز عنصر القائمة (النقطة أو الرقم)</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre><code>p::first-line {
+    font-weight: 700;
+}
+
+::selection {
+    background: #fde68a;
+    color: #1e293b;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+li::marker {
+    color: #2563eb;
+    font-weight: 700;
+}</code></pre>
+      <p>
+        <strong>تنبيه للعربية:</strong> <code dir="ltr">::first-letter</code> يفصل الحرف الأول بصريًا عن بقية الكلمة،
+        والحروف العربية متصلة، فاستخدمه بحذر (يناسب أكثر النصوص اللاتينية).
+      </p>
+    </section>
+
+    <!-- قيود -->
+    <section id="limits">
+      <h2>قيود وإتاحة</h2>
+      <ul>
+        <li>
+          <strong>لا تعمل على العناصر الفارغة بطبيعتها:</strong> مثل <code>img</code> و<code>input</code> و<code>br</code>،
+          فهذه لا تحتوي ما يتفرع عنه عنصر وهمي. (و<code dir="ltr">::placeholder</code> استثناء خاص بالحقول.)
+        </li>
+        <li>
+          <strong>لكل عنصر</strong> <code dir="ltr">::before</code> واحد و<code dir="ltr">::after</code> واحد فقط.
+        </li>
+        <li>
+          <strong>النص المولَّد غير حقيقي:</strong> لا يمكن للزائر تحديده ونسخه، ولا تفهرسه محركات البحث،
+          وتعامل قارئات الشاشة معه يختلف بين المتصفحات.
+        </li>
+        <li>
+          لذلك <strong>لا تضع معلومة أساسية في <code>content</code></strong> (سعر أو اسم أو تاريخ). اكتبها في HTML،
+          واترك للعنصر الوهمي الزخارف والعلامات المساعدة فقط.
+        </li>
+        <li>
+          وإذا أردت أن تتجاهل قارئات الشاشة رمزًا زخرفيًا، يدعم بعض المتصفحات الحديثة كتابة نص بديل فارغ بعد شرطة مائلة:
+          <code dir="ltr">content: "★" / "";</code>. لكن دعمه ليس كاملًا بعد، فتحقق منه قبل الاعتماد عليه.
+        </li>
+      </ul>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>تطبيق على موقعنا</h2>
+      <p>
+        العناصر الوهمية مفيدة لتحسين نماذج الموقع بلا تكرار في HTML. مثلًا، لو أردنا علامة (*) بجانب
+        الحقول المطلوبة في صفحة إنشاء الحساب، فنضيف <code dir="ltr">class="required"</code> للتسمية
+        ونكتب قاعدة <code dir="ltr">label.required::after</code> مرة واحدة تعمل في كل النماذج.
+      </p>
+      <p>
+        وكذلك روابط الدروس الخارجية: <code dir="ltr">a[href^="https"]::after</code> تضيف سهمًا تلقائيًا لكل رابط
+        يخرج من الموقع، فيعرف الطالب أن الرابط سيفتح موقعًا آخر.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code>content</code>:</strong> فلا يظهر العنصر الوهمي أبدًا. أشهر خطأ في هذا الدرس.</li>
+        <li><strong>نسيان <code dir="ltr">display: block</code> مع <code>width</code> و<code>height</code>:</strong> لا تعمل الأبعاد على العنصر السطري.</li>
+        <li><strong>كتابة <code dir="ltr">::before</code> على <code>img</code> أو <code>input</code>:</strong> لا تعمل.</li>
+        <li><strong>وضع معلومة أساسية في <code>content</code>:</strong> لا تُنسخ ولا تُفهرس وقد لا تقرؤها قارئات الشاشة.</li>
+        <li><strong>كتابة العنصر الوهمي في منتصف المحدد:</strong> مثل <code dir="ltr">a::after:hover</code>. اجعله في الآخر: <code dir="ltr">a:hover::after</code>.</li>
+        <li><strong>نسيان علامتي التنصيص:</strong> <code dir="ltr">content: ★</code> خطأ، والصحيح <code dir="ltr">content: "★"</code>.</li>
+        <li><strong>نسيان مسافة داخل النص:</strong> <code dir="ltr">content: "ملاحظة:"</code> يلتصق بما بعده، فاكتب <code dir="ltr">"ملاحظة: "</code> بمسافة.</li>
+        <li><strong>الإفراط في الزخارف:</strong> زخرفة كل عنصر بعناصر وهمية تُثقل التصميم وتصعّب الصيانة.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;label class="required"&gt;الاسم&lt;/label&gt;
+&lt;p&gt;هذا &lt;a href="https://example.com"&gt;رابط خارجي&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;العلم نور&lt;/blockquote&gt;
+&lt;h2&gt;عنوان القسم&lt;/h2&gt;
+&lt;ol class="steps"&gt;
+  &lt;li&gt;الخطوة الأولى&lt;/li&gt;
+  &lt;li&gt;الخطوة الثانية&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        </li>
+        <li>
+          والصق في CSS:
+          <pre><code>label.required::after { content: " *"; color: #dc2626; }
+a[href^="https"]::after { content: " ↗"; }
+blockquote::before { content: "❝"; color: #2563eb; font-size: 1.5em; }
+h2::after { content: ""; display: block; width: 60px; height: 4px; margin-top: 8px; background: #2563eb; }
+ol.steps { counter-reset: step; list-style: none; padding: 0; }
+ol.steps li::before { counter-increment: step; content: counter(step) ". "; font-weight: 700; }</code></pre>
+        </li>
+        <li>احذف سطر <code>content</code> من إحدى القواعد وشاهد أن العنصر الوهمي اختفى.</li>
+        <li>اكتب <code dir="ltr">width: 60px</code> على عنصر وهمي بدون <code dir="ltr">display: block</code>، وانتبه أنها لا تعمل.</li>
+        <li>جرّب <code dir="ltr">::selection { background: #fde68a; }</code> ثم حدّد نصًا في المعاينة.</li>
+        <li>جرّب <code dir="ltr">li::marker { color: #2563eb; }</code> على قائمة <code>ul</code> عادية.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة تنبيه بعناصر وهمية</h2>
+      <p>اكتب بطاقات تنبيه بثلاثة أنواع (معلومة، تحذير، نجاح)، بحيث:</p>
+      <ol>
+        <li>كل بطاقة <code>div</code> بـ <code dir="ltr">class="alert"</code> ونوعها class ثانٍ: <code dir="ltr">info</code> أو <code dir="ltr">warning</code> أو <code dir="ltr">success</code>.</li>
+        <li>تُضاف أيقونة نصية قبل الكلام بـ <code dir="ltr">::before</code> بحسب النوع (ℹ للمعلومة، ⚠ للتحذير، ✓ للنجاح) دون كتابتها في HTML.</li>
+        <li>تُضاف كلمة قبل النص بـ <code dir="ltr">::before</code> أيضًا، أو شريط ملوّن جانبي بـ <code dir="ltr">border-inline-start</code> بحسب النوع.</li>
+        <li>خط زخرفي رفيع أسفل البطاقة بـ <code dir="ltr">::after</code> (<code dir="ltr">content: ""; display: block;</code>).</li>
+        <li>أضف <code dir="ltr">.alert:hover::after</code> لتغيير لون الخط الزخرفي عند التمرير.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;div class="alert info"&gt;هذه معلومة مفيدة.&lt;/div&gt;
+&lt;div class="alert warning"&gt;انتبه لهذا التحذير.&lt;/div&gt;
+&lt;div class="alert success"&gt;تمت العملية بنجاح.&lt;/div&gt;</code></pre>
+        <pre><code>.alert {
+    margin: 12px 0;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-inline-start: 5px solid var(--c, #2563eb);
+    border-radius: 8px;
+}
+
+.alert::before {
+    margin-inline-end: 8px;
+    font-weight: 700;
+    color: var(--c, #2563eb);
+}
+
+.alert::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 10px;
+    background: var(--c, #2563eb);
+    opacity: 0.35;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+}
+
+.alert:hover::after {
+    opacity: 1;
+}
+
+.info    { --c: #2563eb; }
+.warning { --c: #d97706; }
+.success { --c: #16a34a; }
+
+.info::before    { content: "ℹ"; }
+.warning::before { content: "⚠"; }
+.success::before { content: "✓"; }</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>العنصر الوهمي <code dir="ltr">::before</code> و<code dir="ltr">::after</code> يضيف عنصرًا قبل محتوى العنصر أو بعده، بـ CSS فقط.</li>
+        <li><strong>الخاصية <code>content</code> إلزامية</strong>، ولو فارغة <code dir="ltr">content: ""</code>.</li>
+        <li>قيم <code>content</code>: نص، فارغ، <code dir="ltr">attr()</code>، <code dir="ltr">counter()</code>، <code dir="ltr">url()</code>، <code dir="ltr">none</code>.</li>
+        <li>العنصر الوهمي سطري افتراضيًا، فاكتب <code dir="ltr">display: block</code> أو <code dir="ltr">inline-block</code> ليقبل الأبعاد.</li>
+        <li>pseudo-class (نقطة) لحالة عنصر موجود، وpseudo-element (نقطتان) لجزء أو عنصر وهمي.</li>
+        <li>عناصر وهمية أخرى: <code dir="ltr">::first-letter</code> و<code dir="ltr">::first-line</code> و<code dir="ltr">::selection</code> و<code dir="ltr">::placeholder</code> و<code dir="ltr">::marker</code>.</li>
+        <li>لا تعمل على <code>img</code> و<code>input</code>، ولا تضع فيها معلومة أساسية، واستخدمها للزخرفة والعلامات فقط.</li>
+        <li>العنصر الوهمي يأتي في آخر المحدد: <code dir="ltr">a:hover::after</code>.</li>
+        <li>بهذا الدرس ينتهي <strong>التقييم الأسبوعي الرابع</strong> في CSS (الدروس 22 إلى 28).</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-27.html">الدرس السابق: nth-child وأخواتها</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="css-lesson-29.html">الدرس التالي: الأولوية والوراثة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السادس: الصياغة والتعليقات وأخطاء المبتدئين</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-6">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السادس: الصياغة والتعليقات وأخطاء المبتدئين</h1>
+      <p class="lead">
+        قبل أن نتعمق في العمليات والشروط، نضبط أساسيات اللغة: كيف تكتب كودًا نظيفًا،
+        كيف تضيف تعليقات، كيف تستخدم الفاصلة المنقوطة، وكيف تقرأ رسائل الأخطاء.
+        صياغة صحيحة تعني أخطاء أقل، وتصحيحًا أسرع.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="syntax">
+      <h2>الصياغة الأساسية</h2>
+      <p>
+        قواعد بسيطة تحكم كود JavaScript:
+      </p>
+      <ul>
+        <li>كل تعليمة في سطر، ويمكن كتابة أكثر من تعليمة بفاصلة منقوطة.</li>
+        <li>الفاصلة المنقوطة <code dir="ltr">;</code> ليست إلزامية، لكن يُفضّل كتابتها.</li>
+        <li>الكود حساس لحالة الأحرف: <code>let</code> غير <code>Let</code>.</li>
+        <li>الأقواس والأقواس المعقوفة متوازنة.</li>
+        <li>استخدم المسافات والبادئة (Indentation) للقراءة.</li>
+      </ul>
+      <pre><code>let name = "ليلى";
+let age = 20;
+
+if (age >= 18) {
+  console.log("بالغ");
+}</code></pre>
+    </section>
+
+    <section id="semicolons">
+      <h2>الفاصلة المنقوطة</h2>
+      <p>
+        JavaScript تسمح بحذف الفاصلة المنقوطة في نهاية التعليمة (ASI: Automatic Semicolon Insertion)،
+        لكن هذا قد يسبب مشاكل في حالات نادرة:
+      </p>
+      <pre><code>// بدون فاصلة، JavaScript تفهم التالي كسطر واحد
+let a = 1
+let b = 2
+console.log(a + b)   // 3</code></pre>
+      <p>
+        مع ذلك، هناك حالات تصبح مربكة:
+      </p>
+      <pre><code>function f() {
+  return
+  42;
+}
+console.log(f());   // undefined! لأن ASI أضاف ; بعد return</code></pre>
+      <p>
+        <strong>القاعدة:</strong> اكتب الفاصلة المنقوطة دائمًا. لا تعتمد على ASI.
+      </p>
+    </section>
+
+    <section id="comments">
+      <h2>التعليقات</h2>
+      <p>
+        نوعان:
+      </p>
+      <pre><code>// تعليق سطر واحد
+
+/*
+  تعليق متعدد الأسطر
+  يشرح جزءًا كاملًا من الكود
+*/</code></pre>
+      <p>
+        استخدم التعليقات لشرح «لماذا» كتبت الكود، لا «ماذا يفعل». الكود الواضح يشرح نفسه.
+      </p>
+      <p>
+        وأحيانًا تستخدمها لتعطيل سطر مؤقتًا:
+      </p>
+      <pre><code>// console.log("هذا لا يعمل، معطل مؤقتًا");</code></pre>
+    </section>
+
+    <section id="naming">
+      <h2>أسماء معبّرة</h2>
+      <p>
+        الأسماء الواضحة تجعل الكود مفهومًا:
+      </p>
+      <pre><code>// سيّئ
+let x = 500;
+let y = 1000;
+
+// جيد
+let price = 500;
+let salary = 1000;</code></pre>
+      <ul>
+        <li><strong>camelCase</strong> للمتغيرات والدوال: <code dir="ltr">firstName</code>.</li>
+        <li><strong>PascalCase</strong> للفئات (Classes): <code dir="ltr">UserProfile</code>.</li>
+        <li><strong>UPPER_SNAKE_CASE</strong> للثوابت الكبيرة: <code dir="ltr">MAX_SIZE</code>.</li>
+        <li>لا تختصر أكثر من اللازم: <code dir="ltr">usr</code> أسوأ من <code dir="ltr">user</code>.</li>
+      </ul>
+    </section>
+
+    <section id="errors">
+      <h2>أنواع الأخطاء</h2>
+      <dl>
+        <dt><strong>SyntaxError</strong></dt>
+        <dd>خطأ في الصياغة (ناقص قوس، علامة تنصيص، كلمة محجوزة).</dd>
+
+        <dt><strong>ReferenceError</strong></dt>
+        <dd>استخدام متغير غير معرّف.</dd>
+
+        <dt><strong>TypeError</strong></dt>
+        <dd>استخدام قيمة بنوع خاطئ (مثل استدعاء نص كدالة).</dd>
+
+        <dt><strong>RangeError</strong></dt>
+        <dd>قيمة خارج النطاق المسموح.</dd>
+      </dl>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="أمثلة على أخطاء JavaScript: SyntaxError، ReferenceError، TypeError"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">أنواع الأخطاء</text>
+
+          <rect x="20" y="46" width="600" height="60" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="40" y="70" font-size="12" font-weight="bold" fill="#991b1b"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">SyntaxError</text>
+          <text x="40" y="92" font-size="11" fill="#7f1d1d"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">console.log("مرحبًا"   // ناقص قوس إغلاق</text>
+
+          <rect x="20" y="118" width="600" height="60" rx="6" fill="#fed7aa" stroke="#ea580c"/>
+          <text x="40" y="142" font-size="12" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">ReferenceError</text>
+          <text x="40" y="164" font-size="11" fill="#7c2d12"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">console.log(nonExistent);   // متغير غير معرّف</text>
+
+          <rect x="20" y="190" width="600" height="60" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="40" y="214" font-size="12" font-weight="bold" fill="#854d0e"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">TypeError</text>
+          <text x="40" y="236" font-size="11" fill="#713f12"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">let x = 5; x.toUpperCase();   // number ليس له هذه الدالة</text>
+        </svg>
+        <figcaption>ثلاثة أخطاء شائعة: Syntax، Reference، Type.</figcaption>
+      </figure>
+    </section>
+
+    <section id="reading-errors">
+      <h2>كيف تقرأ رسالة خطأ؟</h2>
+      <p>
+        في Console يظهر الخطأ بالنمط:
+      </p>
+      <pre><code>Uncaught ReferenceError: nonExistent is not defined
+    at app.js:3:13</code></pre>
+      <ul>
+        <li><strong>النوع:</strong> ReferenceError.</li>
+        <li><strong>الرسالة:</strong> nonExistent is not defined.</li>
+        <li><strong>الملف والسطر والعمود:</strong> app.js:3:13.</li>
+      </ul>
+      <p>
+        انقر على السطر للانتقال إليه في Sources. اقرأ النوع أولًا، ثم السطر. أغلب الوقت تكون المشكلة قريبة.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء شائعة</h2>
+      <ul>
+        <li><strong>نقص قوس أو علامة تنصيص:</strong> خطأ في الصياغة يوقف التنفيذ.</li>
+        <li><strong>كتابة متغير بدون تعريف:</strong> ReferenceError.</li>
+        <li><strong>الاعتماد على ASI:</strong> قد يسبب سلوكًا غريبًا.</li>
+        <li><strong>حساسية الأحرف:</strong> <code>Console</code> مقابل <code>console</code>.</li>
+        <li><strong>الكلمات المحجوزة:</strong> لا تستخدم <code>let if</code> أو <code>let return</code>.</li>
+        <li><strong>الخلط بين = و== و===:</strong> نراه بالتفصيل في درس المقارنة.</li>
+        <li><strong>علامة تنصيص واحدة تحيط بنص فيه نفس العلامة:</strong> استخدم <code>\</code> أو غير العلامات.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">console.log("مرحبًا");</code> وأضف تعليقًا فوقه.</li>
+        <li>احذف قوس الإغلاق، ولاحظ SyntaxError.</li>
+        <li>جرّب <code dir="ltr">console.log(nonExistent);</code>، لاحظ ReferenceError.</li>
+        <li>جرّب <code dir="ltr">let x = 5; x.toUpperCase();</code>، لاحظ TypeError.</li>
+        <li>انقر على رسالة الخطأ في Console، شوف كيف ينقلك إلى السطر.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: إصلاح كود</h2>
+      <p>هذا كود فيه أخطاء، حاول تشغيله ثم إصلاحه:</p>
+      <pre><code>let name = "ليلى"
+console.log(Name)
+
+if (age > 18) {
+  console.log("بالغ");
+}
+
+console.log("مرحبًا;</code></pre>
+      <p>اكتشف الأخطاء:</p>
+      <ol>
+        <li><code>Name</code> كبير بينما المتغير <code>name</code> صغير (حساسية الحروف).</li>
+        <li><code>age</code> غير معرّف (ReferenceError).</li>
+        <li>علامة تنصيص غير مغلقة في السطر الأخير (SyntaxError).</li>
+      </ol>
+
+      <details>
+        <summary>عرض الحل</summary>
+        <pre><code>let name = "ليلى";
+console.log(name);
+
+const age = 20;
+if (age > 18) {
+  console.log("بالغ");
+}
+
+console.log("مرحبًا");</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الصياغة الصحيحة أساس، والأخطاء تأتي من أقواس ناقصة أو كلمات خاطئة.</li>
+        <li>اكتب الفاصلة المنقوطة دائمًا؛ لا تعتمد على ASI.</li>
+        <li>التعليقات: <code dir="ltr">//</code> لسطر، و<code dir="ltr">/* */</code> لمتعدد الأسطر.</li>
+        <li>أسماء معبّرة (camelCase) تجعل الكود مفهومًا.</li>
+        <li>أنواع الأخطاء: Syntax، Reference، Type، Range.</li>
+        <li>اقرأ رسالة الخطأ: النوع، ثم الملف والسطر.</li>
+        <li>JavaScript حساسة لحالة الأحرف؛ <code>Name</code> مختلفة عن <code>name</code>.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-5.html">الدرس السابق: أنواع البيانات</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-7.html">الدرس التالي: العمليات الحسابية</a>
+    </nav>
+  </main>
+</body>
+</html>

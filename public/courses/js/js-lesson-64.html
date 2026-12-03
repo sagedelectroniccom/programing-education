@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الرابع والستون: المؤقتات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-64">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الرابع والستون: المؤقتات setTimeout وsetInterval</h1>
+      <p class="lead">
+        المؤقتات تتيح تنفيذ كود بعد فترة، أو بشكل متكرر. في هذا الدرس نتعلم
+        <code>setTimeout</code> و<code>setInterval</code>، وكيف نوقف المؤقتات، وكيف نستخدمها
+        في العدادات، التذكيرات، والحركات البسيطة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="timeout">
+      <h2>setTimeout</h2>
+      <p>
+        تنفّذ دالة <strong>مرة واحدة</strong> بعد مدة (بالميلي ثانية):
+      </p>
+      <pre><code>setTimeout(() => {
+  console.log("بعد ثانية واحدة");
+}, 1000);</code></pre>
+      <p>
+        تُرجع معرّفًا يمكن استخدامه للإلغاء:
+      </p>
+      <pre><code>const id = setTimeout(() => {
+  console.log("لن يُنفَّذ");
+}, 2000);
+
+clearTimeout(id);   // إلغاء</code></pre>
+      <p>
+        يمكن تمرير معاملات إضافية:
+      </p>
+      <pre><code>function greet(name) {
+  console.log("مرحبًا " + name);
+}
+
+setTimeout(greet, 500, "ليلى");</code></pre>
+    </section>
+
+    <section id="interval">
+      <h2>setInterval</h2>
+      <p>
+        تنفّذ دالة <strong>بشكل متكرر</strong> كل مدة:
+      </p>
+      <pre><code>const id = setInterval(() => {
+  console.log("كل ثانية");
+}, 1000);
+
+// لإيقافه:
+clearInterval(id);</code></pre>
+    </section>
+
+    <section id="timing">
+      <h2>التوقيت ليس دقيقًا</h2>
+      <p>
+        المؤقتات ليست دقيقة مئة بالمئة. المتصفح قد يؤجل التنفيذ لو كان مشغولًا، أو
+        لتفادي مشاكل الأداء (خصوصًا في التبويبات غير النشطة).
+      </p>
+      <pre><code>const start = Date.now();
+setTimeout(() => {
+  console.log("الوقت الفعلي:", Date.now() - start);
+}, 100);
+// قد يكون 102ms أو أكثر</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> التبويبات في الخلفية قد تخفض معدل المؤقتات.
+      </p>
+    </section>
+
+    <section id="example">
+      <h2>مثال: عدّاد تنازلي</h2>
+      <pre><code>let seconds = 10;
+const display = document.getElementById("display");
+
+const id = setInterval(() => {
+  display.textContent = seconds;
+  seconds--;
+  if (seconds < 0) {
+    clearInterval(id);
+    display.textContent = "انتهى!";
+  }
+}, 1000);</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مخطط setTimeout وsetInterval"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="46" width="290" height="160" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">setTimeout</text>
+          <text x="165" y="106" text-anchor="middle" font-size="11" fill="#0f172a">يُنفَّذ مرة واحدة</text>
+          <text x="165" y="130" text-anchor="middle" font-size="11" fill="#0f172a">بعد المهلة</text>
+          <text x="165" y="160" text-anchor="middle" font-size="11" fill="#1e3a8a">clearTimeout(id)</text>
+
+          <rect x="330" y="46" width="290" height="160" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">setInterval</text>
+          <text x="475" y="106" text-anchor="middle" font-size="11" fill="#0f172a">يُنفَّذ متكررًا</text>
+          <text x="475" y="130" text-anchor="middle" font-size="11" fill="#0f172a">كل المهلة</text>
+          <text x="475" y="160" text-anchor="middle" font-size="11" fill="#166534">clearInterval(id)</text>
+        </svg>
+        <figcaption>setTimeout مرة، setInterval متكرر.</figcaption>
+      </figure>
+    </section>
+
+    <section id="async">
+      <h2>المؤقتات غير متزامنة</h2>
+      <p>
+        setTimeout لا يوقف الكود. السطر التالي يُنفَّذ فورًا:
+      </p>
+      <pre><code>console.log("1");
+setTimeout(() => console.log("2"), 0);
+console.log("3");
+// 1، 3، 2</code></pre>
+      <p>
+        لأن setTimeout تؤجل التنفيذ إلى ما بعد الكود الحالي (المهام القادمة في event loop).
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم مؤقتًا مؤقتًا لإزالة رسالة بعد وقت:
+      </p>
+      <pre><code>setTimeout(() => {
+  btn.textContent = 'نسخ';
+  btn.classList.remove('copied');
+}, 1800);</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان clearInterval:</strong> المؤقت يستمر للأبد، استهلاك ذاكرة.</li>
+        <li><strong>توقع دقة كاملة:</strong> المؤقتات ليست دقيقة.</li>
+        <li><strong>تنفيذ setTimeout(callback(), ...) مع أقواس:</strong> ينفّذ فورًا بدل التأجيل.</li>
+        <li><strong>الإفراط في setInterval:</strong> قد يسبب مهام متراكمة.</li>
+        <li><strong>الاعتماد على setTimeout بدل await:</strong> في المنطق التسلسلي.</li>
+        <li><strong>نسيان أن التبويبات الخلفية تخفض المعدل.</strong></li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">setTimeout(() =&gt; console.log("Hi"), 2000)</code>.</li>
+        <li>جرّب setInterval، وأوقفه بعد 5 ثوان.</li>
+        <li>جرّب عدّاد تنازلي.</li>
+        <li>جرّب الترتيب 1، 3، 2 مع setTimeout(0).</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: مؤقت تنازلي</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اطبع 10 كل ثانية تنازليًا إلى 0.</li>
+        <li>عند 0، اطبع "انتهى!" وأوقف المؤقت.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let n = 10;
+const id = setInterval(() => {
+  console.log(n);
+  if (n === 0) {
+    clearInterval(id);
+    console.log("انتهى!");
+  }
+  n--;
+}, 1000);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>setTimeout</code>: مرة واحدة بعد مدة.</li>
+        <li><code>setInterval</code>: متكرر كل مدة.</li>
+        <li>إلغاء: <code>clearTimeout</code> / <code>clearInterval</code>.</li>
+        <li>المؤقتات غير دقيقة.</li>
+        <li>غير متزامنة: لا توقف الكود.</li>
+        <li>استخدامات: عدادات، تذكيرات، حركات بسيطة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-63.html">الدرس السابق: أخطاء شائعة</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-65.html">الدرس التالي: المتزامن وغير المتزامن</a>
+    </nav>
+  </main>
+</body>
+</html>

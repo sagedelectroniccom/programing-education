@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الثاني عشر: الصوت والفيديو</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-12">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الثاني عشر: الصوت والفيديو</h1>
+      <p class="lead">
+        في هذا الدرس نضيف مقاطع صوتية ومرئية لصفحتنا بالوسمين <code>audio</code> و<code>video</code>،
+        ونتعلم خصائصها، وكيف نوفر أكثر من صيغة للملف، وكيف نجعلها مناسبة للجميع.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- مقدمة -->
+    <section id="intro">
+      <h2>تشغيل الوسائط في HTML</h2>
+      <p>
+        قبل HTML5 كان تشغيل الصوت والفيديو يحتاج إضافات خارجية. الآن المتصفح نفسه يشغّلها،
+        ويكفي وسم واحد لكل منهما. والوسيلة نفسها (صوت أو فيديو) ملف نحدد مساره بالخاصية <code dir="ltr">src</code>
+        كما فعلنا مع الصور، والمسار نسبي أو مطلق كما تعلمنا في الدرس التاسع.
+      </p>
+    </section>
+
+    <!-- الصوت -->
+    <section id="audio">
+      <h2>الصوت: الوسم audio</h2>
+      <pre><code>&lt;audio src="media/song.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">controls</code> تُظهر أزرار التشغيل والإيقاف وشريط التقدم والتحكم في الصوت.
+        بدونها لا يظهر شيء، ولا يستطيع الزائر تشغيل المقطع. وهي خاصية بلا قيمة (Boolean).
+      </p>
+      <p>صيغ الصوت الشائعة:</p>
+      <ul>
+        <li><strong>MP3:</strong> الأكثر استخدامًا ويدعمه كل المتصفحات.</li>
+        <li><strong>OGG:</strong> صيغة مفتوحة المصدر.</li>
+        <li><strong>WAV:</strong> جودة عالية لكن حجم كبير.</li>
+        <li><strong>AAC:</strong> جودة جيدة بحجم صغير.</li>
+      </ul>
+    </section>
+
+    <!-- الفيديو -->
+    <section id="video">
+      <h2>الفيديو: الوسم video</h2>
+      <pre><code>&lt;video src="media/intro.mp4" controls width="480" poster="images/poster.jpg"&gt;&lt;/video&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">controls</code>: أزرار التحكم.</li>
+        <li><code dir="ltr">width</code> و<code dir="ltr">height</code>: أبعاد مشغّل الفيديو بالبكسل.</li>
+        <li><code dir="ltr">poster</code>: صورة غلاف تظهر قبل التشغيل (خاصية للفيديو فقط).</li>
+      </ul>
+      <p>
+        صيغ الفيديو الشائعة: <strong>MP4</strong> (الأوسع دعمًا)، و<strong>WebM</strong>، و<strong>Ogg</strong>.
+        وللعلم، تُظهر المتصفحات المختلفة أزرار التحكم بأشكال مختلفة قليلًا.
+      </p>
+
+      <!-- صورة 1: مشغل الصوت والفيديو -->
+      <figure>
+        <svg viewBox="0 0 640 270" role="img" aria-label="رسم يوضح مشغل الصوت بأزرار التحكم، ومشغل الفيديو بصورة الغلاف poster وشريط التحكم controls"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- مشغل الفيديو -->
+          <rect x="330" y="15" width="290" height="190" rx="12" fill="#0f172a"/>
+          <rect x="345" y="28" width="260" height="125" rx="6" fill="#1e3a8a"/>
+          <circle cx="380" cy="58" r="11" fill="#fde047"/>
+          <polygon points="345,153 420,88 480,135 530,102 605,153" fill="#16a34a"/>
+          <circle cx="475" cy="92" r="24" fill="#ffffff" fill-opacity="0.85"/>
+          <polygon points="468,80 468,104 490,92" fill="#0f172a"/>
+
+          <rect x="345" y="162" width="260" height="32" rx="6" fill="#1e293b"/>
+          <polygon points="358,170 358,186 372,178" fill="#e2e8f0"/>
+          <rect x="385" y="176" width="140" height="4" rx="2" fill="#475569"/>
+          <rect x="385" y="176" width="55" height="4" rx="2" fill="#60a5fa"/>
+          <text x="535" y="182" font-size="10" fill="#cbd5e1" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">0:12/0:40</text>
+
+          <!-- وسوم توضيحية -->
+          <rect x="352" y="34" width="62" height="20" rx="10" fill="#fde047"/>
+          <text x="383" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">poster</text>
+          <rect x="352" y="126" width="70" height="20" rx="10" fill="#bfdbfe"/>
+          <text x="387" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">controls</text>
+
+          <text x="475" y="230" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;video controls poster&gt;</text>
+          <text x="475" y="252" text-anchor="middle" font-size="13" fill="#334155">فيديو: صورة غلاف وأزرار تحكم</text>
+
+          <!-- مشغل الصوت -->
+          <rect x="20" y="58" width="290" height="72" rx="36" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="60" cy="94" r="18" fill="#2563eb"/>
+          <polygon points="54,85 54,103 70,94" fill="#ffffff"/>
+          <rect x="92" y="91" width="130" height="6" rx="3" fill="#cbd5e1"/>
+          <rect x="92" y="91" width="55" height="6" rx="3" fill="#2563eb"/>
+          <text x="230" y="99" font-size="13" fill="#475569" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">0:42</text>
+          <path d="M268 88 h8 l10 -8 v28 l-10 -8 h-8 z" fill="#475569"/>
+          <path d="M292 86 q8 8 0 16" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+
+          <rect x="30" y="34" width="70" height="20" rx="10" fill="#bfdbfe"/>
+          <text x="65" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">controls</text>
+
+          <text x="165" y="165" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;audio controls&gt;</text>
+          <text x="165" y="187" text-anchor="middle" font-size="13" fill="#334155">صوت: شريط تشغيل بدون صورة</text>
+        </svg>
+        <figcaption>مشغّل الصوت شريط تحكم فقط، ومشغّل الفيديو له شاشة وصورة غلاف اختيارية.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الخصائص -->
+    <section id="attributes">
+      <h2>خصائص التشغيل</h2>
+      <dl>
+        <dt><code dir="ltr">controls</code></dt>
+        <dd>يُظهر أزرار التحكم.</dd>
+
+        <dt><code dir="ltr">autoplay</code></dt>
+        <dd>يبدأ التشغيل تلقائيًا بمجرد تحميل الصفحة. تمنعه أغلب المتصفحات إلا لو كان المقطع بلا صوت (<code dir="ltr">muted</code>).</dd>
+
+        <dt><code dir="ltr">muted</code></dt>
+        <dd>يكتم الصوت عند البداية.</dd>
+
+        <dt><code dir="ltr">loop</code></dt>
+        <dd>يعيد التشغيل من البداية عند انتهاء المقطع.</dd>
+
+        <dt><code dir="ltr">preload</code></dt>
+        <dd>
+          كم يحمّل المتصفح من الملف قبل أن يضغط الزائر تشغيل:
+          <code dir="ltr">none</code> لا شيء، <code dir="ltr">metadata</code> المعلومات فقط (المدة مثلًا)، <code dir="ltr">auto</code> الملف كله.
+        </dd>
+
+        <dt><code dir="ltr">playsinline</code></dt>
+        <dd>للفيديو: يشغّله داخل الصفحة على الموبايل بدل ملء الشاشة تلقائيًا.</dd>
+      </dl>
+      <pre><code>&lt;!-- فيديو بلا صوت يتكرر، مثل خلفية متحركة --&gt;
+&lt;video src="media/loop.mp4" autoplay muted loop playsinline&gt;&lt;/video&gt;</code></pre>
+      <p>
+        <strong>تنبيه:</strong> لا تشغّل مقطعًا بصوت تلقائيًا، فهذا يزعج الزائر وتحظره المتصفحات غالبًا.
+        الأفضل أن يختار الزائر متى يشغّل المقطع.
+      </p>
+    </section>
+
+    <!-- الصيغ المتعددة -->
+    <section id="sources">
+      <h2>أكثر من صيغة: الوسم source</h2>
+      <p>
+        بعض المتصفحات لا تدعم كل الصيغ. فبدل <code dir="ltr">src</code> واحدة نضع داخل الوسم
+        عدة عناصر <code>source</code>، فيجرّبها المتصفح بالترتيب ويشغّل أول ملف يدعمه:
+      </p>
+      <pre><code>&lt;video controls width="480" poster="images/poster.jpg"&gt;
+  &lt;source src="media/intro.mp4" type="video/mp4"&gt;
+  &lt;source src="media/intro.webm" type="video/webm"&gt;
+  متصفحك لا يدعم تشغيل الفيديو.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+  &lt;source src="media/song.mp3" type="audio/mpeg"&gt;
+  &lt;source src="media/song.ogg" type="audio/ogg"&gt;
+  متصفحك لا يدعم تشغيل الصوت.
+&lt;/audio&gt;</code></pre>
+      <ul>
+        <li><code>source</code> عنصر فارغ (بلا وسم إغلاق)، وله الخاصية <code dir="ltr">src</code> والخاصية <code dir="ltr">type</code> التي تذكر نوع الملف.</li>
+        <li>الكلام داخل <code>video</code> أو <code>audio</code> وبعد الـ source هو <strong>نص بديل</strong> يظهر لو لم يدعم المتصفح الوسم أصلًا.</li>
+      </ul>
+
+      <!-- صورة 2: كيف يجرب المتصفح -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="رسم يوضح أن المتصفح يجرّب ملفات source بالترتيب، ويشغل أول ملف يدعمه، وإن لم يدعم أيًا منها يعرض النص البديل"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- الوسم video -->
+          <rect x="330" y="15" width="290" height="270" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="345" y="37" font-size="14" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;video controls&gt;</text>
+
+          <rect x="350" y="52" width="250" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;source src="a.mp4"&gt;</text>
+
+          <rect x="350" y="120" width="250" height="50" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="475" y="151" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;source src="a.webm"&gt;</text>
+
+          <rect x="350" y="188" width="250" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="475" y="220" text-anchor="middle" font-size="13" fill="#0f172a">نص بديل: متصفحك لا</text>
+          <text x="475" y="242" text-anchor="middle" font-size="13" fill="#0f172a">يدعم تشغيل الفيديو.</text>
+
+          <!-- أسهم بين الصناديق -->
+          <g stroke="#475569" stroke-width="2.5">
+            <line x1="475" y1="102" x2="475" y2="118"/>
+            <line x1="475" y1="170" x2="475" y2="186"/>
+          </g>
+          <polygon points="475,119 469,110 481,110" fill="#475569"/>
+          <polygon points="475,187 469,178 481,178" fill="#475569"/>
+
+          <!-- الشرح -->
+          <g font-size="14" text-anchor="end" fill="#0f172a">
+            <text x="300" y="73">يجرّب المتصفح الملف الأول،</text>
+            <text x="300" y="93" font-weight="bold" fill="#1e3a8a">فإن دعمه شغّله وتوقف.</text>
+
+            <text x="300" y="141">لو لم يدعمه ينتقل</text>
+            <text x="300" y="161" font-weight="bold" fill="#9a3412">إلى الملف الثاني.</text>
+
+            <text x="300" y="220">لو لم يدعم أيًا منها</text>
+            <text x="300" y="240" font-weight="bold" fill="#475569">يعرض النص البديل.</text>
+          </g>
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="308" y1="77" x2="350" y2="77"/>
+            <line x1="308" y1="145" x2="350" y2="145"/>
+            <line x1="308" y1="228" x2="350" y2="228"/>
+          </g>
+        </svg>
+        <figcaption>المتصفح يجرّب الملفات بالترتيب ويشغّل أول ملف يدعمه.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الإتاحة -->
+    <section id="accessibility">
+      <h2>اجعل الفيديو متاحًا للجميع</h2>
+      <p>
+        ليس كل الزوار يسمعون أو يستطيعون تشغيل الصوت (ضعاف السمع، أو في مكان هادئ). لذلك نضيف للفيديو
+        <strong>ترجمة أو تسميات توضيحية</strong> بالوسم <code>track</code>:
+      </p>
+      <pre><code>&lt;video controls width="480"&gt;
+  &lt;source src="media/intro.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="media/intro-ar.vtt" srclang="ar" label="العربية" default&gt;
+&lt;/video&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">kind</code>: نوع المسار، مثل <code dir="ltr">captions</code> (تسميات) أو <code dir="ltr">subtitles</code> (ترجمة).</li>
+        <li><code dir="ltr">src</code>: ملف النص بصيغة <code dir="ltr">.vtt</code>.</li>
+        <li><code dir="ltr">srclang</code>: لغة النص، و<code dir="ltr">label</code> الاسم الذي يظهر في القائمة.</li>
+        <li><code dir="ltr">default</code>: يفعّل هذا المسار تلقائيًا.</li>
+      </ul>
+      <p>
+        ومن الجيد كتابة نص مكتوب (Transcript) للمقطع الصوتي في الصفحة، لمن لا يستطيع سماعه.
+      </p>
+    </section>
+
+    <!-- الأداء -->
+    <section id="performance">
+      <h2>حجم الملفات وأماكن الاستضافة</h2>
+      <ul>
+        <li>ملفات الفيديو كبيرة. اضغطها قبل رفعها، فالفيديو الثقيل يبطئ الموقع ويستهلك باقة الزائر.</li>
+        <li>استخدم <code dir="ltr">preload="metadata"</code> أو <code dir="ltr">none</code> لتوفير البيانات.</li>
+        <li>للفيديوهات الطويلة، الأفضل رفعها على منصة مثل YouTube ثم تضمينها في صفحتك. وهذا موضوع الدرس القادم (<code>iframe</code>).</li>
+        <li>تأكد أن عندك حق استخدام المقطع، فالصوتيات والفيديوهات عليها حقوق نشر.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">controls</code>:</strong> فلا يجد الزائر وسيلة للتشغيل.</li>
+        <li><strong>تشغيل تلقائي بصوت:</strong> يزعج الزائر، وتحظره المتصفحات.</li>
+        <li><strong>الاعتماد على صيغة واحدة نادرة:</strong> استخدم MP4 للفيديو وMP3 للصوت، أو وفّر أكثر من <code>source</code>.</li>
+        <li><strong>مسار خاطئ للملف:</strong> فيظهر المشغّل لكنه لا يعمل. راجع المسار.</li>
+        <li><strong>رفع ملف ضخم:</strong> فتتأخر الصفحة كثيرًا.</li>
+        <li><strong>كتابة وسم إغلاق لـ <code>source</code>:</strong> هو عنصر فارغ بلا وسم إغلاق.</li>
+        <li><strong>نسيان النص البديل وإتاحة الفيديو:</strong> أضف <code>track</code> للتسميات.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a> والصق الكود التالي
+          (محتاج اتصال بالإنترنت، والملفات عينات مجانية من موقع MDN):
+          <pre><code>&lt;video controls width="320"&gt;
+  &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"&gt;
+  متصفحك لا يدعم تشغيل الفيديو.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+  &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre>
+        </li>
+        <li>امسح كلمة <code dir="ltr">controls</code> من الفيديو وشوف ماذا يحدث.</li>
+        <li>أضف <code dir="ltr">loop</code> للصوت وشغّله. لو الروابط لم تعمل لسبب ما، استخدم ملفات من جهازك في مشروع <code dir="ltr">my-site</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: مكتبة الوسائط</h2>
+      <p>اكتب صفحة بعنوان «مكتبة الوسائط» فيها:</p>
+      <ol>
+        <li>مقطع فيديو بصورة غلاف، وصيغتين من الملف (<code dir="ltr">mp4</code> و<code dir="ltr">webm</code>)، ونص بديل.</li>
+        <li>مسار ترجمة عربية للفيديو بالوسم <code>track</code>.</li>
+        <li>مقطع صوتي بصيغتين (<code dir="ltr">mp3</code> و<code dir="ltr">ogg</code>) وأزرار تحكم.</li>
+        <li>عنوان <code>h2</code> لكل منهما.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;h1&gt;مكتبة الوسائط&lt;/h1&gt;
+
+&lt;h2&gt;مقطع فيديو&lt;/h2&gt;
+&lt;video controls width="480" poster="images/poster.jpg"&gt;
+  &lt;source src="media/intro.mp4" type="video/mp4"&gt;
+  &lt;source src="media/intro.webm" type="video/webm"&gt;
+  &lt;track kind="captions" src="media/intro-ar.vtt" srclang="ar" label="العربية" default&gt;
+  متصفحك لا يدعم تشغيل الفيديو.
+&lt;/video&gt;
+
+&lt;h2&gt;مقطع صوتي&lt;/h2&gt;
+&lt;audio controls&gt;
+  &lt;source src="media/song.mp3" type="audio/mpeg"&gt;
+  &lt;source src="media/song.ogg" type="audio/ogg"&gt;
+  متصفحك لا يدعم تشغيل الصوت.
+&lt;/audio&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>audio</code> للصوت و<code>video</code> للفيديو، وخاصية <code dir="ltr">controls</code> تُظهر أزرار التحكم.</li>
+        <li>للفيديو <code dir="ltr">poster</code> (صورة غلاف) و<code dir="ltr">width</code> و<code dir="ltr">height</code>.</li>
+        <li>خصائص التشغيل: <code dir="ltr">autoplay</code> و<code dir="ltr">muted</code> و<code dir="ltr">loop</code> و<code dir="ltr">preload</code> و<code dir="ltr">playsinline</code>.</li>
+        <li>الوسم <code>source</code> يوفر عدة صيغ، فيشغّل المتصفح أول صيغة يدعمها.</li>
+        <li>الوسم <code>track</code> يضيف تسميات وترجمة ليكون الفيديو متاحًا للجميع.</li>
+        <li>اضغط الملفات، ولا تشغّل مقطعًا بصوت تلقائيًا.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-11.html">الدرس السابق: الصور</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-13.html">الدرس التالي: تضمين المحتوى بـ iframe</a>
+    </nav>
+  </main>
+
+</body>
+</html>

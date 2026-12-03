@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس التاسع والستون: التعامل مع بيانات API</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-69">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس التاسع والستون: التعامل مع بيانات API</h1>
+      <p class="lead">
+        جلبت البيانات من API. ماذا بعد؟ في هذا الدرس نتعلم عرضها في الصفحة، التعامل مع
+        الحالات (تحميل، خطأ، فارغ)، الفلترة والبحث، التنسيق، والأداء.
+        هذه مهارات حقيقية تستخدمها في كل تطبيق ويب.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="states">
+      <h2>حالات الواجهة الأربع</h2>
+      <ol>
+        <li><strong>Loading</strong>: جارٍ التحميل.</li>
+        <li><strong>Error</strong>: فشل الطلب.</li>
+        <li><strong>Empty</strong>: نجح، لكن النتيجة فارغة.</li>
+        <li><strong>Success</strong>: البيانات جاهزة.</li>
+      </ol>
+      <p>
+        كل واجهة تستخدم API يجب أن تتناول هذه الحالات. المستخدم يحتاج أن يعرف ما يحدث.
+      </p>
+    </section>
+
+    <section id="render">
+      <h2>عرض البيانات</h2>
+      <p>
+        الخطوة الأولى: تحويل البيانات إلى عناصر DOM.
+      </p>
+      <pre><code>async function loadUsers() {
+  const container = document.querySelector("#users");
+
+  container.innerHTML = "&lt;p&gt;جارٍ التحميل...&lt;/p&gt;";
+
+  try {
+    const res = await fetch("https://api.example.com/users");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const users = await res.json();
+
+    if (users.length === 0) {
+      container.innerHTML = "&lt;p&gt;لا يوجد مستخدمون.&lt;/p&gt;";
+      return;
+    }
+
+    container.innerHTML = users.map(u => `
+      &lt;div class="user"&gt;
+        &lt;h3&gt;${escapeHtml(u.name)}&lt;/h3&gt;
+        &lt;p&gt;${escapeHtml(u.email)}&lt;/p&gt;
+      &lt;/div&gt;
+    `).join("");
+  } catch (err) {
+    container.innerHTML = "&lt;p class='error'&gt;تعذّر التحميل. حاول لاحقًا.&lt;/p&gt;";
+    console.error(err);
+  }
+}</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> استخدم escapeHtml للبيانات من API لتجنب XSS.
+      </p>
+    </section>
+
+    <section id="filter">
+      <h2>الفلترة والبحث</h2>
+      <pre><code>let allUsers = [];
+
+async function loadUsers() {
+  const res = await fetch("/api/users");
+  allUsers = await res.json();
+  render(allUsers);
+}
+
+function render(list) {
+  container.innerHTML = list.map(...).join("");
+}
+
+document.querySelector("#search").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  const filtered = allUsers.filter(u => u.name.toLowerCase().includes(q));
+  render(filtered);
+});</code></pre>
+    </section>
+
+    <section id="pagination">
+      <h2>الصفحات (Pagination)</h2>
+      <pre><code>async function loadPage(page) {
+  const res = await fetch(`/api/users?page=${page}&limit=10`);
+  const { data, total } = await res.json();
+  render(data);
+  updatePagination(total, page);
+}</code></pre>
+      <p>
+        APIs الكبيرة ترجع صفحات لتقليل الحمل.
+      </p>
+    </section>
+
+    <section id="format">
+      <h2>تنسيق البيانات</h2>
+      <ul>
+        <li>التواريخ: <code>Intl.DateTimeFormat</code>.</li>
+        <li>الأرقام: <code>toFixed</code> أو <code>Intl.NumberFormat</code>.</li>
+        <li>العملات: <code dir="ltr">style: "currency"</code>.</li>
+        <li>النصوص الطويلة: اقتطاع.</li>
+      </ul>
+      <pre><code>new Intl.NumberFormat("ar-EG", {
+  style: "currency", currency: "EGP"
+}).format(1500);
+// "١٬٥٠٠٫٠٠ ج.م.‏"</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="حالات الواجهة: تحميل، خطأ، فارغ، نجاح"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="20" y="46" width="140" height="120" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="90" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Loading</text>
+          <text x="90" y="106" text-anchor="middle" font-size="11" fill="#0f172a">جارٍ التحميل</text>
+          <text x="90" y="130" text-anchor="middle" font-size="11" fill="#1e3a8a">مؤشر</text>
+
+          <rect x="170" y="46" width="140" height="120" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="240" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Error</text>
+          <text x="240" y="106" text-anchor="middle" font-size="11" fill="#0f172a">فشل الطلب</text>
+          <text x="240" y="130" text-anchor="middle" font-size="11" fill="#991b1b">حاول مجددًا</text>
+
+          <rect x="320" y="46" width="140" height="120" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="390" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Empty</text>
+          <text x="390" y="106" text-anchor="middle" font-size="11" fill="#0f172a">لا نتائج</text>
+          <text x="390" y="130" text-anchor="middle" font-size="11" fill="#854d0e">رسالة</text>
+
+          <rect x="470" y="46" width="150" height="120" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="545" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Success</text>
+          <text x="545" y="106" text-anchor="middle" font-size="11" fill="#0f172a">البيانات</text>
+          <text x="545" y="130" text-anchor="middle" font-size="11" fill="#166534">عرض</text>
+
+          <text x="320" y="204" text-anchor="middle" font-size="11" fill="#334155">كل واجهة تحتاج هذه الحالات الأربع</text>
+        </svg>
+        <figcaption>حالات الواجهة الأساسية.</figcaption>
+      </figure>
+    </section>
+
+    <section id="error-handling">
+      <h2>معالجة الأخطاء</h2>
+      <ul>
+        <li>خطأ شبكة (لا اتصال).</li>
+        <li>خطأ خادم (500).</li>
+        <li>خطأ بيانات (JSON غير متوقع).</li>
+        <li>خطأ منطق (البيانات موجودة لكن غير متوقعة).</li>
+      </ul>
+      <p>
+        رسائل واضحة، وأزرار إعادة المحاولة.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        تحميل الكويزات وإظهارها كبطاقات:
+      </p>
+      <pre><code>const quizzes = await fetch("/quizzes/list.json").then(r => r.json());
+container.innerHTML = quizzes.map(q => `&lt;div&gt;${q.title}&lt;/div&gt;`).join("");</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>عدم عرض حالة تحميل:</strong> المستخدم لا يدري.</li>
+        <li><strong>عدم معالجة الفارغ:</strong> شاشة فاضية.</li>
+        <li><strong>عرض بيانات API كـ HTML دون تنقية:</strong> XSS.</li>
+        <li><strong>إعادة الطلب مع كل حرف:</strong> استخدم debounce للبحث.</li>
+        <li><strong>نسيان حماية الطلبات:</strong> Authorization مطلوب.</li>
+        <li><strong>عدم تنسيق الأرقام/التواريخ:</strong> تجربة سيئة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>اجلب قائمة من API عام.</li>
+        <li>اعرضها كبطاقات.</li>
+        <li>أضف بحثًا بالفلترة.</li>
+        <li>جرّب حالة تحميل وفارغ وخطأ.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: قائمة مستخدمين</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اجلب /users من jsonplaceholder.</li>
+        <li>اعرضهم كقائمة.</li>
+        <li>أضف حقل بحث يفلترهم بالاسم.</li>
+        <li>تعامل مع الأخطاء والحالة الفارغة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>let users = [];
+const list = document.getElementById("list");
+const search = document.getElementById("search");
+
+async function load() {
+  list.textContent = "جارٍ التحميل...";
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    users = await res.json();
+    render(users);
+  } catch (e) {
+    list.textContent = "تعذر التحميل";
+  }
+}
+
+function render(arr) {
+  if (!arr.length) { list.textContent = "لا نتائج"; return; }
+  list.innerHTML = arr.map(u => `&lt;p&gt;${u.name} — ${u.email}&lt;/p&gt;`).join("");
+}
+
+search.addEventListener("input", () => {
+  const q = search.value.toLowerCase();
+  render(users.filter(u => u.name.toLowerCase().includes(q)));
+});
+
+load();</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الحالات الأربع: تحميل، خطأ، فارغ، نجاح.</li>
+        <li>عرض: map + innerHTML، مع escapeHtml.</li>
+        <li>فلترة: filter محلي، مع debounce للبحث.</li>
+        <li>تنسيق: Intl للأرقام والتواريخ.</li>
+        <li>معالجة الأخطاء: شبكة، خادم، بيانات.</li>
+        <li>لا تنسَ التنقية (XSS).</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-68.html">الدرس السابق: fetch والـ APIs</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-70.html">الدرس التالي: مشروع تطبيق API</a>
+    </nav>
+  </main>
+</body>
+</html>

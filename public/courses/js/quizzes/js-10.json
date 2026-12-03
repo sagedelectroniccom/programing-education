@@ -1,0 +1,24 @@
+[
+  {
+    "q": "ما ناتج Number(\"42\")؟",
+    "options": ["\"42\"", "42", "NaN"],
+    "answer": 1,
+    "explain": "Number() تحوّل نصًا رقميًا إلى رقم. Number(\"42\") = 42. أما Number(\"42abc\") فتعطي NaN."
+  },
+  {
+    "q": "ما الفرق بين Number(\"42px\") و parseInt(\"42px\")؟",
+    "options": [
+      "لا فرق",
+      "Number تعطي NaN، وparseInt تقرأ الرقم حتى أول حرف غير رقمي (42)",
+      "parseInt تعطي NaN، وNumber تقرأ 42"
+    ],
+    "answer": 1,
+    "explain": "Number صارمة، ترفض النص المخلوط فتعطي NaN. parseInt وparseFloat يقرآن ما يستطيعان، فيعطيان 42."
+  },
+  {
+    "q": "ما ناتج Boolean(\"false\")؟",
+    "options": ["false", "true", "خطأ"],
+    "answer": 1,
+    "explain": "أي نص غير فارغ Truthy، حتى لو كان \"false\". لذا Boolean(\"false\") = true. القيم الفارغة فقط (\"\") هي Falsy."
+  }
+]

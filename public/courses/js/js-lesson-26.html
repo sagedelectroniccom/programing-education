@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السادس والعشرون: دوال النصوص</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-26">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السادس والعشرون: دوال النصوص</h1>
+      <p class="lead">
+        نكمل دوال النصوص: استخراج الأجزاء، والتكرار، والتحقق من البداية والنهاية،
+        والتقسيم والضم، والبحث بأنماط (Regular Expressions). سنتعلم الدوال الأكثر استخدامًا،
+        وأهم حالات الاستخدام العملية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="extract">
+      <h2>استخراج الأجزاء</h2>
+      <h3>charAt و at</h3>
+      <pre><code>let s = "JavaScript";
+s.charAt(0);    // "J"
+s.at(-1);       // "t"</code></pre>
+
+      <h3>slice</h3>
+      <pre><code>s.slice(0, 4);   // "Java"
+s.slice(4);      // "Script"
+s.slice(-6);     // "Script"</code></pre>
+
+      <h3>substring</h3>
+      <pre><code>s.substring(0, 4);   // "Java"
+// لا يقبل سالب، ويبدّل تلقائيًا إذا كان start > end</code></pre>
+    </section>
+
+    <section id="repeat">
+      <h2>التكرار</h2>
+      <pre><code>"مرحبًا ".repeat(3);   // "مرحبًا مرحبًا مرحبًا "
+"=".repeat(20);         // "===================="</code></pre>
+      <p>
+        مفيدة للفواصل البصرية، والمحاذاة في سطر الأوامر.
+      </p>
+    </section>
+
+    <section id="pad">
+      <h2>الحشو</h2>
+      <pre><code>"5".padStart(3, "0");   // "005"
+"5".padEnd(3, ".");     // "5.."
+"abc".padStart(5, "-"); // "--abc"</code></pre>
+      <p>
+        مفيدة لتنسيق الأرقام: <code dir="ltr">String(5).padStart(2, "0")</code> يعطي <code dir="ltr">"05"</code>.
+      </p>
+    </section>
+
+    <section id="split-join">
+      <h2>التقسيم والضم</h2>
+      <pre><code>let csv = "أحمد,سارة,ليلى";
+let arr = csv.split(",");       // ["أحمد", "سارة", "ليلى"]
+arr.join(" | ");                 // "أحمد | سارة | ليلى"
+
+let sentence = "هذا نص للاختبار";
+sentence.split(" ");             // ["هذا", "نص", "للاختبار"]</code></pre>
+    </section>
+
+    <section id="compare">
+      <h2>المقارنة</h2>
+      <pre><code>let a = "Hello";
+let b = "hello";
+
+a === b;                       // false
+a.toLowerCase() === b.toLowerCase(); // true
+
+a.localeCompare(b);            // قد يعطي قيمة سالبة/موجبة حسب الترتيب</code></pre>
+      <p>
+        <code>localeCompare</code> مفيدة للمقارنة الأبجدية الحساسة للغة، خصوصًا العربية.
+      </p>
+    </section>
+
+    <section id="regex">
+      <h2>البحث بأنماط (Regex)</h2>
+      <p>
+        التعبيرات النمطية (Regular Expressions) تتيح البحث بأنماط معقدة:
+      </p>
+      <pre><code>let text = "بريدي: ali@example.com";
+let emailRegex = /\S+@\S+\.\S+/;
+emailRegex.test(text);     // true
+
+// استخراج
+let match = text.match(emailRegex);
+console.log(match[0]);     // "ali@example.com"
+
+// استبدال
+text.replace(emailRegex, "[بريد]");
+// "بريدي: [بريد]"</code></pre>
+      <p>
+        <strong>دوال شائعة:</strong>
+      </p>
+      <ul>
+        <li><code>test()</code>: هل يطابق النمط؟</li>
+        <li><code>match()</code>: استخراج المطابقات.</li>
+        <li><code>replace()</code>: استبدال بمطابقة.</li>
+        <li><code>split()</code>: تقسيم بنمط.</li>
+      </ul>
+      <p>
+        <strong>ملاحظة:</strong> التعبيرات النمطية موضوع كبير. سنتعلم أساسياتها، لكن في المشاريع
+        الحقيقية ستستخدمها كثيرًا (التحقق من البريد، البحث، التنظيف).
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح تحويل نص إلى مصفوفة بـ split ثم ضمه بـ join"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">split و join</text>
+
+          <rect x="40" y="46" width="560" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="76" text-anchor="middle" font-size="13" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">"أحمد,سارة,ليلى"</text>
+
+          <text x="320" y="118" text-anchor="middle" font-size="12" fill="#475569">↓ split(",")</text>
+
+          <rect x="40" y="130" width="560" height="46" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="160" text-anchor="middle" font-size="13" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">["أحمد", "سارة", "ليلى"]</text>
+
+          <text x="320" y="200" text-anchor="middle" font-size="12" fill="#475569">↓ join(" | ")</text>
+
+          <text x="320" y="224" text-anchor="middle" font-size="13" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">"أحمد | سارة | ليلى"</text>
+        </svg>
+        <figcaption>split يقسم، join يضم.</figcaption>
+      </figure>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نستخدم split وstartsWith:
+      </p>
+      <pre><code>const lessonId = "css-lesson-15";
+const parts = lessonId.split("-");   // ["css", "lesson", "15"]
+const track = parts[0];               // "css"
+
+if (lessonId.startsWith("html-")) {
+  // درس HTML
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين slice وsubstring:</strong> الفروق في السالب وفي ترتيب المعاملات.</li>
+        <li><strong>استخدام regex بدون escaping:</strong> رموز مثل <code>.</code> و<code dir="ltr">*</code> لها معنى خاص.</li>
+        <li><strong>نسيان أن split/join لا تعدّل الأصل:</strong> تُرجع قيمًا جديدة.</li>
+        <li><strong>الاعتماد على المقارنة الحرفية:</strong> قد تختلف مع Unicode والعربية.</li>
+        <li><strong>الإفراط في regex:</strong> قد تصبح صعبة القراءة، استخدم دوال النصوص البسيطة حيث أمكن.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">"5".padStart(3, "0")</code>.</li>
+        <li>جرّب <code dir="ltr">"مرحبًا ".repeat(3)</code>.</li>
+        <li>جرّب <code dir="ltr">"a,b,c".split(",").join(" | ")</code>.</li>
+        <li>جرّب <code dir="ltr">/\S+@\S+\.\S+/.test("a@b.com")</code>.</li>
+        <li>جرّب <code dir="ltr">"test@example.com".match(/\S+@\S+\.\S+/)</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: معالجة CSV</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف نصًا: <code dir="ltr">"أحمد,25,القاهرة;سارة,30,الإسكندرية"</code>.</li>
+        <li>قسّمه على <code dir="ltr">";"</code> للحصول على صفوف.</li>
+        <li>اقسم كل صف على <code dir="ltr">","</code> للحصول على الأعمدة.</li>
+        <li>اطبع كل صف في سطر.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const data = "أحمد,25,القاهرة;سارة,30,الإسكندرية";
+const rows = data.split(";");
+
+for (const row of rows) {
+  const [name, age, city] = row.split(",");
+  console.log(`${name} — ${age} — ${city}`);
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>استخراج: <code>charAt</code>، <code>at</code>، <code>slice</code>، <code>substring</code>.</li>
+        <li>تكرار: <code>repeat</code>، وحشو: <code>padStart</code>، <code>padEnd</code>.</li>
+        <li>تقسيم: <code>split</code>، وضم: <code>join</code>.</li>
+        <li>مقارنة: <code>localeCompare</code> للمقارنات الحساسة للغة.</li>
+        <li>Regex لبحث متقدم: <code>test</code>، <code>match</code>، <code>replace</code>.</li>
+        <li>دوال النصوص لا تعدّل النص الأصلي، ترجع نصًا جديدًا.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-25.html">الدرس السابق: النصوص</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-27.html">الدرس التالي: Template Literals</a>
+    </nav>
+  </main>
+</body>
+</html>

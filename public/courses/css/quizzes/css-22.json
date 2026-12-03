@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما ترتيب قيم box-shadow؟",
+    "options": [
+      "color blur spread offset-x offset-y",
+      "offset-x offset-y blur spread color",
+      "blur spread color offset-x offset-y"
+    ],
+    "answer": 1,
+    "explain": "الترتيب: offset-x ثم offset-y (إلزاميتان)، ثم blur، ثم spread، ثم color (اختيارية)."
+  },
+  {
+    "q": "ما وظيفة inset في box-shadow؟",
+    "options": [
+      "تجعل الظل داخليًا بدلًا من خارجه",
+      "تخفي الظل تمامًا",
+      "تضيف ظلًا للنص"
+    ],
+    "answer": 0,
+    "explain": "inset تجعل الظل داخل العنصر، ويُستخدم في حقول الإدخال لإعطاء إحساس بالعمق. بدونه يكون الظل خارجيًا."
+  },
+  {
+    "q": "لماذا نستخدم rgba في لون الظل بدلًا من لون صلب؟",
+    "options": [
+      "لأن rgba أسرع في الأداء",
+      "لأن الشفافية تجعل الظل أكثر طبيعية وهدوءًا",
+      "لأن الألوان الصلبة لا تعمل مع box-shadow"
+    ],
+    "answer": 1,
+    "explain": "الشفافية (alpha) في rgba تجعل الظل يندمج مع الخلفية بشكل طبيعي. لون أسود 100% يبدو ثقيلًا وغير واقعي."
+  }
+]

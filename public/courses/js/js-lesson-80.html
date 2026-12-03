@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثمانون: مشروع نهائي ومراجعة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-80">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثمانون: مشروع نهائي ومراجعة</h1>
+      <p class="lead">
+        وصلنا إلى نهاية الكورس. هذا المشروع النهائي يجمع كل ما تعلمناه في تطبيق واحد متكامل:
+        قائمة مهام + ملاحظات + مؤقت، بحفظ في localStorage، وتبويبات للتنقل بينها.
+        ثم مراجعة شاملة لكل مفاهيم JavaScript.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="project">
+      <h2>مشروع: تطبيق شخصي</h2>
+      <p>
+        نبني تطبيقًا فيه ثلاث أدوات في صفحة واحدة:
+      </p>
+      <ul>
+        <li><strong>مهام:</strong> إضافة، إكمال، حذف، تصفية.</li>
+        <li><strong>ملاحظات:</strong> إضافة، تعديل، حذف، بحث.</li>
+        <li><strong>مؤقت:</strong> تنازلي بسيط.</li>
+      </ul>
+      <p>
+        تبويبات للتنقل بينها، وحفظ في localStorage.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="هيكل التطبيق النهائي: تبويبات للمهام والملاحظات والمؤقت"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">التطبيق النهائي</text>
+
+          <rect x="20" y="46" width="600" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <g font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">
+            <text x="120" y="72">مهام</text>
+            <text x="320" y="72">ملاحظات</text>
+            <text x="520" y="72">مؤقت</text>
+          </g>
+
+          <rect x="20" y="96" width="600" height="160" rx="6" fill="#ffffff" stroke="#475569"/>
+          <text x="320" y="130" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">التبويب النشط</text>
+          <text x="320" y="156" text-anchor="middle" font-size="11" fill="#475569">عرض المحتوى حسب التبويب</text>
+
+          <text x="320" y="196" text-anchor="middle" font-size="11" fill="#475569">localStorage: tasks، notes، timer</text>
+
+          <rect x="20" y="266" width="600" height="0" fill="none"/>
+        </svg>
+        <figcaption>تطبيق نهائي: ثلاثة أدوات في صفحة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="structure">
+      <h2>الهيكل</h2>
+      <pre><code>&lt;div class="app"&gt;
+  &lt;nav class="tabs" role="tablist"&gt;
+    &lt;button class="tab active" data-tab="tasks" role="tab"&gt;المهام&lt;/button&gt;
+    &lt;button class="tab" data-tab="notes" role="tab"&gt;الملاحظات&lt;/button&gt;
+    &lt;button class="tab" data-tab="timer" role="tab"&gt;المؤقت&lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;section id="tab-tasks" class="tab-panel active"&gt;
+    &lt;form id="task-form"&gt;
+      &lt;input id="task-input" placeholder="مهمة جديدة..."&gt;
+      &lt;button&gt;إضافة&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul id="task-list"&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;section id="tab-notes" class="tab-panel"&gt;
+    &lt;form id="note-form"&gt;
+      &lt;input id="note-title" placeholder="العنوان..."&gt;
+      &lt;textarea id="note-body" placeholder="النص..."&gt;&lt;/textarea&gt;
+      &lt;button&gt;إضافة&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id="notes-list"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id="tab-timer" class="tab-panel"&gt;
+    &lt;div id="timer-display"&gt;00:00&lt;/div&gt;
+    &lt;input type="number" id="timer-input" min="1" max="60" value="5"&gt;
+    &lt;button id="timer-start"&gt;بدء&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق (مبسّط)</h2>
+      <pre><code>// تخزين
+const store = {
+  get(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+};
+
+// تبويبات
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".tab-panel");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(t => t.classList.remove("active"));
+    panels.forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("tab-" + tab.dataset.tab).classList.add("active");
+  });
+});
+
+// مهام
+let tasks = store.get("tasks", []);
+const taskForm = document.getElementById("task-form");
+const taskInput = document.getElementById("task-input");
+const taskList = document.getElementById("task-list");
+
+function saveTasks() { store.set("tasks", tasks); }
+
+function renderTasks() {
+  taskList.innerHTML = "";
+  tasks.forEach(task => {
+    const li = document.createElement("li");
+    li.textContent = task.text;
+    if (task.done) li.style.textDecoration = "line-through";
+    const btn = document.createElement("button");
+    btn.textContent = "✕";
+    btn.dataset.id = task.id;
+    li.appendChild(btn);
+    taskList.appendChild(li);
+  });
+}
+
+taskForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const text = taskInput.value.trim();
+  if (!text) return;
+  tasks.push({ id: Date.now(), text, done: false });
+  saveTasks();
+  renderTasks();
+  taskInput.value = "";
+});
+
+taskList.addEventListener("click", e => {
+  if (!e.target.matches("button")) return;
+  tasks = tasks.filter(t => t.id !== Number(e.target.dataset.id));
+  saveTasks();
+  renderTasks();
+});
+
+renderTasks();
+
+// ملاحظات (مشابه)
+let notes = store.get("notes", []);
+
+// مؤقت
+let timerId = null;
+const timerDisplay = document.getElementById("timer-display");
+const timerInput = document.getElementById("timer-input");
+const timerStart = document.getElementById("timer-start");
+
+function fmt(s) {
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+
+timerStart.addEventListener("click", () => {
+  if (timerId) { clearInterval(timerId); timerId = null; timerStart.textContent = "بدء"; return; }
+  let remaining = parseInt(timerInput.value) * 60;
+  if (remaining <= 0) return;
+  timerStart.textContent = "إيقاف";
+  timerId = setInterval(() => {
+    remaining--;
+    timerDisplay.textContent = fmt(remaining);
+    if (remaining <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      timerStart.textContent = "بدء";
+      timerDisplay.textContent = "انتهى";
+    }
+  }, 1000);
+});</code></pre>
+      <p>
+        هذا هيكل مبسّط. يمكنك إضافة تفاصيل التصميم والتحقق من المدخلات كما في الدروس السابقة.
+      </p>
+    </section>
+
+    <section id="review">
+      <h2>مراجعة شاملة لكل ما تعلمناه</h2>
+
+      <h3>الأساسيات</h3>
+      <ul>
+        <li>المتغيرات: <code>let</code>، <code>const</code>، تجنّب <code>var</code>.</li>
+        <li>أنواع البيانات: string، number، boolean، undefined، null، object، array.</li>
+        <li>العمليات: حسابية، مقارنة (<code>===</code>)، منطقية.</li>
+        <li>الشروط: if-else، switch، ternary.</li>
+        <li>الحلقات: for، while، for...of، forEach.</li>
+      </ul>
+
+      <h3>الدوال</h3>
+      <ul>
+        <li>تعريف واستدعاء.</li>
+        <li>معاملات وقيم مرجعة.</li>
+        <li>Arrow functions.</li>
+        <li>Callbacks وClosures.</li>
+        <li>Scope وHoisting.</li>
+      </ul>
+
+      <h3>المصفوفات والكائنات</h3>
+      <ul>
+        <li>push/pop/shift/unshift/splice/slice.</li>
+        <li>map/filter/reduce/find/some/every.</li>
+        <li>Destructuring وSpread وRest.</li>
+        <li>Object.keys/values/entries.</li>
+      </ul>
+
+      <h3>DOM</h3>
+      <ul>
+        <li>اختيار: querySelector/querySelectorAll.</li>
+        <li>تعديل: textContent/innerHTML (بحذر)، classList، style.</li>
+        <li>إنشاء: createElement/append/DocumentFragment.</li>
+        <li>حذف: remove/removeChild.</li>
+      </ul>
+
+      <h3>الأحداث</h3>
+      <ul>
+        <li>addEventListener.</li>
+        <li>preventDefault/stopPropagation.</li>
+        <li>Event Delegation.</li>
+        <li>Event Object (target، currentTarget).</li>
+      </ul>
+
+      <h3>النماذج</h3>
+      <ul>
+        <li>قراءة القيم: value، checked، FormData.</li>
+        <li>submit + preventDefault.</li>
+        <li>التحقق في JS والـ HTML.</li>
+        <li>عرض رسائل بجوار الحقول، aria-live.</li>
+      </ul>
+
+      <h3>التخزين</h3>
+      <ul>
+        <li>localStorage (دائم).</li>
+        <li>sessionStorage (مؤقت).</li>
+        <li>JSON.stringify/parse.</li>
+        <li>لا تُخزّن بيانات حساسة.</li>
+      </ul>
+
+      <h3>البرمجة غير المتزامنة</h3>
+      <ul>
+        <li>setTimeout/setInterval.</li>
+        <li>Callbacks وCallback Hell.</li>
+        <li>Promises (then/catch/finally).</li>
+        <li>async/await.</li>
+        <li>fetch وAPIs.</li>
+        <li>Promise.all.</li>
+      </ul>
+
+      <h3>JavaScript حديثة</h3>
+      <ul>
+        <li>Modules.</li>
+        <li>Classes وextends.</li>
+        <li>Map وSet.</li>
+        <li>Template Literals.</li>
+        <li>Optional chaining وnullish coalescing.</li>
+      </ul>
+
+      <h3>الأمان</h3>
+      <ul>
+        <li>XSS: لا تستخدم innerHTML مع محتوى المستخدم.</li>
+        <li>CSRF: الحماية على الخادم.</li>
+        <li>التحقق في الخادم.</li>
+        <li>HTTPS.</li>
+      </ul>
+    </section>
+
+    <section id="next-steps">
+      <h2>ما بعد هذا الكورس؟</h2>
+      <ul>
+        <li><strong>بناء مشاريع:</strong> ٥–١٠ مشاريع صغيرة، ثم مشروع متوسط.</li>
+        <li><strong>تعلم إطار:</strong> React أو Vue أو Svelte.</li>
+        <li><strong>Node.js:</strong> خوادم وAPIs.</li>
+        <li><strong>TypeScript:</strong> JavaScript بأمان أعلى.</li>
+        <li><strong>Git وGitHub:</strong> إدارة الإصدارات والتعاون.</li>
+        <li><strong>الاختبارات:</strong> Jest وVitest.</li>
+        <li><strong>القراءة المستمرة:</strong> MDN، blogs، تحديثات اللغة.</li>
+      </ul>
+      <p>
+        الممارسة هي المفتاح. اكتب كودًا كل يوم، حتى لو قليلًا. الأخطاء جزء من التعلم.
+      </p>
+    </section>
+
+    <section id="final-words">
+      <h2>كلمة أخيرة</h2>
+      <p>
+        🎉 مبروك! أكملت كورس JavaScript. من أول <code>console.log</code> إلى تطبيق كامل.
+        الآن لديك أساس متين. واصل التطبيق، ولا تخف من المشاريع الكبيرة. كل خبير كان مبتدئًا يومًا.
+      </p>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-79.html">الدرس السابق: تطبيق ملاحظات</a>
+       <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-track.html">🎉 أنهيت مسار JavaScript!</a>
+    </nav>
+  </main>
+</body>
+</html>

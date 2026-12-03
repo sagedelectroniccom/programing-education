@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة async قبل الدالة؟",
+    "options": [
+      "تسرّع الدالة",
+      "تحوّل الدالة إلى غير متزامنة، فتُرجع Promise",
+      "تمنع الأخطاء"
+    ],
+    "answer": 1,
+    "explain": "async تجعل الدالة تُرجع Promise دائمًا، وتتيح استخدام await بداخلها."
+  },
+  {
+    "q": "ما وظيفة await؟",
+    "options": [
+      "ينشئ Promise",
+      "ينتظر انتهاء Promise داخل دالة async",
+      "يحذف Promise"
+    ],
+    "answer": 1,
+    "explain": "await يوقف التنفيذ داخل الدالة async حتى ينتهي Promise، ثم يعيد النتيجة. يعمل فقط داخل async."
+  },
+  {
+    "q": "لماذا await داخل forEach لا يعمل كما نتوقع؟",
+    "options": [
+      "لأن forEach لا يدعم await، وfor...of أفضل",
+      "لأن forEach يحذف العناصر",
+      "لأن await يعمل فقط مع fetch"
+    ],
+    "answer": 0,
+    "explain": "forEach لا ينتظر Callback. الكود يكمل قبل انتهاء await. استخدم for...of للتسلسل، أو Promise.all للتوازي."
+  }
+]

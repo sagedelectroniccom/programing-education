@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع والستون: async وawait</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-67">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع والستون: async وawait</h1>
+      <p class="lead">
+        async وawait يجعلان الكود غير المتزامن يُقرأ كأنه متزامن. في هذا الدرس نتعلم:
+        كيف تكتب دوال async، كيف تستخدم await، كيف تتعامل مع الأخطاء بـ try/catch،
+        وكيف تشغّل عدة Promises بالتوازي.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="async">
+      <h2>async</h2>
+      <p>
+        <code>async</code> تحوّل الدالة إلى دالة غير متزامنة. أي قيمة تُرجعها تصبح Promise:
+      </p>
+      <pre><code>async function greet() {
+  return "مرحبًا";
+}
+
+greet().then(console.log);   // "مرحبًا"</code></pre>
+    </section>
+
+    <section id="await">
+      <h2>await</h2>
+      <p>
+        <code>await</code> يوقف التنفيذ داخل الدالة async حتى ينتهي Promise:
+      </p>
+      <pre><code>async function fetchUser() {
+  const res = await fetch("/api/user");
+  const user = await res.json();
+  console.log(user.name);
+  return user;
+}</code></pre>
+      <ul>
+        <li>await يعمل فقط داخل async.</li>
+        <li>يعيد قيمة Promise، لا Promise نفسه.</li>
+        <li>التنفيذ «يبدو» متزامنًا، لكنه لا يوقف الصفحة.</li>
+      </ul>
+    </section>
+
+    <section id="try">
+      <h2>try/catch مع async</h2>
+      <pre><code>async function load() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error("خطأ:", err);
+    return null;
+  } finally {
+    hideLoader();
+  }
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة between then chain وasync/await"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="475" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">then</text>
+          <rect x="330" y="40" width="290" height="160" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="66">fetch("/api")</text>
+            <text x="362" y="86">.then(r =&gt; r.json())</text>
+            <text x="362" y="106">.then(d =&gt; ...)</text>
+            <text x="362" y="126">.catch(err =&gt; ...)</text>
+            <text x="346" y="146">.finally(() =&gt; ...)</text>
+          </g>
+
+          <text x="165" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">async/await</text>
+          <rect x="20" y="40" width="290" height="160" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <g font-size="11" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="66">async function load() {</text>
+            <text x="52" y="86">try {</text>
+            <text x="68" y="106">const res = await fetch(...)</text>
+            <text x="68" y="126">const data = await res.json()</text>
+            <text x="52" y="146">} catch (err) { ... }</text>
+            <text x="36" y="166">}</text>
+          </g>
+
+          <text x="320" y="224" text-anchor="middle" font-size="11" fill="#334155">async/await يقرأ كأنه متزامن، لكنه غير متزامن</text>
+        </svg>
+        <figcaption>then chain مقابل async/await.</figcaption>
+      </figure>
+    </section>
+
+    <section id="parallel">
+      <h2>التوازي مع async/await</h2>
+      <p>
+        await متتالٍ يبطئ. استخدم Promise.all للتوازي:
+      </p>
+      <pre><code>// بطيء: كل طلب ينتظر السابق
+async function sequential() {
+  const a = await fetch("/a");
+  const b = await fetch("/b");
+  const c = await fetch("/c");
+}
+
+// سريع: كلهم معًا
+async function parallel() {
+  const [a, b, c] = await Promise.all([
+    fetch("/a"),
+    fetch("/b"),
+    fetch("/c")
+  ]);
+}</code></pre>
+    </section>
+
+    <section id="loop">
+      <h2>await في الحلقات</h2>
+      <p>
+        await داخل forEach لا يعمل كما تتوقع (map/forEach لا ينتظرون):
+      </p>
+      <pre><code>// خطأ
+items.forEach(async item => {
+  await fetch("/x/" + item);
+});
+
+// صحيح: for...of
+for (const item of items) {
+  await fetch("/x/" + item);
+}
+
+// أو بالتوازي:
+await Promise.all(items.map(item => fetch("/x/" + item)));</code></pre>
+    </section>
+
+    <section id="top">
+      <h2>Top-level await</h2>
+      <p>
+        في ملفات ESM الحديثة، يمكن await في أعلى الملف:
+      </p>
+      <pre><code>const data = await fetch("/api").then(r => r.json());</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> غير مدعوم في السكربتات العادية أو الدوال غير async.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> يمكن إعادة كتابة الكود بـ async/await:
+      </p>
+      <pre><code>async function init() {
+  try {
+    const questions = await fetch("quizzes/html-1.json").then(r => r.json());
+    buildQuiz(questions, anchor);
+  } catch (err) {
+    console.error("فشل تحميل الكويز:", err);
+  }
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان async:</strong> await يعطي SyntaxError.</li>
+        <li><strong>عدم try/catch:</strong> الأخطاء تُرفض صامتة.</li>
+        <li><strong>await متتالي بلا سبب:</strong> يبطئ.</li>
+        <li><strong>await داخل forEach:</strong> لا يعمل كما تتوقع.</li>
+        <li><strong>عدم إرجاع Promise:</strong> قد لا تنتظر.</li>
+        <li><strong>استخدام await في أعلى السكربت العادي:</strong> غير مدعوم.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب async function ترجع قيمة، شوف then.</li>
+        <li>جرّب await مع fetch.</li>
+        <li>جرّب try/catch.</li>
+        <li>جرّب Promise.all للتوازي.</li>
+        <li>جرّب for...of مع await.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تحميل متوازي</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اكتب async function تجلب من 3 عناوين معًا بـ Promise.all.</li>
+        <li>اطبع العناوين الثلاثة.</li>
+        <li>استخدم try/catch لمعالجة الأخطاء.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>async function loadAll() {
+  try {
+    const [a, b, c] = await Promise.all([
+      fetch("https://jsonplaceholder.typicode.com/todos/1").then(r => r.json()),
+      fetch("https://jsonplaceholder.typicode.com/todos/2").then(r => r.json()),
+      fetch("https://jsonplaceholder.typicode.com/todos/3").then(r => r.json())
+    ]);
+    console.log(a.title);
+    console.log(b.title);
+    console.log(c.title);
+  } catch (e) {
+    console.error(e);
+  }
+}
+loadAll();</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>async</code> يجعل الدالة تعيد Promise.</li>
+        <li><code>await</code> ينتظر Promise داخل async.</li>
+        <li>try/catch للأخطاء.</li>
+        <li>Promise.all للتوازي.</li>
+        <li>for...of مع await، لا forEach.</li>
+        <li>Top-level await في ESM فقط.</li>
+        <li>async/await أوضح، لكنه ليس متزامنًا فعليًا.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-66.html">الدرس السابق: Promises</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-68.html">الدرس التالي: fetch والـ APIs</a>
+    </nav>
+  </main>
+</body>
+</html>

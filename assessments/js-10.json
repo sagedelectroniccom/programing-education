@@ -1,0 +1,102 @@
+[
+  {
+    "q": "ما الفرق بين setTimeout وsetInterval؟",
+    "options": [
+      "لا فرق",
+      "setTimeout مرة، setInterval متكرر",
+      "setInterval مرة، setTimeout متكرر"
+    ],
+    "answer": 1,
+    "explain": "setTimeout يؤجل مرة واحدة، setInterval ينفذ كل مدة."
+  },
+  {
+    "q": "كيف نوقف setInterval؟",
+    "options": [
+      "clearTimeout(id)",
+      "clearInterval(id)",
+      "stop(id)"
+    ],
+    "answer": 1,
+    "explain": "clearInterval(id) يوقف setInterval. clearTimeout لـ setTimeout."
+  },
+  {
+    "q": "ما وظيفة Event Loop؟",
+    "options": [
+      "تنفيذ الكود",
+      "إعادة المهام غير المتزامنة للخيط عند فراغه",
+      "تخزين البيانات"
+    ],
+    "answer": 1,
+    "explain": "Event Loop يعيد المهام الجاهزة إلى Stack عندما يكون الخيط حرًا."
+  },
+  {
+    "q": "ما وظيفة .then في Promise؟",
+    "options": [
+      "تنفّذ عند الفشل",
+      "تنفّذ عند النجاح، وتستقبل القيمة",
+      "تحذف Promise"
+    ],
+    "answer": 1,
+    "explain": ".then للنجاح، .catch للفشل، .finally دائمًا."
+  },
+  {
+    "q": "ما وظيفة await؟",
+    "options": [
+      "ينشئ Promise",
+      "ينتظر انتهاء Promise داخل async",
+      "يحذف Promise"
+    ],
+    "answer": 1,
+    "explain": "await ينتظر Promise داخل دالة async، ويعيد القيمة."
+  },
+  {
+    "q": "ماذا يحدث عندما يعيد fetch استجابة 404؟",
+    "options": [
+      "يفشل Promise",
+      "ينجح Promise، لكن res.ok = false",
+      "يتوقف التنفيذ"
+    ],
+    "answer": 1,
+    "explain": "fetch ينجح مع 404. تحقق من res.ok دائمًا."
+  },
+  {
+    "q": "كيف نرسل JSON في POST؟",
+    "options": [
+      "fetch(url, { body: data })",
+      "fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })",
+      "fetch(url, { json: data })"
+    ],
+    "answer": 1,
+    "explain": "POST يحتاج method، Content-Type، وbody = JSON.stringify(data)."
+  },
+  {
+    "q": "ما الحالات الأربع التي يجب أن تتناولها واجهة API؟",
+    "options": [
+      "بداية، وسط، نهاية",
+      "Loading، Error، Empty، Success",
+      "أحمر، أخضر، أزرق"
+    ],
+    "answer": 1,
+    "explain": "واجهة API تحتاج: تحميل، خطأ، فارغ، نجاح."
+  },
+  {
+    "q": "لماذا نستخدم debounce في البحث؟",
+    "options": [
+      "لتسريع الصفحة",
+      "لتجنب إرسال طلب مع كل حرف، وتقليل الحمل",
+      "لحذف النتائج"
+    ],
+    "answer": 1,
+    "explain": "debounce يؤجل البحث بعد توقف الكتابة. يقلل الطلبات ويحسّن الأداء."
+  },
+  {
+    "q": "كيف نحمي عرض البيانات من API من XSS؟",
+    "options": [
+      "باستخدام innerHTML مباشرة",
+      "باستخدام escapeHtml (أو textContent) للبيانات غير الموثوقة",
+      "بحذف البيانات"
+    ],
+    "answer": 1,
+    "explain": "API قد تحتوي HTML/سكربت. escapeHtml يحوّلها إلى نص آمن قبل innerHTML."
+  }
+]

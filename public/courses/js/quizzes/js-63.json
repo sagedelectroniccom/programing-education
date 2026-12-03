@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما الخطأ في: const user = users.find(...); console.log(user.name) عندما لا يجد find؟",
+    "options": [
+      "لا خطأ",
+      "user تكون undefined، و user.name يسبب TypeError",
+      "find ترمي خطأً"
+    ],
+    "answer": 1,
+    "explain": "find ترجع undefined إذا لم تجد. الوصول إلى .name على undefined يسبب TypeError. استخدم user?.name ?? \"زائر\"."
+  },
+  {
+    "q": "لماذا [10, 5, 100].sort() تعطي ترتيبًا غريبًا؟",
+    "options": [
+      "لأنها لا تعمل مع الأرقام",
+      "لأن sort بدون دالة يحوّل إلى نصوص ويرتّب أبجديًا",
+      "لأن المصفوفة كبيرة"
+    ],
+    "answer": 1,
+    "explain": "sort بدون دالة يحوّل العناصر إلى نصوص، فيرتّبها أبجديًا: 10، 100، 5. استخدم sort((a,b) => a - b)."
+  },
+  {
+    "q": "كيف نتعامل مع async داخل map؟",
+    "options": [
+      "map نفسها تحل المشكلة",
+      "Promise.all(map(async...)) لجمع النتائج",
+      "استخدام forEach بدلًا منه"
+    ],
+    "answer": 1,
+    "explain": "map مع async ترجع مصفوفة Promises. استخدم Promise.all لجمع النتائج: await Promise.all(items.map(async...))."
+  }
+]

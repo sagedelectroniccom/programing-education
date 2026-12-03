@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس التاسع: التدرجات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-9">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس التاسع: التدرجات</h1>
+      <p class="lead">
+        التدرج (Gradient) خلفية تنتقل بين لونين أو أكثر بشكل متصل. في CSS نوعان:
+        <strong>خطي</strong> (<code dir="ltr">linear-gradient</code>) ينتقل في خط مستقيم،
+        و<strong>دائري</strong> (<code dir="ltr">radial-gradient</code>) ينتقل من مركز إلى الأطراف.
+        التدرجات تُستخدم في الأزرار والرؤوس والبطاقات، وتمنح تصميمك عمقًا دون صور.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو -->
+    <section id="what">
+      <h2>ما هو التدرج؟</h2>
+      <p>
+        التدرج <strong>صورة خلفية</strong> وليس لونًا. لذلك يُستخدم مع خاصية
+        <code>background</code> أو <code>background-image</code>، لا مع <code>background-color</code>.
+      </p>
+      <pre><code>/* خطأ: التدرج ليس لونًا */
+background-color: linear-gradient(red, blue);  /* لا يعمل */
+
+/* صحيح */
+background: linear-gradient(red, blue);
+background-image: linear-gradient(red, blue);</code></pre>
+      <p>
+        وبما أنه صورة، يمكن جمعه مع صورة أخرى في نفس الخاصية <code>background-image</code>
+        (بفاصلة)، كما رأينا في درس الخلفيات لإضافة طبقة تعتيم فوق صورة.
+      </p>
+    </section>
+
+    <!-- خطي -->
+    <section id="linear">
+      <h2>التدرج الخطي: linear-gradient()</h2>
+      <p>أبسط شكل: نكتب لونين فقط، فينتقل التدرج من أعلى إلى أسفل:</p>
+      <pre><code>.box {
+    background: linear-gradient(red, blue);
+}</code></pre>
+
+      <h3>تحديد الاتجاه</h3>
+      <p>
+        أول قيمة (اختيارية) تحدد اتجاه التدرج، ثم تأتي الألوان. الاتجاه يكون بـ:
+      </p>
+      <ul>
+        <li><strong>كلمات الاتجاه:</strong> <code dir="ltr">to right</code>، <code dir="ltr">to left</code>، <code dir="ltr">to top</code>، <code dir="ltr">to bottom</code> (الافتراضي)، وأي مزيج مثل <code dir="ltr">to bottom right</code>.</li>
+        <li><strong>زاوية بالدرجات:</strong> <code dir="ltr">45deg</code>، <code dir="ltr">90deg</code> (يمينًا)، <code dir="ltr">180deg</code> (لأسفل)، <code dir="ltr">270deg</code> (يسارًا).</li>
+      </ul>
+      <pre><code>background: linear-gradient(to right, #2563eb, #9333ea);
+
+background: linear-gradient(45deg, #f97316, #dc2626);
+
+background: linear-gradient(to bottom right, #16a34a, #0891b2);</code></pre>
+
+      <!-- صورة 1: اتجاهات التدرج -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="أربعة أمثلة على اتجاهات التدرج الخطي: to right وto bottom و45deg وto bottom right"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <defs>
+            <linearGradient id="g-right" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#9333ea"/>
+            </linearGradient>
+            <linearGradient id="g-bottom" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/>
+            </linearGradient>
+            <linearGradient id="g-45" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#0891b2"/>
+            </linearGradient>
+            <linearGradient id="g-br" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="330" y="30" width="280" height="100" rx="8" fill="url(#g-right)"/>
+          <text x="470" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">to right</text>
+
+          <rect x="30" y="30" width="280" height="100" rx="8" fill="url(#g-bottom)"/>
+          <text x="170" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">to bottom</text>
+
+          <rect x="330" y="150" width="280" height="100" rx="8" fill="url(#g-45)"/>
+          <text x="470" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">45deg</text>
+
+          <rect x="30" y="150" width="280" height="100" rx="8" fill="url(#g-br)"/>
+          <text x="170" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">to bottom right</text>
+
+          <text x="320" y="284" text-anchor="middle" font-size="12" fill="#334155">الاتجاه يحدد مسار انتقال الألوان</text>
+        </svg>
+        <figcaption>أربعة اتجاهات مختلفة للتدرج الخطي.</figcaption>
+      </figure>
+
+      <h3>أكثر من لونين</h3>
+      <pre><code>background: linear-gradient(to right, red, yellow, green, blue);</code></pre>
+      <p>
+        الألوان تتوزع بالتساوي. ويمكنك تحديد موضع كل لون (نسبة أو طول) لضبط التوزيع:
+      </p>
+      <pre><code>background: linear-gradient(to right, red 0%, yellow 30%, green 70%, blue 100%);</code></pre>
+
+      <h3>المواضع (Color Stops)</h3>
+      <p>
+        كل لون يمكن أن يأخذ موضعًا أو موضعين. والموضع يمكن كتابته بـ <code>%</code> أو وحدة طول.
+      </p>
+      <pre><code>/* شريط ألوان: 20% أحمر، 20% إلى 40% أصفر، 40% إلى 60% أخضر، وهكذا */
+background: linear-gradient(to right,
+    red 0% 20%,
+    yellow 20% 40%,
+    green 40% 60%,
+    blue 60% 100%
+);</code></pre>
+      <p>
+        هذه الطريقة مفيدة لصنع شرائط صلبة متعددة الألوان، بدلًا من التدرجات الناعمة.
+      </p>
+
+      <h3>التدرج الحاد (Hard Stop)</h3>
+      <p>لو أعطيت لونين نفس الموضع، تحصل على حدّ حادّ بينهما:</p>
+      <pre><code>/* نصف أحمر ونصف أزرق بحدّ حادّ */
+background: linear-gradient(to right, red 50%, blue 50%);</code></pre>
+    </section>
+
+    <!-- دائري -->
+    <section id="radial">
+      <h2>التدرج الدائري: radial-gradient()</h2>
+      <p>
+        ينتقل اللون من <strong>مركز</strong> إلى الأطراف. الشكل الافتراضي بيضاوي، ويمكن جعله دائرة:
+      </p>
+      <pre><code>/* بسيط: من المركز إلى الأطراف */
+background: radial-gradient(red, blue);
+
+/* دائرة */
+background: radial-gradient(circle, yellow, orange, red);
+
+/* تحديد الموضع */
+background: radial-gradient(circle at top right, #fde68a, #f97316);
+
+/* تحديد الحجم */
+background: radial-gradient(circle 200px, #ffffff, #3b82f6);</code></pre>
+
+      <h3>أجزاء التدرج الدائري</h3>
+      <ul>
+        <li><strong>الشكل:</strong> <code dir="ltr">circle</code> أو <code dir="ltr">ellipse</code> (افتراضي).</li>
+        <li><strong>الحجم:</strong> <code dir="ltr">closest-side</code>، <code dir="ltr">farthest-side</code>، <code dir="ltr">closest-corner</code>، <code dir="ltr">farthest-corner</code> (الافتراضي)، أو طول محدد.</li>
+        <li><strong>الموضع:</strong> بـ <code dir="ltr">at</code> ثم كلمات أو نسب: <code dir="ltr">at center</code>، <code dir="ltr">at top right</code>، <code dir="ltr">at 30% 70%</code>.</li>
+      </ul>
+
+      <!-- صورة 2: دائري وموضع -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مقارنة بين تدرج دائري في المركز، وتدرج دائري في أعلى اليمين، وشكل بيضاوي"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <defs>
+            <radialGradient id="r-center" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f97316"/>
+            </radialGradient>
+            <radialGradient id="r-tr" cx="85%" cy="15%" r="70%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#3b82f6"/>
+            </radialGradient>
+            <radialGradient id="r-ellipse" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#166534"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="360" y="30" width="230" height="90" rx="8" fill="url(#r-center)"/>
+          <text x="475" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c2d12"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">circle at center</text>
+
+          <rect x="50" y="30" width="230" height="90" rx="8" fill="url(#r-tr)"/>
+          <text x="165" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">circle at top right</text>
+
+          <rect x="50" y="140" width="230" height="90" rx="8" fill="url(#r-ellipse)"/>
+          <text x="165" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">ellipse (افتراضي)</text>
+
+          <text x="320" y="248" text-anchor="middle" font-size="12" fill="#334155">مثالان للشكل والموضع، وشكل بيضاوي افتراضي</text>
+        </svg>
+        <figcaption>التدرج الدائري: الشكل والموضع بأمثلة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- تحسينات -->
+    <section id="repeating">
+      <h2>التدرجات المتكررة: repeating-*</h2>
+      <p>
+        <code dir="ltr">repeating-linear-gradient</code> و<code dir="ltr">repeating-radial-gradient</code>
+        تكرران التدرج إلى ما لا نهاية داخل العنصر. مفيدة للأشرطة والنقوش:
+      </p>
+      <pre><code>/* خطوط قطرية */
+background: repeating-linear-gradient(
+    45deg,
+    #f8fafc 0px,
+    #f8fafc 10px,
+    #e2e8f0 10px,
+    #e2e8f0 20px
+);
+
+/* دوائر متكررة */
+background: repeating-radial-gradient(circle, #ffffff 0 10px, #dbeafe 10px 20px);</code></pre>
+    </section>
+
+    <!-- أمثلة عملية -->
+    <section id="examples">
+      <h2>أمثلة عملية</h2>
+      <h3>زر بتدرج</h3>
+      <pre><code>.button {
+    background: linear-gradient(to bottom, #3b82f6, #2563eb);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 0;
+    font-size: 1rem;
+}</code></pre>
+
+      <h3>رأس صفحة بتدرج</h3>
+      <pre><code>header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 40px 24px;
+}</code></pre>
+
+      <h3>طبقة تعتيم فوق صورة</h3>
+      <pre><code>.hero {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 80px 24px;
+}</code></pre>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>رأس كل صفحة في هذا الموقع يستخدم تدرجًا:</p>
+      <pre><code>header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+}</code></pre>
+      <p>
+        هذا تدرج خطي بزاوية <code dir="ltr">135deg</code> بين أزرق داكن وأزرق فاتح، يمنح الرأس عمقًا دون صور.
+        وهو ثابت في الوضع الفاتح والداكن ليبقى مميزًا.
+      </p>
+      <p>
+        ونستخدم التدرجات أيضًا في <code>progress</code> و<code>meter</code> لتمييز المستويات،
+        وفي بعض العناصر الزخرفية في الصفحات.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام <code dir="ltr">background-color</code> بدل <code>background</code>:</strong> التدرج ليس لونًا، فاستخدم <code>background</code> أو <code>background-image</code>.</li>
+        <li><strong>نسيان الأقواس:</strong> <code dir="ltr">linear-gradient(red, blue)</code> وليس <code dir="ltr">linear-gradient[red, blue]</code>.</li>
+        <li><strong>قلّة الألوان:</strong> <code dir="ltr">linear-gradient(red)</code> خطأ، لأن التدرج يحتاج لونين على الأقل.</li>
+        <li><strong>نسيان الاتجاه:</strong> الافتراضي «من أعلى إلى أسفل»، لكن من يريد اتجاهامًا آخر يكتبه صراحة.</li>
+        <li><strong>الاعتماد على التدرج وحده:</strong> في الوضع الداكن، التدرج نفسه يظهر بشكل مختلف؛ ضع لونًا احتياطيًا قبله.</li>
+        <li><strong>الإفراط في الألوان:</strong> تدرج بأربعة ألوان قد يبدو مزعجًا. ابدأ بلونين واستخدم هدوء الألوان.</li>
+        <li><strong>كتابة الزوايا بالكلمات بدل الأرقام:</strong> مثل <code dir="ltr">45 degrees</code> خطأ، الصحيح <code dir="ltr">45deg</code>.</li>
+        <li><strong>إغفال التباين:</strong> التدرج يمكن أن يخلّ بالتباين، تأكد أن النص مقروء فوقه.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="g1"&gt;&lt;/div&gt;
+&lt;div class="g2"&gt;&lt;/div&gt;
+&lt;div class="g3"&gt;&lt;/div&gt;</code></pre>
+        </li>
+        <li>في صندوق CSS، أعطِ كل <code>div</code> ارتفاعًا (مثل <code dir="ltr">100px</code>) وحشوًا، ثم:
+          <ul>
+            <li><code dir="ltr">.g1 { background: linear-gradient(red, blue); }</code></li>
+            <li><code dir="ltr">.g2 { background: linear-gradient(to right, #2563eb, #9333ea); }</code></li>
+            <li><code dir="ltr">.g3 { background: radial-gradient(circle, yellow, orange, red); }</code></li>
+          </ul>
+        </li>
+        <li>جرّب تغيير الزاوية في <code dir="ltr">.g1</code> إلى <code dir="ltr">45deg</code> و<code dir="ltr">180deg</code> و<code dir="ltr">270deg</code>.</li>
+        <li>جرّب إضافة لون ثالث في <code dir="ltr">.g2</code>.</li>
+        <li>جرّب موضع <code dir="ltr">circle at top right</code> في <code dir="ltr">.g3</code>.</li>
+        <li>افحص صفحتك في <a href="assistant.html" target="_blank" rel="noopener noreferrer">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: بطاقة بتدرج</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>div</code> يحمل <code dir="ltr">class="card"</code>، بداخله <code>h2</code> وفقرة.</li>
+        <li>خلفية البطاقة تدرج خطي بزاوية <code dir="ltr">135deg</code> بين لونين تختارهما.</li>
+        <li>لون نص أبيض، وحشو <code dir="ltr">24px</code>، وزوايا مستديرة <code dir="ltr">12px</code>.</li>
+        <li>تحت البطاقة، <code>div</code> آخر بـ <code dir="ltr">class="badge"</code> فيه تدرج دائري في المنتصف بين لونين.</li>
+        <li>جرّب تبديل أحد اللونين في التدرج الخطي، ولاحظ كيف يتغير مزاج البطاقة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.badge {
+    width: 120px;
+    height: 120px;
+    margin-top: 16px;
+    background: radial-gradient(circle, #fde68a, #f97316);
+    border-radius: 50%;
+}</code></pre>
+        <pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;بطاقة بتدرج&lt;/h2&gt;
+  &lt;p&gt;نص فوق خلفية متدرجة.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="badge"&gt;&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>التدرج <strong>صورة</strong> لا لون، فيُكتب مع <code>background</code> أو <code>background-image</code>.</li>
+        <li>النوعان: <strong>خطي</strong> <code dir="ltr">linear-gradient()</code>، و<strong>دائري</strong> <code dir="ltr">radial-gradient()</code>.</li>
+        <li>التدرج الخطي: لونان على الأقل، واتجاه اختياري (<code dir="ltr">to right</code>، أو <code dir="ltr">45deg</code>).</li>
+        <li>التدرج الدائري: <code dir="ltr">circle</code> أو <code dir="ltr">ellipse</code>، مع موضع (<code dir="ltr">at top right</code>) وحجم اختياري.</li>
+        <li>المواضع (Color Stops) تضبط توزيع الألوان: <code dir="ltr">red 0%</code>، <code dir="ltr">blue 100%</code>.</li>
+        <li>التدرجات المتكررة بـ <code dir="ltr">repeating-linear-gradient</code> للأشرطة والنقوش.</li>
+        <li>استخدامات: أزرار، رؤوس صفحات، طبقات تعتيم فوق الصور.</li>
+        <li>احرص على التباين بين النص والتدرج، وضع لونًا احتياطيًا قبله.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-8.html">الدرس السابق: الخلفيات</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-10.html">الدرس التالي: الخطوط وfont-family</a>
+    </nav>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الحادي والسبعون: Modules</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-71">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الحادي والسبعون: Modules</h1>
+      <p class="lead">
+        عندما يكبر المشروع، يصبح ملف واحد فوضى. Modules تتيح تقسيم الكود إلى ملفات صغيرة
+        قابلة لإعادة الاستخدام. في هذا الدرس نتعلم export وimport، والفرق بين default وnamed،
+        وكيف ننظم مشروعًا حقيقيًا.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي Modules؟</h2>
+      <p>
+        Module ملف JavaScript مستقل، يمكن تصدير (export) أشياء منه، واستيرادها (import) في ملفات أخرى.
+        كل module له نطاقه الخاص، فالمتغيرات لا تتسرب.
+      </p>
+      <pre><code>// math.js
+export function add(a, b) { return a + b; }
+export const PI = 3.14;
+
+// app.js
+import { add, PI } from "./math.js";
+console.log(add(2, 3));   // 5</code></pre>
+    </section>
+
+    <section id="type-module">
+      <h2>type="module"</h2>
+      <p>
+        لاستخدام modules في المتصفح، يجب أن يكون السكربت من نوع module:
+      </p>
+      <pre><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></pre>
+      <ul>
+        <li>يُنفَّذ بعد تحميل الصفحة تلقائيًا (مثل defer).</li>
+        <li>نطاق خاص به، لا يلوّث window.</li>
+        <li>يدعم import/export.</li>
+        <li>يعمل فقط عبر HTTP(S)، لا file://.</li>
+      </ul>
+    </section>
+
+    <section id="export">
+      <h2>Export</h2>
+      <h3>Named exports</h3>
+      <pre><code>// utils.js
+export function greet(name) { return "مرحبًا " + name; }
+export const VERSION = "1.0.0";
+export let counter = 0;</code></pre>
+
+      <h3>Default export</h3>
+      <pre><code>// logger.js
+export default function log(msg) {
+  console.log("[LOG]", msg);
+}</code></pre>
+      <p>
+        كل module يمكن أن يحتوي default واحد، وأي عدد من named.
+      </p>
+    </section>
+
+    <section id="import">
+      <h2>Import</h2>
+      <pre><code>// Named
+import { greet, VERSION } from "./utils.js";
+
+// Default
+import log from "./logger.js";
+
+// كل شيء
+import * as utils from "./utils.js";
+utils.greet("ليلى");
+
+// إعادة تسمية
+import { greet as hello } from "./utils.js";</code></pre>
+    </section>
+
+    <section id="structure">
+      <h2>تنظيم مشروع</h2>
+      <pre><code>src/
+├── index.html
+├── main.js
+├── utils/
+│   ├── dom.js
+│   └── api.js
+└── modules/
+    ├── auth.js
+    └── notes.js</code></pre>
+      <p>
+        كل ملف مسؤول عن شيء واحد. main.js يستورد ويشغّل.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح Modules: main.js يستورد من utils.js وapi.js"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="240" y="30" width="160" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">main.js</text>
+          <text x="320" y="76" text-anchor="middle" font-size="10" fill="#475569">يستورد ويشغّل</text>
+
+          <line x1="280" y1="90" x2="180" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="180,120 190,114 194,124" fill="#475569"/>
+
+          <line x1="360" y1="90" x2="460" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="460,120 446,114 450,124" fill="#475569"/>
+
+          <rect x="80" y="120" width="200" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="180" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">utils.js</text>
+          <text x="180" y="168" text-anchor="middle" font-size="10" fill="#0f172a">export function greet</text>
+          <text x="180" y="184" text-anchor="middle" font-size="10" fill="#0f172a">export const VERSION</text>
+
+          <rect x="360" y="120" width="200" height="70" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="460" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">api.js</text>
+          <text x="460" y="168" text-anchor="middle" font-size="10" fill="#0f172a">export async function fetchData</text>
+
+          <text x="320" y="228" text-anchor="middle" font-size="11" fill="#334155">كود منظم، نطاقات معزولة، إعادة استخدام</text>
+        </svg>
+        <figcaption>Modules: تقسيم الكود.</figcaption>
+      </figure>
+    </section>
+
+    <section id="benefits">
+      <h2>الفوائد</h2>
+      <ul>
+        <li>تنظيم الكود في ملفات صغيرة.</li>
+        <li>نطاقات معزولة (لا تلوث عالمي).</li>
+        <li>إعادة استخدام عبر المشاريع.</li>
+        <li>صيانة أسهل، اختبار أسهل.</li>
+        <li>تحميل عند الحاجة (dynamic import).</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان type="module":</strong> import/export لا تعمل.</li>
+        <li><strong>مسار خاطئ في import:</strong> يجب أن يكون نسبيًا أو مطلقًا.</li>
+        <li><strong>تشغيل الملف من file://:</strong> modules تحتاج HTTP.</li>
+        <li><strong>نسيان الامتداد .js:</strong> في المتصفح يجب كتابته.</li>
+        <li><strong>خلط default وnamed في import:</strong> كل له صيغته.</li>
+        <li><strong>Circular imports:</strong> قد تسبب مشاكل غامضة.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Modules تنظم الكود في ملفات معزولة.</li>
+        <li><code>export</code> و<code>import</code> للتواصل بين الملفات.</li>
+        <li>Named وdefault exports.</li>
+        <li><code>type="module"</code> ضروري في المتصفح.</li>
+        <li>النطاق معزول، لا تلوث globally.</li>
+        <li>ملف واحد = مسؤولية واحدة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-70.html">الدرس السابق: مشروع تطبيق API</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-72.html">الدرس التالي: Classes</a>
+    </nav>
+  </main>
+</body>
+</html>

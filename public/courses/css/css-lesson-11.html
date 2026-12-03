@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الحادي عشر: حجم الخط ووزنه ونمطه</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-11">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الحادي عشر: حجم الخط ووزنه ونمطه</h1>
+      <p class="lead">
+        بعد أن اخترنا نوع الخط في الدرس السابق، نتحكم في شكله: حجمه بـ <code>font-size</code>،
+        وثقله (نحافته أو سُمكه) بـ <code>font-weight</code>، ونمطه (عادي أو مائل) بـ <code>font-style</code>،
+        وتحويل حالة الأحرف بـ <code>text-transform</code>. هذه الخصائص تحدد التسلسل البصري للنص
+        وتجعل الصفحة أوضح للقراءة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- font-size -->
+    <section id="font-size">
+      <h2>حجم الخط: font-size</h2>
+      <p>
+        تحدد حجم النص. تُقبل وحدات كثيرة، ونفصلها في وحدة «الوحدات» (الدروس ١٥–١٧). ونذكر هنا أهمها:
+      </p>
+      <dl>
+        <dt><code dir="ltr">px</code> (بكسل)</dt>
+        <dd>حجم ثابت لا يتغير مع إعدادات المتصفح. سهل الفهم، لكنه غير متجاوب مع تفضيلات المستخدم.</dd>
+
+        <dt><code dir="ltr">rem</code></dt>
+        <dd>نسبة إلى حجم خط الصفحة الأساسي (عادة 16px). <strong>الخيار الأفضل</strong> لأنه يحترم إعدادات المستخدم.</dd>
+
+        <dt><code dir="ltr">em</code></dt>
+        <dd>نسبة إلى حجم خط العنصر الأب. مفيد للتدرج، لكنه يتضاعف مع التداخل فيصعب تتبعه.</dd>
+
+        <dt><code dir="ltr">%</code></dt>
+        <dd>نسبة إلى حجم خط العنصر الأب. مشابه لـ em.</dd>
+
+        <dt>كلمات مفتاحية</dt>
+        <dd><code dir="ltr">small</code>، <code dir="ltr">medium</code>، <code dir="ltr">large</code>، <code dir="ltr">x-large</code>. تعتمد على إعدادات المتصفح، ولا يُفضّل الاعتماد عليها للتحكم الدقيق.</dd>
+      </dl>
+      <pre><code>body {
+    font-size: 1rem;      /* 16px افتراضيًا */
+}
+
+h1 {
+    font-size: 2rem;      /* 32px */
+}
+
+h2 {
+    font-size: 1.5rem;    /* 24px */
+}
+
+small {
+    font-size: 0.875rem;  /* 14px */
+}</code></pre>
+      <p>
+        <strong>قاعدة عملية:</strong> استخدم <code dir="ltr">rem</code> في الغالب. فهو يتكيف مع
+        إعدادات المستخدم (مثل تكبير الخط في المتصفح)، وهذا جزء من الإتاحة.
+      </p>
+
+      <h3>حجم النص الأساسي</h3>
+      <p>
+        النص الأساسي في الصفحة يُفضّل أن يكون بين <strong>16px و18px</strong>. أصغر من ذلك يصعب
+        القراءة على الشاشات، خصوصًا للعربية.
+      </p>
+
+      <!-- صورة 1: أحجام نسبية -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مقارنة بين أحجام الخط: 1rem و1.5rem و2rem و0.875rem"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <text x="320" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">أحجام الخط الشائعة (1rem = 16px)</text>
+
+          <text x="600" y="76" text-anchor="end" font-size="32" fill="#0f172a" font-weight="bold">2rem — عنوان رئيسي</text>
+          <text x="600" y="76" text-anchor="end" font-size="10" fill="#94a3b8" dy="-20">32px</text>
+
+          <text x="600" y="124" text-anchor="end" font-size="24" fill="#1e3a8a" font-weight="bold">1.5rem — عنوان فرعي</text>
+          <text x="600" y="124" text-anchor="end" font-size="10" fill="#94a3b8" dy="-20">24px</text>
+
+          <text x="600" y="168" text-anchor="end" font-size="16" fill="#334155">1rem — نص أساسي</text>
+          <text x="600" y="168" text-anchor="end" font-size="10" fill="#94a3b8" dy="-20">16px</text>
+
+          <text x="600" y="208" text-anchor="end" font-size="13" fill="#475569">0.875rem — نص صغير</text>
+          <text x="600" y="208" text-anchor="end" font-size="10" fill="#94a3b8" dy="-20">14px</text>
+
+          <rect x="20" y="232" width="600" height="20" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="247" text-anchor="middle" font-size="11" fill="#854d0e">استخدم rem، والنص الأساسي بين 16px و18px</text>
+        </svg>
+        <figcaption>أحجام شائعة بالنِسب إلى 1rem.</figcaption>
+      </figure>
+    </section>
+
+    <!-- font-weight -->
+    <section id="font-weight">
+      <h2>وزن الخط: font-weight</h2>
+      <p>
+        يحدد سُمك الحروف (نحيف، عادي، عريض). قيمه شائعة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">normal</code> أو <code dir="ltr">400</code></dt>
+        <dd>الوزن العادي (افتراضي للنص).</dd>
+
+        <dt><code dir="ltr">bold</code> أو <code dir="ltr">700</code></dt>
+        <dd>عريض.</dd>
+
+        <dt><code dir="ltr">lighter</code>، <code dir="ltr">100</code>...<code dir="ltr">900</code></dt>
+        <dd>أوزان متدرجة، يعتمد توفرها على الخط.</dd>
+      </dl>
+      <pre><code>p {
+    font-weight: 400;      /* عادي */
+}
+
+strong, b, h1, h2 {
+    font-weight: 700;      /* عريض */
+}
+
+.light {
+    font-weight: 300;      /* نحيف */
+}</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> كل الأوزان من 100 إلى 900 متاحة نظريًا، لكن الخط قد لا يدعمها كلها.
+        لو لم يدعم الخط الوزن المطلوب، يحاول المتصفح استخدام أقرب وزن متاح. ولمعرفة الأوزان المتاحة،
+        راجع صفحة الخط في Google Fonts.
+      </p>
+      <p>
+        <strong>تنبيه إتاحة:</strong> لا تستخدم الوزن العريض للنصوص الطويلة. الثقيل يُجهد العين.
+        احفظه للعناوين والتأكيدات.
+      </p>
+    </section>
+
+    <!-- font-style -->
+    <section id="font-style">
+      <h2>نمط الخط: font-style</h2>
+      <p>يحدد هل الخط عادي أم مائل:</p>
+      <dl>
+        <dt><code dir="ltr">normal</code></dt>
+        <dd>عادي (افتراضي).</dd>
+
+        <dt><code dir="ltr">italic</code></dt>
+        <dd>مائل. يستخدم المحرف المائل الحقيقي للخط إن وُجد.</dd>
+
+        <dt><code dir="ltr">oblique</code></dt>
+        <dd>ميل صناعي لو لم يكن الخط له نسخة مائلة.</dd>
+      </dl>
+      <pre><code>em, i {
+    font-style: italic;
+}
+
+.normal-text {
+    font-style: normal;
+}</code></pre>
+      <p>
+        <strong>تنبيه للعربية:</strong> الميل قد يبدو غريبًا مع بعض الخطوط العربية. جرّبه على
+        خطك قبل أن تعتمد عليه. غالبًا يكفي للتأكيد استخدام <code>font-weight: 700</code>.
+      </p>
+    </section>
+
+    <!-- text-transform -->
+    <section id="text-transform">
+      <h2>تحويل حالة الأحرف: text-transform</h2>
+      <p>
+        يغيّر شكل الأحرف بصريًا، دون تغيير ما ينسخه المستخدم أو ما يقرأه قارئ الشاشة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">uppercase</code></dt>
+        <dd>كل الأحرف كبيرة.</dd>
+
+        <dt><code dir="ltr">lowercase</code></dt>
+        <dd>كل الأحرف صغيرة.</dd>
+
+        <dt><code dir="ltr">capitalize</code></dt>
+        <dd>أول حرف من كل كلمة كبير.</dd>
+
+        <dt><code dir="ltr">none</code></dt>
+        <dd>بلا تغيير (افتراضي).</dd>
+      </dl>
+      <pre><code>.nav-link {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.title {
+    text-transform: capitalize;
+}</code></pre>
+      <p>
+        <strong>ملاحظة:</strong> <code>text-transform</code> لا تؤثر على النص العربي (لا حالة أحرف فيه)،
+        لكنها تفيد في النصوص المختلطة والكلمات الإنجليزية.
+      </p>
+    </section>
+
+    <!-- الخاصية المختصرة -->
+    <section id="shorthand">
+      <h2>الخاصية المختصرة: font</h2>
+      <p>
+        يمكن جمع عدة خصائص في سطر واحد بـ <code>font</code>، لكن الشكل صارم ويجب أن يحتوي على
+        <code>font-size</code> و<code>font-family</code> على الأقل:
+      </p>
+      <pre><code>/* ترتيب: style weight size/line-height family */
+font: italic 700 1.5rem/1.4 "Cairo", Tahoma, sans-serif;</code></pre>
+      <p>
+        <strong>لكن</strong> هذه الخاصية تُصفّر خصائص أخرى تلقائيًا (مثل <code>line-height</code> إذا لم تحددها)،
+        وقد تنسى خاصية فتضيع. لذلك يُفضّل المبتدئون كتابة كل خاصية على حدة، وهذا ما نفعله في هذا الموقع.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> في هذا الموقع يستخدم هذه الخصائص:</p>
+      <pre><code>body {
+    font-size: 1.05rem;   /* 16.8px تقريبًا */
+    line-height: 1.9;
+}
+
+header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.nav-link, #complete-btn {
+    font-weight: 700;
+}</code></pre>
+      <ul>
+        <li><strong>1.05rem</strong> للنص الأساسي: أكبر قليلًا من 16px، مريح للعربية.</li>
+        <li><strong>1.9</strong> لارتفاع السطر: مساحة إضافية للقراءة المريحة.</li>
+        <li><strong>العناوين</strong> أوزان عريضة (700)، وأحجام أكبر تتدرج.</li>
+        <li><strong>الأزرار والروابط</strong> عريضة لتمييزها.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام <code dir="ltr">px</code> في كل مكان:</strong> لا يحترم إعدادات المستخدم لتكبير الخط، فيصعب قراءته. الأفضل <code dir="ltr">rem</code>.</li>
+        <li><strong>نص أساسي أصغر من 16px:</strong> يجهد العين على الشاشات.</li>
+        <li><strong>وزن عريض طويل:</strong> يصعب القراءة. احفظه للعناوين والتأكيد.</li>
+        <li><strong>الإفراط في <code dir="ltr">italic</code> مع العربية:</strong> قد يبدو غريبًا أو غير واضح.</li>
+        <li><strong>استخدام <code dir="ltr">font-weight: bold</code> مع كل شيء:</strong> يفقد التمييز معناه.</li>
+        <li><strong>الاعتماد على <code>font</code> المختصرة:</strong> يصفّر خصائص لم تحددها، فيصعب التتبع.</li>
+        <li><strong>نسيان أن كل وزن يحتاج دعمًا من الخط:</strong> استخدم خطًا يدعم الأوزان التي تريدها.</li>
+        <li><strong>الخلط بين العناوين والنصوص في الأحجام:</strong> استخدم تسلسلًا واضحًا (h1 أكبر من h2 أكبر من h3).</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+&lt;h2&gt;عنوان فرعي&lt;/h2&gt;
+&lt;p&gt;فقرة نص عادية. فيها &lt;strong&gt;كلمة مهمة&lt;/strong&gt;.&lt;/p&gt;
+&lt;p class="muted"&gt;فقرة باهتة.&lt;/p&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">body { font-family: Tahoma, sans-serif; font-size: 1rem; }</code>.</li>
+        <li>أضف <code dir="ltr">h1 { font-size: 2rem; }</code>، ثم <code dir="ltr">h2 { font-size: 1.5rem; }</code>، وشغّل بعد كل تعديل.</li>
+        <li>جرّب <code dir="ltr">p { font-weight: 700; }</code>، ولاحظ ثقل النص. ثم أرجعه لـ 400.</li>
+        <li>جرّب <code dir="ltr">strong { font-weight: 900; }</code>، وشغّل.</li>
+        <li>جرّب <code dir="ltr">.muted { font-size: 0.875rem; font-weight: 300; }</code>.</li>
+        <li>أضف <code dir="ltr">text-transform: uppercase;</code> إلى <code>h2</code>، وشغّل.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: تسلسل بصري واضح</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>h1</code> وفقرة وفقرة صغيرة.</li>
+        <li>في <code>body</code>: <code dir="ltr">font-size: 1rem</code>، <code dir="ltr">line-height: 1.8</code>.</li>
+        <li>اجعل <code>h1</code> بحجم <code dir="ltr">2rem</code>، ووزن <code dir="ltr">700</code>.</li>
+        <li>الفقرة الصغيرة (<code dir="ltr">class="hint"</code>) بحجم <code dir="ltr">0.875rem</code>، ووزن <code dir="ltr">300</code>.</li>
+        <li>داخل الفقرة، كلمة مؤكدة <code>strong</code> بوزن <code dir="ltr">700</code>.</li>
+        <li>لاحظ التسلسل: h1 أكبر وأثقل، ثم النص العادي، ثم النص الصغير. هذه هي الراحة البصرية.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>body {
+    font-family: Tahoma, sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.hint {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: #64748b;
+}
+
+strong {
+    font-weight: 700;
+    color: #0f172a;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>font-size</code>: الحجم. الأفضل <code dir="ltr">rem</code> لأنه يحترم إعدادات المستخدم. والنص الأساسي بين 16px و18px.</li>
+        <li><code>font-weight</code>: الوزن، من 100 إلى 900، والـ 400 العادي والـ 700 العريض الأشهر.</li>
+        <li><code>font-style</code>: <code dir="ltr">normal</code> أو <code dir="ltr">italic</code> أو <code dir="ltr">oblique</code>. والمائل مع العربية يحتاج تجربة.</li>
+        <li><code>text-transform</code>: يحوّل حالة الأحرف بصريًا (uppercase / lowercase / capitalize)، وتأثيره على العربية محدود.</li>
+        <li>لا تُفرط في الأوزان الثقيلة والمائلة: احفظها للعناوين والتأكيد.</li>
+        <li>حافظ على تدرّج بصري واضح بين h1 وh2 والنص العادي.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-10.html">الدرس السابق: الخطوط وfont-family</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-12.html">الدرس التالي: محاذاة النص والمسافات</a>
+    </nav>
+  </main>
+
+</body>
+</html>

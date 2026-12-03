@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نقرأ قيمة خاصية href لعنصر رابط؟",
+    "options": [
+      "link.hrefValue",
+      "link.getAttribute(\"href\")",
+      "link.read(\"href\")"
+    ],
+    "answer": 1,
+    "explain": "getAttribute(\"href\") تُرجع قيمة الخاصية. أو link.href (property) للقراءة أيضًا."
+  },
+  {
+    "q": "كيف نغيّر لون عنصر بـ JavaScript؟",
+    "options": [
+      "el.style.color = \"red\"",
+      "el.color = \"red\"",
+      "el.setColor(\"red\")"
+    ],
+    "answer": 0,
+    "explain": "el.style.color = \"red\" يُعدّل النمط مباشرة. أو استخدم classList.add(\"red\") مع تعريف الـ class في CSS."
+  },
+  {
+    "q": "لماذا نفضل classList على style المباشر؟",
+    "options": [
+      "لأنه أسرع",
+      "لأنه يفصل السلوك عن العرض، ويسهّل الصيانة، ويستفيد من CSS",
+      "لأنه يعمل فقط مع class"
+    ],
+    "answer": 1,
+    "explain": "style المباشر يخلط المنطق بالعرض. classList يضيف/يزيل classes معرّفة في CSS، فيسهّل الصيانة ويحافظ على التناسق."
+  }
+]

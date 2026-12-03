@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس السابع: القوائم</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-7">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس السابع: القوائم</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم كيف نعرض مجموعة عناصر في قائمة: قائمة بنقاط، وقائمة مرقّمة،
+        وقوائم داخل قوائم، وقائمة تعريفات. ثم نخلّص أول سبعة دروس ونفتح أول تقييم أسبوعي.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- لماذا القوائم -->
+    <section id="why">
+      <h2>لماذا نستخدم القوائم؟</h2>
+      <p>
+        عندما يكون عندك مجموعة عناصر متشابهة (مقادير وصفة، خطوات تنفيذ، روابط قائمة الموقع)،
+        فالأفضل أن تضعها في <strong>قائمة</strong> بدل كتابتها في فقرة طويلة.
+        القوائم تسهّل القراءة، وتفهمها قارئات الشاشة ومحركات البحث على أنها مجموعة مترابطة.
+      </p>
+      <p>في HTML ثلاثة أنواع من القوائم، نتعلمها في هذا الدرس.</p>
+    </section>
+
+    <!-- القائمة غير المرتبة -->
+    <section id="unordered">
+      <h2>القائمة غير المرتبة: ul</h2>
+      <p>
+        تظهر عناصرها بنقاط. نستخدمها عندما <strong>لا يهم الترتيب</strong>. الوسم <code>ul</code>
+        اختصار Unordered List، وكل عنصر داخلها يُكتب في وسم <code>li</code> (من List Item):
+      </p>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;بيض&lt;/li&gt;
+  &lt;li&gt;طحين&lt;/li&gt;
+  &lt;li&gt;سكر&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+
+    <!-- القائمة المرتبة -->
+    <section id="ordered">
+      <h2>القائمة المرتبة: ol</h2>
+      <p>
+        تظهر عناصرها بأرقام. نستخدمها عندما <strong>يهم الترتيب</strong>، مثل خطوات تنفيذ أو ترتيب فائزين.
+        الوسم <code>ol</code> اختصار Ordered List، وعناصرها أيضًا في <code>li</code>:
+      </p>
+      <pre><code>&lt;ol&gt;
+  &lt;li&gt;اخلط المقادير&lt;/li&gt;
+  &lt;li&gt;اسكب الخليط في الصينية&lt;/li&gt;
+  &lt;li&gt;ضعها في الفرن&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+      <!-- صورة 1: ul مقابل ol -->
+      <figure>
+        <svg viewBox="0 0 640 250" role="img" aria-label="رسم يقارن بين القائمة غير المرتبة ul التي تظهر بنقاط، والقائمة المرتبة ol التي تظهر بأرقام"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- ul -->
+          <rect x="330" y="20" width="290" height="190" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="50" text-anchor="middle" font-size="17" font-weight="bold" fill="#166534">قائمة غير مرتبة</text>
+          <text x="345" y="50" font-size="15" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;ul&gt;</text>
+          <g fill="#16a34a">
+            <circle cx="590" cy="95" r="6"/>
+            <circle cx="590" cy="135" r="6"/>
+            <circle cx="590" cy="175" r="6"/>
+          </g>
+          <g font-size="18" text-anchor="end" fill="#0f172a">
+            <text x="570" y="101">بيض</text>
+            <text x="570" y="141">طحين</text>
+            <text x="570" y="181">سكر</text>
+          </g>
+
+          <!-- ol -->
+          <rect x="20" y="20" width="290" height="190" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="50" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e3a8a">قائمة مرتبة</text>
+          <text x="35" y="50" font-size="15" font-weight="bold" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;ol&gt;</text>
+          <g font-size="18" font-weight="bold" text-anchor="end" fill="#2563eb">
+            <text x="290" y="101">1.</text>
+            <text x="290" y="141">2.</text>
+            <text x="290" y="181">3.</text>
+          </g>
+          <g font-size="17" text-anchor="end" fill="#0f172a">
+            <text x="262" y="101">اخلط المقادير</text>
+            <text x="262" y="141">اسكب في الصينية</text>
+            <text x="262" y="181">ضعها في الفرن</text>
+          </g>
+
+          <text x="320" y="236" text-anchor="middle" font-size="14" fill="#334155">الترتيب لا يهم: ul · الترتيب مهم: ol</text>
+        </svg>
+        <figcaption>ul للنقاط عندما لا يهم الترتيب، وol للأرقام عندما يهم.</figcaption>
+      </figure>
+
+      <h3>خصائص القائمة المرتبة</h3>
+      <dl>
+        <dt><code dir="ltr">start</code></dt>
+        <dd>الرقم الذي تبدأ منه القائمة، مثل <code dir="ltr">&lt;ol start="5"&gt;</code> تبدأ من 5.</dd>
+
+        <dt><code dir="ltr">reversed</code></dt>
+        <dd>يعكس الترقيم ليكون تنازليًا (خاصية بلا قيمة). مفيد لترتيب «أفضل 3».</dd>
+
+        <dt><code dir="ltr">type</code></dt>
+        <dd>نوع الترقيم: <code dir="ltr">1</code> أرقام، <code dir="ltr">a</code> حروف إنجليزية صغيرة، <code dir="ltr">A</code> كبيرة، <code dir="ltr">i</code> أرقام رومانية صغيرة، <code dir="ltr">I</code> كبيرة.</dd>
+      </dl>
+      <pre><code>&lt;ol start="3"&gt;
+  &lt;li&gt;الخطوة الثالثة&lt;/li&gt;
+  &lt;li&gt;الخطوة الرابعة&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol reversed&gt;
+  &lt;li&gt;المركز الثالث&lt;/li&gt;
+  &lt;li&gt;المركز الثاني&lt;/li&gt;
+  &lt;li&gt;المركز الأول&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+    </section>
+
+    <!-- القوائم المتداخلة -->
+    <section id="nested">
+      <h2>القوائم المتداخلة</h2>
+      <p>
+        تقدر تضع قائمة داخل قائمة لعمل تفرعات. والقاعدة المهمة: القائمة الفرعية تُكتب
+        <strong>داخل عنصر <code>li</code></strong>، وليس بجانبه:
+      </p>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;فواكه
+    &lt;ul&gt;
+      &lt;li&gt;تفاح&lt;/li&gt;
+      &lt;li&gt;موز&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;خضروات&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+      <!-- صورة 2: القوائم المتداخلة -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح قائمة متداخلة: القائمة الفرعية تقع داخل عنصر li الذي يحمل كلمة فواكه، وليس بجانبه"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- القائمة الخارجية -->
+          <rect x="330" y="15" width="290" height="230" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+
+          <!-- عنصر li الأول -->
+          <rect x="345" y="30" width="260" height="140" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="590" y="58" text-anchor="end" font-size="18" font-weight="bold" fill="#0f172a">• فواكه</text>
+
+          <!-- القائمة الفرعية -->
+          <rect x="365" y="72" width="225" height="88" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="575" y="102" text-anchor="end" font-size="17" fill="#0f172a">◦ تفاح</text>
+          <text x="575" y="138" text-anchor="end" font-size="17" fill="#0f172a">◦ موز</text>
+
+          <!-- عنصر li الثاني -->
+          <rect x="345" y="184" width="260" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="590" y="214" text-anchor="end" font-size="18" font-weight="bold" fill="#0f172a">• خضروات</text>
+
+          <!-- الشرح -->
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="305" y1="40" x2="330" y2="40"/>
+            <line x1="305" y1="75" x2="345" y2="75"/>
+            <line x1="305" y1="118" x2="365" y2="118"/>
+            <line x1="305" y1="207" x2="345" y2="207"/>
+          </g>
+          <g fill="#475569">
+            <circle cx="330" cy="40" r="4"/>
+            <circle cx="345" cy="75" r="4"/>
+            <circle cx="365" cy="118" r="4"/>
+            <circle cx="345" cy="207" r="4"/>
+          </g>
+          <g font-size="13" text-anchor="end" fill="#0f172a">
+            <text x="298" y="44">القائمة الخارجية (ul)</text>
+            <text x="298" y="79">عنصر li فيه نص وقائمة فرعية</text>
+            <text x="298" y="122">القائمة الفرعية داخل li</text>
+            <text x="298" y="211">عنصر li عادي</text>
+          </g>
+        </svg>
+        <figcaption>القائمة الفرعية تقع داخل عنصر <code>li</code>، فهي جزء منه.</figcaption>
+      </figure>
+
+      <p>
+        ويمكنك خلط الأنواع: قائمة مرتبة <code>ol</code> فيها عناصر قائمتها الفرعية <code>ul</code>، والعكس.
+      </p>
+    </section>
+
+    <!-- القائمة الوصفية -->
+    <section id="description">
+      <h2>القائمة الوصفية: dl</h2>
+      <p>
+        القائمة الوصفية (Description List) تعرض مصطلحات مع شرح كل منها، مثل قاموس صغير. تستخدم ثلاثة وسوم:
+      </p>
+      <ul>
+        <li><code>dl</code>: القائمة نفسها.</li>
+        <li><code>dt</code> (Description Term): المصطلح.</li>
+        <li><code>dd</code> (Description Details): شرح المصطلح.</li>
+      </ul>
+      <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;لغة ترميز تبني هيكل الصفحة.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;لغة تنسيق تجمّل الصفحة.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <p>
+        استخدمنا هذه القائمة فعلًا في دروس سابقة (مثل شرح الوسوم في هذا الدرس والذي قبله).
+      </p>
+    </section>
+
+    <!-- متى أستخدم أي قائمة -->
+    <section id="choose">
+      <h2>متى أستخدم أي قائمة؟</h2>
+      <dl>
+        <dt>قائمة بنقاط <code>ul</code></dt>
+        <dd>مقادير، مميزات، روابط قائمة الموقع، أي عناصر لا يهم ترتيبها.</dd>
+
+        <dt>قائمة مرقّمة <code>ol</code></dt>
+        <dd>خطوات تنفيذ، ترتيب فائزين، تعليمات متسلسلة.</dd>
+
+        <dt>قائمة وصفية <code>dl</code></dt>
+        <dd>مصطلحات وشرحها، أو بيانات على شكل «اسم: قيمة».</dd>
+      </dl>
+
+      <h3>قواعد مهمة</h3>
+      <ul>
+        <li>الأبناء المباشرون لـ <code>ul</code> و<code>ol</code> يجب أن يكونوا <code>li</code> فقط.</li>
+        <li>داخل <code>li</code> تقدر تكتب نصًا أو رابطًا أو فقرة أو قائمة فرعية.</li>
+        <li>لا تصنع قائمة بكتابة شرطة <code>-</code> أو نجمة قبل كل سطر، استخدم وسوم القوائم.</li>
+        <li>شكل النقاط والأرقام يمكن تغييره لاحقًا بـ CSS، ولا تختر نوع القائمة بحسب شكلها.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>كتابة <code>li</code> خارج <code>ul</code> أو <code>ol</code>:</strong> الوسم <code>li</code> لازم يكون داخل قائمة.</li>
+        <li><strong>وضع القائمة الفرعية بجانب <code>li</code> بدل داخله:</strong> فتتداخل الوسوم بشكل خاطئ.</li>
+        <li><strong>وضع نص مباشرة داخل <code>ul</code> من غير <code>li</code>:</strong> كل عنصر لازم له <code>li</code>.</li>
+        <li><strong>استخدام <code>ol</code> لأن الأرقام تعجبك:</strong> استخدمها فقط لو الترتيب مهم.</li>
+        <li><strong>نسيان وسم إغلاق <code>li</code> أو <code>ul</code>:</strong> فتتأثر بقية الصفحة.</li>
+        <li><strong>استخدام <code>br</code> لعمل قائمة:</strong> استخدم <code>ul</code> أو <code>ol</code>.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener">معمل الأكواد</a> والصق في مربع HTML القوائم التلاتة، وشغّل الكود وشوف الفرق.</li>
+        <li>غيّر <code>ul</code> لـ <code>ol</code> في أول قائمة (حرفيًا في وسم الفتح والإغلاق) وشوف التغيير.</li>
+        <li>جرّب <code dir="ltr">start="10"</code> و<code>reversed</code> و<code dir="ltr">type="A"</code> على قائمة مرقّمة.</li>
+        <li>افحص القائمة المتداخلة في <a href="assistant.html" target="_blank" rel="noopener">المساعد الشخصي</a>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: صفحة أسبوعي</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>عنوان رئيسي «أسبوعي».</li>
+        <li>قائمة بنقاط فيها ثلاث فواكه تحبها.</li>
+        <li>قائمة مرقّمة فيها أربع خطوات لعمل كوب شاي.</li>
+        <li>قائمة متداخلة: مدينتان، وتحت كل مدينة منطقتان.</li>
+        <li>قائمة وصفية فيها مصطلحين من الدروس السابقة مع شرح كل منهما.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;h1&gt;أسبوعي&lt;/h1&gt;
+
+&lt;h2&gt;فواكه أحبها&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;مانجو&lt;/li&gt;
+  &lt;li&gt;فراولة&lt;/li&gt;
+  &lt;li&gt;عنب&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;طريقة عمل الشاي&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;اغلِ الماء&lt;/li&gt;
+  &lt;li&gt;ضع الشاي في الكوب&lt;/li&gt;
+  &lt;li&gt;اسكب الماء الساخن&lt;/li&gt;
+  &lt;li&gt;انتظر دقيقتين وأضف السكر&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;أماكن أزورها&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;القاهرة
+    &lt;ul&gt;
+      &lt;li&gt;الزمالك&lt;/li&gt;
+      &lt;li&gt;المعادي&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;الإسكندرية
+    &lt;ul&gt;
+      &lt;li&gt;سموحة&lt;/li&gt;
+      &lt;li&gt;المنتزه&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;مصطلحات&lt;/h2&gt;
+&lt;dl&gt;
+  &lt;dt&gt;الوسم&lt;/dt&gt;
+  &lt;dd&gt;كلمة بين علامتي &lt;code&gt;&amp;lt;&lt;/code&gt; و &lt;code&gt;&amp;gt;&lt;/code&gt; تحدد نوع المحتوى.&lt;/dd&gt;
+  &lt;dt&gt;الخاصية&lt;/dt&gt;
+  &lt;dd&gt;معلومة إضافية تُكتب داخل وسم الفتح.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>ul</code> قائمة بنقاط عندما لا يهم الترتيب، و<code>ol</code> قائمة مرقّمة عندما يهم.</li>
+        <li>كل عنصر في القائمة يُكتب في <code>li</code>، ويكون الابن المباشر لـ <code>ul</code> أو <code>ol</code>.</li>
+        <li>للقائمة المرتبة خصائص: <code dir="ltr">start</code> و<code dir="ltr">reversed</code> و<code dir="ltr">type</code>.</li>
+        <li>القائمة الفرعية تُكتب <strong>داخل</strong> عنصر <code>li</code>.</li>
+        <li>القائمة الوصفية <code>dl</code> تجمع مصطلحات <code>dt</code> مع شرحها <code>dd</code>.</li>
+        <li>خلّصنا الوحدتين الأولى والثانية جزئيًا: أول سبعة دروس مكتملة، والتقييم الأسبوعي الأول جاهز.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-6.html">الدرس السابق: تنسيق النص</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="html-lesson-8.html">الدرس التالي: الاقتباسات والكود والرموز الخاصة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

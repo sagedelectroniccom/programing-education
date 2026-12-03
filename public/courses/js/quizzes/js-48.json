@@ -1,0 +1,32 @@
+[
+  {
+    "q": "كيف نضيف class جديدًا لعنصر؟",
+    "options": [
+      "el.classList.add(\"new-class\")",
+      "el.className += \"new-class\"",
+      "el.addClass(\"new-class\")"
+    ],
+    "answer": 0,
+    "explain": "classList.add(\"new-class\") هو الأسلوب الحديث والصحيح. className += يعيد كتابة كل الـ classes، وaddClass غير قياسي."
+  },
+  {
+    "q": "ما وظيفة classList.toggle؟",
+    "options": [
+      "تُضيف class دائمًا",
+      "تُضيف إن لم توجد، وتحذف إن وجدت",
+      "تحذف class دائمًا"
+    ],
+    "answer": 1,
+    "explain": "toggle تُبدّل الحالة: إن كانت الـ class موجودة تحذفها، وإن لم تكن تضيفها. مثالية لأزرار التبديل."
+  },
+  {
+    "q": "لماذا نفضل classList على style المباشر؟",
+    "options": [
+      "لأنه أسرع",
+      "لأنه يفصل الأنماط (CSS) عن المنطق (JavaScript)، فيسهّل الصيانة",
+      "لأنه يعمل فقط مع ألوان"
+    ],
+    "answer": 1,
+    "explain": "style المباشر يخلط الأنماط في JavaScript. classList يضيف classes معرّفة في CSS، فيبقى الفصل بين الطبقات (HTML/CSS/JS) نقيًا."
+  }
+]

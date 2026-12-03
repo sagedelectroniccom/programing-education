@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس العاشر: الروابط</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-10">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس العاشر: الروابط</h1>
+      <p class="lead">
+        الروابط هي سبب تسمية HTML بـ «النص التشعبي». في هذا الدرس نتعلم كيف نصنع روابط إلى صفحات
+        ومواقع وأجزاء من الصفحة وبريد إلكتروني وأرقام هاتف وملفات للتحميل، وكيف نكتبها بشكل صحيح.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- الوسم a -->
+    <section id="anchor">
+      <h2>الوسم a والخاصية href</h2>
+      <p>
+        الرابط يُصنع بالوسم <code>a</code> (من Anchor، أي «مرساة»). والخاصية المهمة فيه هي
+        <code dir="ltr">href</code> (من Hypertext Reference)، وقيمتها هي <strong>وجهة الرابط</strong>،
+        أي المكان الذي ينتقل إليه الزائر. وما بين الوسمين هو <strong>نص الرابط</strong> الذي يظهر ويضغط عليه الزائر:
+      </p>
+      <pre><code>&lt;a href="about.html"&gt;من نحن&lt;/a&gt;</code></pre>
+      <p>
+        يعرض المتصفح الرابط افتراضيًا بلون أزرق وتحته خط، وبلون مختلف بعد زيارته. وتستطيع تغيير هذا بـ CSS لاحقًا.
+      </p>
+      <p>
+        الوسم <code>a</code> سطري (Inline) مثل <code>strong</code>، فتقدر تضعه داخل فقرة أو قائمة أو عنوان:
+      </p>
+      <pre><code>&lt;p&gt;تعلّم المزيد عن &lt;a href="https://www.wikipedia.org"&gt;ويكيبيديا&lt;/a&gt; اليوم.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="about.html"&gt;من نحن&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+
+    <!-- أنواع الوجهات -->
+    <section id="destinations">
+      <h2>إلى أين يذهب الرابط؟</h2>
+      <p>قيمة <code dir="ltr">href</code> تحدد نوع الرابط:</p>
+
+      <!-- صورة 1: أنواع الوجهات -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="جدول أنواع وجهات الرابط: صفحة في موقعك، موقع آخر، جزء من نفس الصفحة، بريد إلكتروني، رقم هاتف، وملف للتحميل"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <g font-size="14" font-weight="bold" fill="#0f172a">
+            <text x="24" y="30">قيمة href</text>
+            <text x="616" y="30" text-anchor="end">إلى أين ينقلك؟</text>
+          </g>
+          <line x1="16" y1="40" x2="624" y2="40" stroke="#cbd5e1" stroke-width="2"/>
+
+          <g font-size="15" font-weight="bold" text-anchor="start"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="24" y="72" fill="#1e3a8a">about.html</text>
+            <text x="24" y="112" fill="#9a3412">https://www.wikipedia.org</text>
+            <text x="24" y="152" fill="#166534">#contact</text>
+            <text x="24" y="192" fill="#5b21b6">mailto:ali@example.com</text>
+            <text x="24" y="232" fill="#be185d">tel:+201000000000</text>
+            <text x="24" y="272" fill="#0f766e">files/guide.pdf</text>
+          </g>
+
+          <g font-size="15" text-anchor="end" fill="#334155">
+            <text x="616" y="72">صفحة أخرى في موقعك (مسار نسبي)</text>
+            <text x="616" y="112">موقع آخر على الإنترنت (مسار مطلق)</text>
+            <text x="616" y="152">جزء من نفس الصفحة (له id)</text>
+            <text x="616" y="192">يفتح برنامج البريد برسالة جديدة</text>
+            <text x="616" y="232">يتصل بالرقم (على الموبايل)</text>
+            <text x="616" y="272">ملف، ومع الخاصية download يُحمَّل</text>
+          </g>
+
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="16" y1="84" x2="624" y2="84"/>
+            <line x1="16" y1="124" x2="624" y2="124"/>
+            <line x1="16" y1="164" x2="624" y2="164"/>
+            <line x1="16" y1="204" x2="624" y2="204"/>
+            <line x1="16" y1="244" x2="624" y2="244"/>
+          </g>
+        </svg>
+        <figcaption>قيمة href تحدد نوع الرابط.</figcaption>
+      </figure>
+
+      <h3>أمثلة جاهزة</h3>
+      <pre><code>&lt;!-- صفحة في موقعك --&gt;
+&lt;a href="about.html"&gt;من نحن&lt;/a&gt;
+&lt;a href="blog/post1.html"&gt;مقالنا الأول&lt;/a&gt;
+
+&lt;!-- موقع آخر: لازم يبدأ بـ https:// --&gt;
+&lt;a href="https://www.wikipedia.org"&gt;ويكيبيديا&lt;/a&gt;
+
+&lt;!-- بريد إلكتروني --&gt;
+&lt;a href="mailto:ali@example.com"&gt;راسلنا&lt;/a&gt;
+
+&lt;!-- هاتف --&gt;
+&lt;a href="tel:+201000000000"&gt;اتصل بنا&lt;/a&gt;
+
+&lt;!-- تحميل ملف --&gt;
+&lt;a href="files/guide.pdf" download&gt;تحميل الدليل&lt;/a&gt;</code></pre>
+      <ul>
+        <li>
+          <strong>روابط المواقع الأخرى</strong> لازم تبدأ بـ <code dir="ltr">https://</code>. لو كتبت
+          <code dir="ltr">href="www.wikipedia.org"</code> يفهمها المتصفح كأنها ملف باسم <code dir="ltr">www.wikipedia.org</code> داخل موقعك!
+        </li>
+        <li><strong>رابط البريد:</strong> يمكن إضافة عنوان الرسالة: <code dir="ltr">mailto:ali@example.com?subject=استفسار</code>.</li>
+        <li><strong>رابط الهاتف:</strong> اكتب الرقم بدون مسافات، وبرمز الدولة.</li>
+        <li><strong>الخاصية <code dir="ltr">download</code>:</strong> خاصية بلا قيمة تجعل المتصفح يحمّل الملف بدل فتحه.</li>
+      </ul>
+    </section>
+
+    <!-- target و rel -->
+    <section id="target">
+      <h2>فتح الرابط في تبويب جديد</h2>
+      <p>
+        بشكل افتراضي يفتح الرابط في نفس التبويب. ولو أردته في تبويب جديد نضيف الخاصية
+        <code dir="ltr">target="_blank"</code>:
+      </p>
+      <pre><code>&lt;a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer"&gt;ويكيبيديا&lt;/a&gt;</code></pre>
+      <p>
+        ولماذا الخاصية <code dir="ltr">rel="noopener noreferrer"</code>؟ لأنها تحمي زوارك:
+      </p>
+      <ul>
+        <li><code dir="ltr">noopener</code>: تمنع الصفحة الجديدة من التحكم في صفحتك الأصلية.</li>
+        <li><code dir="ltr">noreferrer</code>: لا ترسل للموقع الجديد عنوان صفحتك.</li>
+      </ul>
+      <p>
+        <strong>نصيحة:</strong> لا تفتح كل الروابط في تبويب جديد. افتح هكذا الروابط الخارجية فقط،
+        واترك روابط موقعك تفتح في نفس التبويب.
+      </p>
+    </section>
+
+    <!-- الانتقال داخل الصفحة -->
+    <section id="inpage">
+      <h2>الانتقال داخل نفس الصفحة</h2>
+      <p>
+        في الصفحات الطويلة نصنع «فهرسًا» يقفز بالزائر مباشرة إلى جزء معين. ولذلك نحتاج خطوتين:
+      </p>
+      <ol>
+        <li>نعطي العنصر الذي نريد الوصول إليه خاصية <code dir="ltr">id</code> فريدة.</li>
+        <li>نصنع رابطًا قيمته علامة <code dir="ltr">#</code> متبوعة بالـ id.</li>
+      </ol>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;&lt;a href="#intro"&gt;المقدمة&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#tips"&gt;النصائح&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#contact"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="intro"&gt;المقدمة&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;
+
+&lt;h2 id="tips"&gt;النصائح&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;
+
+&lt;h2 id="contact"&gt;اتصل بنا&lt;/h2&gt;
+&lt;p&gt;...&lt;/p&gt;</code></pre>
+
+      <!-- صورة 2: روابط داخل الصفحة -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح قائمة روابط تحمل href إلى intro وtips وcontact، وكل رابط يقفز إلى القسم الذي له نفس الـ id في الصفحة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- القائمة -->
+          <rect x="20" y="15" width="240" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="140" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">قائمة الروابط</text>
+
+          <rect x="38" y="56" width="204" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="38" y="112" width="204" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <rect x="38" y="168" width="204" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+
+          <g font-size="14" font-weight="bold" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="50" y="81" fill="#1e3a8a">#intro</text>
+            <text x="50" y="137" fill="#9a3412">#tips</text>
+            <text x="50" y="193" fill="#166534">#contact</text>
+          </g>
+          <g font-size="14" text-anchor="end" fill="#0f172a">
+            <text x="230" y="81">المقدمة</text>
+            <text x="230" y="137">النصائح</text>
+            <text x="230" y="193">اتصل بنا</text>
+          </g>
+
+          <!-- الصفحة -->
+          <rect x="330" y="15" width="290" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+
+          <rect x="345" y="30" width="260" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="345" y="104" width="260" height="62" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <rect x="345" y="178" width="260" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+
+          <g font-size="14" font-weight="bold" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="358" y="56" fill="#1e3a8a">id="intro"</text>
+            <text x="358" y="130" fill="#9a3412">id="tips"</text>
+            <text x="358" y="204" fill="#166534">id="contact"</text>
+          </g>
+          <g font-size="14" text-anchor="end" fill="#0f172a">
+            <text x="592" y="80">قسم المقدمة</text>
+            <text x="592" y="154">قسم النصائح</text>
+            <text x="592" y="226">قسم اتصل بنا</text>
+          </g>
+
+          <!-- الأسهم -->
+          <g stroke-width="2.5">
+            <line x1="242" y1="76" x2="345" y2="61" stroke="#2563eb"/>
+            <line x1="242" y1="132" x2="345" y2="135" stroke="#ea580c"/>
+            <line x1="242" y1="188" x2="345" y2="206" stroke="#16a34a"/>
+          </g>
+          <circle cx="345" cy="61" r="4.5" fill="#2563eb"/>
+          <circle cx="345" cy="135" r="4.5" fill="#ea580c"/>
+          <circle cx="345" cy="206" r="4.5" fill="#16a34a"/>
+        </svg>
+        <figcaption>الرابط <code dir="ltr">#tips</code> ينقلك إلى العنصر الذي له <code dir="ltr">id="tips"</code>.</figcaption>
+      </figure>
+
+      <ul>
+        <li>الـ id حساس لحالة الأحرف: <code dir="ltr">#Tips</code> غير <code dir="ltr">#tips</code>.</li>
+        <li>لا يتكرر نفس الـ id في الصفحة.</li>
+        <li>لو كتبت <code dir="ltr">href="#"</code> فقط ينقلك لأعلى الصفحة، وهي طريقة لعمل رابط «العودة للأعلى».</li>
+        <li>تقدر تنتقل لجزء في صفحة أخرى: <code dir="ltr">href="about.html#team"</code>.</li>
+      </ul>
+    </section>
+
+    <!-- نص الرابط -->
+    <section id="link-text">
+      <h2>كيف تكتب نص الرابط؟</h2>
+      <p>
+        نص الرابط مهم للزائر ولقارئات الشاشة، التي تقرأ للمستخدم قائمة بكل روابط الصفحة. لو كلها «اضغط هنا»
+        فلن يعرف أي رابط يريد.
+      </p>
+      <ul>
+        <li><strong>سيّئ:</strong> <code>اضغط هنا لقراءة المقال</code>.</li>
+        <li><strong>جيد:</strong> <code>اقرأ مقال «كيف تبدأ بتعلم البرمجة»</code>.</li>
+      </ul>
+      <p>
+        اجعل نص الرابط يوضح <strong>إلى أين</strong> ينقلك، من غير الحاجة لقراءة ما حوله.
+      </p>
+      <p>
+        ويمكنك إضافة الخاصية <code dir="ltr">title</code> لتظهر كتلميح عند وقوف المؤشر على الرابط،
+        لكن لا تعتمد عليها وحدها لتوضيح الرابط.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">https://</code> في روابط المواقع الأخرى:</strong> فيفهمها المتصفح مسارًا داخل موقعك.</li>
+        <li><strong>الكتابة في <code dir="ltr">src</code> بدل <code dir="ltr">href</code>:</strong> الرابط يستخدم <code dir="ltr">href</code>، أما <code dir="ltr">src</code> فللصور والسكربتات.</li>
+        <li><strong>رابط داخلي <code dir="ltr">#</code> ولا يوجد عنصر بهذا الـ id:</strong> فلا يحدث شيء.</li>
+        <li><strong>نص رابط غير واضح:</strong> مثل «اضغط هنا» أو «المزيد».</li>
+        <li><strong>وضع رابط داخل رابط:</strong> الوسم <code>a</code> لا يحتوي <code>a</code> آخر.</li>
+        <li><strong>نسيان <code dir="ltr">rel="noopener noreferrer"</code> مع <code dir="ltr">target="_blank"</code>.</strong></li>
+        <li><strong>مسافات داخل قيمة <code dir="ltr">href</code>:</strong> مثل <code dir="ltr">my page.html</code>، استخدم <code dir="ltr">my-page.html</code>.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، والصق مثال فهرس الصفحة (روابط <code dir="ltr">#intro</code> وأخواتها مع الأقسام)، وجرّب الضغط على الروابط. الروابط الداخلية تعمل في المعمل.</li>
+        <li>الروابط الخارجية والملفات الحقيقية لا تعمل داخل نافذة المعاينة لأنها معزولة. جرّبها في مشروع <code dir="ltr">my-site</code> الذي جهّزته في الدرس السابق وافتحه بـ Live Server أو بنقرتين.</li>
+        <li>في <code dir="ltr">my-site</code> اربط <code dir="ltr">index.html</code> بـ <code dir="ltr">about.html</code> وبـ <code dir="ltr">blog/post1.html</code>، واربطهم هم بالرئيسية بالمسار الصحيح <code dir="ltr">../index.html</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: صفحة بروابط</h2>
+      <p>اكتب صفحة <code dir="ltr">index.html</code> فيها:</p>
+      <ol>
+        <li>قائمة روابط تنتقل لثلاثة أقسام في نفس الصفحة (لكل قسم <code dir="ltr">id</code> وعنوان <code>h2</code> وفقرة).</li>
+        <li>رابط لصفحة <code dir="ltr">about.html</code>.</li>
+        <li>رابط لموقع ويكيبيديا يفتح في تبويب جديد بشكل آمن.</li>
+        <li>رابط بريد إلكتروني.</li>
+        <li>رابط «العودة للأعلى» في آخر الصفحة.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;صفحة بروابط&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;صفحتي&lt;/h1&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#intro"&gt;المقدمة&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#links"&gt;روابط مفيدة&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#contact"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2 id="intro"&gt;المقدمة&lt;/h2&gt;
+    &lt;p&gt;أهلًا بك في صفحتي. تعرّف علينا في صفحة &lt;a href="about.html"&gt;من نحن&lt;/a&gt;.&lt;/p&gt;
+
+    &lt;h2 id="links"&gt;روابط مفيدة&lt;/h2&gt;
+    &lt;p&gt;
+      &lt;a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer"&gt;ويكيبيديا&lt;/a&gt;
+    &lt;/p&gt;
+
+    &lt;h2 id="contact"&gt;اتصل بنا&lt;/h2&gt;
+    &lt;p&gt;&lt;a href="mailto:ali@example.com"&gt;راسلنا بالبريد&lt;/a&gt;&lt;/p&gt;
+
+    &lt;p&gt;&lt;a href="#"&gt;العودة للأعلى&lt;/a&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الرابط يُصنع بالوسم <code>a</code>، ووجهته في الخاصية <code dir="ltr">href</code>، ونصه بين الوسمين.</li>
+        <li>للصفحات الداخلية مسار نسبي، وللمواقع الأخرى مسار مطلق يبدأ بـ <code dir="ltr">https://</code>.</li>
+        <li><code dir="ltr">mailto:</code> للبريد، و<code dir="ltr">tel:</code> للهاتف، والخاصية <code dir="ltr">download</code> لتحميل الملفات.</li>
+        <li><code dir="ltr">target="_blank"</code> يفتح تبويبًا جديدًا، ومعه <code dir="ltr">rel="noopener noreferrer"</code>.</li>
+        <li>للانتقال داخل الصفحة: عنصر له <code dir="ltr">id</code>، ورابط <code dir="ltr">href="#id"</code>.</li>
+        <li>اكتب نص رابط واضحًا يخبر الزائر إلى أين سينتقل.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-9.html">الدرس السابق: تنظيم ملفات المشروع والمسارات</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-11.html">الدرس التالي: الصور</a>
+    </nav>
+  </main>
+
+</body>
+</html>

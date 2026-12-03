@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما وظيفة transform: translateX(20px)؟",
+    "options": [
+      "إزاحة العنصر 20px أفقيًا",
+      "تكبير العنصر إلى 20px",
+      "تدوير العنصر 20 درجة"
+    ],
+    "answer": 0,
+    "explain": "translateX تحرّك العنصر أفقيًا. القيمة الموجبة يمين، السالبة يسار. ولا تؤثر على تخطيط بقية العناصر."
+  },
+  {
+    "q": "ما الفرق بين transition وanimation؟",
+    "options": [
+      "لا فرق",
+      "transition ينقل بين حالتين مرتبطة بتفاعل، وanimation ينفّذ حركة متعددة المراحل تلقائيًا",
+      "animation أسرع من transition دائمًا"
+    ],
+    "answer": 1,
+    "explain": "transition لحالة بين قيمتين (hover). animation لحركة معقدة أو مستمرة بـ @keyframes، يمكن أن تتكرر تلقائيًا."
+  },
+  {
+    "q": "أي حركة أفضل من ناحية الأداء؟",
+    "options": [
+      "تحريك top وleft",
+      "تحريك transform وopacity",
+      "تحريك width وheight"
+    ],
+    "answer": 1,
+    "explain": "transform وopacity يعالجهما المتصفح في طبقة GPU، فلا تعيد حساب التخطيط. تحريك top/left/width/height أثقل."
+  }
+]

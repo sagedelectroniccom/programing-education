@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما هو Callback؟",
+    "options": [
+      "دالة تُمرَّر إلى دالة أخرى وتُنفَّذ لاحقًا",
+      "متغير نصي",
+      "خطأ في JavaScript"
+    ],
+    "answer": 0,
+    "explain": "Callback هي دالة تُمرَّر كوسيط إلى دالة أخرى، وتُستدعى عند الحاجة. شائعة في setTimeout وforEach وaddEventListener."
+  },
+  {
+    "q": "ما الخطأ في setTimeout(fn(), 1000)؟",
+    "options": [
+      "لا خطأ",
+      "تم استدعاء fn فورًا بدل تمريرها. الصحيح setTimeout(fn, 1000)",
+      "setTimeout يحتاج عددًا لا دالة"
+    ],
+    "answer": 1,
+    "explain": "fn() تستدعي الدالة فورًا وتُمرِّر نتيجتها. الصحيح setTimeout(fn, 1000) لتمرير الدالة نفسها كـ Callback."
+  },
+  {
+    "q": "ما وظيفة Higher-Order Function؟",
+    "options": [
+      "دالة لا تُستدعى",
+      "دالة تستقبل دوالًا كوسائط أو ترجع دالة",
+      "دالة تُستدعى قبل تعريفها"
+    ],
+    "answer": 1,
+    "explain": "Higher-Order Functions تستقبل دوالًا (مثل forEach) أو ترجع دوالًا (مثل multiplier). أساس البرمجة الوظيفية في JavaScript."
+  }
+]

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس السابع عشر: أنواع حقول الإدخال</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="demo-form.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-17">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس السابع عشر: أنواع حقول الإدخال</h1>
+      <p class="lead">
+        نتعرف على أنواع <code>input</code> المختلفة، وكيف نختار الحقل المناسب لكل نوع من البيانات،
+        ثم نتعلم العنصرين <code>textarea</code> و<code>select</code>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- مقدمة -->
+    <section id="introduction">
+      <h2>مقدمة إلى حقول الإدخال</h2>
+      <p>
+        في الدرس السابق تعلمنا إنشاء النماذج بالوسم <code>form</code>. وفي هذا الدرس نتعرف على العنصر الذي يسمح للمستخدم
+        بكتابة البيانات واختيارها، وهو <code>input</code>.
+      </p>
+      <p>
+        يُستخدم الوسم <code>&lt;input&gt;</code> لإنشاء أنواع مختلفة من الحقول: نصوص وبريد وكلمات مرور وأرقام وتواريخ وغيرها.
+        وتختلف وظيفة الحقل حسب قيمة الخاصية <code dir="ltr">type</code>:
+      </p>
+      <pre><code>&lt;input type="text"&gt;</code></pre>
+      <p>
+        <strong>لماذا الأنواع مهمة؟</strong> لأن المتصفح يتصرف بحسب النوع: يتحقق من صيغة البريد، ويفتح أداة اختيار التاريخ،
+        ويفتح لوحة الأرقام على الموبايل. فاختيار النوع المناسب يسهّل على الزائر ويقلل الأخطاء.
+      </p>
+    </section>
+
+    <!-- text -->
+    <section id="text">
+      <h2>حقل النص text</h2>
+      <p>
+        النوع <code dir="ltr">text</code> من أكثر الأنواع استخدامًا، ويسمح بكتابة نصوص عادية مثل الاسم واسم المستخدم والعنوان.
+      </p>
+      <pre><code>&lt;label for="username"&gt;اسم المستخدم:&lt;/label&gt;
+&lt;input type="text" id="username" name="username" placeholder="اكتب اسمك"&gt;</code></pre>
+      <p>أهم الخصائص المستخدمة معه:</p>
+      <ul>
+        <li><code dir="ltr">placeholder</code>: نص إرشادي داخل الحقل.</li>
+        <li><code dir="ltr">maxlength</code>: أقصى عدد من الأحرف.</li>
+        <li><code dir="ltr">minlength</code>: أقل عدد من الأحرف.</li>
+        <li><code dir="ltr">value</code>: قيمة ابتدائية تظهر في الحقل.</li>
+      </ul>
+      <pre><code>&lt;input type="text" name="username" minlength="3" maxlength="20" placeholder="من 3 إلى 20 حرفًا"&gt;</code></pre>
+    </section>
+
+    <!-- password -->
+    <section id="password">
+      <h2>حقل كلمة المرور password</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">password</code> لإدخال كلمات المرور، ويعرض المتصفح الأحرف بشكل مخفي (نقاط) بدلًا من إظهارها.
+      </p>
+      <pre><code>&lt;label for="password"&gt;كلمة المرور:&lt;/label&gt;
+&lt;input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required&gt;</code></pre>
+      <p>
+        <strong>تنبيه:</strong> إخفاء الأحرف على الشاشة لا يعني أن كلمة المرور أصبحت مشفرة. لازم يتعامل الخادم معها بطريقة آمنة،
+        ويستخدم الموقع اتصال HTTPS. وهذا ما فعلناه في صفحة الحساب في موقعنا حيث لا نخزّن الكلمة نفسها.
+      </p>
+    </section>
+
+    <!-- email -->
+    <section id="email">
+      <h2>حقل البريد الإلكتروني email</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">email</code> لإدخال عناوين البريد. ويساعد المتصفح على التحقق من أن القيمة تشبه صيغة البريد
+        (وجود <code dir="ltr">@</code> ونقطة)، ويعرض على الموبايل لوحة مفاتيح مناسبة.
+      </p>
+      <pre><code>&lt;label for="email"&gt;البريد الإلكتروني:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" placeholder="example@email.com" required&gt;</code></pre>
+      <p>
+        لو كتب المستخدم قيمة لا تناسب صيغة البريد، يعرض المتصفح رسالة تطلب منه تصحيحها قبل الإرسال.
+      </p>
+    </section>
+
+    <!-- number -->
+    <section id="number">
+      <h2>حقل الأرقام number</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">number</code> لإدخال الأرقام، ويقبل الأرقام فقط. ويمكن تحديد أقل وأكبر قيمة بـ <code dir="ltr">min</code> و<code dir="ltr">max</code>:
+      </p>
+      <pre><code>&lt;label for="age"&gt;العمر:&lt;/label&gt;
+&lt;input type="number" id="age" name="age" min="1" max="100"&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">min</code>: أقل قيمة مسموح بها.</li>
+        <li><code dir="ltr">max</code>: أكبر قيمة مسموح بها.</li>
+        <li><code dir="ltr">step</code>: مقدار الزيادة أو النقصان بين القيم.</li>
+      </ul>
+      <pre><code>&lt;input type="number" name="score" min="0" max="100" step="5"&gt;</code></pre>
+      <p>في المثال السابق تكون الزيادة بمقدار 5.</p>
+    </section>
+
+    <!-- date -->
+    <section id="date">
+      <h2>حقل التاريخ date</h2>
+      <p>
+        يسمح النوع <code dir="ltr">date</code> للمستخدم باختيار تاريخ بأداة اختيار التاريخ التي يوفرها المتصفح:
+      </p>
+      <pre><code>&lt;label for="birthday"&gt;تاريخ الميلاد:&lt;/label&gt;
+&lt;input type="date" id="birthday" name="birthday"&gt;</code></pre>
+      <p>
+        ويمكن تحديد نطاق التواريخ بـ <code dir="ltr">min</code> و<code dir="ltr">max</code>، وتُكتب التواريخ في الكود بصيغة
+        <code dir="ltr">YYYY-MM-DD</code> مثل <code dir="ltr">2026-12-31</code>.
+      </p>
+    </section>
+
+    <!-- أنواع أخرى -->
+    <section id="other-types">
+      <h2>أنواع أخرى مفيدة</h2>
+      <pre><code>&lt;input type="tel" name="phone" placeholder="01000000000"&gt;
+&lt;input type="url" name="site" placeholder="https://example.com"&gt;
+&lt;input type="time" name="alarm"&gt;
+&lt;input type="datetime-local" name="meeting"&gt;
+&lt;input type="month" name="month"&gt;
+&lt;input type="week" name="week"&gt;</code></pre>
+      <dl>
+        <dt><code dir="ltr">tel</code></dt>
+        <dd>رقم هاتف. لا يتحقق من الصيغة، لكنه يفتح لوحة الأرقام على الموبايل.</dd>
+
+        <dt><code dir="ltr">url</code></dt>
+        <dd>عنوان موقع. يتحقق أنه يبدأ بـ <code dir="ltr">https://</code> أو ما يشبه ذلك.</dd>
+
+        <dt><code dir="ltr">time</code></dt>
+        <dd>وقت (ساعة ودقيقة).</dd>
+
+        <dt><code dir="ltr">datetime-local</code></dt>
+        <dd>تاريخ ووقت معًا.</dd>
+
+        <dt><code dir="ltr">month</code> و <code dir="ltr">week</code></dt>
+        <dd>اختيار شهر أو أسبوع.</dd>
+      </dl>
+    </section>
+
+    <!-- checkbox -->
+    <section id="checkbox">
+      <h2>مربع الاختيار checkbox</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">checkbox</code> عندما نريد السماح للمستخدم باختيار خيار واحد أو أكثر من مجموعة خيارات:
+      </p>
+      <pre><code>&lt;input type="checkbox" id="html" name="course" value="html"&gt;
+&lt;label for="html"&gt;تعلم HTML&lt;/label&gt;</code></pre>
+      <p>ويمكن وضع عدة مربعات معًا، ويستطيع المستخدم تحديد أكثر من اختيار:</p>
+      <pre><code>&lt;input type="checkbox" id="c-html" name="course" value="html"&gt;
+&lt;label for="c-html"&gt;HTML&lt;/label&gt;
+
+&lt;input type="checkbox" id="c-css" name="course" value="css"&gt;
+&lt;label for="c-css"&gt;CSS&lt;/label&gt;
+
+&lt;input type="checkbox" id="c-js" name="course" value="js"&gt;
+&lt;label for="c-js"&gt;JavaScript&lt;/label&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">checked</code> تجعل المربع محددًا من البداية، وهي خاصية بلا قيمة. والمربع غير المحدد
+        <strong>لا يُرسل</strong> مع النموذج.
+      </p>
+    </section>
+
+    <!-- radio -->
+    <section id="radio">
+      <h2>أزرار الاختيار radio</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">radio</code> عندما نريد من المستخدم اختيار <strong>خيار واحد فقط</strong> من مجموعة:
+      </p>
+      <pre><code>&lt;input type="radio" id="beginner" name="level" value="beginner"&gt;
+&lt;label for="beginner"&gt;مبتدئ&lt;/label&gt;
+
+&lt;input type="radio" id="advanced" name="level" value="advanced"&gt;
+&lt;label for="advanced"&gt;متقدم&lt;/label&gt;</code></pre>
+      <p>
+        لاحظ أن الخيارين يحملان <strong>نفس قيمة <code dir="ltr">name</code></strong> وهي <code dir="ltr">level</code>،
+        وهذا ما يجعلهما مجموعة واحدة بحيث يُختار خيار واحد منها فقط. أما <code dir="ltr">id</code> فمختلف لكل خيار.
+      </p>
+      <p>
+        ولو اختلفت قيمة <code dir="ltr">name</code> يعامل المتصفح كل زر كمجموعة مستقلة.
+      </p>
+    </section>
+
+    <!-- file -->
+    <section id="file">
+      <h2>حقل رفع الملفات file</h2>
+      <p>
+        يُستخدم النوع <code dir="ltr">file</code> للسماح للمستخدم باختيار ملف من جهازه، مثل صورة أو مستند:
+      </p>
+      <pre><code>&lt;label for="photo"&gt;اختر صورة:&lt;/label&gt;
+&lt;input type="file" id="photo" name="photo" accept="image/*"&gt;</code></pre>
+      <p>
+        الخاصية <code dir="ltr">accept</code> تحدد أنواع الملفات التي يقترحها المتصفح، لكنها ليست بديلًا عن التحقق من الملف
+        في الخادم. وعند إرسال الملفات بـ POST يحتاج النموذج إلى <code dir="ltr">enctype="multipart/form-data"</code>:
+      </p>
+      <pre><code>&lt;form action="/upload" method="POST" enctype="multipart/form-data"&gt;
+
+  &lt;input type="file" name="photo"&gt;
+  &lt;button type="submit"&gt;رفع الملف&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <!-- color و range -->
+    <section id="color-range">
+      <h2>حقلا color و range</h2>
+
+      <h3>اختيار اللون color</h3>
+      <p>يعرض أداة تسمح للمستخدم باختيار لون:</p>
+      <pre><code>&lt;label for="favcolor"&gt;اختر لونك المفضل:&lt;/label&gt;
+&lt;input type="color" id="favcolor" name="favcolor"&gt;</code></pre>
+
+      <h3>شريط التمرير range</h3>
+      <p>يسمح باختيار قيمة من نطاق محدد:</p>
+      <pre><code>&lt;label for="volume"&gt;مستوى الصوت:&lt;/label&gt;
+&lt;input type="range" id="volume" name="volume" min="0" max="100" value="50"&gt;</code></pre>
+    </section>
+
+    <!-- hidden و search -->
+    <section id="hidden-search">
+      <h2>حقلا hidden و search</h2>
+
+      <h3>حقل hidden</h3>
+      <p>
+        يُستخدم النوع <code dir="ltr">hidden</code> لإرسال قيمة لا تظهر كحقل للمستخدم داخل الصفحة:
+      </p>
+      <pre><code>&lt;input type="hidden" name="productId" value="125"&gt;</code></pre>
+      <p>
+        <strong>تحذير:</strong> لا تضع فيه كلمات مرور أو معلومات سرية، فالمستخدم يستطيع الاطلاع على قيم عناصر الصفحة وتعديلها.
+      </p>
+
+      <h3>حقل search</h3>
+      <p>يُستخدم النوع <code dir="ltr">search</code> لإنشاء حقل مخصص لكلمات البحث:</p>
+      <pre><code>&lt;label for="search"&gt;ابحث في الموقع:&lt;/label&gt;
+&lt;input type="search" id="search" name="q" placeholder="اكتب ما تبحث عنه"&gt;</code></pre>
+    </section>
+
+    <!-- textarea -->
+    <section id="textarea">
+      <h2>العنصر textarea</h2>
+      <p>
+        <code>textarea</code> ليس نوعًا من <code>input</code> بل عنصر مستقل، نستخدمه للنص الطويل أو الرسالة متعددة الأسطر.
+        وله وسم إغلاق:
+      </p>
+      <pre><code>&lt;label for="message"&gt;اكتب رسالتك:&lt;/label&gt;
+&lt;textarea id="message" name="message" rows="5" cols="30" placeholder="اكتب رسالتك هنا"&gt;&lt;/textarea&gt;</code></pre>
+      <ul>
+        <li><code dir="ltr">rows</code>: عدد الأسطر الظاهرة.</li>
+        <li><code dir="ltr">cols</code>: العرض التقريبي للحقل.</li>
+        <li><code dir="ltr">maxlength</code>: أقصى عدد من الأحرف.</li>
+      </ul>
+      <p>
+        والنص الابتدائي يُكتب <strong>بين الوسمين</strong> وليس في <code dir="ltr">value</code>. ويمكن تغيير حجمه بـ CSS لاحقًا.
+      </p>
+    </section>
+
+    <!-- select -->
+    <section id="select">
+      <h2>القائمة المنسدلة select</h2>
+      <p>
+        نستخدم الوسم <code>select</code> لإنشاء قائمة منسدلة تسمح باختيار عنصر من عدة خيارات:
+      </p>
+      <pre><code>&lt;label for="country"&gt;اختر بلدك:&lt;/label&gt;
+&lt;select id="country" name="country"&gt;
+  &lt;option value="eg"&gt;مصر&lt;/option&gt;
+  &lt;option value="sa"&gt;السعودية&lt;/option&gt;
+  &lt;option value="ae"&gt;الإمارات&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+      <p>
+        نستخدم <code>option</code> لإضافة كل اختيار، وتحدد <code dir="ltr">value</code> القيمة التي تُرسل عند اختياره،
+        أما النص بين الوسمين فهو ما يراه الزائر. والخاصية <code dir="ltr">selected</code> على <code>option</code> تجعله مختارًا من البداية.
+        وسنتعلم المزيد عن القوائم في الدرس 19.
+      </p>
+    </section>
+
+    <!-- تطبيق -->
+    <section id="practical-example">
+      <h2>تطبيق عملي: نموذج تسجيل دورة</h2>
+      <p>نجمع عدة أنواع من الإدخال في نموذج يشبه نماذج المواقع التعليمية:</p>
+      <pre><code>&lt;form action="/course-register" method="POST"&gt;
+
+  &lt;label for="student-name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="student-name" name="name" required&gt;
+
+  &lt;label for="student-email"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input type="email" id="student-email" name="email" required&gt;
+
+  &lt;label for="student-password"&gt;كلمة المرور:&lt;/label&gt;
+  &lt;input type="password" id="student-password" name="password" required&gt;
+
+  &lt;label for="student-level"&gt;المستوى:&lt;/label&gt;
+  &lt;select id="student-level" name="level"&gt;
+    &lt;option value="beginner"&gt;مبتدئ&lt;/option&gt;
+    &lt;option value="advanced"&gt;متقدم&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;إنشاء الحساب&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <!-- تجربة -->
+    <section id="live-example">
+      <h2>جرّب أنواع الإدخال بنفسك</h2>
+      <p>
+        جرّب الحقول لتلاحظ الفرق بين أنواع <code>input</code>. هذه تجربة محلية لا ترسل بيانات إلى خادم.
+      </p>
+
+      <form class="demo-form"
+            onsubmit="event.preventDefault(); this.querySelector('.demo-result').textContent = 'تمت التجربة بنجاح! لم تُرسل أي بيانات إلى خادم.';">
+
+        <label for="demo-text">حقل النص:</label>
+        <input type="text" id="demo-text" name="demo-text" placeholder="اكتب اسمك">
+
+        <label for="demo-email">البريد الإلكتروني:</label>
+        <input type="email" id="demo-email" name="demo-email" placeholder="example@email.com">
+
+        <label for="demo-password">كلمة المرور:</label>
+        <input type="password" id="demo-password" name="demo-password">
+
+        <label for="demo-number">رقم من 0 إلى 100:</label>
+        <input type="number" id="demo-number" name="demo-number" min="0" max="100">
+
+        <label for="demo-date">اختر تاريخًا:</label>
+        <input type="date" id="demo-date" name="demo-date">
+
+        <p class="group-title">اختر لغات البرمجة التي تريد تعلمها:</p>
+        <div class="choice">
+          <input type="checkbox" id="demo-html" name="languages" value="html">
+          <label for="demo-html">HTML</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="demo-css" name="languages" value="css">
+          <label for="demo-css">CSS</label>
+        </div>
+        <div class="choice">
+          <input type="checkbox" id="demo-js" name="languages" value="javascript">
+          <label for="demo-js">JavaScript</label>
+        </div>
+
+        <p class="group-title">اختر مستواك:</p>
+        <div class="choice">
+          <input type="radio" id="demo-beginner" name="demo-level" value="beginner">
+          <label for="demo-beginner">مبتدئ</label>
+        </div>
+        <div class="choice">
+          <input type="radio" id="demo-advanced" name="demo-level" value="advanced">
+          <label for="demo-advanced">متقدم</label>
+        </div>
+
+        <label for="demo-color">اختر لونًا:</label>
+        <input type="color" id="demo-color" name="color">
+
+        <label for="demo-range">اختر قيمة:</label>
+        <input type="range" id="demo-range" name="range" min="0" max="100">
+
+        <label for="demo-file">اختر ملفًا:</label>
+        <input type="file" id="demo-file" name="file">
+
+        <label for="demo-message">رسالة:</label>
+        <textarea id="demo-message" name="message" rows="4" placeholder="اكتب رسالتك"></textarea>
+
+        <label for="demo-country">اختر بلدك:</label>
+        <select id="demo-country" name="country">
+          <option value="eg">مصر</option>
+          <option value="sa">السعودية</option>
+          <option value="ae">الإمارات</option>
+        </select>
+
+        <button type="submit">تجربة النموذج</button>
+        <p class="demo-result" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام <code dir="ltr">text</code> لكل شيء:</strong> اختر النوع المناسب (email وnumber وdate...) ليساعدك المتصفح.</li>
+        <li><strong>اختلاف <code dir="ltr">name</code> بين أزرار radio:</strong> فيصير كل زر مجموعة مستقلة ويمكن اختيارها كلها.</li>
+        <li><strong>تكرار <code dir="ltr">id</code> في مربعات الاختيار:</strong> كل مربع له <code dir="ltr">id</code> فريد، ويشتركون في <code dir="ltr">name</code> فقط.</li>
+        <li><strong>كتابة <code dir="ltr">value</code> داخل <code>textarea</code>:</strong> النص الابتدائي يُكتب بين الوسمين.</li>
+        <li><strong>نسيان <code dir="ltr">enctype="multipart/form-data"</code>:</strong> فلا ترسل الملفات مع POST.</li>
+        <li><strong>وضع معلومات سرية في <code dir="ltr">hidden</code>:</strong> يستطيع الزائر رؤيتها.</li>
+        <li><strong>الاعتماد على <code dir="ltr">type="email"</code> وحده للأمان:</strong> يلزم التحقق في الخادم أيضًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a> والصق حقول البريد والتاريخ واللون وشريط التمرير، وشوف شكل كل حقل.</li>
+        <li>جرّب كتابة كلمة عادية في حقل <code dir="ltr">type="email"</code> ثم الإرسال (داخل <code>form</code> مع زر).</li>
+        <li>اكتب مجموعتي radio بنفس الـ <code dir="ltr">name</code> ثم بأسماء مختلفة وقارن.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: نموذج طلب</h2>
+      <p>اكتب نموذج طلب فيه:</p>
+      <ol>
+        <li>الاسم (نص) ورقم الهاتف (<code dir="ltr">tel</code>) والبريد (<code dir="ltr">email</code>).</li>
+        <li>الكمية رقم من 1 إلى 10.</li>
+        <li>تاريخ التوصيل.</li>
+        <li>طريقة الدفع باختيار واحد: نقدًا أو بطاقة.</li>
+        <li>المدينة بقائمة منسدلة، وملاحظات بـ <code>textarea</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;form action="/order" method="POST"&gt;
+
+  &lt;label for="o-name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="o-name" name="name" required&gt;
+
+  &lt;label for="o-phone"&gt;الهاتف:&lt;/label&gt;
+  &lt;input type="tel" id="o-phone" name="phone" required&gt;
+
+  &lt;label for="o-email"&gt;البريد الإلكتروني:&lt;/label&gt;
+  &lt;input type="email" id="o-email" name="email"&gt;
+
+  &lt;label for="o-qty"&gt;الكمية:&lt;/label&gt;
+  &lt;input type="number" id="o-qty" name="quantity" min="1" max="10" value="1"&gt;
+
+  &lt;label for="o-date"&gt;تاريخ التوصيل:&lt;/label&gt;
+  &lt;input type="date" id="o-date" name="delivery"&gt;
+
+  &lt;p&gt;طريقة الدفع:&lt;/p&gt;
+  &lt;input type="radio" id="pay-cash" name="payment" value="cash" checked&gt;
+  &lt;label for="pay-cash"&gt;نقدًا&lt;/label&gt;
+  &lt;input type="radio" id="pay-card" name="payment" value="card"&gt;
+  &lt;label for="pay-card"&gt;بطاقة&lt;/label&gt;
+
+  &lt;label for="o-city"&gt;المدينة:&lt;/label&gt;
+  &lt;select id="o-city" name="city"&gt;
+    &lt;option value="cairo"&gt;القاهرة&lt;/option&gt;
+    &lt;option value="alex"&gt;الإسكندرية&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="o-notes"&gt;ملاحظات:&lt;/label&gt;
+  &lt;textarea id="o-notes" name="notes"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;إرسال الطلب&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <p>تعلمنا أنواع حقول <code>input</code> التالية:</p>
+      <ul>
+        <li><code dir="ltr">text</code> للنصوص، و<code dir="ltr">password</code> لكلمات المرور، و<code dir="ltr">email</code> للبريد، و<code dir="ltr">number</code> للأرقام.</li>
+        <li><code dir="ltr">date</code> و<code dir="ltr">time</code> و<code dir="ltr">datetime-local</code> و<code dir="ltr">month</code> و<code dir="ltr">week</code> للتواريخ والأوقات.</li>
+        <li><code dir="ltr">tel</code> و<code dir="ltr">url</code> للهاتف والروابط.</li>
+        <li><code dir="ltr">checkbox</code> لأكثر من خيار، و<code dir="ltr">radio</code> لخيار واحد (بنفس <code dir="ltr">name</code>).</li>
+        <li><code dir="ltr">file</code> للملفات، و<code dir="ltr">color</code> للألوان، و<code dir="ltr">range</code> لشريط التمرير.</li>
+        <li><code dir="ltr">hidden</code> لقيمة غير ظاهرة (ليست سرية)، و<code dir="ltr">search</code> للبحث.</li>
+      </ul>
+      <p>وعنصران مستقلان: <code>textarea</code> للنص الطويل، و<code>select</code> للقائمة المنسدلة.</p>
+      <p>في الدرس القادم نتعلم تنظيم النماذج والتحقق من البيانات.</p>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-16.html">الدرس السابق: مقدمة النماذج</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-18.html">الدرس التالي: تنظيم النماذج والتحقق من البيانات</a>
+    </nav>
+  </main>
+
+</body>
+</html>

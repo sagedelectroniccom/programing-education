@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع والعشرون: Template Literals</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-27">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع والعشرون: Template Literals</h1>
+      <p class="lead">
+        Template Literals هي طريقة حديثة لكتابة النصوص، تستخدم علامات الخلفية (Backticks)
+        بدلًا من علامات التنصيص. تُتيح دمج المتغيرات بسهولة، ونصوص متعددة الأسطر،
+        ودوال وسوم متقدمة. هي بديل أوضح وأقوى من <code>+</code> والدمج اليدوي.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="basic">
+      <h2>الصيغة الأساسية</h2>
+      <pre><code>const name = "ليلى";
+const greeting = `مرحبًا ${name}!`;
+console.log(greeting);   // مرحبًا ليلى!</code></pre>
+      <ul>
+        <li>نستخدم <code dir="ltr">`</code> (Backticks) بدلًا من <code dir="ltr">'</code> أو <code dir="ltr">"</code>.</li>
+        <li>يمكن إدراج أي تعبير داخل <code dir="ltr">${...}</code>.</li>
+        <li>التعبير قد يكون متغيرًا، عملية، استدعاء دالة، أو أي تعبير JS.</li>
+      </ul>
+    </section>
+
+    <section id="expressions">
+      <h2>التعبيرات داخل <code dir="ltr">${}</code></h2>
+      <pre><code>const price = 100;
+const tax = 0.15;
+
+console.log(`الإجمالي: ${price * (1 + tax)}`);      // الإجمالي: 115
+console.log(`الحالة: ${price > 50 ? "غالٍ" : "رخيص"}`); // الحالة: غالٍ
+
+function format(n) { return n.toFixed(2); }
+console.log(`السعر: ${format(99.5)}`);                // السعر: 99.50</code></pre>
+      <p>
+        أي تعبير صالح في JavaScript يمكن أن يكون داخل <code dir="ltr">${}</code>.
+      </p>
+    </section>
+
+    <section id="multiline">
+      <h2>نصوص متعددة الأسطر</h2>
+      <p>
+        بدون Template Literals، كنت تحتاج <code>\n</code> أو دمج نصوص:
+      </p>
+      <pre><code>const bad = "السطر الأول\n" +
+            "السطر الثاني\n" +
+            "السطر الثالث";
+
+const good = `السطر الأول
+السطر الثاني
+السطر الثالث`;</code></pre>
+      <p>
+        النص بين Backticks يحتفظ بالأسطر كما هي. مفيد لبناء HTML، رسائل، تقارير.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين دمج النصوص بـ + وTemplate Literals"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">+ مقابل Template Literals</text>
+
+          <rect x="330" y="46" width="290" height="120" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="475" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">+</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="102" fill="#0f172a">"مرحبًا " + name +</text>
+            <text x="362" y="120" fill="#0f172a">" عمرك " + age +</text>
+            <text x="362" y="138" fill="#0f172a">" سنة"</text>
+          </g>
+          <text x="475" y="156" text-anchor="middle" font-size="11" fill="#991b1b">صعب القراءة</text>
+
+          <rect x="20" y="46" width="290" height="120" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Template</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="102" fill="#0f172a">`مرحبًا ${name}</text>
+            <text x="36" y="120" fill="#0f172a"> عمرك ${age} سنة`</text>
+          </g>
+          <text x="165" y="156" text-anchor="middle" font-size="11" fill="#166534">أوضح وأسهل</text>
+
+          <text x="320" y="200" text-anchor="middle" font-size="12" fill="#334155">Template Literals أفضل في القراءة والصيانة</text>
+        </svg>
+        <figcaption>Template Literals تجعل الدمج أنظف.</figcaption>
+      </figure>
+    </section>
+
+    <section id="html">
+      <h2>بناء HTML ديناميكي</h2>
+      <pre><code>const user = { name: "ليلى", age: 20 };
+
+const card = `
+  &lt;div class="card"&gt;
+    &lt;h2&gt;${user.name}&lt;/h2&gt;
+    &lt;p&gt;العمر: ${user.age}&lt;/p&gt;
+  &lt;/div&gt;
+`;
+
+document.body.innerHTML = card;</code></pre>
+      <p>
+        هذا نمط شائع في JavaScript لبناء واجهات. ومع مكتبات مثل React، تُستخدم Template Literals
+        بشكل مشابه.
+      </p>
+    </section>
+
+    <section id="nested">
+      <h2>Template Literals متداخلة</h2>
+      <p>
+        يمكن استخدام Template Literals داخل <code dir="ltr">${}</code>:
+      </p>
+      <pre><code>const items = ["تفاح", "موز", "عنب"];
+
+const list = `
+  &lt;ul&gt;
+    ${items.map(item => `&lt;li&gt;${item}&lt;/li&gt;`).join("")}
+  &lt;/ul&gt;
+`;</code></pre>
+      <p>
+        هذا يبني قائمة HTML ديناميكية.
+      </p>
+    </section>
+
+    <section id="tagged">
+      <h2>Tagged Templates</h2>
+      <p>
+        يمكن «وسم» Template Literal بدالة، فتستقبل الأجزاء والقيم:
+      </p>
+      <pre><code>function highlight(strings, ...values) {
+  return strings.reduce((result, str, i) =>
+    result + str + (values[i] ? `&lt;mark&gt;${values[i]}&lt;/mark&gt;` : ""),
+    ""
+  );
+}
+
+const name = "ليلى";
+const html = highlight`مرحبًا ${name}!`;
+console.log(html);   // مرحبًا &lt;mark&gt;ليلى&lt;/mark&gt;!</code></pre>
+      <p>
+        هذه ميزة متقدمة، تُستخدم في مكتبات مثل styled-components.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم Template Literals لبناء رسائل:
+      </p>
+      <pre><code>say(
+  `أحسنت! حصلت على ${result.data.earnedXp} XP 🎉`,
+  true
+);
+
+const message = `🎉 أنهيت الاختبار! أجبت صح من أول مرة على ${firstTry} من ${questions.length} أسئلة.`;</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان Backticks:</strong> <code dir="ltr">"مرحبًا ${name}"</code> لا تستبدل.</li>
+        <li><strong>نسيان <code dir="ltr">${}</code>:</strong> <code dir="ltr">`مرحبًا name`</code> تطبع "name" كنص.</li>
+        <li><strong>استخدام Template Literal في كل مكان:</strong> النصوص البسيطة يمكن أن تبقى بـ <code dir="ltr">'</code>.</li>
+        <li><strong>إساءة استخدام Tagged Templates:</strong> ميزة متقدمة، قد لا تحتاجها.</li>
+        <li><strong>بناء HTML بـ user input مباشرة:</strong> خطر XSS، نظّف المدخلات قبل الإدراج.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">let name = "ليلى"; let msg = `مرحبًا ${name}`;</code>.</li>
+        <li>جرّب تعبير داخل: <code dir="ltr">`الإجمالي: ${100 * 1.15}`</code>.</li>
+        <li>جرّب نص متعدد الأسطر.</li>
+        <li>جرّب بناء HTML بـ Template Literal.</li>
+        <li>جرّب Template متداخلة (مثل قائمة items).</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: بطاقة مستخدم</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف كائن <code dir="ltr">const user = { name: "ليلى", age: 20, city: "القاهرة" };</code>.</li>
+        <li>ابن بطاقة HTML بـ Template Literal، تحتوي كل البيانات.</li>
+        <li>أضف شرطًا: إن كان العمر ≥ 18، أضف شارة «بالغ»، وإلا «قاصر».</li>
+        <li>اطبع الناتج، ولاحظ النص المنسق.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const user = { name: "ليلى", age: 20, city: "القاهرة" };
+
+const card = `
+  &lt;div class="user-card"&gt;
+    &lt;h2&gt;${user.name}&lt;/h2&gt;
+    &lt;p&gt;${user.age} سنة&lt;/p&gt;
+    &lt;p&gt;${user.city}&lt;/p&gt;
+    &lt;span&gt;${user.age >= 18 ? "بالغ" : "قاصر"}&lt;/span&gt;
+  &lt;/div&gt;
+`;
+
+console.log(card);</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Template Literals تستخدم <code dir="ltr">`</code> بدلًا من <code dir="ltr">'</code> أو <code dir="ltr">"</code>.</li>
+        <li>إدراج التعبيرات بـ <code dir="ltr">${...}</code>.</li>
+        <li>نصوص متعددة الأسطر مباشرة.</li>
+        <li>مثالية لبناء HTML ورسائل معقدة.</li>
+        <li>يمكن تداخلها.</li>
+        <li>Tagged Templates ميزة متقدمة.</li>
+        <li>نظّف المدخلات قبل الإدراج (XSS).</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-26.html">الدرس السابق: دوال النصوص</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-28.html">الدرس التالي: الأرقام وكائن Math</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع والأربعون: تعديل الخصائص والأنماط</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-47">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع والأربعون: تعديل الخصائص والأنماط</h1>
+      <p class="lead">
+        بعد اختيار العنصر، نعدّل خصائصه (مثل src، href، disabled) وأنماطه (مثل color، display).
+        في هذا الدرس نتعلم <code>getAttribute</code> و<code>setAttribute</code>
+        و<code>removeAttribute</code>، وكيف نعدّل الأنماط مباشرة عبر <code>style</code>.
+        وسنستخدم <code>classList</code> في الدرس القادم.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="attributes">
+      <h2>الخصائص (Attributes)</h2>
+      <pre><code>const link = document.querySelector("a");
+
+link.getAttribute("href");             // قراءة
+link.setAttribute("href", "/about");   // تعديل/إضافة
+link.removeAttribute("target");         // حذف
+link.hasAttribute("target");           // هل موجودة؟</code></pre>
+      <p>
+        الخصائص الشائعة:
+      </p>
+      <ul>
+        <li><code>src</code> للصور</li>
+        <li><code>href</code> للروابط</li>
+        <li><code>title</code>، <code>alt</code></li>
+        <li><code>disabled</code>، <code>checked</code>، <code>selected</code></li>
+        <li><code>data-*</code> لبيانات مخصصة</li>
+      </ul>
+    </section>
+
+    <section id="properties">
+      <h2>الخصائص (Properties)</h2>
+      <p>
+        بعض الخصائص لها properties مباشرة:
+      </p>
+      <pre><code>const img = document.querySelector("img");
+img.src = "new.jpg";
+img.alt = "صورة جديدة";
+
+const input = document.querySelector("input");
+input.value = "قيمة";
+input.disabled = true;
+
+const checkbox = document.querySelector("input[type=checkbox]");
+checkbox.checked = true;</code></pre>
+      <p>
+        <strong>الفرق:</strong> properties أسرع وأوضح لبعض الخصائص، attributes دقيقة للقراءة من HTML.
+        في معظم الحالات، use properties.
+      </p>
+    </section>
+
+    <section id="data">
+      <h2>data-* خصائص</h2>
+      <p>
+        يمكن تخزين بيانات في HTML بـ <code>data-*</code>، وقراءتها من <code>dataset</code>:
+      </p>
+      <pre><code>&lt;div id="user" data-id="42" data-role="admin"&gt;&lt;/div&gt;
+
+const el = document.getElementById("user");
+el.dataset.id;      // "42"
+el.dataset.role;    // "admin"
+
+el.dataset.id = "43";   // تعديل</code></pre>
+    </section>
+
+    <section id="styles">
+      <h2>تعديل الأنماط</h2>
+      <p>
+        عبر <code>style</code>، نعدّل أنماطًا مباشرة:
+      </p>
+      <pre><code>const el = document.querySelector(".box");
+
+el.style.color = "red";
+el.style.backgroundColor = "yellow";
+el.style.fontSize = "20px";
+el.style.display = "none";</code></pre>
+      <ul>
+        <li>أسماء خصائص CSS بأسلوب camelCase: <code dir="ltr">background-color</code> تصبح <code dir="ltr">backgroundColor</code>.</li>
+        <li>القيم دائمًا نصوص، مع وحدات: <code dir="ltr">"20px"</code>، <code dir="ltr">"2rem"</code>.</li>
+        <li>لا يمكن استخدام المختصرات المعقدة بسهولة: <code dir="ltr">el.style.background</code> قد لا يعمل كما تتوقع. عدّل خصائص محددة.</li>
+      </ul>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح setAttribute وstyle"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">attributes و style</text>
+
+          <rect x="20" y="46" width="290" height="120" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="165" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">الخصائص</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="36" y="98" fill="#0f172a">el.setAttribute("href", "/about")</text>
+            <text x="36" y="120" fill="#0f172a">el.getAttribute("href")</text>
+            <text x="36" y="142" fill="#0f172a">el.removeAttribute("target")</text>
+          </g>
+
+          <rect x="330" y="46" width="290" height="120" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">الأنماط</text>
+          <g font-size="11" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="346" y="98" fill="#0f172a">el.style.color = "red"</text>
+            <text x="346" y="120" fill="#0f172a">el.style.fontSize = "20px"</text>
+            <text x="346" y="142" fill="#0f172a">el.style.display = "none"</text>
+          </g>
+
+          <text x="320" y="204" text-anchor="middle" font-size="11" fill="#334155">camelCase للأنماط — خصائص بأسماء عادية</text>
+        </svg>
+        <figcaption>attributes وstyle.</figcaption>
+      </figure>
+    </section>
+
+    <section id="css-classes">
+      <h2>لماذا لا نستخدم style كثيرًا؟</h2>
+      <p>
+        تعديل <code>style</code> مباشرة يخلط المنطق بالعرض، ويصعب الصيانة. الأفضل إضافة/إزالة classes،
+        والتحكم من CSS. نراه في الدرس القادم.
+      </p>
+      <pre><code>// سيّئ
+el.style.color = "red";
+el.style.backgroundColor = "yellow";
+el.style.padding = "10px";
+
+// أفضل
+el.classList.add("highlight");</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>:
+      </p>
+      <pre><code>btn.textContent = '✓ تم النسخ';
+btn.classList.add('copied');
+
+message.style.color = ok ? '#16a34a' : '#dc2626';
+
+bar.style.width = percent + '%';</code></pre>
+      <p>
+        نستخدم classList للأنماط المعرفة مسبقًا، وstyle للتعديل الديناميكي (مثل عرض شريط التقدم).
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام style.color بدل classList:</strong> يصعب الصيانة.</li>
+        <li><strong>نسيان camelCase:</strong> <code dir="ltr">el.style.background-color = ...</code> خطأ، الصحيح <code dir="ltr">backgroundColor</code>.</li>
+        <li><strong>نسيان الوحدات:</strong> <code dir="ltr">fontSize = 20</code> لا يعمل، استخدم "20px".</li>
+        <li><strong>استخدام setAttribute مع خاصية boolean:</strong> قد لا تعمل كما تتوقع، استخدم property.</li>
+        <li><strong>الخلط بين attribute وproperty:</strong> بعض الخصائص تختلف.</li>
+        <li><strong>نسيان أن تعديل style يضيف style inline، قد يتغلب على CSS:</strong> انتبه للأولويات.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>اختر رابطًا، واقرأ href.</li>
+        <li>عدّل href، وشوف التغيير.</li>
+        <li>اختر صورة، وغيّر src.</li>
+        <li>اختر عنصرًا، وغيّر لونه بـ style.color.</li>
+        <li>جرّب dataset على عنصر بخصائص data-*.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تعديل صفحة</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>اختر جميع الروابط (<code dir="ltr">document.querySelectorAll("a")</code>).</li>
+        <li>غيّر لونها بـ style.color = "red".</li>
+        <li>اختر <code>h1</code>، وغيّر حجم خطه.</li>
+        <li>اختر <code>body</code>، وغيّر لون خلفيته.</li>
+        <li>لاحظ كيف تصبح الصفحة مختلفة (ارفض التغييرات بتحديث الصفحة).</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>document.querySelectorAll("a").forEach(a => a.style.color = "red");
+document.querySelector("h1").style.fontSize = "3rem";
+document.body.style.backgroundColor = "#eef";</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>الخصائص: getAttribute / setAttribute / removeAttribute.</li>
+        <li>الخصائص المباشرة (properties) أسرع: img.src، input.value، checkbox.checked.</li>
+        <li>data-* للتخزين المخصص، قراءتها من dataset.</li>
+        <li>style لتعديل الأنماط المباشرة، camelCase، مع وحدات.</li>
+        <li>يُفضّل classList على style للأنماط المعرفة في CSS.</li>
+        <li>الأنماط المضافة بـ style قد تتغلب على CSS، انتبه للأولويات.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-46.html">الدرس السابق: تعديل المحتوى</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-48.html">الدرس التالي: classList</a>
+    </nav>
+  </main>
+</body>
+</html>

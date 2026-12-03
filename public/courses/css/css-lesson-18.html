@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثامن عشر: نموذج الصندوق</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-18">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثامن عشر: نموذج الصندوق</h1>
+      <p class="lead">
+        نبدأ وحدة «الصندوق»، وهي أهم وحدة في CSS. في هذا الدرس نفهم أن كل عنصر في الصفحة
+        هو صندوق، وله طبقات أربع: <strong>المحتوى (content)</strong>، و<strong>الحشو (padding)</strong>،
+        و<strong>الحدود (border)</strong>، و<strong>الهوامش (margin)</strong>. وفهم هذه الطبقات هو مفتاح
+        كل التخطيط في CSS.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو نموذج الصندوق -->
+    <section id="what">
+      <h2>ما هو نموذج الصندوق؟</h2>
+      <p>
+        في CSS، <strong>كل عنصر هو صندوق</strong>، حتى لو لم تره صندوقًا. وهذا الصندوق يتكون
+        من أربع طبقات، من الداخل إلى الخارج:
+      </p>
+      <dl>
+        <dt><strong>المحتوى (Content)</strong></dt>
+        <dd>النص أو الصورة أو أي شيء داخل العنصر.</dd>
+
+        <dt><strong>الحشو (Padding)</strong></dt>
+        <dd>مساحة داخلية بين المحتوى والحدود. شفافة، تأخذ لون خلفية العنصر.</dd>
+
+        <dt><strong>الحدود (Border)</strong></dt>
+        <dd>إطار مرئي يحيط بالحشو والمحتوى.</dd>
+
+        <dt><strong>الهوامش (Margin)</strong></dt>
+        <dd>مساحة خارجية بين العنصر وما حوله. شفافة تمامًا.</dd>
+      </dl>
+
+      <!-- صورة 1: نموذج الصندوق -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="رسم لنموذج الصندوق: من الداخل المحتوى، ثم الحشو حوله، ثم الحدود، ثم الهوامش في الخارج"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- margin -->
+          <rect x="30" y="30" width="580" height="260" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="320" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">الهوامش (margin)</text>
+
+          <!-- border -->
+          <rect x="90" y="70" width="460" height="200" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <text x="320" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">الحدود (border)</text>
+
+          <!-- padding -->
+          <rect x="140" y="108" width="360" height="140" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">الحشو (padding)</text>
+
+          <!-- content -->
+          <rect x="210" y="146" width="220" height="70" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="320" y="178" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">المحتوى</text>
+          <text x="320" y="198" text-anchor="middle" font-size="11" fill="#475569">Content</text>
+
+          <text x="320" y="310" text-anchor="middle" font-size="12" fill="#334155">من الداخل إلى الخارج: content ← padding ← border ← margin</text>
+        </svg>
+        <figcaption>طبقات نموذج الصندوق الأربع.</figcaption>
+      </figure>
+    </section>
+
+    <!-- مثال -->
+    <section id="example">
+      <h2>مثال عملي</h2>
+      <pre><code>.box {
+    width: 300px;
+    height: 100px;
+
+    padding: 20px;
+    border: 4px solid #2563eb;
+    margin: 16px;
+}</code></pre>
+      <p>
+        لنحسب العرض الكلي (قبل شرح <code>box-sizing</code>):
+      </p>
+      <ul>
+        <li><strong>العرض المرئي الكلي:</strong> width + padding-left + padding-right + border-left + border-right = 300 + 20 + 20 + 4 + 4 = <strong>348px</strong>.</li>
+        <li><strong>الهوامش:</strong> تُضاف خارج العرض، فلا تُحسب ضمنه لكنها تؤثر في المسافة مع العناصر الأخرى.</li>
+      </ul>
+      <p>
+        هذا <strong>النموذج الافتراضي</strong> في CSS: الحشو والحدود تُضاف إلى العرض والارتفاع.
+        وهذا مصدر ارتباك كثير من المبتدئين: تكتب <code dir="ltr">width: 100%</code> ومع ذلك يخرج العنصر
+        عن الحاوية بسبب الحشو والحدود.
+      </p>
+    </section>
+
+    <!-- box-sizing -->
+    <section id="box-sizing">
+      <h2>box-sizing: مفتاح الراحة</h2>
+      <p>
+        خاصية <code>box-sizing</code> تغيّر طريقة حساب الأبعاد:
+      </p>
+      <dl>
+        <dt><code dir="ltr">content-box</code> (الافتراضي)</dt>
+        <dd>العرض والارتفاع للمحتوى فقط. الحشو والحدود تُضاف فوقهما.</dd>
+
+        <dt><code dir="ltr">border-box</code></dt>
+        <dd>العرض والارتفاع يشملان الحشو والحدود. المحتوى يتقلص ليتناسب.</dd>
+      </dl>
+      <pre><code>/* الحل الأشهر: طبّق border-box على كل العناصر */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.box {
+    width: 300px;      /* 300px هي العرض الكلي الآن */
+    padding: 20px;
+    border: 4px solid #2563eb;
+    /* المحتوى الفعلي: 300 - 20 - 20 - 4 - 4 = 252px */
+}</code></pre>
+      <p>
+        <strong>لماذا نستخدم <code dir="ltr">border-box</code>؟</strong>
+      </p>
+      <ul>
+        <li>عرض العنصر صار مطابقًا لما تراه في التصميم. تكتب 300px فتحصل على 300px.</li>
+        <li>تجنّب مشكلة خروج العناصر عن الحاوية بسبب الحشو.</li>
+        <li>أسهل في الحساب وفي التحكم بالنِسب (<code dir="ltr">width: 50%</code> مع padding).</li>
+        <li>هو المعيار الحديث في كل مشاريع CSS.</li>
+      </ul>
+      <p>
+        <strong>ملاحظة:</strong> بعض أطر العمل (مثل Bootstrap) والتطبيقات الحديثة تضع
+        <code dir="ltr">box-sizing: border-box</code> على كل العناصر افتراضيًا. اعتدها من البداية.
+      </p>
+
+      <!-- صورة 2: content-box مقابل border-box -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="مقارنة بين content-box و border-box في حساب العرض"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- content-box -->
+          <text x="475" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">content-box (افتراضي)</text>
+          <rect x="330" y="40" width="290" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+          <rect x="350" y="60" width="250" height="60" rx="4" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <text x="475" y="82" text-anchor="middle" font-size="12" fill="#991b1b">padding</text>
+          <text x="475" y="100" text-anchor="middle" font-size="12" fill="#991b1b">20px × 2 = 40px</text>
+
+          <rect x="350" y="120" width="250" height="60" rx="4" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>
+          <text x="475" y="142" text-anchor="middle" font-size="12" fill="#854d0e">border</text>
+          <text x="475" y="160" text-anchor="middle" font-size="12" fill="#854d0e">4px × 2 = 8px</text>
+
+          <rect x="350" y="180" width="250" height="60" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="202" text-anchor="middle" font-size="12" fill="#166534">width: 300px</text>
+          <text x="475" y="220" text-anchor="middle" font-size="11" fill="#166534">المحتوى فقط</text>
+
+          <text x="475" y="248" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">الإجمالي: 348px</text>
+
+          <!-- border-box -->
+          <text x="165" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">border-box</text>
+          <rect x="20" y="40" width="290" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+          <rect x="40" y="60" width="250" height="180" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="165" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">width: 300px</text>
+          <text x="165" y="112" text-anchor="middle" font-size="12" fill="#166534">يشمل المحتوى والحشو والحدود</text>
+
+          <rect x="55" y="128" width="220" height="40" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+          <text x="165" y="152" text-anchor="middle" font-size="12" fill="#0f172a">content</text>
+
+          <rect x="55" y="174" width="220" height="40" rx="3" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="165" y="198" text-anchor="middle" font-size="12" fill="#14532d">padding + border (داخل 300px)</text>
+
+          <text x="165" y="248" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">الإجمالي: 300px</text>
+        </svg>
+        <figcaption>border-box يجعل العرض الإجمالي = القيمة المكتوبة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- كل طبقة -->
+    <section id="each-layer">
+      <h2>خاصية لكل طبقة</h2>
+
+      <h3>المحتوى</h3>
+      <pre><code>.box {
+    width: 300px;
+    height: 100px;
+    min-width: 200px;
+    max-width: 400px;
+}</code></pre>
+      <p>
+        الأبعاد الأساسية: <code>width</code> و<code>height</code>، مع حدود دنيا وقصوى
+        (<code>min-</code> و<code>max-</code>). نفصّلها في الدرس ٢٣.
+      </p>
+
+      <h3>الحشو</h3>
+      <pre><code>.box {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+
+    /* أو مختصرًا: 10px 20px (أعلى وأسفل، يمين ويسار) */
+    padding: 10px 20px;
+}</code></pre>
+      <p>نفصّله في الدرس ٢٠.</p>
+
+      <h3>الحدود</h3>
+      <pre><code>.box {
+    border: 2px solid #2563eb;
+
+    /* أو تفصيلًا */
+    border-width: 2px;
+    border-style: solid;
+    border-color: #2563eb;
+}</code></pre>
+      <p>نفصّله في الدرس ٢١.</p>
+
+      <h3>الهوامش</h3>
+      <pre><code>.box {
+    margin-top: 10px;
+    margin-right: 16px;
+    margin-bottom: 24px;
+    margin-left: 16px;
+
+    /* أو مختصرًا: 10px 16px 24px (أعلى، يمين ويسار، أسفل) */
+    margin: 10px 16px 24px;
+}</code></pre>
+      <p>نفصّله في الدرس ١٩.</p>
+    </section>
+
+    <!-- الخاصية المختصرة -->
+    <section id="shorthand">
+      <h2>الاختصارات في الحشو والهوامش</h2>
+      <p>
+        لكل من <code>padding</code> و<code>margin</code> اختصار بقيم من 1 إلى 4:
+      </p>
+      <dl>
+        <dt><strong>قيمة واحدة</strong> — <code dir="ltr">padding: 10px;</code></dt>
+        <dd>الجهات الأربع.</dd>
+
+        <dt><strong>قيمتان</strong> — <code dir="ltr">padding: 10px 20px;</code></dt>
+        <dd>أعلى/أسفل 10، يمين/يسار 20.</dd>
+
+        <dt><strong>ثلاث قيم</strong> — <code dir="ltr">padding: 10px 20px 30px;</code></dt>
+        <dd>أعلى 10، يمين/يسار 20، أسفل 30.</dd>
+
+        <dt><strong>أربع قيم</strong> — <code dir="ltr">padding: 10px 20px 30px 40px;</code></dt>
+        <dd>أعلى، يمين، أسفل، يسار (باتجاه عقارب الساعة).</dd>
+      </dl>
+      <p>
+        <strong>ملاحظة:</strong> نفس المنطق ينطبق على <code>margin</code>.
+      </p>
+
+      <!-- صورة 3: الاختصارات -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح اختصارات padding وmargin بقيمة أو قيمتين أو ثلاث أو أربع"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- قيمة واحدة -->
+          <text x="560" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">10px</text>
+          <rect x="500" y="40" width="120" height="90" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="560" y="90" text-anchor="middle" font-size="20" font-weight="bold" fill="#1e3a8a">10</text>
+          <text x="560" y="116" text-anchor="middle" font-size="11" fill="#1e3a8a">كل الجهات</text>
+
+          <!-- قيمتان -->
+          <text x="380" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">10px 20px</text>
+          <rect x="320" y="40" width="120" height="90" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="380" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">10</text>
+          <text x="380" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">20</text>
+          <text x="380" y="122" text-anchor="middle" font-size="10" fill="#1e3a8a">ع/أ، ي/س</text>
+
+          <!-- ثلاث قيم -->
+          <text x="200" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">10px 20px 30px</text>
+          <rect x="140" y="40" width="120" height="90" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="200" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">10</text>
+          <text x="200" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">20</text>
+          <text x="200" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">30</text>
+
+          <!-- أربع قيم -->
+          <text x="75" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">10 20 30 40</text>
+          <rect x="20" y="40" width="110" height="90" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="75" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">10 (أعلى)</text>
+          <text x="75" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">20 (يمين)</text>
+          <text x="75" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">30 (أسفل)</text>
+          <text x="75" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">40 (يسار)</text>
+
+          <text x="320" y="170" text-anchor="middle" font-size="13" fill="#334155">ترتيب باتجاه عقارب الساعة: أعلى ← يمين ← أسفل ← يسار</text>
+
+          <rect x="20" y="194" width="600" height="52" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="216" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">نفس المنطق ينطبق على margin و padding</text>
+          <text x="320" y="236" text-anchor="middle" font-size="12" fill="#0f172a">اختصر في الكود، وافهم الاتجاهات</text>
+        </svg>
+        <figcaption>اختصارات padding وmargin.</figcaption>
+      </figure>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم نموذج الصندوق في كل مكان:</p>
+      <pre><code>*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+section {
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+pre {
+    padding: 16px 18px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+header {
+    padding: 28px 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}</code></pre>
+      <ul>
+        <li><strong><code dir="ltr">box-sizing: border-box</code></strong> على كل العناصر: عرض العنصر = ما تكتبه فعلًا.</li>
+        <li><strong>الحشو</strong> يخلق مساحة داخلية مريحة.</li>
+        <li><strong>الحدود</strong> تفصل العناصر بصريًا.</li>
+        <li><strong>الهوامش</strong> تفصل الأقسام عن بعضها.</li>
+      </ul>
+      <p>
+        لو لم نستخدم <code dir="ltr">border-box</code>، فإن <code dir="ltr">section</code> بعرض 100%
+        وحدود 1px وحشو 24px سيتجاوز الحاوية بمقدار 50px، ويظهر تمرير أفقي.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان أن الـ padding والـ border تُضاف إلى العرض:</strong> يظن أن <code dir="ltr">width: 100%</code> كافٍ، فيخرج العنصر عن الحاوية.</li>
+        <li><strong>عدم استخدام <code dir="ltr">box-sizing: border-box</code>:</strong> يجعل الحسابات صعبة في التصميم المتجاوب.</li>
+        <li><strong>الخلط بين padding وmargin:</strong> padding مساحة داخلية، margin مساحة خارجية. لا يتبادلان الأدوار.</li>
+        <li><strong>نسيان ترتيب القيم في الاختصار:</strong> <code dir="ltr">margin: 10px 20px 30px</code> يعني أعلى، يمين/يسار، أسفل. لا عكس.</li>
+        <li><strong>استخدام padding بدل margin للتوسيط:</strong> التوسيط الأفقي يكون بـ <code dir="ltr">margin: 0 auto</code> لا padding.</li>
+        <li><strong>الإفراط في القيم المختلطة:</strong> <code dir="ltr">margin: 10px 20px 30px 40px</code> صحيح، لكن إذا لم تتذكر الاتجاه، اكتب الاتجاه صراحةً.</li>
+        <li><strong>استخدام margin سالب بكثرة:</strong> قد يسبب مشاكل في التخطيط، وله استخدامات محددة.</li>
+        <li><strong>الاعتماد على القيم الافتراضية:</strong> بعض العناصر لها هوامش افتراضية (مثل h1، p)، فقد تحصل على مسافات غير متوقعة.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;div class="box"&gt;صندوق&lt;/div&gt;
+&lt;div class="box"&gt;صندوق آخر&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS:
+          <pre><code>.box {
+    width: 300px;
+    padding: 20px;
+    border: 4px solid #2563eb;
+    margin: 16px;
+    background: #dbeafe;
+}</code></pre>
+        </li>
+        <li>افتح أدوات المطوّر، واضغط على الصندوق، وشوف الأبعاد: العرض الفعلي 348px، وليس 300px.</li>
+        <li>أضف في أعلى CSS: <code dir="ltr">*, *::before, *::after { box-sizing: border-box; }</code>، وشغّل. الآن العرض 300px.</li>
+        <li>جرّب تغيير <code>padding</code> إلى <code dir="ltr">10px 30px</code> (يمين ويسار أكثر)، وشوف الفرق.</li>
+        <li>جرّب حذف <code>margin</code> ثم إعادته بقيمة سالبة <code dir="ltr">margin: -10px</code>، وشوف كيف يقترب العنصر من الذي فوقه.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: ثلاثة صناديق</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>ثلاثة صناديق <code>div</code> بـ <code dir="ltr">class="box"</code>، كل واحد بعرض 300px.</li>
+        <li>في كل صندوق: <code>h2</code> وفقرة.</li>
+        <li>الحشو: 20px. الحدود: 2px solid. الهامش: 16px. خلفية فاتحة.</li>
+        <li>في أعلى CSS: <code dir="ltr">*, *::before, *::after { box-sizing: border-box; }</code>.</li>
+        <li>تحقق من أدوات المطوّر أن عرض كل صندوق 300px بالضبط، لا 344.</li>
+        <li>احذف <code dir="ltr">box-sizing</code> مؤقتًا وشوف كيف يتغير الحجم.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    padding: 24px;
+}
+
+.box {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #2563eb;
+    margin: 16px 0;
+    background: #dbeafe;
+    border-radius: 8px;
+}
+
+.box h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.box p {
+    margin-bottom: 0;
+}</code></pre>
+        <pre><code>&lt;div class="box"&gt;
+  &lt;h2&gt;الصندوق الأول&lt;/h2&gt;
+  &lt;p&gt;هذا صندوق بعرض 300px بما فيها الحشو والحدود.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="box"&gt;
+  &lt;h2&gt;الصندوق الثاني&lt;/h2&gt;
+  &lt;p&gt;العرض الكلي 300px بفضل border-box.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="box"&gt;
+  &lt;h2&gt;الصندوق الثالث&lt;/h2&gt;
+  &lt;p&gt;جرّب حذف box-sizing ولاحظ الفرق.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>كل عنصر في CSS هو صندوق من أربع طبقات: <strong>content → padding → border → margin</strong>.</li>
+        <li><strong>padding</strong>: مساحة داخلية، تأخذ لون خلفية العنصر.</li>
+        <li><strong>border</strong>: إطار مرئي بين الحشو والهوامش.</li>
+        <li><strong>margin</strong>: مساحة خارجية، شفافة تمامًا.</li>
+        <li>افتراضيًا (<code dir="ltr">content-box</code>) الحشو والحدود تُضاف إلى العرض والارتفاع.</li>
+        <li><code dir="ltr">box-sizing: border-box</code> يجعل العرض والارتفاع يشملان الحشو والحدود، وهو المعيار الحديث.</li>
+        <li>الاختصارات: <code dir="ltr">padding: 10px 20px</code> يعني أعلى/أسفل 10، يمين/يسار 20.</li>
+        <li>افهم نموذج الصندوق جيدًا، فكل دروس التخطيط (Flexbox، Grid، position) مبنية عليه.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-17.html">الدرس السابق: vw وvh ودوال calc وclamp</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-19.html">الدرس التالي: الهوامش</a>
+    </nav>
+  </main>
+
+</body>
+</html>

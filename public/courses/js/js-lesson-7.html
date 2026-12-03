@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السابع: العمليات الحسابية</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-7">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السابع: العمليات الحسابية</h1>
+      <p class="lead">
+        JavaScript تقوم بالحساب كما تفعل الآلة الحاسبة، لكن مع ميزات إضافية. في هذا الدرس نتعلم
+        العمليات الأساسية: الجمع والطرح والضرب والقسمة، والباقي، والأس، والزيادة والنقصان،
+        وترتيب الأولوية، والمشكلة الشهيرة في حساب الأعداد العشرية.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="operators">
+      <h2>العمليات الأساسية</h2>
+      <dl>
+        <dt><code>+</code></dt>
+        <dd>جمع (أو دمج نصوص).</dd>
+
+        <dt><code>-</code></dt>
+        <dd>طرح.</dd>
+
+        <dt><code>*</code></dt>
+        <dd>ضرب.</dd>
+
+        <dt><code>/</code></dt>
+        <dd>قسمة.</dd>
+
+        <dt><code>%</code></dt>
+        <dd>الباقي بعد القسمة (Modulo).</dd>
+
+        <dt><code>**</code></dt>
+        <dd>الأس (الرفع لقوة).</dd>
+      </dl>
+      <pre><code>console.log(10 + 5);    // 15
+console.log(10 - 5);    // 5
+console.log(10 * 5);    // 50
+console.log(10 / 5);    // 2
+console.log(10 % 3);    // 1 (الباقي)
+console.log(2 ** 3);    // 8</code></pre>
+    </section>
+
+    <section id="plus">
+      <h2>علامة +: جمع أم دمج؟</h2>
+      <p>
+        <code>+</code> سلوكها يعتمد على أنواع المعاملات:
+      </p>
+      <ul>
+        <li><strong>رقم + رقم:</strong> جمع.</li>
+        <li><strong>نص + نص:</strong> دمج.</li>
+        <li><strong>نص + رقم:</strong> المتصفح يحوّل الرقم إلى نص ثم يدمج.</li>
+      </ul>
+      <pre><code>console.log(2 + 3);           // 5
+console.log("مرحبًا " + "ليلى"); // مرحبًا ليلى
+console.log("العدد: " + 5);    // العدد: 5
+console.log("5" + 3);          // 53 (نص)</code></pre>
+      <p>
+        <strong>تنبيه:</strong> لو حصلت على «53» بدل 8، فأنت تتعامل مع نص، ليس رقمًا.
+        استخدم <code dir="ltr">Number()</code> أو <code dir="ltr">parseInt()</code> للتحويل.
+      </p>
+    </section>
+
+    <section id="increment">
+      <h2>الزيادة والنقصان</h2>
+      <p>
+        <code dir="ltr">++</code> لزيادة 1، و<code dir="ltr">--</code> لنقص 1:
+      </p>
+      <pre><code>let count = 0;
+count++;
+console.log(count);   // 1
+
+count--;
+console.log(count);   // 0</code></pre>
+      <p>
+        يمكن كتابة <code dir="ltr">count += 1</code> بدلًا منها. ويمكن استخدام <code dir="ltr">+=</code>
+        و<code dir="ltr">-=</code> و<code dir="ltr">*=</code> و<code dir="ltr">/=</code> لعمليات مختصرة:
+      </p>
+      <pre><code>let x = 10;
+x += 5;      // 15
+x -= 3;      // 12
+x *= 2;      // 24
+x /= 4;      // 6</code></pre>
+    </section>
+
+    <section id="precedence">
+      <h2>ترتيب الأولوية</h2>
+      <p>
+        كما في الرياضيات:
+      </p>
+      <ol>
+        <li>الأقواس <code dir="ltr">()</code>.</li>
+        <li>الأس <code dir="ltr">**</code>.</li>
+        <li>الضرب والقسمة والباقي <code dir="ltr">* / %</code>.</li>
+        <li>الجمع والطرح <code dir="ltr">+ -</code>.</li>
+      </ol>
+      <pre><code>console.log(2 + 3 * 4);     // 14 (الضرب أولًا)
+console.log((2 + 3) * 4);   // 20 (الأقواس أولًا)
+console.log(2 ** 3 + 1);    // 9
+console.log(2 + 3 % 2);     // 3</code></pre>
+    </section>
+
+    <section id="floating">
+      <h2>المشكلة الشهيرة: الأعداد العشرية</h2>
+      <p>
+        JavaScript لا تمثل كل الأعداد العشرية بدقة (كما في لغات كثيرة)، فتحصل على نتائج غريبة:
+      </p>
+      <pre><code>console.log(0.1 + 0.2);    // 0.30000000000000004
+console.log(0.1 + 0.2 === 0.3);   // false</code></pre>
+      <p>
+        الحل: قرّب النتيجة عند الحاجة:
+      </p>
+      <pre><code>let result = 0.1 + 0.2;
+console.log(result.toFixed(2));  // "0.30"
+console.log(Number(result.toFixed(2))); // 0.3</code></pre>
+      <p>
+        أو اعمل بالأعداد الصحيحة (مثلًا بالسنتات بدل الجنيهات)، ثم اقسم في النهاية.
+      </p>
+    </section>
+
+    <section id="special">
+      <h2>قيم خاصة: Infinity و NaN</h2>
+      <pre><code>console.log(1 / 0);           // Infinity
+console.log(-1 / 0);          // -Infinity
+console.log(0 / 0);           // NaN
+
+console.log("نص" * 2);        // NaN
+console.log(Number.isNaN(NaN)); // true</code></pre>
+      <p>
+        <code>NaN</code> تعني «ليس رقمًا»، وتظهر عند عملية حسابية غير صالحة. استخدم
+        <code dir="ltr">Number.isNaN()</code> للتحقق (لا تقارن بـ NaN مباشرة، لأن <code>NaN === NaN</code> خطأ).
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مثال على أولويات العمليات الحسابية في JavaScript"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ترتيب الأولوية</text>
+
+          <g font-size="13" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="60" y="70">1. ( )</text>
+            <text x="60" y="94">2. **</text>
+            <text x="60" y="118">3. * / %</text>
+            <text x="60" y="142">4. + -</text>
+          </g>
+
+          <rect x="320" y="60" width="290" height="110" rx="8" fill="#ffffff" stroke="#475569"/>
+          <g font-size="13" fill="#0f172a" text-anchor="start" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="340" y="86">2 + 3 * 4</text>
+            <text x="340" y="110" fill="#166534">= 2 + 12</text>
+            <text x="340" y="134" fill="#166534">= 14</text>
+            <text x="340" y="158" fill="#9a3412">وليس 20</text>
+          </g>
+
+          <rect x="20" y="190" width="600" height="50" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">حاذر: 0.1 + 0.2 = 0.30000000000000004</text>
+          <text x="320" y="230" text-anchor="middle" font-size="11" fill="#713f12">استخدم toFixed() للتقريب</text>
+        </svg>
+        <figcaption>الأولوية والقيم العشرية.</figcaption>
+      </figure>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> نحسب نسبة تقدم القراءة:
+      </p>
+      <pre><code>const max = document.documentElement.scrollHeight - window.innerHeight;
+const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+bar.style.width = Math.min(100, Math.max(0, percent)) + '%';</code></pre>
+      <p>
+        العمليات هنا بسيطة: طرح، قسمة، ضرب في 100، ثم تقييد القيمة بين 0 و100.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين + للجمع والدمج:</strong> <code dir="ltr">"5" + 3 = "53"</code>.</li>
+        <li><strong>توقع دقة الأعداد العشرية:</strong> <code dir="ltr">0.1 + 0.2 !== 0.3</code>.</li>
+        <li><strong>مقارنة NaN بـ NaN:</strong> النتيجة دائمًا false. استخدم <code dir="ltr">Number.isNaN</code>.</li>
+        <li><strong>نسيان أولوية العمليات:</strong> قد تحصل على نتيجة غير متوقعة.</li>
+        <li><strong>القسمة على صفر:</strong> تعطي <code>Infinity</code>، لا خطأً.</li>
+        <li><strong>استخدام <code dir="ltr">++</code> في تعبيرات معقدة:</strong> قد يسبب سلوكًا غير واضح. اكتب <code dir="ltr">count += 1</code>.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>في Console: <code dir="ltr">2 + 3 * 4</code>، ثم <code dir="ltr">(2 + 3) * 4</code>.</li>
+        <li>جرّب <code dir="ltr">"5" + 3</code>، ثم <code dir="ltr">5 + 3</code>.</li>
+        <li>جرّب <code dir="ltr">0.1 + 0.2</code>، ثم <code dir="ltr">(0.1 + 0.2).toFixed(2)</code>.</li>
+        <li>جرّب <code dir="ltr">let x = 5; x++; x;</code>.</li>
+        <li>جرّب <code dir="ltr">10 % 3</code> و<code dir="ltr">2 ** 4</code>.</li>
+        <li>جرّب <code dir="ltr">1 / 0</code>، ثم <code dir="ltr">0 / 0</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: حساب فاتورة</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">const price = 99.99;</code>.</li>
+        <li>عرّف <code dir="ltr">const quantity = 3;</code>.</li>
+        <li>احسب المجموع.</li>
+        <li>أضف 15% ضريبة.</li>
+        <li>اطبع النتيجة بـ <code dir="ltr">toFixed(2)</code>.</li>
+        <li>جرّب الحساب مع <code dir="ltr">0.1 + 0.2</code> لملاحظة الأعداد العشرية.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const price = 99.99;
+const quantity = 3;
+const subtotal = price * quantity;
+const tax = subtotal * 0.15;
+const total = subtotal + tax;
+console.log(total.toFixed(2));   // 344.97</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>العمليات: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> <code>**</code>.</li>
+        <li><code>+</code> بين نص ورقم = دمج؛ بين رقمين = جمع.</li>
+        <li><code dir="ltr">++</code> و<code dir="ltr">--</code> للزيادة والنقصان، و<code dir="ltr">+=</code> و<code dir="ltr">-=</code> للاختصار.</li>
+        <li>الأولوية: أقواس ← أس ← ضرب/قسمة ← جمع/طرح.</li>
+        <li>الأعداد العشرية غير دقيقة في JavaScript، استخدم <code dir="ltr">toFixed()</code>.</li>
+        <li><code>Infinity</code> عند القسمة على صفر، و<code>NaN</code> عند عملية غير صالحة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-6.html">الدرس السابق: الصياغة والتعليقات</a>
+       <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-8.html">الدرس التالي: عمليات المقارنة</a>
+    </nav>
+  </main>
+</body>
+</html>

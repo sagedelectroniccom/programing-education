@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السبعون: مشروع تطبيق يقرأ من API</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-70">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السبعون: مشروع تطبيق يقرأ من API</h1>
+      <p class="lead">
+        مشروع كامل يجمع ما تعلمناه: fetch، async/await، معالجة الأخطاء، عرض البيانات،
+        فلترة، وحالات الواجهة. سنبني تطبيقًا يقرأ بيانات المستخدمين من jsonplaceholder
+        ويعرضهم مع بحث.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ماذا سنبني؟</h2>
+      <ul>
+        <li>حقل بحث أعلى الصفحة.</li>
+        <li>قائمة مستخدمين كبطاقات.</li>
+        <li>حالة تحميل أثناء الجلب.</li>
+        <li>حالة فارغة عند عدم وجود نتائج.</li>
+        <li>حالة خطأ مع زر إعادة المحاولة.</li>
+        <li>Debounce للبحث.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل (HTML)</h2>
+      <pre><code>&lt;div id="app"&gt;
+  &lt;input type="search" id="search" placeholder="ابحث بالاسم..." aria-label="بحث"&gt;
+  &lt;div id="status" aria-live="polite"&gt;&lt;/div&gt;
+  &lt;div id="users"&gt;&lt;/div&gt;
+  &lt;button id="retry" hidden&gt;إعادة المحاولة&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>#app { max-width: 800px; margin: 40px auto; padding: 20px; }
+#search { width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+#users { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.user-card { padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.user-card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.user-card p { margin: 0; color: #666; font-size: 0.9rem; }
+#status { min-height: 1.2em; color: #666; }
+#retry { margin-top: 12px; padding: 8px 16px; border: 0; background: #2563eb; color: #fff; border-radius: 6px; cursor: pointer; }</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق (JavaScript)</h2>
+      <pre><code>const search = document.getElementById("search");
+const status = document.getElementById("status");
+const users = document.getElementById("users");
+const retry = document.getElementById("retry");
+
+let allUsers = [];
+
+async function loadUsers() {
+  status.textContent = "جارٍ التحميل...";
+  users.innerHTML = "";
+  retry.hidden = true;
+
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    allUsers = await res.json();
+    status.textContent = "";
+    render(allUsers);
+  } catch (e) {
+    status.textContent = "تعذّر تحميل البيانات.";
+    retry.hidden = false;
+    console.error(e);
+  }
+}
+
+function render(list) {
+  if (!list.length) {
+    status.textContent = "لا نتائج مطابقة.";
+    users.innerHTML = "";
+    return;
+  }
+  status.textContent = "";
+  users.innerHTML = list.map(u => `
+    &lt;div class="user-card"&gt;
+      &lt;h3&gt;${escapeHtml(u.name)}&lt;/h3&gt;
+      &lt;p&gt;${escapeHtml(u.email)}&lt;/p&gt;
+    &lt;/div&gt;
+  `).join("");
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;amp;")
+    .replace(/&lt;/g, "&amp;lt;")
+    .replace(/&gt;/g, "&amp;gt;")
+    .replace(/"/g, "&amp;quot;")
+    .replace(/'/g, "&amp;#39;");
+}
+
+let timer;
+search.addEventListener("input", e => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const q = e.target.value.toLowerCase().trim();
+    const filtered = allUsers.filter(u => u.name.toLowerCase().includes(q));
+    render(filtered);
+  }, 300);
+});
+
+retry.addEventListener("click", loadUsers);
+
+loadUsers();</code></pre>
+    </section>
+
+    <section id="extend">
+      <h2>إضافات ممكنة</h2>
+      <ul>
+        <li>عرض تفاصيل المستخدم عند النقر.</li>
+        <li>ترتيب حسب الاسم.</li>
+        <li>تصفية حسب المدينة.</li>
+        <li>تحميل المزيد (pagination).</li>
+        <li>حفظ آخر بحث في sessionStorage.</li>
+        <li>الوضع الداكن.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>عدم escapeHtml:</strong> XSS.</li>
+        <li><strong>نسيان debounce:</strong> طلبات متكررة أو تحديث متكرر.</li>
+        <li><strong>عدم عرض حالة التحميل:</strong> المستخدم لا يدري.</li>
+        <li><strong>نسيان زر إعادة المحاولة:</strong> تجربة سيئة.</li>
+        <li><strong>حالة فارغة سيئة:</strong> شاشة فارغة بدون رسالة.</li>
+        <li><strong>الاعتماد على API قد يفشل:</strong> عالج الأخطاء.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>أنشئ المشروع كما هو موضح.</li>
+        <li>شغّله، وشوف المستخدمين.</li>
+        <li>جرّب البحث.</li>
+        <li>جرّب إيقاف الإنترنت (DevTools > Network > Offline) لرؤية حالة الخطأ.</li>
+        <li>جرّب كلمة غير موجودة، لاحظ الحالة الفارغة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تطوير التطبيق</h2>
+      <p>أضف:</p>
+      <ol>
+        <li>عرض تفاصيل أكثر (phone، website).</li>
+        <li>زر "عرض المزيد" يحمّل مستخدمين آخرين (من API آخر).</li>
+        <li>حفظ آخر بحث في sessionStorage.</li>
+        <li>ترتيب أبجدي بأزرار.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل (جزئي)</summary>
+        <pre><code>// تفاصيل أكثر:
+`&lt;p&gt;${escapeHtml(u.email)}&lt;/p&gt;
+&lt;p&gt;${escapeHtml(u.phone)}&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://${u.website}"&gt;${escapeHtml(u.website)}&lt;/a&gt;&lt;/p&gt;`
+
+// حفظ البحث:
+search.value = sessionStorage.getItem("lastSearch") || "";
+search.addEventListener("input", () => {
+  sessionStorage.setItem("lastSearch", search.value);
+});</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>مشروع كامل يجمع fetch، async/await، والواجهة.</li>
+        <li>حالات: تحميل، خطأ، فارغ، نجاح.</li>
+        <li>بحث مع debounce.</li>
+        <li>عرض آمن بـ escapeHtml.</li>
+        <li>زر إعادة محاولة.</li>
+        <li>قابل للتوسّع بسهولة.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-69.html">الدرس السابق: التعامل مع بيانات API</a>
+       <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="js-lesson-71.html">الدرس التالي: Modules</a>
+    </nav>
+  </main>
+</body>
+</html>

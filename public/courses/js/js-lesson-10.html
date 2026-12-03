@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس العاشر: تحويل الأنواع</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-10">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس العاشر: تحويل الأنواع</h1>
+      <p class="lead">
+        في JavaScript يمكن تحويل القيم من نوع إلى آخر: نص إلى رقم، رقم إلى نص، أي قيمة إلى boolean.
+        هذا التحويل ضروري في النماذج (القيم تصل كنصوص) وفي المعالجة. نتعلم التحويل اليدوي (Explicit)
+        والتحويل التلقائي (Implicit)، وأشهر الأخطاء الناتجة عنه.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="explicit">
+      <h2>التحويل اليدوي (Explicit)</h2>
+      <p>
+        نطلب التحويل صراحة، فنضمن النتيجة:
+      </p>
+      <dl>
+        <dt><code dir="ltr">Number()</code></dt>
+        <dd>تحويل إلى رقم.</dd>
+
+        <dt><code dir="ltr">String()</code></dt>
+        <dd>تحويل إلى نص.</dd>
+
+        <dt><code dir="ltr">Boolean()</code></dt>
+        <dd>تحويل إلى true/false.</dd>
+
+        <dt><code dir="ltr">parseInt()</code> و<code dir="ltr">parseFloat()</code></dt>
+        <dd>قراءة رقم من نص.</dd>
+      </dl>
+    </section>
+
+    <section id="to-number">
+      <h2>التحويل إلى رقم</h2>
+      <pre><code>Number("42");          // 42
+Number("3.14");        // 3.14
+Number("");            // 0
+Number("  42  ");      // 42
+Number("42abc");       // NaN
+Number(true);          // 1
+Number(false);         // 0
+Number(null);          // 0
+Number(undefined);     // NaN</code></pre>
+      <p>
+        <strong>parseInt</strong> و<strong>parseFloat</strong> يقرآن الرقم من بداية النص:
+      </p>
+      <pre><code>parseInt("42px");       // 42
+parseInt("3.99");       // 3
+parseFloat("3.99");     // 3.99
+parseInt("abc123");     // NaN</code></pre>
+      <p>
+        <strong>الفرق:</strong> <code dir="ltr">Number</code> صارم (يرفض النص المخلوط)،
+        <code dir="ltr">parseInt</code> و<code dir="ltr">parseFloat</code> يقرآن ما يستطيعان.
+      </p>
+
+      <h3>التحقق من NaN</h3>
+      <pre><code>Number.isNaN(NaN);        // true
+Number.isNaN(42);         // false
+Number.isNaN("نص");       // false (لأنه ليس NaN)
+isNaN("نص");              // true (لأنه يحوّل ثم يفحص)
+</code></pre>
+      <p>
+        استخدم <code dir="ltr">Number.isNaN()</code> للتحقق الدقيق.
+      </p>
+    </section>
+
+    <section id="to-string">
+      <h2>التحويل إلى نص</h2>
+      <pre><code>String(42);         // "42"
+String(true);       // "true"
+String(null);       // "null"
+String([1, 2]);     // "1,2"
+String({a: 1});     // "[object Object]"
+
+(42).toString();    // "42"
+true.toString();    // "true"</code></pre>
+      <p>
+        <strong>تنبيه:</strong> كائن عادي يتحول إلى <code dir="ltr">[object Object]</code>،
+        وليس شيئًا مفيدًا. استخدم <code dir="ltr">JSON.stringify()</code> إذا أردت النص بصيغة مفهومة:
+      </p>
+      <pre><code>JSON.stringify({a: 1});   // '{"a":1}'
+JSON.stringify([1, 2]);   // '[1,2]'</code></pre>
+    </section>
+
+    <section id="to-boolean">
+      <h2>التحويل إلى boolean</h2>
+      <p>
+        يتبع قواعد Truthy/Falsy:
+      </p>
+      <pre><code>Boolean(1);          // true
+Boolean(0);          // false
+Boolean("مرحبًا");   // true
+Boolean("");         // false
+Boolean(null);       // false
+Boolean(undefined);  // false
+Boolean(NaN);        // false
+Boolean([]);         // true
+Boolean({});         // true</code></pre>
+    </section>
+
+    <section id="implicit">
+      <h2>التحويل التلقائي (Implicit)</h2>
+      <p>
+        JavaScript تحوّل تلقائيًا في بعض السياقات:
+      </p>
+      <pre><code>"5" + 3;      // "53" (تحويل الرقم إلى نص)
+"5" - 3;      // 2    (تحويل النص إلى رقم)
+"5" * 2;      // 10
+true + 1;     // 2
+null + 1;     // 1
+undefined + 1; // NaN
+
+if ("نص") { } // تحويل تلقائي إلى true
+</code></pre>
+      <p>
+        هذا يسبب مفاجآت كثيرة. <strong>الحل:</strong> حوّل يدويًا قبل العمليات.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="أمثلة على التحويل التلقائي: جمع نص ورقم يعطي دمج، وطرح يعطي حسابًا"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">التحويل التلقائي</text>
+
+          <rect x="330" y="46" width="290" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="475" y="76" text-anchor="middle" font-size="14" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">"5" + 3 = "53"</text>
+          <text x="475" y="106" text-anchor="middle" font-size="12" fill="#1e3a8a">+ مع نص = دمج</text>
+
+          <rect x="330" y="140" width="290" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="475" y="170" text-anchor="middle" font-size="14" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">"5" - 3 = 2</text>
+          <text x="475" y="200" text-anchor="middle" font-size="12" fill="#166534">- لا تعمل مع النص، فيحوّل الرقم</text>
+
+          <rect x="20" y="46" width="290" height="174" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="165" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">الدرس</text>
+          <text x="165" y="106" text-anchor="middle" font-size="12" fill="#0f172a">حوّل يدويًا قبل العمليات</text>
+          <text x="165" y="130" text-anchor="middle" font-size="12" fill="#0f172a">Number() للنص الرقمي</text>
+          <text x="165" y="154" text-anchor="middle" font-size="12" fill="#0f172a">String() للأرقام</text>
+          <text x="165" y="178" text-anchor="middle" font-size="12" fill="#0f172a">Boolean() للشروط</text>
+          <text x="165" y="202" text-anchor="middle" font-size="12" fill="#0f172a">parseInt/parseFloat للنصوص المخلوطة</text>
+        </svg>
+        <figcaption>التحويل التلقائي قد يخدعك، حوّل يدويًا.</figcaption>
+      </figure>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code> عندما نقرأ قيمة من حقل نموذج، تأتي دائمًا كنص. نحولها عند الحاجة:
+      </p>
+      <pre><code>const value = input.value;            // نص دائمًا
+const number = Number(value);         // تحويل إلى رقم
+const text = String(value).trim();    // نص منظّف</code></pre>
+      </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الاعتماد على التحويل التلقائي:</strong> يسبب نتائج غريبة.</li>
+        <li><strong>نسيان أن قيم الحقول نصوص:</strong> <code dir="ltr">"5" + 3</code> = <code dir="ltr">"53"</code>.</li>
+        <li><strong>مقارنة NaN بالمساواة:</strong> استخدم <code dir="ltr">Number.isNaN()</code>.</li>
+        <li><strong>الخلط بين parseInt وNumber:</strong> parseInt يقرأ ما يستطيع، Number صارم.</li>
+        <li><strong>تحويل الكائن بـ String():</strong> النتيجة <code dir="ltr">[object Object]</code>، استخدم JSON.stringify.</li>
+        <li><strong>الظن أن Boolean("false") = false:</strong> النص "false" غير فارغ، فهو Truthy!</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب <code dir="ltr">Number("42")</code>، ثم <code dir="ltr">Number("42abc")</code>.</li>
+        <li>جرّب <code dir="ltr">parseInt("42px")</code>، ثم <code dir="ltr">parseFloat("3.14abc")</code>.</li>
+        <li>جرّب <code dir="ltr">String(42)</code>.</li>
+        <li>جرّب <code dir="ltr">Boolean("false")</code>، لاحظ النتيجة.</li>
+        <li>جرّب <code dir="ltr">"5" + 3</code>، ثم <code dir="ltr">Number("5") + 3</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: حاسبة عمر</h2>
+      <p>في Console:</p>
+      <ol>
+        <li>عرّف <code dir="ltr">const birthYearStr = "2005";</code>.</li>
+        <li>حوّلها إلى رقم بـ <code dir="ltr">Number()</code>.</li>
+        <li>اطرح من 2026 لتحسب العمر.</li>
+        <li>اطبع النتيجة.</li>
+        <li>جرّب بدون تحويل: <code dir="ltr">2026 - birthYearStr</code>، وشوف النتيجة، وفسّرها.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const birthYearStr = "2005";
+const birthYear = Number(birthYearStr);
+const age = 2026 - birthYear;
+console.log(age);   // 21
+
+// بدون تحويل: 2026 - "2005" = 21 (لأن - تحوّل النص تلقائيًا)
+// لكن "2005" + 1 = "20051" (دمج)
+</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code dir="ltr">Number()</code> لتحويل صارم إلى رقم.</li>
+        <li><code dir="ltr">parseInt()</code> و<code dir="ltr">parseFloat()</code> لقراءة رقم من نص مخلوط.</li>
+        <li><code dir="ltr">String()</code> لتحويل إلى نص.</li>
+        <li><code dir="ltr">Boolean()</code> لتحويل إلى true/false بحسب Truthy/Falsy.</li>
+        <li>التحويل التلقائي يحدث في بعض السياقات، لكنه يسبب مفاجآت.</li>
+        <li>قيم الحقول دائمًا نصوص، حوّلها قبل العمليات.</li>
+        <li><code dir="ltr">Number.isNaN()</code> للتحقق من NaN.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-9.html">الدرس السابق: العمليات المنطقية</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-11.html">الدرس التالي: الإدخال والإخراج</a>
+    </nav>
+  </main>
+</body>
+</html>

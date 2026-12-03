@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثامن والأربعون: classList</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-48">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثامن والأربعون: classList</h1>
+      <p class="lead">
+        <code>classList</code> أداة قوية للتعامل مع classes العنصر: إضافة، إزالة، تبديل، وفحص.
+        هي الطريقة الحديثة لتغيير الأنماط والسلوك من JavaScript، بدلًا من تعديل
+        <code>className</code> أو <code>style</code> مباشرة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="methods">
+      <h2>أساليب classList</h2>
+      <pre><code>const el = document.querySelector(".box");
+
+el.classList.add("active");             // إضافة
+el.classList.remove("hidden");          // إزالة
+el.classList.toggle("open");            // تبديل (يضيف إن لم توجد، يحذف إن وجدت)
+el.classList.contains("active");        // هل موجودة؟
+
+el.classList.replace("old", "new");     // استبدال</code></pre>
+      <ul>
+        <li>يمكن إضافة/إزالة عدة classes بوسائط متعددة: <code dir="ltr">add("a", "b")</code>.</li>
+        <li>يمكن تمرير المتغيرات: <code dir="ltr">add(userClass)</code>.</li>
+        <li>تعمل على العنصر نفسه، لا على أبنائه.</li>
+      </ul>
+    </section>
+
+    <section id="toggle">
+      <h2>toggle: التبديل</h2>
+      <p>
+        <code>toggle</code> مفيدة جدًا للتبديل بين حالتين (مثل: فتح/إغلاق قائمة):
+      </p>
+      <pre><code>el.classList.toggle("open");
+
+// مع قوة إجبارية:
+el.classList.toggle("active", true);    // يضيف دائمًا
+el.classList.toggle("active", false);   // يحذف دائمًا
+el.classList.toggle("active", condition); // حسب شرط</code></pre>
+    </section>
+
+    <section id="example">
+      <h2>مثال: قائمة منسدلة</h2>
+      <pre><code>&lt;button id="menu-btn"&gt;القائمة&lt;/button&gt;
+&lt;nav id="menu" class="menu"&gt;
+  ...
+&lt;/nav&gt;
+
+&lt;style&gt;
+  .menu { display: none; }
+  .menu.open { display: block; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("menu");
+
+  btn.addEventListener("click", () =&gt; {
+    menu.classList.toggle("open");
+  });
+&lt;/script&gt;</code></pre>
+      <p>
+        النتيجة: عند كل ضغطة، تفتح/تُغلق القائمة.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح classList.toggle بين فتح وإغلاق"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">classList.toggle</text>
+
+          <rect x="330" y="56" width="280" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="470" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">قبل</text>
+          <text x="470" y="114" text-anchor="middle" font-size="12" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">class="menu"</text>
+          <text x="470" y="138" text-anchor="middle" font-size="11" fill="#1e3a8a">display: none</text>
+
+          <rect x="30" y="56" width="280" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="170" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">بعد</text>
+          <text x="170" y="114" text-anchor="middle" font-size="12" fill="#0f172a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">class="menu open"</text>
+          <text x="170" y="138" text-anchor="middle" font-size="11" fill="#166534">display: block</text>
+
+          <text x="320" y="196" text-anchor="middle" font-size="12" fill="#334155">toggle يُضيف إذا لم توجد، يحذف إذا وجدت</text>
+        </svg>
+        <figcaption>toggle: تبديل حالة.</figcaption>
+      </figure>
+    </section>
+
+    <section id="with-css">
+      <h2>مع CSS: فصل الأنماط عن المنطق</h2>
+      <p>
+        أفضل ممارسة: حدد classes في CSS، واستخدم classList من JavaScript للتحكم:
+      </p>
+      <pre><code>/* CSS */
+.card { padding: 20px; transition: box-shadow 0.3s; }
+.card.highlighted { box-shadow: 0 0 0 3px gold; }
+.card.hidden { display: none; }</code></pre>
+      <pre><code>// JavaScript
+card.classList.add("highlighted");
+card.classList.toggle("hidden");</code></pre>
+      <p>
+        هذا يبقي التصميم في CSS، والمنطق في JavaScript. أسهل في الصيانة والتطوير.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>:
+      </p>
+      <pre><code>btn.classList.add('copied');
+option.classList.add('correct');
+option.classList.add('wrong');
+a.classList.toggle('active', isCurrentSection);</code></pre>
+      </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام className بدل classList:</strong> className يعيد كتابة كل الـ classes.</li>
+        <li><strong>توقع أن toggle تعيد القيمة السابقة:</strong> تُرجع الحالة الجديدة (true إذا موجودة الآن).</li>
+        <li><strong>نسيان أن classList تخص العنصر، لا أبناءه:</strong> استخدم querySelectorAll.</li>
+        <li><strong>استخدام classList مع النصوص:</strong> هي للعناصر فقط.</li>
+        <li><strong>الإفراط في التعديل على DOM داخل حلقات:</strong> أداء أقل.</li>
+        <li><strong>تعديل classList دون وجود class مقابل في CSS:</strong> لا تأثير بصري.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>اختر عنصرًا، وأضف له class.</li>
+        <li>أزل class.</li>
+        <li>جرّب toggle.</li>
+        <li>جرّب contains.</li>
+        <li>اربطها بحدث نقر لتبديل حالة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: زر تبديل</h2>
+      <p>أنشئ زرًا، وعند النقر عليه:</p>
+      <ol>
+        <li>بدّل class "active" على الزر.</li>
+        <li>أضف أو أزل class "highlight" على فقرة.</li>
+        <li>تحقق من وجود class بـ contains.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;button id="btn"&gt;تبديل&lt;/button&gt;
+&lt;p id="text"&gt;فقرة&lt;/p&gt;
+
+&lt;style&gt;
+  #btn.active { background: green; color: white; }
+  #text.highlight { background: yellow; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  const btn = document.getElementById("btn");
+  const text = document.getElementById("text");
+
+  btn.addEventListener("click", () => {
+    btn.classList.toggle("active");
+    text.classList.toggle("highlight");
+    console.log(btn.classList.contains("active"));
+  });
+&lt;/script&gt;</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>classList.add/remove/toggle/contains/replace</code>.</li>
+        <li>toggle يضيف إن لم توجد، يحذف إن وجدت.</li>
+        <li>يُفضّل classList على style وclassName.</li>
+        <li>classList تفصل المنطق (JavaScript) عن العرض (CSS).</li>
+        <li>الـ classes يجب أن تكون معرّفة في CSS لتعمل.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-47.html">الدرس السابق: تعديل الخصائص والأنماط</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-49.html">الدرس التالي: إنشاء العناصر وإضافتها</a>
+    </nav>
+  </main>
+</body>
+</html>

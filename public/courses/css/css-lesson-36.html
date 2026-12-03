@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس السادس والثلاثون: Grid: الأساسيات</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-36">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس السادس والثلاثون: Grid: الأساسيات</h1>
+      <p class="lead">
+        Flexbox يوزّع العناصر في اتجاه واحد (صف أو عمود). Grid يبني تخطيطًا في <strong>اتجاهين معًا</strong>:
+        أعمدة وصفوف، ويضع العناصر في خلايا محددة. في هذا الدرس نتعلم أساسيات Grid:
+        تفعيله، تعريف الأعمدة والصفوف، والمسافات. وهو أداة التخطيط الأشمل في CSS الحديث.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- ما هو -->
+    <section id="what">
+      <h2>ما هو CSS Grid؟</h2>
+      <p>
+        Grid نظام تخطيط <strong>ثنائي الأبعاد</strong>: نُعرّف شبكة من الأعمدة والصفوف، ثم نضع العناصر
+        في خلاياها. يفعّل بوضع <code dir="ltr">display: grid</code> على الحاوية.
+      </p>
+      <pre><code>.container {
+    display: grid;
+}</code></pre>
+      <p>
+        بمجرد تفعيله، تصبح الحاوية <strong>grid container</strong>، وأبناؤها <strong>grid items</strong>.
+        ونتحكم في الأعمدة والصفوف والمسافات على الحاوية.
+      </p>
+    </section>
+
+    <!-- الأعمدة -->
+    <section id="columns">
+      <h2>تعريف الأعمدة: grid-template-columns</h2>
+      <p>
+        نحدد عدد الأعمدة وعرض كل منها:
+      </p>
+      <pre><code>.grid-3 {
+    display: grid;
+    grid-template-columns: 200px 200px 200px;
+}
+
+/* ثلاثة أعمدة متساوية */
+.grid-3-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* مثال شائع: شريط جانبي + محتوى */
+.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+}</code></pre>
+      <p>
+        الوحدة <code dir="ltr">fr</code> (Fraction) تعني «جزء من المساحة المتبقية». وهي الأداة السحرية
+        في Grid: تجعل الأعمدة تتقاسم العرض المتاح بنسب.
+      </p>
+
+      <!-- صورة 1: grid-template-columns -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح grid-template-columns: ثلاثة أعمدة متساوية بـ 1fr"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">grid-template-columns: 1fr 1fr 1fr;</text>
+
+          <rect x="20" y="50" width="600" height="160" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+
+          <rect x="30" y="60" width="186" height="140" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="123" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">1fr</text>
+
+          <rect x="226" y="60" width="186" height="140" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="319" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">1fr</text>
+
+          <rect x="422" y="60" width="186" height="140" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="515" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">1fr</text>
+
+          <text x="320" y="236" text-anchor="middle" font-size="12" fill="#334155">ثلاثة أعمدة تتقاسم العرض المتاح بالتساوي</text>
+        </svg>
+        <figcaption>ثلاثة أعمدة بـ 1fr لكل واحد.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الصفوف -->
+    <section id="rows">
+      <h2>تعريف الصفوف: grid-template-rows</h2>
+      <p>
+        نحدد ارتفاع كل صف. لو لم نحدد، تُنشأ الصفوف تلقائيًا بحسب المحتوى:
+      </p>
+      <pre><code>.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100px 200px;
+}</code></pre>
+      <p>
+        يمكن أن يكون الارتفاع بـ <code dir="ltr">fr</code> أو <code dir="ltr">auto</code> أو px:
+      </p>
+      <pre><code>grid-template-rows: auto auto;       /* بحسب المحتوى */
+grid-template-rows: 1fr 2fr;         /* نسبة */
+grid-template-rows: minmax(100px, auto);  /* حد أدنى مع تمدد */
+</code></pre>
+    </section>
+
+    <!-- gap -->
+    <section id="gap">
+      <h2>المسافة: gap</h2>
+      <p>
+        بين الخلايا نضع مسافة موحدة:
+      </p>
+      <pre><code>.grid {
+    display: grid;
+    gap: 16px;              /* مسافة عمودية وأفقية */
+    gap: 12px 24px;         /* صفوف، أعمدة */
+    row-gap: 12px;          /* بين الصفوف فقط */
+    column-gap: 24px;       /* بين الأعمدة فقط */
+}</code></pre>
+      <p>
+        هذه المسافة أنظف بكثير من الهوامش بين العناصر. تجعل تصميم الشبكات بسيطًا.
+      </p>
+    </section>
+
+    <!-- repeat وauto-fit -->
+    <section id="repeat">
+      <h2>تكرار الأعمدة: repeat() وauto-fit</h2>
+      <p>
+        بدلًا من كتابة <code dir="ltr">1fr 1fr 1fr</code>، استخدم <code dir="ltr">repeat()</code>:
+      </p>
+      <pre><code>grid-template-columns: repeat(3, 1fr);
+grid-template-columns: repeat(4, 200px);</code></pre>
+
+      <h3>شبكات متجاوبة تلقائيًا</h3>
+      <p>
+        مع <code dir="ltr">auto-fit</code> و<code dir="ltr">minmax()</code>، تصبح الشبكة متجاوبة دون media queries:
+      </p>
+      <pre><code>.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}</code></pre>
+      <ul>
+        <li><strong><code dir="ltr">auto-fit</code></strong>: عدد الأعمدة يتحدد تلقائيًا بحسب المساحة.</li>
+        <li><strong><code dir="ltr">minmax(200px, 1fr)</code></strong>: كل عمود بين 200px (حد أدنى) و1fr (يتمدد).</li>
+      </ul>
+      <p>
+        النتيجة: كلما ضاقت الشاشة، قلّ عدد الأعمدة، وكل عمود يحافظ على عرضه الأدنى. هذه الوصفة هي
+        عماد معظم شبكات البطاقات والمعارض.
+      </p>
+
+      <!-- صورة 2: auto-fit -->
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="repeat auto-fit minmax: شاشة عريضة بأربعة أعمدة، وشاشة ضيقة بعمودين"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">repeat(auto-fit, minmax(200px, 1fr))</text>
+
+          <!-- شاشة كبيرة -->
+          <rect x="20" y="44" width="600" height="70" fill="#ffffff" stroke="#94a3b8"/>
+          <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+            <rect x="24" y="48" width="145" height="62"/>
+            <rect x="174" y="48" width="145" height="62"/>
+            <rect x="324" y="48" width="145" height="62"/>
+            <rect x="474" y="48" width="142" height="62"/>
+          </g>
+          <text x="320" y="130" text-anchor="middle" font-size="11" fill="#475569">شاشة عريضة → 4 أعمدة</text>
+
+          <!-- شاشة صغيرة -->
+          <rect x="140" y="146" width="360" height="60" fill="#ffffff" stroke="#94a3b8"/>
+          <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.5">
+            <rect x="144" y="150" width="173" height="52"/>
+            <rect x="323" y="150" width="173" height="52"/>
+          </g>
+          <text x="320" y="218" text-anchor="middle" font-size="11" fill="#475569">شاشة ضيقة → 2 أعمدة</text>
+        </svg>
+        <figcaption>auto-fit يتكيف تلقائيًا مع عرض الشاشة.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الفرق عن flexbox -->
+    <section id="flex-vs-grid">
+      <h2>الفرق عن Flexbox</h2>
+      <ul>
+        <li><strong>Flexbox</strong>: تخطيط أحادي الاتجاه (صف أو عمود). ممتاز لتوزيع عناصر في سطر أو عمود، وشريط التنقل، والأزرار.</li>
+        <li><strong>Grid</strong>: تخطيط ثنائي (صفوف وأعمدة). ممتاز للصفحة كاملة، وشبكات البطاقات، واللوحات (dashboards).</li>
+      </ul>
+      <p>
+        في المشاريع الحقيقية نستخدمهما معًا: Grid للهيكل العام، وFlexbox للعناصر داخله.
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>Grid مفيد في هذا الموقع في:</p>
+      <pre><code>.quiz-options {
+    display: grid;
+    gap: 8px;
+}</code></pre>
+      <p>
+        خيارات الكويز مرتّبة عموديًا بمسافات متساوية. ولو أردنا لاحقًا عرضها في عمودين على الشاشات الكبيرة:
+      </p>
+      <pre><code>@media (min-width: 600px) {
+    .quiz-options {
+        grid-template-columns: 1fr 1fr;
+    }
+}</code></pre>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان أن <code dir="ltr">fr</code> نسبة لا وحدة قياس:</strong> <code dir="ltr">1fr</code> تعني «حصة» لا «1 بكسل».</li>
+        <li><strong>الاعتماد على auto-fit دون minmax:</strong> قد تصبح الأعمدة صغيرة جدًا.</li>
+        <li><strong>الخلط بين Grid وFlexbox:</strong> Grid ثنائي، Flex أحادي. لا تستخدم Grid لكل شيء.</li>
+        <li><strong>إفراط في تعريف الصفوف:</strong> دع المتصفح يولّدها تلقائيًا بحسب المحتوى إلا إذا احتجت.</li>
+        <li><strong>إهمال <code>gap</code>:</strong> فيبدو التصميم مزدحمًا.</li>
+        <li><strong>نسيان أن العناصر التي تخرج من عدد الخلايا تُضاف صفوفًا جديدة تلقائيًا.</strong></li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>
+          ضع:
+          <pre><code>&lt;div class="grid"&gt;
+  &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr 1fr; } .grid &gt; div { background: #dbeafe; padding: 24px; text-align: center; }</code>.</li>
+        <li>جرّب <code dir="ltr">grid-template-columns: 200px 1fr;</code>، وشوف كيف يتوزع.</li>
+        <li>جرّب <code dir="ltr">repeat(auto-fit, minmax(150px, 1fr))</code>، وصغّر النافذة.</li>
+        <li>جرّب <code dir="ltr">grid-template-rows: 100px auto;</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: معرض بطاقات</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>حاوية <code>div.gallery</code>.</li>
+        <li>ستة أبناء (بطاقات).</li>
+        <li>استخدم <code dir="ltr">grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</code>.</li>
+        <li><code dir="ltr">gap: 16px</code>.</li>
+        <li>كل بطاقة: خلفية بيضاء، حشو 16px، حدود خفيفة، زوايا مستديرة، ظل خفيف.</li>
+        <li>صغّر النافذة تدريجيًا، وشوف عدد الأعمدة يتغير تلقائيًا.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.gallery > div {
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>display: grid</code> يفعّل Grid على الحاوية.</li>
+        <li><code>grid-template-columns</code> و<code>grid-template-rows</code> يعرّفان الشبكة.</li>
+        <li>وحدة <code dir="ltr">fr</code> تعني جزءًا من المساحة (نسبة).</li>
+        <li><code>gap</code> للمسافة بين الخلايا.</li>
+        <li><code>repeat()</code> تختصر تكرار الأعمدة.</li>
+        <li><code dir="ltr">repeat(auto-fit, minmax(200px, 1fr))</code> شبكة متجاوبة دون media queries.</li>
+        <li>Grid للتخطيط الثنائي، وFlexbox للأحادي. نستخدمهما معًا.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-35.html">الدرس السابق: Flexbox: التحكم في العناصر</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-37.html">الدرس التالي: Grid: الأعمدة والصفوف والمناطق</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الخامس والستون: المتزامن وغير المتزامن</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-65">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الخامس والستون: المتزامن وغير المتزامن</h1>
+      <p class="lead">
+        JavaScript لغة <strong>أحادية الخيط</strong> لكنها تتعامل مع مهام طويلة بذكاء عبر
+        النموذج غير المتزامن. في هذا الدرس نفهم الفرق بين المتزامن وغير المتزامن،
+        وevent loop، ولماذا لا تتجمد الصفحة أثناء fetch أو setTimeout.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="sync">
+      <h2>المتزامن (Synchronous)</h2>
+      <p>
+        الكود ينفَّذ سطرًا بسطر. كل سطر ينتظر السابق:
+      </p>
+      <pre><code>console.log("1");
+console.log("2");
+console.log("3");
+// 1، 2، 3</code></pre>
+      <p>
+        لو سطر أخذ وقتًا طويلًا (حساب ضخم)، تتجمد الصفحة:
+      </p>
+      <pre><code>function heavy() {
+  let sum = 0;
+  for (let i = 0; i &lt; 1e9; i++) sum += i;
+  return sum;
+}
+heavy();   // تجميد مؤقت</code></pre>
+    </section>
+
+    <section id="async">
+      <h2>غير المتزامن (Asynchronous)</h2>
+      <p>
+        المهمة تُؤجَّل، والكود يكمل. عندما تنتهي، تُعالَج النتيجة:
+      </p>
+      <pre><code>console.log("1");
+setTimeout(() => console.log("2"), 0);
+console.log("3");
+// 1، 3، 2</code></pre>
+      <p>
+        الكود لم يتوقف. setTimeout جدولت الدالة، وأكمل التنفيذ.
+      </p>
+    </section>
+
+    <section id="loop">
+      <h2>Event Loop</h2>
+      <p>
+        JavaScript لها خيط واحد. المهام غير المتزامنة توضع في طابور (queue)، والـ event loop
+        يعيدها إلى الخيط الرئيسي عندما يكون حرًا.
+      </p>
+      <ol>
+        <li>الكود المتزامن يُنفَّذ أولًا.</li>
+        <li>المهام غير المتزامنة (setTimeout، fetch) تُسجَّل.</li>
+        <li>عندما تنتهي، يُعاد النداء إلى الخيط الرئيسي.</li>
+        <li>هكذا لا تتجمد الصفحة.</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 280" role="img" aria-label="مخطط Event Loop: call stack، web APIs، callback queue"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Event Loop</text>
+
+          <rect x="40" y="46" width="160" height="100" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="120" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Call Stack</text>
+          <text x="120" y="96" text-anchor="middle" font-size="11" fill="#0f172a">الكود الحالي</text>
+
+          <rect x="240" y="46" width="160" height="100" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">Web APIs</text>
+          <text x="320" y="96" text-anchor="middle" font-size="11" fill="#0f172a">setTimeout، fetch</text>
+
+          <rect x="440" y="46" width="160" height="100" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="520" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Queue</text>
+          <text x="520" y="96" text-anchor="middle" font-size="11" fill="#0f172a">مهام جاهزة</text>
+
+          <line x1="240" y1="130" x2="120" y2="170" stroke="#475569" stroke-width="2"/>
+          <line x1="440" y1="130" x2="520" y2="170" stroke="#475569" stroke-width="2"/>
+          <line x1="320" y1="146" x2="320" y2="170" stroke="#475569" stroke-width="2" stroke-dasharray="3 3"/>
+
+          <rect x="140" y="176" width="360" height="60" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="320" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b21b6">Event Loop</text>
+          <text x="320" y="224" text-anchor="middle" font-size="11" fill="#0f172a">يراقب، ويعيد المهام إلى الـ Stack</text>
+        </svg>
+        <figcaption>Event Loop: Stack + Web APIs + Queue.</figcaption>
+      </figure>
+    </section>
+
+    <section id="callbacks">
+      <h2>Callbacks: الطريقة القديمة</h2>
+      <pre><code>getData(function(result) {
+  processData(result, function(processed) {
+    saveData(processed, function(saved) {
+      console.log("تم");
+    });
+  });
+});</code></pre>
+      <p>
+        هذا Callback Hell: تداخل عميق، صعوبة قراءة.
+      </p>
+      <p>
+        Promises (الدرس التالي) وasync/await يحلّان هذا.
+      </p>
+    </section>
+
+    <section id="examples">
+      <h2>أمثلة غير متزامنة شائعة</h2>
+      <ul>
+        <li><code>setTimeout</code> / <code>setInterval</code>.</li>
+        <li><code>fetch</code> للطلبات الشبكية.</li>
+        <li>قراءة ملفات في Node.js.</li>
+        <li>الاستماع لأحداث المستخدم.</li>
+      </ul>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>:
+      </p>
+      <pre><code>setupQuiz().then(buildToc);
+
+fetch('quizzes/html-1.json')
+  .then(res => res.json())
+  .then(questions => buildQuiz(questions));</code></pre>
+      <p>
+        الكود لا يتوقف. عندما تنتهي، تُبنى الواجهة.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>توقع أن setTimeout يوقف الكود:</strong> لا، هو يؤجل.</li>
+        <li><strong>الاعتماد على ترتيب غير مضمون:</strong> المهام غير المتزامنة تُنفَّذ بترتيب غير مضمون.</li>
+        <li><strong>الإفراط في Callbacks:</strong> Callback Hell.</li>
+        <li><strong>كتابة كود متزامن ثقيل:</strong> تجميد الصفحة.</li>
+        <li><strong>عدم فهم event loop:</strong> مشاكل في الترتيب.</li>
+        <li><strong>نسيان await لـ fetch:</strong> Promise بدل بيانات.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب ترتيب 1، 3، 2.</li>
+        <li>جرّب دالة متزامنة طويلة، وشوف التجميد.</li>
+        <li>جرّب دالتين setTimeout بمهل مختلفة.</li>
+        <li>جرّب fetch مع then، وشوف الترتيب.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: ترتيب التنفيذ</h2>
+      <p>توقّع الترتيب، ثم جرّب:</p>
+      <pre><code>console.log("A");
+setTimeout(() => console.log("B"), 0);
+Promise.resolve().then(() => console.log("C"));
+console.log("D");</code></pre>
+      <p>النتيجة: A، D، C، B (Promises أعلى أولوية من setTimeout).</p>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>متزامن: سطر بسطر، يوقف التنفيذ.</li>
+        <li>غير متزامن: مؤجل، لا يوقف.</li>
+        <li>event loop يعيد المهام للخيط عند الفراغ.</li>
+        <li>Callbacks الطريقة القديمة، Promises أحدث.</li>
+        <li>setTimeout، fetch، الأحداث: غير متزامنة.</li>
+        <li>تجنّب الكود المتزامن الثقيل.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-64.html">الدرس السابق: المؤقتات</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-66.html">الدرس التالي: Promises</a>
+    </nav>
+  </main>
+</body>
+</html>

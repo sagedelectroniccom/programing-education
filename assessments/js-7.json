@@ -1,0 +1,98 @@
+[
+  {
+    "q": "ما وظيفة Object.keys؟",
+    "options": [
+      "تُرجع قيم الكائن",
+      "تُرجع مفاتيح الكائن",
+      "تُرجع أزواج [key, value]"
+    ],
+    "answer": 1,
+    "explain": "Object.keys(obj) تُرجع مصفوفة بأسماء الخصائص."
+  },
+  {
+    "q": "ما وظيفة Object.entries؟",
+    "options": [
+      "تُرجع مصفوفة من الأزواج [key, value]",
+      "تُرجع عدد الخصائص",
+      "تحذف خاصية"
+    ],
+    "answer": 0,
+    "explain": "Object.entries(obj) تُرجع مصفوفة من الأزواج [key, value]. مفيدة مع map وfor...of."
+  },
+  {
+    "q": "ما هو DOM؟",
+    "options": [
+      "لغة برمجة",
+      "تمثيل شجري لصفحة HTML في ذاكرة المتصفح",
+      "مكتبة خارجية"
+    ],
+    "answer": 1,
+    "explain": "DOM تمثيل شجري لصفحة HTML، يتيح لـ JavaScript التعامل مع العناصر."
+  },
+  {
+    "q": "أي دالة تُرجع أول عنصر يطابق محدد CSS؟",
+    "options": ["getElementById", "querySelector", "querySelectorAll"],
+    "answer": 1,
+    "explain": "querySelector تُرجع أول عنصر يطابق محدد CSS. querySelectorAll تُرجع NodeList."
+  },
+  {
+    "q": "ما الفرق بين textContent وinnerHTML؟",
+    "options": [
+      "لا فرق",
+      "textContent نص خالص، وinnerHTML تفسّر HTML",
+      "textContent تفسّر HTML، وinnerHTML لا"
+    ],
+    "answer": 1,
+    "explain": "textContent آمنة، تعرض الوسوم كنص. innerHTML تفسّر HTML، وتُستخدم بحذر لتجنب XSS."
+  },
+  {
+    "q": "كيف نقرأ قيمة خاصية href لعنصر رابط؟",
+    "options": [
+      "link.hrefValue",
+      "link.getAttribute(\"href\")",
+      "link.read(\"href\")"
+    ],
+    "answer": 1,
+    "explain": "getAttribute(\"href\") تُرجع قيمة الخاصية. أو link.href (property) للقراءة أيضًا."
+  },
+  {
+    "q": "كيف نضيف class جديدًا لعنصر؟",
+    "options": [
+      "el.classList.add(\"new-class\")",
+      "el.className += \"new-class\"",
+      "el.addClass(\"new-class\")"
+    ],
+    "answer": 0,
+    "explain": "classList.add هو الأسلوب الحديث. className += يعيد كتابة كل الـ classes."
+  },
+  {
+    "q": "ما وظيفة classList.toggle؟",
+    "options": [
+      "تُضيف class دائمًا",
+      "تُضيف إن لم توجد، وتحذف إن وجدت",
+      "تحذف class دائمًا"
+    ],
+    "answer": 1,
+    "explain": "toggle تُبدّل الحالة. مثالية لأزرار التبديل والقوائم."
+  },
+  {
+    "q": "ما وظيفة createElement؟",
+    "options": [
+      "تحذف عنصرًا",
+      "تُنشئ عنصرًا في الذاكرة (لكن لا تضيفه للصفحة)",
+      "تختار عنصرًا"
+    ],
+    "answer": 1,
+    "explain": "createElement تُنشئ عنصرًا في الذاكرة. تحتاج appendChild أو append لإضافته."
+  },
+  {
+    "q": "لماذا نستخدم DocumentFragment؟",
+    "options": [
+      "لإنشاء العناصر بكفاءة أعلى عند الإضافة إلى DOM",
+      "لحذف العناصر",
+      "لتعديل الأنماط"
+    ],
+    "answer": 0,
+    "explain": "DocumentFragment يجمع العناصر في الذاكرة، ثم نضيفها مرة واحدة. يحسّن الأداء."
+  }
+]

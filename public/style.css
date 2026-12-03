@@ -1,0 +1,352 @@
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Make hidden elements stay hidden */
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --mint: #8DE0C5;
+    --mint-dark: #45BFA5;
+    --baby-blue: #B9E8FF;
+    --light-blue: #EAF8FF;
+    --white: #FFFFFF;
+    --navy: #203B63;
+    --gray: #4A5568;
+    --border: #D7E6EF;
+    --link: #1F6F66;
+    --error: #C53030;
+    --error-border: #E55353;
+    --success: #1F7A4D;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--light-blue);
+    color: var(--navy);
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* Main Container */
+.account-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 600px;
+
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(32, 59, 99, 0.12);
+}
+
+/* Welcome Panel */
+.welcome-section {
+    flex: 1;
+    min-width: 0;
+
+    background: linear-gradient(
+        135deg,
+        #C3F5E7,
+        var(--baby-blue)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 45px 30px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(28px, 3vw, 42px);
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.welcome-section p {
+    max-width: 320px;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+/* Forms Panel */
+.form-section {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+    background: var(--white);
+}
+
+form {
+    width: 100%;
+    max-width: 360px;
+}
+
+form h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+form > p {
+    text-align: center;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Fields */
+.field {
+    margin-bottom: 18px;
+}
+
+form label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+form input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #FAFDFF;
+    color: var(--navy);
+
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Email and password are typed left-to-right, but stay aligned to the right */
+form input[type="email"],
+form input[type="password"] {
+    direction: ltr;
+    text-align: right;
+}
+
+form input:focus {
+    border-color: var(--mint-dark);
+    box-shadow: 0 0 0 3px rgba(69, 191, 165, 0.15);
+}
+
+/* Invalid input */
+form input.invalid {
+    border-color: var(--error-border);
+}
+
+form input.invalid:focus {
+    box-shadow: 0 0 0 3px rgba(229, 83, 83, 0.15);
+}
+
+/* Error text under fields */
+form .error {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: start;
+    color: var(--error);
+}
+
+form .error:empty {
+    display: none;
+}
+
+/* Message under the submit button */
+form .form-message {
+    margin-top: 16px;
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+form .form-message:empty {
+    display: none;
+}
+
+form .form-message.success {
+    color: var(--success);
+}
+
+form .form-message.fail {
+    color: var(--error);
+}
+
+/* Buttons */
+button {
+    min-height: 44px;
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--mint-dark);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Submit Buttons */
+form > button[type="submit"] {
+    width: 100%;
+    background: var(--mint);
+    color: #174F48;
+    margin-top: 5px;
+}
+
+form > button[type="submit"]:hover:not(:disabled) {
+    background: #70D6B8;
+}
+
+/* Buttons in Welcome Panel */
+.welcome-section button {
+    background: var(--white);
+    color: #1F6F66;
+}
+
+.welcome-section button:hover {
+    background: #F0FFFA;
+}
+
+/* Switch Between Forms */
+.switch-text {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+form button[type="button"] {
+    background: transparent;
+    color: var(--link);
+    padding: 5px;
+    min-height: auto;
+    font-size: inherit;
+}
+
+form button[type="button"]:hover {
+    text-decoration: underline;
+    transform: none;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 750px) {
+    body {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .account-container {
+        flex-direction: column;
+        max-width: 480px;
+        min-height: auto;
+        margin: auto;
+        border-radius: 20px;
+    }
+
+    .welcome-section {
+        width: 100%;
+        padding: 24px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .welcome-section p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .welcome-section button {
+        margin-top: 16px;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 30px 22px;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    form h2 {
+        font-size: 26px;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 360px) {
+    body {
+        padding: 8px;
+    }
+
+    .welcome-section,
+    .form-section {
+        padding: 24px 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    form h2 {
+        font-size: 23px;
+    }
+
+    form input {
+        padding: 12px;
+    }
+}

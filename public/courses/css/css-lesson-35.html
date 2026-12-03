@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الخامس والثلاثون: Flexbox: التحكم في العناصر</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-35">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الخامس والثلاثون: Flexbox: التحكم في العناصر</h1>
+      <p class="lead">
+        في الدرسين السابقين تعلمنا توزيع العناصر ومحاذاتها. في هذا الدرس نتعلم التحكم في
+        <strong>أحجام عناصر Flexbox</strong>: كم يتمدد كل عنصر؟ وكم يتقلص؟ وما حجمه الأساسي؟
+        عبر الخصائص <code>flex-grow</code> و<code>flex-shrink</code> و<code>flex-basis</code>
+        والاختصار <code>flex</code>. ونتعلم <code>order</code> لإعادة الترتيب البصري.
+        وبه ينتهي <strong>التقييم الأسبوعي الرابع</strong>.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- flex-grow -->
+    <section id="grow">
+      <h2>flex-grow: كم يتمدد العنصر؟</h2>
+      <p>
+        عندما تكون هناك مساحة فائضة في الحاوية، يتوزع الفائض على العناصر بحسب <code>flex-grow</code>.
+        القيمة الافتراضية <code dir="ltr">0</code>، أي لا يتمدد العنصر.
+      </p>
+      <pre><code>.item {
+    flex-grow: 0;   /* افتراضي: لا يتمدد */
+}
+
+.item-grow {
+    flex-grow: 1;   /* يأخذ حصة من الفائض */
+}
+
+.item-grow-twice {
+    flex-grow: 2;   /* ضعف حصة العناصر الأخرى */
+}</code></pre>
+      <p>
+        <strong>مثال:</strong> حاوية بها 3 عناصر، عنصر واحد منها <code dir="ltr">flex-grow: 1</code> والباقي افتراضي.
+        العنصر الوحيد سيأخذ كل الفائض. ولو كان فيها عنصران بـ <code dir="ltr">flex-grow: 1</code>، يتقاسمان الفائض بالتساوي.
+      </p>
+    </section>
+
+    <!-- flex-shrink -->
+    <section id="shrink">
+      <h2>flex-shrink: كم يتقلص؟</h2>
+      <p>
+        عندما تكون الحاوية أضيق من محتوى عناصرها، تتقلص العناصر بحسب <code>flex-shrink</code>.
+        القيمة الافتراضية <code dir="ltr">1</code>، أي تتقلص.
+      </p>
+      <pre><code>.item {
+    flex-shrink: 1;   /* افتراضي: يتقلص */
+}
+
+.item-fixed {
+    flex-shrink: 0;   /* لا يتقلص، يحافظ على حجمه */
+}</code></pre>
+      <p>
+        <strong>استخدام شائع:</strong> <code dir="ltr">flex-shrink: 0</code> على الشعار أو الأيقونة في شريط التنقل،
+        حتى لا ينضغط عند صغر الشاشة.
+      </p>
+    </section>
+
+    <!-- flex-basis -->
+    <section id="basis">
+      <h2>flex-basis: الحجم الأساسي</h2>
+      <p>
+        الحجم الذي يبدأ منه العنصر قبل التمدد والتقلص. يشبه <code>width</code>، لكنه يتكيف مع اتجاه الصف:
+      </p>
+      <pre><code>.item {
+    flex-basis: auto;    /* افتراضي: يعتمد على width أو المحتوى */
+    flex-basis: 200px;   /* حجم أساسي 200px */
+    flex-basis: 30%;     /* 30% من عرض الحاوية */
+}</code></pre>
+      <p>
+        في <code dir="ltr">flex-direction: column</code>، يعمل <code dir="ltr">flex-basis</code> كـ <code>height</code>.
+      </p>
+    </section>
+
+    <!-- الاختصار -->
+    <section id="shorthand">
+      <h2>الاختصار: flex</h2>
+      <p>
+        <code>flex</code> تجمع الثلاثة في سطر واحد:
+      </p>
+      <pre><code>flex: grow shrink basis;
+
+/* أمثلة */
+flex: 1;              /* = flex: 1 1 0 */
+flex: 0 0 200px;      /* لا يتمدد ولا يتقلص، حجم ثابت 200px */
+flex: 1 1 300px;      /* يبدأ من 300px ويتمدد/يتقلص */
+flex: none;           /* = flex: 0 0 auto */
+flex: auto;           /* = flex: 1 1 auto */
+}</code></pre>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الاختصار</th>
+            <th scope="col">يعني</th>
+            <th scope="col">السلوك</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code dir="ltr">flex: 1</code></th>
+            <td>grow: 1، shrink: 1، basis: 0</td>
+            <td>عناصر متساوية تتوزع المساحة</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">flex: 0 0 200px</code></th>
+            <td>ثابت</td>
+            <td>لا يتمدد ولا يتقلص، 200px دائمًا</td>
+          </tr>
+          <tr>
+            <th scope="row"><code dir="ltr">flex: 1 1 auto</code></th>
+            <td>مرن</td>
+            <td>يتمدد ويتقلص، بأساس من width</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- order -->
+    <section id="order">
+      <h2>order: إعادة الترتيب البصري</h2>
+      <p>
+        يمكنك تغيير ترتيب عنصر داخل الحاوية بصريًا، دون تغيير ترتيبه في HTML:
+      </p>
+      <pre><code>.first {
+    order: 1;
+}
+
+.last {
+    order: -1;
+}</code></pre>
+      <p>
+        القيمة الافتراضية <code dir="ltr">0</code>. العناصر الأقل order تظهر أولًا.
+        القيم يمكن أن تكون سالبة.
+      </p>
+      <p>
+        <strong>تنبيه إتاحة:</strong> قارئات الشاشة تتبع ترتيب HTML، لا order. فلو غيّرت الترتيب البصري
+        عن ترتيب DOM، قد يختلط على المستخدم. استخدمه للحالات الطفيفة فقط.
+      </p>
+    </section>
+
+    <!-- أمثلة عملية -->
+    <section id="examples">
+      <h2>أمثلة عملية</h2>
+
+      <h3>شريط جانبي ثابت + محتوى مرن</h3>
+      <pre><code>.layout {
+    display: flex;
+    gap: 16px;
+}
+
+.sidebar {
+    flex: 0 0 240px;   /* ثابت */
+}
+
+.content {
+    flex: 1;           /* يتمدد */
+}</code></pre>
+
+      <h3>بطاقات متساوية</h3>
+      <pre><code>.cards {
+    display: flex;
+    gap: 16px;
+}
+
+.card {
+    flex: 1 1 0;       /* كلها متساوية */
+}</code></pre>
+
+      <h3>شعار محفوظ + قائمة مرنة</h3>
+      <pre><code>.navbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    flex-shrink: 0;    /* الشعار لا ينضغط */
+}
+
+.menu {
+    flex: 1;
+}</code></pre>
+
+      <!-- صورة 1: توزيع flex -->
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="مثال على flex-grow: ثلاثة عناصر، الأول flex: 1 والثاني flex: 2 والثالث flex: 1، فيتوزع الفائض بنسبة 1:2:1"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">توزيع الفائض بنسب flex-grow</text>
+
+          <!-- الحاوية -->
+          <rect x="40" y="60" width="560" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <text x="320" y="52" text-anchor="middle" font-size="11" fill="#64748b" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">display: flex; gap: 0;</text>
+
+          <!-- العناصر -->
+          <rect x="42" y="62" width="138" height="96" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="111" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">flex: 1</text>
+
+          <rect x="180" y="62" width="280" height="96" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">flex: 2</text>
+
+          <rect x="460" y="62" width="138" height="96" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="529" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">flex: 1</text>
+
+          <text x="320" y="196" text-anchor="middle" font-size="12" fill="#334155">العنصر الأوسط يأخذ ضعف المساحة (1 : 2 : 1)</text>
+
+          <rect x="20" y="216" width="600" height="34" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="238" text-anchor="middle" font-size="11" fill="#854d0e">flex: N يوزّع الفائض بالنسبة N، وليس بالحجم الثابت</text>
+        </svg>
+        <figcaption>توزيع المساحة بحسب flex-grow.</figcaption>
+      </figure>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <pre><code>.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lesson-nav .nav-link {
+    flex: 1;
+    text-align: center;
+}</code></pre>
+      <ul>
+        <li>كل زر يأخذ <code dir="ltr">flex: 1</code>، فتتسع الأزرار الثلاثة بالتساوي في الشاشات الكبيرة.</li>
+        <li>مع <code dir="ltr">flex-wrap: wrap</code>، تنتقل الأزرار إلى سطر جديد في الموبايل.</li>
+      </ul>
+      <p>
+        وكثير من أشرطة التنقل في الموقع تستخدم هذه الفكرة: عناصر بارتفاع متساوٍ، تتوزع المساحة بالتساوي.
+      </p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>خلط flex-grow مع width:</strong> flex-grow لا يعطي عرضًا ثابتًا، بل يوزّع الفائض.</li>
+        <li><strong>نسيان أن <code dir="ltr">flex: 1</code> = <code dir="ltr">1 1 0</code>:</strong> يُلغي width كأساس، فيأخذ كل الفائض بالتساوي.</li>
+        <li><strong>استخدام <code dir="ltr">flex: 1</code> على أزرار صغيرة:</strong> قد تصبح عريضة بلا داعٍ، استخدم width مع flex-shrink: 0.</li>
+        <li><strong>order كثير:</strong> يخلط ترتيب DOM، صعوبة إتاحة.</li>
+        <li><strong>عدم ضبط flex-wrap في الحاويات الضيقة:</strong> تتقلص العناصر حتى تصبح غير مقروءة.</li>
+        <li><strong>flex-shrink: 0 على كل شيء:</strong> يسبب تمريرًا أفقيًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>
+          ضع:
+          <pre><code>&lt;div class="row"&gt;
+  &lt;div class="a"&gt;A&lt;/div&gt;
+  &lt;div class="b"&gt;B&lt;/div&gt;
+  &lt;div class="c"&gt;C&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.row { display: flex; background: #dbeafe; padding: 12px; gap: 8px; } .row &gt; div { background: white; padding: 12px; text-align: center; }</code>.</li>
+        <li>جرّب <code dir="ltr">.a { flex: 1; }</code>، ثم <code dir="ltr">.b { flex: 2; }</code>، وشوف التوزيع.</li>
+        <li>جرّب <code dir="ltr">.a { flex: 0 0 200px; }</code>، ولاحظ الحجم الثابت.</li>
+        <li>جرّب <code dir="ltr">.row { flex-wrap: nowrap; }</code> مع أبناء كثيرة، وشوف كيف تنضغط.</li>
+        <li>جرّب <code dir="ltr">.b { order: -1; }</code>، وشوف كيف ينتقل العنصر بصريًا.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: تخطيط شريط جانبي ومحتوى</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>حاوية <code>div.layout</code> بـ <code dir="ltr">display: flex</code> و<code dir="ltr">gap: 16px</code>.</li>
+        <li><code>aside.sidebar</code> بـ <code dir="ltr">flex: 0 0 240px</code>.</li>
+        <li><code>main.content</code> بـ <code dir="ltr">flex: 1</code>.</li>
+        <li>في الشاشات الصغيرة، اجعل الاتجاه <code dir="ltr">column</code>، والـ sidebar <code dir="ltr">flex: none</code> (يأخذ حجمه الطبيعي).</li>
+        <li>أضف ظلًا خفيفًا وحشوًا وزوايا مستديرة للعنصرين.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.layout {
+    display: flex;
+    gap: 16px;
+}
+
+.sidebar {
+    flex: 0 0 240px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.content {
+    flex: 1;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        flex: none;
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>flex-grow</code>: كم يتمدد العنصر في المساحة الفائضة (الافتراضي 0).</li>
+        <li><code>flex-shrink</code>: كم يتقلص عند الضيق (الافتراضي 1).</li>
+        <li><code>flex-basis</code>: الحجم الأساسي قبل التمدد والتقلص.</li>
+        <li><code>flex: 1</code> = <code dir="ltr">1 1 0</code>: توزيع متساوٍ للمساحة.</li>
+        <li><code dir="ltr">flex: 0 0 Npx</code>: حجم ثابت لا يتمدد ولا يتقلص.</li>
+        <li><code>order</code>: إعادة الترتيب بصريًا (بحذر للإتاحة).</li>
+        <li>استخدمه لتخطيط الشريط الجانبي والمحتوى، والبطاقات المتساوية، والأشرطة العلوية.</li>
+        <li>بهذا الدرس ينتهي <strong>التقييم الأسبوعي الرابع</strong> في CSS (الدروس 29 إلى 35).</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-34.html">الدرس السابق: Flexbox: المحاذاة</a>
+      <a class="nav-link" href="assessment.html">التقييم الأسبوعي</a>
+      <a class="nav-link next" href="css-lesson-36.html">الدرس التالي: Grid: الأساسيات</a>
+    </nav>
+  </main>
+
+</body>
+</html>

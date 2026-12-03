@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الثالث والسبعون: الوراثة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-73">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الثالث والسبعون: الوراثة</h1>
+      <p class="lead">
+        الوراثة تتيح إنشاء class جديد يعيد استخدام خصائص ومethods class موجود، ويضيف أو يعدّل.
+        في هذا الدرس نتعلم extends، super، وoverride، ومتى نستخدم الوراثة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="extends">
+      <h2>extends</h2>
+      <pre><code>class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return this.name + " يصدر صوتًا"; }
+}
+
+class Dog extends Animal {
+  speak() { return this.name + " ينبح"; }
+}
+
+const d = new Dog("ركس");
+console.log(d.speak());   // ركس ينبح</code></pre>
+    </section>
+
+    <section id="super">
+      <h2>super</h2>
+      <p>
+        <code>super()</code> يستدعي constructor الأب. <code>super.method()</code> يستدعي method الأب:
+      </p>
+      <pre><code>class Animal {
+  constructor(name) { this.name = name; }
+  describe() { return "حيوان اسمه " + this.name; }
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name);
+    this.breed = breed;
+  }
+
+  describe() {
+    return super.describe() + " من سلالة " + this.breed;
+  }
+}
+
+const d = new Dog("ركس", "جيرمن");
+console.log(d.describe());
+// حيوان اسمه ركس من سلالة جيرمن</code></pre>
+    </section>
+
+    <section id="override">
+      <h2>Override</h2>
+      <p>
+        class الابن يمكن أن يعرّف method بنفس اسم الأب، فيحل محله (مع إمكانية super).
+      </p>
+      <pre><code>class Shape {
+  area() { return 0; }
+}
+
+class Circle extends Shape {
+  constructor(r) { super(); this.r = r; }
+  area() { return Math.PI * this.r ** 2; }
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-label="رسم يوضح الوراثة: Animal ← Dog ← Puppy"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <rect x="240" y="30" width="160" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="320" y="56" text-anchor="middle" font-size="12" fill="#1e3a8a">Animal</text>
+
+          <line x1="320" y1="70" x2="320" y2="90" stroke="#475569" stroke-width="2"/>
+          <polygon points="320,90 314,80 326,80" fill="#475569"/>
+
+          <rect x="240" y="90" width="160" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="320" y="116" text-anchor="middle" font-size="12" fill="#166534">Dog extends Animal</text>
+
+          <line x1="320" y1="130" x2="320" y2="150" stroke="#475569" stroke-width="2"/>
+          <polygon points="320,150 314,140 326,140" fill="#475569"/>
+
+          <rect x="240" y="150" width="160" height="40" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="176" text-anchor="middle" font-size="12" fill="#854d0e">Puppy extends Dog</text>
+
+          <text x="320" y="230" text-anchor="middle" font-size="11" fill="#334155">super() لاستدعاء constructor الأب</text>
+        </svg>
+        <figcaption>الوراثة: extends و super.</figcaption>
+      </figure>
+    </section>
+
+    <section id="when">
+      <h2>متى نستخدم الوراثة؟</h2>
+      <ul>
+        <li>عندما يوجد تشابه واضح (علاقة is-a).</li>
+        <li>عندما تريد إعادة استخدام كود مشترك.</li>
+        <li>تجنّب الإفراط في التعقيد.</li>
+        <li>في React الحديث، التركيب (composition) أكثر شيوعًا.</li>
+      </ul>
+    </section>
+
+    <section id="instanceof">
+      <h2>instanceof</h2>
+      <pre><code>class Animal {}
+class Dog extends Animal {}
+
+const d = new Dog();
+console.log(d instanceof Dog);      // true
+console.log(d instanceof Animal);   // true
+console.log(d instanceof Object);   // true</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان super() في constructor:</strong> خطأ.</li>
+        <li><strong>this قبل super:</strong> خطأ، يجب super أولًا.</li>
+        <li><strong>الإفراط في الوراثة:</strong> تعقيد، استخدم composition.</li>
+        <li><strong>نسيان super.method:</strong> عند الحاجة لسلوك الأب.</li>
+        <li><strong>الوراثة للكائنات البسيطة:</strong> غالبًا لا داعي.</li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>extends</code> للوراثة.</li>
+        <li><code>super()</code> لاستدعاء constructor الأب.</li>
+        <li><code>super.method()</code> لاستدعاء method الأب.</li>
+        <li>override لإعادة تعريف method.</li>
+        <li>instanceof للتحقق من النوع.</li>
+        <li>الوراثة مفيدة، لكن لا تُفرط فيها.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-72.html">الدرس السابق: Classes</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-74.html">الدرس التالي: Map وSet</a>
+    </nav>
+  </main>
+</body>
+</html>

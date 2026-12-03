@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الرابع والعشرون: المحددات المركّبة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-24">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الرابع والعشرون: المحددات المركّبة</h1>
+      <p class="lead">
+        تعلمنا المحددات الأساسية (عنصر، class، id). في هذا الدرس نجمعها لتكوين محددات أدق:
+        النسل (<code dir="ltr">space</code>)، والابن المباشر (<code dir="ltr">&gt;</code>)،
+        والأخ المجاور (<code dir="ltr">+</code>)، والأخ العام (<code dir="ltr">~</code>)،
+        والمحددات المتسلسلة (<code dir="ltr">p.note</code>)، ومحددات المجموعة (بفاصلة).
+        هذه المحددات تتيح استهدافًا دقيقًا دون إضافة classes جديدة.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- المتسلسلة -->
+    <section id="compound">
+      <h2>المحددات المتسلسلة (Compound)</h2>
+      <p>
+        تجمع أكثر من محدد بلا مسافة، فيتحقق الشرطان معًا على نفس العنصر:
+      </p>
+      <pre><code>/* أي عنصر يحمل class="note" */
+.note { ... }
+
+/* فقط عناصر p التي تحمل class="note" */
+p.note { ... }
+
+/* فقط عناصر p التي تحمل id="intro" */
+p#intro { ... }
+
+/* أي عنصر يحمل الكلاسين note وwarning */
+.note.warning { ... }</code></pre>
+      <p>
+        هذه المحددات أضيق من المحدد المفرد، فتشير إلى عناصر أقل.
+      </p>
+    </section>
+
+    <!-- النسل -->
+    <section id="descendant">
+      <h2>محدد النسل: مسافة</h2>
+      <p>
+        المسافة بين محدّدين تعني «داخل». أي: العنصر الثاني في أي مكان داخل الأول (وليس بالضرورة مباشرًا):
+      </p>
+      <pre><code>article p { ... }
+/* أي فقرة داخل article، حتى لو كانت داخل div داخلها */
+
+nav a { ... }
+/* أي رابط داخل nav، بأي عمق */
+</code></pre>
+      <p>مثال HTML:</p>
+      <pre><code>&lt;article&gt;
+  &lt;p&gt;فقرة مباشرة&lt;/p&gt;
+  &lt;div&gt;
+    &lt;p&gt;فقرة داخل div داخل article&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+      <p>
+        كلا الفقرتين تستهدفان بـ <code dir="ltr">article p</code>.
+      </p>
+    </section>
+
+    <!-- الابن -->
+    <section id="child">
+      <h2>محدد الابن المباشر: &gt;</h2>
+      <p>
+        يقتصر على العناصر التي تكون <strong>ابنة مباشرة</strong> للأب، وليس أي نسل:
+      </p>
+      <pre><code>article &gt; p { ... }
+/* فقط الفقرات المباشرة لـ article */
+</code></pre>
+      <p>في المثال السابق:</p>
+      <ul>
+        <li>الفقرة الأولى (المباشرة) تستهدف.</li>
+        <li>الفقرة داخل div لا تستهدف، لأنها ليست ابنة مباشرة.</li>
+      </ul>
+
+      <!-- صورة 1: descendant vs child -->
+      <figure>
+        <svg viewBox="0 0 640 320" role="img" aria-label="رسم يوضح الفرق بين محدد النسل ومحدد الابن: p داخل div داخل article تستهدفها article p ولا تستهدفها article > p"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- article -->
+          <rect x="60" y="20" width="520" height="270" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="80" y="44" font-size="13" font-weight="bold" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;article&gt;</text>
+
+          <!-- p مباشرة -->
+          <rect x="90" y="60" width="460" height="50" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="90" text-anchor="middle" font-size="13" fill="#14532d">فقرة مباشرة (ابنة article)</text>
+          <text x="570" y="90" text-anchor="end" font-size="11" font-weight="bold" fill="#166534">✓ تستهدف</text>
+
+          <!-- div -->
+          <rect x="90" y="130" width="460" height="140" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+          <text x="110" y="154" font-size="13" font-weight="bold" fill="#334155"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">&lt;div&gt;</text>
+
+          <!-- p داخل div -->
+          <rect x="120" y="170" width="410" height="80" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="325" y="200" text-anchor="middle" font-size="13" fill="#1e3a8a">فقرة داخل div</text>
+          <text x="325" y="220" text-anchor="middle" font-size="11" fill="#1e3a8a">(ليست ابنة مباشرة لـ article)</text>
+          <text x="520" y="220" text-anchor="end" font-size="11" font-weight="bold" fill="#991b1b">✗ لا تستهدف بـ &gt;</text>
+
+          <!-- مقارنة -->
+          <rect x="20" y="296" width="600" height="22" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+          <text x="320" y="312" text-anchor="middle" font-size="11" fill="#854d0e">article p تستهدف الفقرتين، أما article &gt; p فالفقرات المباشرة فقط</text>
+        </svg>
+        <figcaption>محدد النسل يشمل كل الأبناء، ومحدد الابن المباشر يقتصر عليهم.</figcaption>
+      </figure>
+    </section>
+
+    <!-- الأخ المجاور -->
+    <section id="adjacent">
+      <h2>الأخ المجاور: +</h2>
+      <p>
+        يستهدف العنصر الذي يأتي <strong>مباشرة بعد</strong> عنصر آخر، ولهما نفس الأب:
+      </p>
+      <pre><code>h2 + p { ... }
+/* الفقرة التي تأتي مباشرة بعد h2 */
+
+label + input { ... }
+/* حقل الإدخال الذي يأتي مباشرة بعد label */
+</code></pre>
+      <p>مثال HTML:</p>
+      <pre><code>&lt;h2&gt;عنوان&lt;/h2&gt;
+&lt;p&gt;فقرة مباشرة بعد العنوان&lt;/p&gt;   &lt;!-- تستهدف --&gt;
+&lt;p&gt;فقرة تالية&lt;/p&gt;                &lt;!-- لا تستهدف --&gt;</code></pre>
+      <p>
+        مفيد في النماذج: <code dir="ltr">input:focus + label</code> لتنسيق التسمية عند التركيز على الحقل.
+      </p>
+    </section>
+
+    <!-- الأخ العام -->
+    <section id="general-sibling">
+      <h2>الأخ العام: ~</h2>
+      <p>
+        يستهدف كل العناصر التي تأتي <strong>بعد</strong> عنصر آخر، وليس الأول فقط:
+      </p>
+      <pre><code>h2 ~ p { ... }
+/* كل الفقرات التي تأتي بعد h2 (تحت نفس الأب) */
+</code></pre>
+      <p>
+        الفرق من <code dir="ltr">+</code> أن <code dir="ltr">~</code> يشمل كل الأشقاء اللاحقين،
+        لا الأول فقط.
+      </p>
+
+      <!-- صورة 2: + و ~ -->
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="رسم يوضح الفرق بين + (الأخ المباشر) و~ (كل الأشقاء اللاحقين)"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- h2 -->
+          <rect x="60" y="30" width="520" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="320" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">h2</text>
+
+          <!-- p1 -->
+          <rect x="60" y="80" width="520" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="106" text-anchor="middle" font-size="13" fill="#14532d">p (الأخ المباشر)</text>
+          <text x="570" y="106" text-anchor="end" font-size="11" font-weight="bold" fill="#166534">✓ + و ~</text>
+
+          <!-- p2 -->
+          <rect x="60" y="130" width="520" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="320" y="156" text-anchor="middle" font-size="13" fill="#14532d">p (لاحق)</text>
+          <text x="570" y="156" text-anchor="end" font-size="11" font-weight="bold" fill="#166534">✓ ~ فقط</text>
+
+          <text x="320" y="200" text-anchor="middle" font-size="12" fill="#334155">+ يستهدف الأول فقط، و~ يستهدف كل اللاحقين</text>
+        </svg>
+        <figcaption>الأخ المجاور + يستهدف الأول، والعام ~ يستهدف كل اللاحقين.</figcaption>
+      </figure>
+    </section>
+
+    <!-- المجموعة -->
+    <section id="group">
+      <h2>محددات المجموعة: فاصلة</h2>
+      <p>
+        تطبّق نفس القاعدة على عدة محددات بفاصلة، لتوفير التكرار:
+      </p>
+      <pre><code>h1, h2, h3 {
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+/* يعادل */
+h1 { color: #1e3a8a; font-weight: 700; }
+h2 { color: #1e3a8a; font-weight: 700; }
+h3 { color: #1e3a8a; font-weight: 700; }</code></pre>
+      <p>
+        يمكن الجمع بين المحددات المركّبة في مجموعة:
+      </p>
+      <pre><code>p.note, .card, #footer a {
+    padding: 8px;
+}</code></pre>
+    </section>
+
+    <!-- الأولوية -->
+    <section id="specificity">
+      <h2>الأولوية في المحددات المركّبة</h2>
+      <p>
+        كل محدد في التركيب يزيد من أولوية القاعدة. القواعد العامة (نفصّلها في الدرس ٢٩):
+      </p>
+      <ul>
+        <li>كل عنصر = 1 نقطة.</li>
+        <li>كل class = 10 نقاط.</li>
+        <li>كل id = 100 نقطة.</li>
+      </ul>
+      <p>
+        المحدد المركّب يجمع نقاط مكوناته، والمجموعة بفاصلة لا تجمعها (كل محدّد في المجموعة يعامل منفصلًا).
+      </p>
+      <pre><code>p.note       /* 1 (عنصر) + 10 (class) = 11 */
+.note        /* 10 */
+p            /* 1 */
+#intro.note  /* 100 (id) + 10 (class) = 110 */
+article &gt; p  /* 1 + 1 = 2 (كلاهما عنصر) */</code></pre>
+      <p>
+        المحدد الأقوى يفوز عند تعارض القواعد. نعود إلى هذا في درس «الأولوية والوراثة».
+      </p>
+    </section>
+
+    <!-- موقعنا -->
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم المحددات المركّبة:</p>
+      <pre><code>section h2 {
+    border-inline-start: 5px solid var(--accent);
+    padding-inline-start: 12px;
+}
+
+#toc a:hover,
+#toc a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.quiz-feedback.ok { color: var(--success); }
+.quiz-feedback.no { color: var(--danger); }
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--primary);
+}</code></pre>
+      <ul>
+        <li><strong><code dir="ltr">section h2</code></strong> (نسل): فقط العناوين داخل الأقسام.</li>
+        <li><strong><code dir="ltr">#toc a:hover</code></strong> (مركّب مع id): يخص روابط الفهرس عند التحويم.</li>
+        <li><strong><code dir="ltr">.quiz-feedback.ok</code></strong> (class مركّب): الرسالة الصحيحة فقط.</li>
+        <li><strong><code dir="ltr">.quiz-option:hover:not(:disabled)</code></strong>: تجمع hover و:pseudo-class.</li>
+      </ul>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين المسافة و<code dir="ltr">&gt;</code>:</strong> المسافة تشمل كل الأبناء، والـ <code dir="ltr">&gt;</code> المباشر فقط.</li>
+        <li><strong>نسيان المسافة في محدد النسل:</strong> <code dir="ltr">nav a</code> مختلف عن <code dir="ltr">nav&gt;a</code>.</li>
+        <li><strong>الاعتماد على <code dir="ltr">+</code> مع عناصر بعيدة:</strong> لا يعمل إلا مع المباشر التالي.</li>
+        <li><strong>الإفراط في المحددات الطويلة:</strong> مثل <code dir="ltr">div &gt; section &gt; article &gt; p</code>، تجعل الصيانة صعبة.</li>
+        <li><strong>الاعتماد على الهيكل بدل class:</strong> تغيير بنية HTML يكسر المحدد.</li>
+        <li><strong>الخلط بين <code dir="ltr">~</code> و<code dir="ltr">+</code>:</strong> الأول يشمل كل اللاحقين، والثاني الأول فقط.</li>
+        <li><strong>زيادة الأولوية دون داعٍ:</strong> بجمع محددات كثيرة، فيصبح التجاوز صعبًا.</li>
+      </ul>
+    </section>
+
+    <!-- جرّب بنفسك -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>
+          افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>، وضع في صندوق HTML:
+          <pre><code>&lt;article&gt;
+  &lt;h2&gt;عنوان&lt;/h2&gt;
+  &lt;p&gt;فقرة مباشرة&lt;/p&gt;
+  &lt;div&gt;
+    &lt;p&gt;فقرة داخل div&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;p&gt;فقرة أخرى&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">article p { background: #dbeafe; }</code>. لاحظ أي الفقرات صار لها خلفية (كلها).</li>
+        <li>غيّرها إلى <code dir="ltr">article &gt; p { background: #dbeafe; }</code>. الآن فقط الفقرات المباشرة.</li>
+        <li>جرّب <code dir="ltr">h2 + p { background: #dcfce7; }</code>. الفقرة الأولى فقط.</li>
+        <li>جرّب <code dir="ltr">h2 ~ p { background: #dcfce7; }</code>. كل الفقرات اللاحقة.</li>
+        <li>جرّب <code dir="ltr">p.note { color: red; }</code> وأضف <code dir="ltr">class="note"</code> لإحدى الفقرات.</li>
+        <li>جرّب جمع محددات بفاصلة: <code dir="ltr">h2, p { margin-bottom: 8px; }</code>.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: قائمة بها عناصر متعددة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li><code>nav</code> فيه <code>ul</code> و<code dir="ltr">li</code> و<code>a</code>.</li>
+        <li><code>ul li a</code> (نسل): كل الروابط بلون أزرق.</li>
+        <li><code dir="ltr">ul &gt; li</code> (ابن): العناصر المباشرة فقط بحدود خفيفة.</li>
+        <li><code dir="ltr">li + li</code> (الأخ المجاور): كل li يأتي بعد li أول: هامش علوي 4px.</li>
+        <li><code dir="ltr">li:first-child a</code>: الرابط الأول أعرض (اختياري).</li>
+        <li>قارن بين نتائج <code dir="ltr">ul li</code> و<code dir="ltr">ul &gt; li</code> في حال تداخل.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;من نحن&lt;/a&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;فريقنا&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;اتصل بنا&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        <pre><code>ul li a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+ul &gt; li {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 4px 0;
+}
+
+li + li {
+    margin-top: 4px;
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><strong>المتسلسلة</strong>: <code dir="ltr">p.note</code>، <code dir="ltr">.note.warning</code>، تجمع أكثر من شرط على نفس العنصر.</li>
+        <li><strong>النسل</strong> (مسافة): يشمل كل الأبناء بأي عمق.</li>
+        <li><strong>الابن المباشر</strong> (<code dir="ltr">&gt;</code>): الأول فقط.</li>
+        <li><strong>الأخ المجاور</strong> (<code dir="ltr">+</code>): الأول التالي فقط.</li>
+        <li><strong>الأخ العام</strong> (<code dir="ltr">~</code>): كل الأشقاء اللاحقين.</li>
+        <li><strong>المجموعة</strong> (فاصلة): تطبّق نفس القاعدة على محددات متعددة.</li>
+        <li>محددات مركّبة أكثر تحديدًا ترفع الأولوية (نفصّلها في الدرس ٢٩).</li>
+        <li>لا تُفرط في المحددات الطويلة، ولا تعتمد على بنية HTML الهشة.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-23.html">الدرس السابق: العرض والارتفاع وoverflow وbox-sizing</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-25.html">الدرس التالي: محددات الخصائص</a>
+    </nav>
+  </main>
+
+</body>
+</html>

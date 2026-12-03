@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس السادس والسبعون: مشروع لعبة تخمين</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-76">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس السادس والسبعون: مشروع لعبة تخمين</h1>
+      <p class="lead">
+        مشروع تفاعلي ممتع: اللعبة تولّد رقمًا سريًا بين 1 و100، والمستخدم يخمن. في كل تخمين
+        تُرشده: أعلى أم أقل. نتعلم: Math.random، الحلقات، الأحداث، DOM، والمتغيرات.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>الميزات</h2>
+      <ul>
+        <li>توليد رقم سري عشوائي (1–100).</li>
+        <li>حقل إدخال لتخمين.</li>
+        <li>رسائل إرشادية (أعلى / أقل).</li>
+        <li>عدّاد محاولات.</li>
+        <li>زر إعادة اللعب.</li>
+      </ul>
+    </section>
+
+    <section id="html">
+      <h2>الهيكل</h2>
+      <pre><code>&lt;div class="game"&gt;
+  &lt;h1&gt;خمّن الرقم&lt;/h1&gt;
+  &lt;p&gt;الرقم بين 1 و100. جرّب حظك!&lt;/p&gt;
+
+  &lt;form id="guess-form"&gt;
+    &lt;input type="number" id="guess-input" min="1" max="100" aria-label="تخمينك" required&gt;
+    &lt;button type="submit"&gt;تخمين&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;p id="message" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;p id="attempts"&gt;المحاولات: 0&lt;/p&gt;
+
+  &lt;button id="restart" hidden&gt;العب مرة أخرى&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section id="css">
+      <h2>التنسيق</h2>
+      <pre><code>body {
+  font-family: Tahoma, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.game {
+  max-width: 400px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+h1 { color: #1e3a8a; margin: 0 0 8px; }
+p { color: #475569; margin: 0 0 20px; }
+
+#guess-form { display: flex; gap: 8px; margin-bottom: 16px; }
+#guess-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-align: center;
+}
+#guess-form button {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#message { font-size: 1.05rem; min-height: 1.5em; font-weight: bold; }
+#message.low { color: #2563eb; }
+#message.high { color: #ea580c; }
+#message.win { color: #16a34a; font-size: 1.2rem; }
+#message.lose { color: #dc2626; }
+
+#attempts { color: #475569; font-size: 0.95rem; }
+
+#restart {
+  padding: 10px 24px;
+  background: #16a34a;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 8px;
+}</code></pre>
+    </section>
+
+    <section id="js">
+      <h2>المنطق</h2>
+      <pre><code>const MAX_ATTEMPTS = 10;
+
+const form = document.getElementById("guess-form");
+const input = document.getElementById("guess-input");
+const message = document.getElementById("message");
+const attemptsEl = document.getElementById("attempts");
+const restartBtn = document.getElementById("restart");
+
+let secret;
+let attempts;
+let finished;
+
+function startGame() {
+  secret = Math.floor(Math.random() * 100) + 1;
+  attempts = 0;
+  finished = false;
+  message.textContent = "";
+  message.className = "";
+  attemptsEl.textContent = "المحاولات: 0";
+  input.value = "";
+  input.disabled = false;
+  input.focus();
+  restartBtn.hidden = true;
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (finished) return;
+
+  const guess = Number(input.value);
+
+  if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+    message.textContent = "أدخل رقمًا بين 1 و100.";
+    message.className = "lose";
+    return;
+  }
+
+  attempts++;
+  attemptsEl.textContent = "المحاولات: " + attempts;
+
+  if (guess === secret) {
+    message.textContent = `🎉 صحيح! خمّنت الرقم في ${attempts} محاولة.`;
+    message.className = "win";
+    finish();
+  } else if (attempts >= MAX_ATTEMPTS) {
+    message.textContent = `😢 انتهت المحاولات. الرقم كان ${secret}.`;
+    message.className = "lose";
+    finish();
+  } else if (guess < secret) {
+    message.textContent = "أعلى ⬆️";
+    message.className = "low";
+  } else {
+    message.textContent = "أقل ⬇️";
+    message.className = "high";
+  }
+
+  input.value = "";
+  input.focus();
+});
+
+function finish() {
+  finished = true;
+  input.disabled = true;
+  restartBtn.hidden = false;
+}
+
+restartBtn.addEventListener("click", startGame);
+
+startGame();</code></pre>
+    </section>
+
+    <section id="extensions">
+      <h2>توسيعات</h2>
+      <ul>
+        <li>مستويات صعوبة (100، 500، 1000).</li>
+        <li>مؤقت.</li>
+        <li>حفظ أفضل نتيجة في localStorage.</li>
+        <li>سجل التخمينات السابقة.</li>
+        <li>مؤثرات صوتية.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء شائعة</h2>
+      <ul>
+        <li><strong>توليد الرقم خارج الدالة:</strong> يبقى نفسه عند إعادة اللعب.</li>
+        <li><strong>نسيان Number():</strong> input.value نص، مقارنته برقم قد تفشل.</li>
+        <li><strong>عدم تقييد القيمة:</strong> رقم سالب أو أكبر من 100.</li>
+        <li><strong>عدم تعطيل الحقل بعد الفوز/الخسارة:</strong> المستخدم يكمل.</li>
+        <li><strong>عدم إعادة التهيئة بالكامل.</strong></li>
+      </ul>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Math.random للرقم السري.</li>
+        <li>Number() لتحويل المدخلات.</li>
+        <li>إعادة تهيئة كاملة عند اللعب.</li>
+        <li>تقييد المدخلات.</li>
+        <li>تعطيل الحقل عند الانتهاء.</li>
+        <li>aria-live للرسائل.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-75.html">الدرس السابق: قائمة مهام</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-77.html">الدرس التالي: آلة حاسبة</a>
+    </nav>
+  </main>
+</body>
+</html>

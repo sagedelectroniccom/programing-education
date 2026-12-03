@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الرابع والثلاثون: Flexbox: المحاذاة</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-34">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الرابع والثلاثون: Flexbox: المحاذاة</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم محاذاة عناصر Flexbox:
+        <code>justify-content</code> للمحور الرئيسي، و<code>align-items</code> و<code>align-self</code>
+        للمحور المتقاطع، و<code>align-content</code> للأسطر المتعددة. مع هذه الخصائص،
+        تستطيع التوسيط الكامل، أو التوزيع المتساوي، أو الالتصاق بأي جهة، بسهولة.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="justify-content">
+      <h2>justify-content: محاذاة المحور الرئيسي</h2>
+      <p>
+        توزّع العناصر على المحور الرئيسي (أفقيًا افتراضيًا):
+      </p>
+      <dl>
+        <dt><code dir="ltr">flex-start</code> (افتراضي)</dt>
+        <dd>في البداية.</dd>
+
+        <dt><code dir="ltr">flex-end</code></dt>
+        <dd>في النهاية.</dd>
+
+        <dt><code dir="ltr">center</code></dt>
+        <dd>في المنتصف.</dd>
+
+        <dt><code dir="ltr">space-between</code></dt>
+        <dd>الأول في البداية، الأخير في النهاية، والباقي موزع.</dd>
+
+        <dt><code dir="ltr">space-around</code></dt>
+        <dd>مسافات متساوية حول كل عنصر.</dd>
+
+        <dt><code dir="ltr">space-evenly</code></dt>
+        <dd>مسافات متساوية بين كل العناصر (بما فيها الأطراف).</dd>
+      </dl>
+      <pre><code>.container {
+    display: flex;
+    justify-content: space-between;
+}</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="أمثلة على justify-content: flex-start وflex-end وcenter وspace-between وspace-around"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">justify-content</text>
+
+          <text x="560" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">flex-start</text>
+          <g>
+            <rect x="500" y="66" width="30" height="20" fill="#2563eb"/>
+            <rect x="534" y="66" width="30" height="20" fill="#2563eb"/>
+            <rect x="568" y="66" width="30" height="20" fill="#2563eb"/>
+          </g>
+
+          <text x="360" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">flex-end</text>
+          <g>
+            <rect x="380" y="66" width="30" height="20" fill="#16a34a"/>
+            <rect x="414" y="66" width="30" height="20" fill="#16a34a"/>
+            <rect x="448" y="66" width="30" height="20" fill="#16a34a"/>
+          </g>
+
+          <text x="160" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">center</text>
+          <g>
+            <rect x="100" y="66" width="30" height="20" fill="#ea580c"/>
+            <rect x="134" y="66" width="30" height="20" fill="#ea580c"/>
+            <rect x="168" y="66" width="30" height="20" fill="#ea580c"/>
+          </g>
+
+          <text x="560" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">space-between</text>
+          <g>
+            <rect x="500" y="136" width="30" height="20" fill="#7c3aed"/>
+            <rect x="540" y="136" width="30" height="20" fill="#7c3aed"/>
+            <rect x="580" y="136" width="30" height="20" fill="#7c3aed"/>
+          </g>
+
+          <text x="360" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">space-around</text>
+          <g>
+            <rect x="380" y="136" width="30" height="20" fill="#dc2626"/>
+            <rect x="424" y="136" width="30" height="20" fill="#dc2626"/>
+            <rect x="468" y="136" width="30" height="20" fill="#dc2626"/>
+          </g>
+
+          <text x="160" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">space-evenly</text>
+          <g>
+            <rect x="90" y="136" width="30" height="20" fill="#0891b2"/>
+            <rect x="134" y="136" width="30" height="20" fill="#0891b2"/>
+            <rect x="178" y="136" width="30" height="20" fill="#0891b2"/>
+          </g>
+
+          <rect x="20" y="190" width="600" height="76" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <text x="320" y="212" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">الفرق بين space-between وaround وevenly</text>
+          <text x="320" y="234" text-anchor="middle" font-size="12" fill="#0f172a">between: مسافة بين العناصر فقط</text>
+          <text x="320" y="252" text-anchor="middle" font-size="12" fill="#0f172a">around: مسافة حول كل عنصر — evenly: مسافة بين وحول بالتساوي</text>
+        </svg>
+        <figcaption>أمثلة على justify-content.</figcaption>
+      </figure>
+    </section>
+
+    <section id="align-items">
+      <h2>align-items: محاذاة المحور المتقاطع</h2>
+      <p>
+        توزّع العناصر على المحور المتقاطع (عموديًا افتراضيًا):
+      </p>
+      <dl>
+        <dt><code dir="ltr">stretch</code> (افتراضي)</dt>
+        <dd>يمتد العنصر ليملأ ارتفاع الحاوية، إن لم يكن له ارتفاع.</dd>
+
+        <dt><code dir="ltr">flex-start</code></dt>
+        <dd>في أعلى الحاوية.</dd>
+
+        <dt><code dir="ltr">flex-end</code></dt>
+        <dd>في أسفلها.</dd>
+
+        <dt><code dir="ltr">center</code></dt>
+        <dd>في منتصف الحاوية (عموديًا).</dd>
+
+        <dt><code dir="ltr">baseline</code></dt>
+        <dd>محاذاة خط الأساس للنصوص.</dd>
+      </dl>
+      <pre><code>.container {
+    display: flex;
+    align-items: center;
+    min-height: 200px;
+}</code></pre>
+      <p>
+        وهو ما يُستخدم لتوسيط عنصر رأسيًا في بطاقة أو هيرو.
+      </p>
+
+      <h3>align-self</h3>
+      <p>
+        لضبط محاذاة عنصر واحد مختلفًا عن بقية العناصر:
+      </p>
+      <pre><code>.special {
+    align-self: flex-start;
+}</code></pre>
+    </section>
+
+    <section id="align-content">
+      <h2>align-content: للأسطر المتعددة</h2>
+      <p>
+        يعمل فقط عند وجود <code dir="ltr">flex-wrap: wrap</code> وأكثر من سطر:
+      </p>
+      <dl>
+        <dt><code dir="ltr">flex-start</code></dt>
+        <dd>الأسطر في الأعلى.</dd>
+
+        <dt><code dir="ltr">flex-end</code></dt>
+        <dd>في الأسفل.</dd>
+
+        <dt><code dir="ltr">center</code></dt>
+        <dd>في الوسط.</dd>
+
+        <dt><code dir="ltr">space-between</code> / <code dir="ltr">space-around</code> / <code dir="ltr">stretch</code></dt>
+        <dd>توزيع الأسطر على المحور المتقاطع.</dd>
+      </dl>
+      <pre><code>.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    min-height: 400px;
+}</code></pre>
+    </section>
+
+    <section id="center-everything">
+      <h2>توسيط كامل: أهم وصفة</h2>
+      <p>
+        لتوسيط عنصر أفقيًا ورأسيًا في الحاوية:
+      </p>
+      <pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}</code></pre>
+      <p>
+        هذه الوصفة تُستخدم في الهيرو، والنوافذ المنبثقة، وشاشات الترحيب، وتريح من الطرق القديمة
+        (position absolute مع transform).
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 200" role="img" aria-label="توسيط كامل بعنصر في منتصف الحاوية باستخدام justify-content وalign-items"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="200" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="20" y="20" width="600" height="160" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="250" y="75" width="140" height="50" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="320" y="105" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">العنصر في المنتصف</text>
+          <text x="320" y="164" text-anchor="middle" font-size="11" fill="#1e3a8a">justify-content: center; align-items: center;</text>
+        </svg>
+        <figcaption>توسيط كامل بـ Flexbox.</figcaption>
+      </figure>
+    </section>
+
+    <section id="order-of-axes">
+      <h2>ملاحظة: المحوران حسب flex-direction</h2>
+      <p>
+        مع <code dir="ltr">flex-direction: row</code> (افتراضي):
+      </p>
+      <ul>
+        <li><code>justify-content</code>: أفقي.</li>
+        <li><code>align-items</code>: عمودي.</li>
+      </ul>
+      <p>
+        مع <code dir="ltr">flex-direction: column</code>:
+      </p>
+      <ul>
+        <li><code>justify-content</code>: عمودي.</li>
+        <li><code>align-items</code>: أفقي.</li>
+      </ul>
+      <p>
+        هذا مهم: تغيير الاتجاه يقلب وظيفة الخصائص.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <pre><code>.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}</code></pre>
+      <p>
+        أزرار التنقل موزعة على عرض الصفحة، ومحاذاة عموديًا في الوسط، مع التفاف على الشاشات الصغيرة.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين justify-content وalign-items:</strong> الأول للمحور الرئيسي، والثاني للمتقاطع.</li>
+        <li><strong>استخدام align-content بدون flex-wrap:</strong> لا يعمل.</li>
+        <li><strong>توقع <code dir="ltr">align-items</code> لتوسيط أفقي:</strong> يوسّط عموديًا في صف.</li>
+        <li><strong>نسيان <code dir="ltr">min-height</code> لتوسيط رأسي:</strong> بدون ارتفاع، لا ترى التوسيط.</li>
+        <li><strong>وضع الخصائص على الأبناء:</strong> justify-content وalign-items على الأب.</li>
+        <li><strong>استخدام <code dir="ltr">align-self</code> مع ترتيب مختلف:</strong> يفاجأ باختلاف المحاذاة.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>
+          ضع:
+          <pre><code>&lt;div class="container"&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.container { display: flex; min-height: 200px; background: #dbeafe; padding: 12px; gap: 12px; } .container &gt; div { background: #ffffff; padding: 12px 24px; }</code>.</li>
+        <li>جرّب <code dir="ltr">justify-content: space-between</code>، ثم <code>center</code>، ثم <code dir="ltr">space-evenly</code>.</li>
+        <li>جرّب <code dir="ltr">align-items: center</code>، وشوف كيف ترتفع العناصر إلى الوسط.</li>
+        <li>جرّب <code dir="ltr">flex-direction: column</code>، ولاحظ كيف تتغير وظيفة justify وalign.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: صفحة ترحيب موسّطة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>حاوية <code>div.hero</code> بارتفاع الشاشة (<code dir="ltr">min-height: 100vh</code>).</li>
+        <li>عنصران بداخلها: عنوان وزر.</li>
+        <li>خلفية داكنة، نص أبيض.</li>
+        <li>توسيط أفقي ورأسي بـ <code dir="ltr">justify-content: center; align-items: center</code>.</li>
+        <li>اتجاه عمودي (<code dir="ltr">flex-direction: column</code>) و<code dir="ltr">gap: 16px</code>.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 16px;
+    background: #1e3a8a;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px;
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code>justify-content</code>: محاذاة المحور الرئيسي (أفقي في row).</li>
+        <li><code>align-items</code>: محاذاة المحور المتقاطع (عمودي في row).</li>
+        <li><code>align-self</code>: محاذاة عنصر واحد.</li>
+        <li><code>align-content</code>: لتوزيع الأسطر عند وجود wrap.</li>
+        <li>توسيط كامل: <code dir="ltr">justify-content: center; align-items: center</code>.</li>
+        <li>تغيير <code>flex-direction</code> يقلب وظيفة justify وalign.</li>
+        <li>هذه الوصفات تُستخدم في الهيرو، النوافذ المنبثقة، وشاشات الترحيب.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-33.html">الدرس السابق: Flexbox: الأساسيات</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-35.html">الدرس التالي: Flexbox: التحكم في العناصر</a>
+    </nav>
+  </main>
+</body>
+</html>

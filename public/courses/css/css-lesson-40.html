@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الأربعون: التصميم للموبايل أولاً</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-40">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الأربعون: التصميم للموبايل أولاً</h1>
+      <p class="lead">
+        «Mobile-first» منهجية تصميم: نبدأ بالشاشة الصغيرة، ثم نضيف تحسينات للشاشات الأكبر.
+        لماذا؟ لأن أغلب الزوار يستخدمون الموبايل، والبدء بالصغير يضمن أن يبقى الموقع خفيفًا وسريعًا،
+        ثم نضيف تفاصيل أكبر على الشاشات الأوسع.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="why-mobile-first">
+      <h2>لماذا Mobile-first؟</h2>
+      <ul>
+        <li><strong>أغلب الزيارات من الموبايل</strong>: من 60% إلى 80% في كثير من المواقع.</li>
+        <li><strong>سرعة التحميل</strong>: ما يبدأ خفيفًا يبقى خفيفًا.</li>
+        <li><strong>الكود أنظف</strong>: نضيف تحسينات بحسب الشاشة، لا نُزيل عناصر.</li>
+        <li><strong>سهولة الصيانة</strong>: قواعد الشاشات الصغيرة هي الأساس.</li>
+      </ul>
+    </section>
+
+    <section id="css-structure">
+      <h2>بنية CSS للموبايل أولًا</h2>
+      <p>
+        نكتب القواعد الأساسية للموبايل خارج أي media query، ثم نضيف تحسينات للشاشات الكبيرة بـ
+        <code dir="ltr">min-width</code>:
+      </p>
+      <pre><code>/* موبايل: الأساس */
+.container {
+    padding: 16px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* تابلت */
+@media (min-width: 600px) {
+    .cards {
+        flex-direction: row;
+    }
+}
+
+/* كمبيوتر */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}</code></pre>
+      <p>
+        النتيجة: يبدأ التصميم بعمود واحد، ويصبح أعمدة متعددة عند اتساع الشاشة.
+      </p>
+    </section>
+
+    <section id="example-header">
+      <h2>مثال: قائمة تنقل</h2>
+      <pre><code>/* موبايل: قائمة عمودية في شريط مفتوح */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+}
+
+.menu a {
+    padding: 12px;
+    background: #2563eb;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 6px;
+}
+
+/* شاشات أعرض: صف */
+@media (min-width: 768px) {
+    .menu {
+        flex-direction: row;
+        justify-content: center;
+    }
+}</code></pre>
+      <p>
+        في الموبايل، الروابط عمودية لأنها أوضح للنقر بالأصبع. في الشاشات الكبيرة، تصبح أفقية.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين عرض موبايل فيه أزرار عمودية، وعرض كمبيوتر فيه أزرار أفقية"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- موبايل -->
+          <text x="520" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">موبايل</text>
+          <rect x="450" y="40" width="140" height="170" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+          <rect x="464" y="56" width="112" height="26" rx="4" fill="#2563eb"/>
+          <rect x="464" y="90" width="112" height="26" rx="4" fill="#2563eb"/>
+          <rect x="464" y="124" width="112" height="26" rx="4" fill="#2563eb"/>
+          <text x="520" y="196" text-anchor="middle" font-size="10" fill="#475569">column</text>
+
+          <!-- كمبيوتر -->
+          <text x="200" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">كمبيوتر</text>
+          <rect x="40" y="60" width="320" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+          <g fill="#2563eb">
+            <rect x="60" y="80" width="80" height="26" rx="4"/>
+            <rect x="150" y="80" width="80" height="26" rx="4"/>
+            <rect x="240" y="80" width="80" height="26" rx="4"/>
+          </g>
+          <text x="200" y="196" text-anchor="middle" font-size="10" fill="#475569">row (min-width: 768px)</text>
+        </svg>
+        <figcaption>نفس القائمة: عمودية في الموبايل، أفقية في الكمبيوتر.</figcaption>
+      </figure>
+    </section>
+
+    <section id="widths">
+      <h2>استخدام min-width أو max-width؟</h2>
+      <table>
+        <caption>مقارنة بين النهجين</caption>
+        <thead>
+          <tr>
+            <th scope="col">النهج</th>
+            <th scope="col">القاعدة</th>
+            <th scope="col">متى يستخدم؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Mobile-first (min-width)</th>
+            <td>الأساس للموبايل، نضيف للكبير</td>
+            <td>النهج الحديث الموصى به</td>
+          </tr>
+          <tr>
+            <th scope="row">Desktop-first (max-width)</th>
+            <td>الأساس للكمبيوتر، نضيف للموبايل</td>
+            <td>مشاريع قديمة أو محددة</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <pre><code>.lesson-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 600px) {
+    .lesson-nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}</code></pre>
+      <p>
+        أزرار التنقل عمودية في الموبايل، أفقية على الشاشات الأكبر.
+      </p>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>بدء التصميم للكمبيوتر ثم تعديله للموبايل:</strong> يصعّب الصيانة ويسبب مشاكل.</li>
+        <li><strong>الاعتماد على max-width فقط:</strong> قد يترك فجوات في التصميم.</li>
+        <li><strong>إفراط في media queries:</strong> ثلاث نقاط تكفي غالبًا.</li>
+        <li><strong>استخدام أزرار صغيرة على الموبايل:</strong> يجب أن تكون 44×44 بكسل على الأقل.</li>
+        <li><strong>الإفراط في المحتوى على الموبايل:</strong> استخدم الإخفاء والإظهار بذكاء.</li>
+        <li><strong>نسيان اختبار الموقع على جهاز حقيقي.</strong></li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>ضع ثلاثة عناصر في حاوية.</li>
+        <li>في CSS: <code dir="ltr">.row { display: flex; flex-direction: column; gap: 12px; }</code>.</li>
+        <li>أضف: <code dir="ltr">@media (min-width: 600px) { .row { flex-direction: row; } }</code>.</li>
+        <li>صغّر النافذة، وشوف التخطيط يتغير من عمودي إلى أفقي.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: بطاقات متجاوبة</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>حاوية <code>div.cards</code> فيها ٣ بطاقات.</li>
+        <li>الموبايل: <code dir="ltr">flex-direction: column</code>، <code dir="ltr">gap: 12px</code>.</li>
+        <li>شاشات ≥ 600px: <code dir="ltr">flex-direction: row</code>، و<code dir="ltr">flex: 1</code> لكل بطاقة.</li>
+        <li>شاشات ≥ 1024px: <code dir="ltr">max-width: 1200px; margin: 0 auto;</code> للحاوية.</li>
+        <li>اختبرها في Device Mode.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+@media (min-width: 600px) {
+    .cards {
+        flex-direction: row;
+    }
+    .cards > .card {
+        flex: 1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Mobile-first: ابدأ بالشاشات الصغيرة، ثم أضف تحسينات للشاشات الأكبر.</li>
+        <li>استخدم <code dir="ltr">@media (min-width: ...)</code> للشاشات الأكبر.</li>
+        <li>نقاط انكسار قليلة تكفي.</li>
+        <li>أزرار اللمس ≥ 44×44 بكسل.</li>
+        <li>اختبر على أجهزة حقيقية، لا فقط على أدوات المطور.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-39.html">الدرس السابق: viewport وMedia Queries</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-41.html">الدرس التالي: الصور والجداول المتجاوبة</a>
+    </nav>
+  </main>
+</body>
+</html>

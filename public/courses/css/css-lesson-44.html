@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الرابع والأربعون: متغيرات CSS والوضع الداكن</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-44">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الرابع والأربعون: متغيرات CSS والوضع الداكن</h1>
+      <p class="lead">
+        في هذا الدرس نتعلم <strong>متغيرات CSS</strong> التي تتيح تعريف قيمة في مكان واحد واستخدامها
+        في كل مكان. هذه الأداة تريحنا من تكرار الألوان والأحجام، وتسهل تغيير الثيم كاملًا.
+        ثم نستخدمها لبناء <strong>الوضع الداكن</strong> تلقائيًا حسب إعدادات جهاز المستخدم.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="what">
+      <h2>ما هي متغيرات CSS؟</h2>
+      <p>
+        متغير CSS هو قيمة لها اسم، تُعرَّف مرة وتُستخدم في أي مكان. مثال:
+      </p>
+      <pre><code>:root {
+    --primary: #2563eb;
+    --spacing: 16px;
+    --radius: 8px;
+}
+
+.button {
+    background: var(--primary);
+    padding: var(--spacing);
+    border-radius: var(--radius);
+}</code></pre>
+      <p>
+        <strong>لماذا؟</strong> تخيل أن اللون الأساسي مستخدم في 50 مكانًا. لو أردت تغييره، تكتب
+        سطرًا واحدًا في <code>:root</code> بدل 50 تعديلًا.
+      </p>
+    </section>
+
+    <section id="syntax">
+      <h2>طريقة الكتابة</h2>
+      <ul>
+        <li>يبدأ اسم المتغير بـ <code dir="ltr">--</code> (شرطتان).</li>
+        <li>يُعرَّف في أي محدد، لكن الشائع <code>:root</code> (الجذر، أي <code>html</code>).</li>
+        <li>يُستخدم بـ <code dir="ltr">var(--name)</code>.</li>
+        <li>حساس لحالة الأحرف.</li>
+      </ul>
+      <pre><code>:root {
+    --color-primary: #2563eb;
+    --color-bg: #f1f5f9;
+    --color-text: #0f172a;
+    --font-main: Tahoma, sans-serif;
+    --max-width: 1200px;
+}</code></pre>
+    </section>
+
+    <section id="fallback">
+      <h2>القيمة الاحتياطية</h2>
+      <p>
+        يمكن تحديد قيمة احتياطية لو لم يُعرَّف المتغير:
+      </p>
+      <pre><code>.button {
+    background: var(--primary, #2563eb);   /* لو لم يوجد --primary، استخدم #2563eb */
+}</code></pre>
+      <p>
+        مفيد في المكونات التي قد تُستخدم في سياقات مختلفة.
+      </p>
+    </section>
+
+    <section id="scope">
+      <h2>نطاق المتغيرات</h2>
+      <p>
+        المتغير يُرى داخل العنصر الذي عُرّف فيه وكل أبنائه. يمكن تخصيصه في نطاق أضيق:
+      </p>
+      <pre><code>:root {
+    --primary: #2563eb;
+}
+
+.card {
+    --primary: #16a34a;   /* داخل البطاقة فقط */
+}
+
+.card .button {
+    background: var(--primary);   /* أخضر */
+}
+
+.other-button {
+    background: var(--primary);   /* أزرق (الجذر) */
+}</code></pre>
+      <p>
+        هذه الميزة مفيدة لتغيير الثيم داخل جزء من الصفحة.
+      </p>
+    </section>
+
+    <section id="dark-mode">
+      <h2>الوضع الداكن</h2>
+      <p>
+        المستخدمون يفضلون الوضع الداكن ليلًا. CSS يمكنها اكتشاف تفضيلات الجهاز:
+      </p>
+      <pre><code>:root {
+    --bg: #f1f5f9;
+    --text: #0f172a;
+    --card: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1220;
+        --text: #e5eaf3;
+        --card: #111c30;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.card {
+    background: var(--card);
+}</code></pre>
+      <p>
+        النتيجة: الموقع يتبع تلقائيًا إعدادات المستخدم. لا حاجة لزر تبديل، ولا JavaScript.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="مقارنة بين الوضع الفاتح والوضع الداكن بنفس البطاقة"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- وضع فاتح -->
+          <text x="480" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">فاتح</text>
+          <rect x="360" y="40" width="240" height="160" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="380" y="60" width="200" height="120" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="480" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">عنوان</text>
+          <text x="480" y="130" text-anchor="middle" font-size="11" fill="#475569">نص على خلفية بيضاء</text>
+
+          <!-- وضع داكن -->
+          <text x="180" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">داكن</text>
+          <rect x="40" y="40" width="240" height="160" rx="8" fill="#0b1220" stroke="#24344f"/>
+          <rect x="60" y="60" width="200" height="120" rx="6" fill="#111c30" stroke="#24344f"/>
+          <text x="160" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#e5eaf3">عنوان</text>
+          <text x="160" y="130" text-anchor="middle" font-size="11" fill="#9fb0c8">نص على خلفية داكنة</text>
+
+          <text x="320" y="222" text-anchor="middle" font-size="12" fill="#334155" style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">@media (prefers-color-scheme: dark) { ... }</text>
+        </svg>
+        <figcaption>نفس الصفحة بثيمين مختلفين، حسب تفضيل الجهاز.</figcaption>
+      </figure>
+
+      <h3>زر تبديل يدوي (اختياري)</h3>
+      <p>
+        يمكن السماح للمستخدم باختيار الوضع يدويًا. الطريقة الأشهر:
+      </p>
+      <pre><code>/* سمة على html */
+html[data-theme="dark"] {
+    --bg: #0b1220;
+    --text: #e5eaf3;
+}
+
+/* نغيّرها بـ JavaScript */
+document.documentElement.dataset.theme = "dark";</code></pre>
+      <p>
+        هذا الموضوع يخص JavaScript، لكنه مبني على متغيرات CSS.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>ملف <code>course.css</code> يستخدم متغيرات CSS في كل مكان:</p>
+      <pre><code>:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --success: #16a34a;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1220;
+        --card: #111c30;
+        --text: #e5eaf3;
+        --shadow: none;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}</code></pre>
+      <ul>
+        <li><strong>كل الألوان والأحجام</strong> متغيرات في <code>:root</code>.</li>
+        <li><strong>الوضع الداكن</strong> يبدّل القيم فقط، والقواعد تبقى كما هي.</li>
+        <li>لو أردنا تغيير اللون الأساسي، تعديل سطر واحد يكفي.</li>
+      </ul>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان <code dir="ltr">--</code> في اسم المتغير:</strong> فيعتبره المتصفح خاصية عادية.</li>
+        <li><strong>نسيان <code dir="ltr">var()</code> عند الاستخدام:</strong> فلا يعمل.</li>
+        <li><strong>تعريف المتغير داخل العنصر نفسه واستخدامه خارجيًا:</strong> لا يعمل خارج نطاقه.</li>
+        <li><strong>استخدام أسماء غير معبّرة:</strong> <code dir="ltr">--c1</code>، <code dir="ltr">--c2</code>.</li>
+        <li><strong>الاعتماد على الوضع الداكن فقط:</strong> يجب أن يعمل الوضع الفاتح أولًا.</li>
+        <li><strong>نسيان التباين في الوضع الداكن:</strong> النص الرمادي الفاتح على أسود صعب.</li>
+        <li><strong>الإفراط في المتغيرات:</strong> كل قيمة لها اسم. اكتفِ بالأساسية.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>ضع <code>div.card</code> فيه عنوان وفقرة.</li>
+        <li>في CSS: <code dir="ltr">:root { --primary: #2563eb; --bg: #f1f5f9; --text: #0f172a; }</code>.</li>
+        <li>استخدمها: <code dir="ltr">body { background: var(--bg); color: var(--text); }</code>.</li>
+        <li>جرّب تغيير <code dir="ltr">--primary</code> إلى <code dir="ltr">#16a34a</code>، وشوف التغيير في كل مكان.</li>
+        <li>أضف <code dir="ltr">@media (prefers-color-scheme: dark) { :root { --bg: #0b1220; --text: #e5eaf3; } }</code>.</li>
+        <li>جرّب تغيير إعدادات الوضع الداكن في نظامك، وشوف الصفحة تتكيف تلقائيًا.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: صفحة بثيمين</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>متغيرات في <code>:root</code>: <code dir="ltr">--bg</code>، <code dir="ltr">--text</code>، <code dir="ltr">--primary</code>، <code dir="ltr">--card</code>، <code dir="ltr">--radius</code>.</li>
+        <li><code>body</code> بخلفية ولون من المتغيرات.</li>
+        <li>بطاقة تستخدم <code dir="ltr">--card</code> و<code dir="ltr">--radius</code>.</li>
+        <li>زر يستخدم <code dir="ltr">--primary</code>.</li>
+        <li>أضف <code dir="ltr">prefers-color-scheme: dark</code> يبدّل الألوان.</li>
+        <li>تأكد أن النص مقروء في الوضعين (تباين كافٍ).</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>:root {
+    --bg: #f1f5f9;
+    --text: #0f172a;
+    --primary: #2563eb;
+    --card: #ffffff;
+    --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1220;
+        --text: #e5eaf3;
+        --primary: #60a5fa;
+        --card: #111c30;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Tahoma, sans-serif;
+    padding: 24px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius);
+}
+
+button {
+    background: var(--primary);
+    color: #ffffff;
+    border: 0;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    cursor: pointer;
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>متغيرات CSS تبدأ بـ <code dir="ltr">--</code> وتُستخدم بـ <code dir="ltr">var()</code>.</li>
+        <li>يُفضّل تعريفها في <code>:root</code> لتكون متاحة في كل الصفحة.</li>
+        <li>يمكن تحديد قيمة احتياطية: <code dir="ltr">var(--x, #2563eb)</code>.</li>
+        <li>المتغير له نطاق: يُرى في العنصر وأبنائه فقط.</li>
+        <li>الوضع الداكن بـ <code dir="ltr">prefers-color-scheme: dark</code>.</li>
+        <li>نبدّل قيم المتغيرات فقط، والقواعد تبقى كما هي.</li>
+        <li>متغيرات CSS تفيد الصيانة، وتوحّد التصميم، وتسهّل الثيمات.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-43.html">الدرس السابق: transform وanimation</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-45.html">الدرس التالي: مشروع نهائي</a>
+    </nav>
+  </main>
+</body>
+</html>

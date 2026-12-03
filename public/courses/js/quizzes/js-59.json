@@ -1,0 +1,32 @@
+[
+  {
+    "q": "ما الفرق الرئيسي بين localStorage وsessionStorage؟",
+    "options": [
+      "لا فرق",
+      "localStorage دائم، sessionStorage يُمسح عند إغلاق التبويب",
+      "sessionStorage أسرع"
+    ],
+    "answer": 1,
+    "explain": "localStorage يبقى حتى المسح. sessionStorage مؤقت للتبويب، ويُمسح عند إغلاقه. لهما نفس الواجهة."
+  },
+  {
+    "q": "هل sessionStorage مشترك بين تبويبات المتصفح؟",
+    "options": [
+      "نعم، مثل localStorage",
+      "لا، كل تبويب له sessionStorage مستقل",
+      "فقط في نفس النطاق"
+    ],
+    "answer": 1,
+    "explain": "sessionStorage معزول لكل تبويب/إطار. localStorage مشترك بين كل التبويبات في نفس الأصل."
+  },
+  {
+    "q": "أي مما يلي يُعدّ استخدامًا مناسبًا لـ sessionStorage؟",
+    "options": [
+      "تفضيل الثيم",
+      "حفظ خطوة المستخدم في نموذج متعدد الصفحات",
+      "تخزين كلمة المرور"
+    ],
+    "answer": 1,
+    "explain": "sessionStorage مناسب للبيانات المؤقتة (نماذج، خطوات). للتفضيلات الدائمة: localStorage. لكلمات المرور: لا شيء منهما."
+  }
+]

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس JavaScript الكامل - الدرس الأربعون: Destructuring</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="js-40">
+  <div id="progress-bar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="course-label">كورس JavaScript الكامل</p>
+      <h1>الدرس الأربعون: Destructuring</h1>
+      <p class="lead">
+        Destructuring طريقة أنيقة لاستخراج قيم من المصفوفات والكائنات إلى متغيرات في خطوة واحدة.
+        في هذا الدرس نتعلم تفكيك المصفوفات، والكائنات، والقيم الافتراضية، وإعادة التسمية،
+        والتفكيك المتداخل. إنها ميزة حديثة تجعل الكود أقصر وأوضح.
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="array-destructuring">
+      <h2>تفكيك المصفوفات</h2>
+      <pre><code>const arr = [1, 2, 3];
+
+const [a, b, c] = arr;
+console.log(a, b, c);   // 1 2 3
+
+// تجاهل بعض العناصر:
+const [first, , third] = arr;
+console.log(first, third);  // 1 3</code></pre>
+      <p>
+        للتبديل السريع بين متغيرين:
+      </p>
+      <pre><code>let x = 1, y = 2;
+[x, y] = [y, x];
+console.log(x, y);   // 2 1</code></pre>
+
+      <h3>القيم الافتراضية</h3>
+      <pre><code>const [a = 10, b = 20] = [5];
+console.log(a, b);   // 5 20</code></pre>
+
+      <h3>Rest في التفكيك</h3>
+      <pre><code>const [first, ...rest] = [1, 2, 3, 4];
+console.log(first);   // 1
+console.log(rest);    // [2, 3, 4]</code></pre>
+    </section>
+
+    <section id="object-destructuring">
+      <h2>تفكيك الكائنات</h2>
+      <pre><code>const user = { name: "ليلى", age: 20, city: "القاهرة" };
+
+const { name, age } = user;
+console.log(name, age);   // ليلى 20</code></pre>
+
+      <h3>إعادة التسمية</h3>
+      <pre><code>const { name: userName, age: userAge } = user;
+console.log(userName);   // ليلى
+console.log(userAge);    // 20</code></pre>
+
+      <h3>القيم الافتراضية</h3>
+      <pre><code>const { name, country = "مصر" } = user;
+console.log(country);   // مصر (لم تكن موجودة)</code></pre>
+
+      <h3>Rest في الكائنات</h3>
+      <pre><code>const { name, ...others } = user;
+console.log(others);   // { age: 20, city: "القاهرة" }</code></pre>
+
+      <figure>
+        <svg viewBox="0 0 640 240" role="img" aria-label="رسم يوضح Destructuring للكائن: استخراج name وage"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="240" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Destructuring</text>
+
+          <rect x="40" y="46" width="560" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="320" y="82" text-anchor="middle" font-size="13" fill="#1e3a8a"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">{ name: "ليلى", age: 20, city: "القاهرة" }</text>
+
+          <text x="320" y="126" text-anchor="middle" font-size="12" fill="#475569">↓ const { name, age } = user</text>
+
+          <rect x="40" y="140" width="260" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="170" y="170" text-anchor="middle" font-size="13" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">name = "ليلى"</text>
+
+          <rect x="340" y="140" width="260" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="470" y="170" text-anchor="middle" font-size="13" fill="#166534"
+                style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">age = 20</text>
+
+          <text x="320" y="216" text-anchor="middle" font-size="11" fill="#334155">متغيرات جديدة من خصائص الكائن</text>
+        </svg>
+        <figcaption>تفكيك الكائن: استخراج الخصائص إلى متغيرات.</figcaption>
+      </figure>
+    </section>
+
+    <section id="parameters">
+      <h2>التفكيك في معاملات الدوال</h2>
+      <pre><code>function greet({ name, age }) {
+  return `مرحبًا ${name}، عمرك ${age}`;
+}
+
+const user = { name: "ليلى", age: 20 };
+greet(user);   // "مرحبًا ليلى، عمرك 20"</code></pre>
+      <p>
+        هذا نمط شائع جدًا في React وVue، وفي مكتبات JavaScript الحديثة.
+      </p>
+
+      <h3>مع قيم افتراضية</h3>
+      <pre><code>function greet({ name = "زائر", age = 0 } = {}) {
+  return `مرحبًا ${name}`;
+}
+greet();   // مرحبًا زائر</code></pre>
+    </section>
+
+    <section id="nested">
+      <h2>التفكيك المتداخل</h2>
+      <pre><code>const person = {
+  name: "ليلى",
+  address: {
+    city: "القاهرة",
+    country: "مصر"
+  }
+};
+
+const { address: { city } } = person;
+console.log(city);   // القاهرة
+
+// مع إعادة التسمية:
+const { address: { city: hometown } } = person;
+console.log(hometown);   // القاهرة</code></pre>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        في <code>course.js</code>، نستخدم التفكيك كثيرًا:
+      </p>
+      <pre><code>const [entry] = entries;
+const { q, options, answer } = item;
+const { ok, status, data } = result;</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>الخلط بين التفكيك وإعادة التعيين:</strong> <code>const {a} = obj</code> تعريف، لا إعادة تعيين.</li>
+        <li><strong>نسيان الأقواس حول الكائن:</strong> <code dir="ltr">{a} = obj</code> خطأ نحوي، يجب <code dir="ltr">({a} = obj)</code>.</li>
+        <li><strong>استخدام اسم خاطئ للخاصية:</strong> يعطي undefined.</li>
+        <li><strong>نسيان القيمة الافتراضية:</strong> قد تظهر undefined.</li>
+        <li><strong>التفكيك المتداخل بدون مراعاة الاسم:</strong> يربك.</li>
+        <li><strong>الإفراط في التفكيك:</strong> قد يجعل الكود أقل وضوحًا.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>جرّب تفكيك مصفوفة <code dir="ltr">[a, b, c] = [1,2,3]</code>.</li>
+        <li>جرّب تخطي عناصر: <code dir="ltr">[a, , c]</code>.</li>
+        <li>جرّب تفكيك كائن: <code dir="ltr">const { name, age } = user</code>.</li>
+        <li>جرّب إعادة التسمية: <code dir="ltr">const { name: n } = user</code>.</li>
+        <li>جرّب تفكيك في معاملات دالة.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: تفكيك بيانات</h2>
+      <p>عرّف:</p>
+      <pre><code>const user = {
+  name: "ليلى",
+  age: 20,
+  address: { city: "القاهرة", country: "مصر" }
+};</code></pre>
+      <ol>
+        <li>استخرج name وage في متغيرات.</li>
+        <li>استخرج city بإعادة تسمية hometown.</li>
+        <li>استخرج country بقيمة افتراضية "غير محدد".</li>
+        <li>اكتب دالة تستقبل الكائن بـ destructuring، وتطبع جملة "الاسم، العمر، المدينة".</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>const { name, age } = user;
+const { address: { city: hometown } } = user;
+const { country = "غير محدد" } = user;
+
+function describe({ name, age, address: { city } }) {
+  return `${name}، ${age} سنة، من ${city}`;
+}
+
+console.log(describe(user));   // ليلى، 20 سنة، من القاهرة</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>Destructuring تستخرج قيمًا من المصفوفات أو الكائنات إلى متغيرات.</li>
+        <li>في المصفوفات: <code dir="ltr">const [a, b] = arr</code>. تدعم تخطي وrest.</li>
+        <li>في الكائنات: <code dir="ltr">const { name, age } = user</code>. تدعم إعادة التسمية وdefaults.</li>
+        <li>يمكن استخدامها في معاملات الدوال.</li>
+        <li>التفكيك المتداخل مفيد للبيانات العميقة.</li>
+        <li>احذر عدم الخلط بين التعريف وإعادة التعيين.</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="js-lesson-39.html">الدرس السابق: الدوال وthis</a>
+      <a class="nav-link" href="js-track.html">العودة إلى مسار JavaScript</a>
+      <a class="nav-link next" href="js-lesson-41.html">الدرس التالي: Spread وrest</a>
+    </nav>
+  </main>
+</body>
+</html>

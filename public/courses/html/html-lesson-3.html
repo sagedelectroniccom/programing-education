@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس HTML الكامل - الدرس الثالث: الوسوم والعناصر والخصائص</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="html-3">
+
+  <!-- شريط تقدم القراءة (يتحكم فيه course.js) -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <!-- عنوان الدرس -->
+    <header>
+      <p class="course-label">كورس HTML الكامل</p>
+      <h1>الدرس الثالث: الوسوم والعناصر والخصائص</h1>
+      <p class="lead">
+        في هذا الدرس نفهم أجزاء العنصر بدقة، ونتعرف على العناصر الفارغة،
+        ونتعلم كيف نضيف خصائص (Attributes) تعطي العنصر معلومات إضافية.
+      </p>
+    </header>
+
+    <!-- فهرس الدرس (يُبنى تلقائيًا بواسطة course.js) -->
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <!-- مراجعة -->
+    <section id="recap">
+      <h2>مراجعة سريعة: الوسم والعنصر</h2>
+      <p>
+        في الدرس السابق كتبنا صفحة كاملة. تذكّر أن <strong>الوسم</strong> (Tag) هو الكلمة بين
+        <code>&lt;</code> و <code>&gt;</code>، وأن <strong>العنصر</strong> (Element) هو الوسم مع محتواه ووسم إغلاقه:
+      </p>
+      <pre><code>&lt;p&gt;أنا عنصر فقرة&lt;/p&gt;</code></pre>
+      <ul>
+        <li><code>&lt;p&gt;</code> وسم الفتح.</li>
+        <li>«أنا عنصر فقرة» هو المحتوى.</li>
+        <li><code>&lt;/p&gt;</code> وسم الإغلاق.</li>
+      </ul>
+      <p>
+        بعض العناصر لا تحتاج محتوى ولا وسم إغلاق، وبعضها يحمل «خصائص». هذا ما نتعلمه الآن.
+      </p>
+    </section>
+
+    <!-- العناصر الفارغة -->
+    <section id="void">
+      <h2>العناصر الفارغة (Void Elements)</h2>
+      <p>
+        العناصر الفارغة ليس لها محتوى بداخلها، ولذلك <strong>ليس لها وسم إغلاق</strong>،
+        بل وسم واحد فقط. من أشهرها:
+      </p>
+      <dl>
+        <dt><code>&lt;br&gt;</code></dt>
+        <dd>يكسر السطر ويبدأ سطرًا جديدًا.</dd>
+
+        <dt><code>&lt;hr&gt;</code></dt>
+        <dd>يرسم خطًا أفقيًا فاصلًا.</dd>
+
+        <dt><code>&lt;img&gt;</code></dt>
+        <dd>يعرض صورة.</dd>
+
+        <dt><code>&lt;input&gt;</code></dt>
+        <dd>حقل إدخال، وسنتعلمه في وحدة النماذج.</dd>
+
+        <dt><code>&lt;meta&gt;</code></dt>
+        <dd>معلومات عن الصفحة داخل <code>head</code>، مثل الترميز.</dd>
+      </dl>
+      <pre><code>&lt;p&gt;السطر الأول&lt;br&gt;السطر الثاني&lt;/p&gt;
+&lt;hr&gt;</code></pre>
+      <p>
+        ملاحظة: يمكنك كتابة <code>&lt;br /&gt;</code> بشرطة مائلة في آخره، وهذا مقبول،
+        لكنها غير لازمة في HTML الحديث.
+      </p>
+    </section>
+
+    <!-- الخصائص -->
+    <section id="attributes">
+      <h2>الخصائص (Attributes)</h2>
+      <p>
+        الخاصية معلومة إضافية نعطيها للعنصر لتغيّر سلوكه أو توضح شيئًا عنه.
+        مثلًا الرابط يحتاج أن نخبره إلى أين يذهب، والصورة تحتاج اسم ملفها.
+        تتكون الخاصية من <strong>اسم</strong> و<strong>قيمة</strong>، وتُكتب داخل <strong>وسم الفتح</strong> هكذا:
+      </p>
+      <pre><code>&lt;a href="https://www.wikipedia.org"&gt;ويكيبيديا&lt;/a&gt;</code></pre>
+      <p>
+        هنا <code dir="ltr">href</code> هو اسم الخاصية، و<code dir="ltr">"https://www.wikipedia.org"</code> هي قيمتها،
+        والوسم <code>a</code> يصنع رابطًا ننتقل منه إلى الموقع المكتوب في الخاصية.
+      </p>
+
+      <!-- صورة 1: أجزاء العنصر الذي يحمل خاصية -->
+      <figure>
+        <svg viewBox="0 0 640 250" role="img" aria-label="رسم يوضح أجزاء عنصر يحمل خاصية: اسم الوسم واسم الخاصية والقيمة والمحتوى ووسم الإغلاق"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- أجزاء العنصر -->
+          <rect x="14" y="30" width="62" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="82" y="30" width="86" height="50" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <rect x="172" y="30" width="26" height="50" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="202" y="30" width="158" height="50" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <rect x="364" y="30" width="28" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="396" y="30" width="110" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <rect x="510" y="30" width="116" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+
+          <g font-size="20" font-weight="bold" text-anchor="middle"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="45" y="62" fill="#1e3a8a">&lt;a</text>
+            <text x="125" y="62" fill="#9a3412">href</text>
+            <text x="185" y="62" fill="#475569">=</text>
+            <text x="281" y="62" fill="#5b21b6">"page.html"</text>
+            <text x="378" y="62" fill="#1e3a8a">&gt;</text>
+            <text x="568" y="62" fill="#1e3a8a">&lt;/a&gt;</text>
+          </g>
+          <text x="451" y="62" text-anchor="middle" font-size="18" font-weight="bold" fill="#166534">رابط</text>
+
+          <!-- خطوط التوصيل -->
+          <g stroke="#94a3b8" stroke-width="2">
+            <line x1="45" y1="80" x2="45" y2="98"/>
+            <line x1="125" y1="80" x2="125" y2="98"/>
+            <line x1="281" y1="80" x2="281" y2="98"/>
+            <line x1="451" y1="80" x2="451" y2="98"/>
+            <line x1="568" y1="80" x2="568" y2="98"/>
+          </g>
+
+          <!-- تسميات الأجزاء -->
+          <g font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">
+            <text x="45" y="114">اسم الوسم</text>
+            <text x="125" y="114">اسم الخاصية</text>
+            <text x="281" y="114">القيمة</text>
+            <text x="451" y="114">المحتوى</text>
+            <text x="568" y="114">وسم الإغلاق</text>
+          </g>
+
+          <!-- أقواس التجميع -->
+          <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M82 128 V138 H360 V128" stroke="#ea580c"/>
+            <path d="M14 168 V178 H392 V168" stroke="#2563eb"/>
+            <path d="M14 208 V218 H626 V208" stroke="#16a34a"/>
+          </g>
+          <g font-size="14" font-weight="bold" text-anchor="middle">
+            <text x="221" y="156" fill="#9a3412">الخاصية = اسم + قيمة</text>
+            <text x="203" y="196" fill="#1e3a8a">وسم الفتح (فيه الخاصية)</text>
+            <text x="320" y="238" fill="#166534">العنصر كاملًا = وسم فتح + محتوى + وسم إغلاق</text>
+          </g>
+        </svg>
+        <figcaption>الخاصية تُكتب داخل وسم الفتح: اسمها، ثم علامة =، ثم قيمتها بين علامتي تنصيص.</figcaption>
+      </figure>
+    </section>
+
+    <!-- قواعد كتابة الخصائص -->
+    <section id="rules">
+      <h2>قواعد كتابة الخصائص</h2>
+      <ul>
+        <li><strong>مكانها:</strong> داخل وسم الفتح فقط، ولا تُكتب أبدًا في وسم الإغلاق.</li>
+        <li><strong>الشكل:</strong> <code dir="ltr">name="value"</code>، أي اسم، ثم <code dir="ltr">=</code>، ثم القيمة بين علامتي تنصيص.</li>
+        <li><strong>عدة خصائص:</strong> نفصل بينها بمسافة، مثل <code dir="ltr">&lt;html lang="ar" dir="rtl"&gt;</code>، والترتيب بينها لا يهم.</li>
+        <li><strong>علامات التنصيص:</strong> الأفضل دائمًا علامة التنصيص المزدوجة <code dir="ltr">"</code>.</li>
+        <li><strong>الأحرف:</strong> اكتب أسماء الوسوم والخصائص بأحرف صغيرة، مثل <code>href</code> وليس <code>HREF</code>.</li>
+      </ul>
+
+      <h3>أمثلة على عناصر بخصائص</h3>
+      <pre><code>&lt;!-- صورة: ملفها ووصفها --&gt;
+&lt;img src="logo.png" alt="شعار الموقع"&gt;
+
+&lt;!-- رابط: وجهته --&gt;
+&lt;a href="https://www.wikipedia.org"&gt;ويكيبيديا&lt;/a&gt;
+
+&lt;!-- صفحة: لغتها واتجاهها --&gt;
+&lt;html lang="ar" dir="rtl"&gt;</code></pre>
+      <p>
+        لاحظ أن الصورة عنصر فارغ (لا وسم إغلاق له)، ومع ذلك يحمل خاصيتين:
+        <code dir="ltr">src</code> لاسم الملف، و<code dir="ltr">alt</code> للنص البديل الذي يصف الصورة.
+      </p>
+
+      <h3>خصائص بلا قيمة</h3>
+      <p>
+        بعض الخصائص تعمل بمجرد وجود اسمها، من غير قيمة، وتسمى خصائص منطقية (Boolean)،
+        مثل <code dir="ltr">required</code> التي تجعل الحقل إجباريًا، و<code dir="ltr">disabled</code> التي تعطّله:
+      </p>
+      <pre><code>&lt;input type="text" required&gt;</code></pre>
+    </section>
+
+    <!-- خصائص عامة -->
+    <section id="global">
+      <h2>خصائص تصلح لأي عنصر</h2>
+      <p>هناك خصائص نستطيع إضافتها لأي عنصر تقريبًا، وأهمها:</p>
+      <dl>
+        <dt><code dir="ltr">id</code></dt>
+        <dd>اسم فريد للعنصر، فلا يتكرر في الصفحة. نستخدمه للوصول للعنصر بالـ CSS وJavaScript.</dd>
+
+        <dt><code dir="ltr">class</code></dt>
+        <dd>اسم لمجموعة عناصر، ويمكن تكراره في أكثر من عنصر.</dd>
+
+        <dt><code dir="ltr">title</code></dt>
+        <dd>نص يظهر كتلميح عندما يقف المؤشر فوق العنصر.</dd>
+
+        <dt><code dir="ltr">lang</code> و <code dir="ltr">dir</code></dt>
+        <dd>لغة العنصر واتجاه كتابته، مثل <code dir="ltr">lang="en"</code> لكلمة إنجليزية داخل نص عربي.</dd>
+
+        <dt><code dir="ltr">hidden</code></dt>
+        <dd>يخفي العنصر من الصفحة.</dd>
+      </dl>
+      <pre><code>&lt;p id="intro" class="note" title="فقرة التعريف"&gt;مرحبًا بك!&lt;/p&gt;</code></pre>
+    </section>
+
+    <!-- التداخل -->
+    <section id="nesting">
+      <h2>العناصر داخل بعضها</h2>
+      <p>
+        تعلمنا أن العناصر توضع داخل بعضها. وهذا يصنع علاقات بينها تشبه شجرة العائلة:
+      </p>
+      <ul>
+        <li><strong>الأب (Parent):</strong> العنصر الذي يحتوي على عناصر أخرى.</li>
+        <li><strong>الابن (Child):</strong> العنصر الذي بداخل عنصر آخر.</li>
+        <li><strong>الإخوة (Siblings):</strong> العناصر التي في نفس المستوى داخل نفس الأب.</li>
+      </ul>
+
+      <!-- صورة 2: شجرة العناصر -->
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="شجرة توضح أن html هو الأب لكل من head وbody، وhead هو الأب لـ title، وbody هو الأب لـ h1 وp"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+          <!-- خطوط الشجرة -->
+          <g stroke="#94a3b8" stroke-width="2" fill="none">
+            <path d="M320 55 V72 H170 V90"/>
+            <path d="M320 55 V72 H470 V90"/>
+            <path d="M170 125 V170"/>
+            <path d="M470 125 V148 H400 V170"/>
+            <path d="M470 125 V148 H540 V170"/>
+          </g>
+
+          <!-- العناصر -->
+          <rect x="265" y="20" width="110" height="35" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <rect x="115" y="90" width="110" height="35" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <rect x="415" y="90" width="110" height="35" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <rect x="115" y="170" width="110" height="35" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <rect x="355" y="170" width="90" height="35" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <rect x="495" y="170" width="90" height="35" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+
+          <g font-size="16" font-weight="bold" text-anchor="middle"
+             style="direction:ltr;unicode-bidi:bidi-override;font-family:Consolas,monospace">
+            <text x="320" y="43" fill="#1e3a8a">&lt;html&gt;</text>
+            <text x="170" y="113" fill="#9a3412">&lt;head&gt;</text>
+            <text x="470" y="113" fill="#166534">&lt;body&gt;</text>
+            <text x="170" y="193" fill="#92400e">&lt;title&gt;</text>
+            <text x="400" y="193" fill="#166534">&lt;h1&gt;</text>
+            <text x="540" y="193" fill="#166534">&lt;p&gt;</text>
+          </g>
+
+          <!-- الشرح -->
+          <g font-size="14" text-anchor="middle" fill="#334155">
+            <text x="320" y="238">الأب: عنصر يحتوي غيره، مثل html الذي يحتوي head وbody.</text>
+            <text x="320" y="260">الابن: عنصر بداخل غيره، مثل title داخل head.</text>
+            <text x="320" y="282">الإخوة: عناصر في نفس المستوى، مثل head وbody، أو h1 وp.</text>
+          </g>
+        </svg>
+        <figcaption>شجرة العناصر: كل عنصر له أب، وقد يكون له أبناء وإخوة.</figcaption>
+      </figure>
+
+      <p>والقاعدة التي تعلمناها: <strong>آخر عنصر يُفتح هو أول عنصر يُغلق</strong>.</p>
+    </section>
+
+    <!-- أخطاء شائعة -->
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>نسيان علامات التنصيص:</strong> كتابة <code dir="ltr">&lt;a href=page.html&gt;</code> بدل <code dir="ltr">&lt;a href="page.html"&gt;</code>.</li>
+        <li><strong>كتابة الخاصية في وسم الإغلاق:</strong> مثل <code dir="ltr">&lt;/a href="page.html"&gt;</code>، وهذا خطأ.</li>
+        <li><strong>نسيان المسافة بين الخصائص:</strong> كتابة <code dir="ltr">&lt;a href="x.html"target="_blank"&gt;</code> بدل وضع مسافة قبل <code dir="ltr">target</code>.</li>
+        <li><strong>نسيان خاصية <code dir="ltr">alt</code> في الصورة:</strong> فلا يعرف قارئ الشاشة ما في الصورة.</li>
+        <li><strong>تكرار الـ <code dir="ltr">id</code>:</strong> استخدام نفس الـ id في عنصرين. الـ id لازم يكون فريدًا.</li>
+        <li><strong>وضع وسم إغلاق للعناصر الفارغة:</strong> مثل <code>&lt;/br&gt;</code> أو <code>&lt;/img&gt;</code>، وهي غير لازمة.</li>
+      </ul>
+    </section>
+
+    <!-- معمل الأكواد -->
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener">معمل الأكواد</a> والصق في مربع HTML أمثلة هذا الدرس، واضغط «تشغيل الكود».</li>
+        <li>احذف خاصية <code dir="ltr">alt</code> من الصورة، ثم الصق الكود في <a href="assistant.html" target="_blank" rel="noopener">المساعد الشخصي</a> واختر HTML، وشوف التنبيه اللي يظهر.</li>
+        <li>كرّر نفس الـ <code dir="ltr">id</code> في عنصرين وافحص الكود، وشوف الخطأ اللي يظهر.</li>
+      </ol>
+    </section>
+
+    <!-- تمرين -->
+    <section id="exercise">
+      <h2>تمرين: عناصر بخصائص</h2>
+      <p>اكتب الأكواد التالية:</p>
+      <ol>
+        <li>فقرة لها <code dir="ltr">id</code> اسمه <code dir="ltr">intro</code> ونصها «مرحبًا».</li>
+        <li>رابط يذهب إلى <code dir="ltr">https://www.wikipedia.org</code> ونصه «ويكيبيديا».</li>
+        <li>صورة اسم ملفها <code dir="ltr">cat.png</code> ووصفها «قطة صغيرة».</li>
+        <li>حقل إدخال نصي إجباري.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>&lt;p id="intro"&gt;مرحبًا&lt;/p&gt;
+&lt;a href="https://www.wikipedia.org"&gt;ويكيبيديا&lt;/a&gt;
+&lt;img src="cat.png" alt="قطة صغيرة"&gt;
+&lt;input type="text" required&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- الخلاصة -->
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li>العنصر = وسم فتح + محتوى + وسم إغلاق.</li>
+        <li>العناصر الفارغة مثل <code>br</code> و<code>hr</code> و<code>img</code> و<code>input</code> و<code>meta</code> ليس لها محتوى ولا وسم إغلاق.</li>
+        <li>الخاصية تتكون من اسم وقيمة، وتُكتب داخل وسم الفتح بالشكل <code dir="ltr">name="value"</code>.</li>
+        <li>نفصل بين الخصائص بمسافة، وبعضها (مثل <code dir="ltr">required</code>) يعمل بدون قيمة.</li>
+        <li>خصائص عامة مثل <code dir="ltr">id</code> و<code dir="ltr">class</code> و<code dir="ltr">title</code> و<code dir="ltr">lang</code> و<code dir="ltr">dir</code> تصلح لأي عنصر.</li>
+        <li>العناصر تتداخل: الأب يحتوي الأبناء، والإخوة في نفس المستوى.</li>
+      </ul>
+    </section>
+
+    <!-- إنهاء الدرس والتنقل -->
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="html-lesson-2.html">الدرس السابق: أول صفحة HTML</a>
+      <a class="nav-link" href="html-track.html">العودة إلى مسار HTML</a>
+      <a class="nav-link next" href="html-lesson-4.html">الدرس التالي: هيكل الصفحة</a>
+    </nav>
+  </main>
+
+</body>
+</html>

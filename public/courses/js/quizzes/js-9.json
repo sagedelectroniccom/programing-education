@@ -1,0 +1,20 @@
+[
+  {
+    "q": "ما ناتج true && false؟",
+    "options": ["true", "false", "null"],
+    "answer": 1,
+    "explain": "&& تعطي true فقط إذا كان كل الشروط true. هنا أحد الطرفين false، فالنتيجة false."
+  },
+  {
+    "q": "أي من هذه القيم Falsy في JavaScript؟",
+    "options": ["\"نص\"", "0", "[]"],
+    "answer": 1,
+    "explain": "0 قيمة Falsy. أما \"نص\" و[] فقيم Truthy. القيم Falsy: false، 0، \"\"، null، undefined، NaN."
+  },
+  {
+    "q": "ما ناتج null || \"افتراضي\"؟",
+    "options": ["null", "\"افتراضي\"", "خطأ"],
+    "answer": 1,
+    "explain": "|| تعطي أول قيمة Truthy. null Falsy، فتنتقل إلى \"افتراضي\" (Truthy) وتعيده. مفيد للقيم الافتراضية."
+  }
+]

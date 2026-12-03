@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كورس CSS الكامل - الدرس الثامن والثلاثون: Grid: التجاوب التلقائي</title>
+  <link rel="stylesheet" href="course.css">
+  <script src="course.js" defer></script>
+</head>
+<body data-lesson="css-38">
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <p class="course-label">كورس CSS الكامل</p>
+      <h1>الدرس الثامن والثلاثون: Grid: التجاوب التلقائي</h1>
+      <p class="lead">
+        نتعلم في هذا الدرس كيف نجعل شبكة Grid تتجاوب <strong>تلقائيًا</strong> مع الشاشات، دون كتابة
+        media queries كثيرة. نتعمق في <code dir="ltr">auto-fit</code> و<code dir="ltr">auto-fill</code>،
+        و<code dir="ltr">minmax</code>، وتوليد الصفوف تلقائيًا بـ <code dir="ltr">grid-auto-rows</code>.
+        وبهذا الدرس تنتهي وحدة «التخطيط».
+      </p>
+    </header>
+
+    <nav id="toc" aria-label="محتويات الدرس"></nav>
+
+    <section id="auto-fit-fill">
+      <h2>auto-fit مقابل auto-fill</h2>
+      <p>
+        كلاهما يُنشئ أعمدة تلقائيًا حسب المساحة المتاحة، لكن بينهما فرق دقيق:
+      </p>
+      <dl>
+        <dt><code dir="ltr">auto-fill</code></dt>
+        <dd>ينشئ أكبر عدد ممكن من الأعمدة، ويملأ الصف الفارغ بأعمدة فارغة إذا لم تكن هناك عناصر.</dd>
+
+        <dt><code dir="ltr">auto-fit</code></dt>
+        <dd>يفعل نفس الشيء، لكن الأعمدة الفارغة تُطوى، فتمتد العناصر الموجودة لتملأ العرض.</dd>
+      </dl>
+      <pre><code>.grid-fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.grid-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}</code></pre>
+      <p>
+        <strong>أيهما تستخدم؟</strong> في معظم الحالات <code dir="ltr">auto-fit</code> (لأن العناصر تتمدد لتملأ العرض).
+        <code dir="ltr">auto-fill</code> مفيد إذا أردت الحفاظ على شبكة ثابتة الأعمدة حتى لو كان هناك أقل من عناصر.
+      </p>
+    </section>
+
+    <section id="minmax">
+      <h2>minmax: الحد الأدنى والأقصى</h2>
+      <p>
+        يحدد نطاق عرض العمود:
+      </p>
+      <pre><code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</code></pre>
+      <p>
+        يعني: «كل عمود لا يقل عن 200px، ويمكن أن يتمدد ليأخذ حصته من المساحة (1fr)».
+        إذا لم يكن في الصف مكان لعمود جديد بعرض 200px، يُنقل إلى صف جديد.
+      </p>
+      <ul>
+        <li>إذا كان <code dir="ltr">minmax(200px, 200px)</code>، يصبح عرض العمود ثابتًا.</li>
+        <li>إذا كان <code dir="ltr">minmax(200px, auto)</code>، يتمدد حسب المحتوى.</li>
+      </ul>
+    </section>
+
+    <section id="auto-rows">
+      <h2>الصفوف التلقائية: grid-auto-rows</h2>
+      <p>
+        عندما تُضاف عناصر أكثر من عدد الخلايا، تُنشأ صفوف تلقائية. نحدد ارتفاعها:
+      </p>
+      <pre><code>.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: minmax(150px, auto);
+    gap: 16px;
+}</code></pre>
+      <p>
+        <code dir="ltr">minmax(150px, auto)</code> يعني: «كل صف لا يقل عن 150px، ويتمدد مع محتواه».
+      </p>
+    </section>
+
+    <section id="dense">
+      <h2>grid-auto-flow: dense</h2>
+      <p>
+        في الشبكات التي تحتوي عناصر بأحجام مختلفة (بعضها يمتد على عمودين)، قد تبقى خلايا فارغة.
+        <code dir="ltr">grid-auto-flow: dense</code> يعيد ترتيب العناصر لملء الفراغات:
+      </p>
+      <pre><code>.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-flow: dense;
+}</code></pre>
+      <p>
+        <strong>تنبيه إتاحة:</strong> <code dir="ltr">dense</code> يغيّر الترتيب البصري عن ترتيب DOM.
+        قد لا يطابق ما يراه قارئ الشاشة. استخدمه فقط في الشبكات الزخرفية (معرض صور مثلًا).
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 230" role="img" aria-label="شبكة بدون dense بفراغ، وبعد dense بلا فراغ"
+             style="display:block;margin:0 auto;width:100%;max-width:640px;height:auto;direction:rtl;font-family:Tahoma,Arial,sans-serif">
+          <rect width="640" height="230" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">grid-auto-flow</text>
+
+          <text x="560" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">بدون dense</text>
+          <rect x="500" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="534" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="568" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="500" y="100" width="64" height="30" fill="#dc2626"/>
+          <rect x="568" y="100" width="30" height="30" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+          <text x="583" y="120" font-size="10" fill="#64748b" text-anchor="middle">فراغ</text>
+          <rect x="500" y="134" width="30" height="30" fill="#2563eb"/>
+          <rect x="534" y="134" width="30" height="30" fill="#2563eb"/>
+
+          <text x="320" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">مع dense</text>
+          <rect x="240" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="274" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="308" y="66" width="30" height="30" fill="#2563eb"/>
+          <rect x="240" y="100" width="64" height="30" fill="#dc2626"/>
+          <rect x="308" y="100" width="30" height="30" fill="#2563eb"/>
+          <rect x="240" y="134" width="30" height="30" fill="#2563eb"/>
+          <rect x="274" y="134" width="30" height="30" fill="#2563eb"/>
+          <rect x="308" y="134" width="30" height="30" fill="#2563eb"/>
+
+          <text x="320" y="200" text-anchor="middle" font-size="12" fill="#334155">dense يعيد ترتيب العناصر لملء الفراغات، لكنه يغيّر الترتيب البصري</text>
+        </svg>
+        <figcaption>dense يملأ الفراغات بإعادة ترتيب العناصر (بحذر للإتاحة).</figcaption>
+      </figure>
+    </section>
+
+    <section id="responsive">
+      <h2>مثال شامل: شبكة متجاوبة دون media queries</h2>
+      <pre><code>.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-auto-rows: minmax(180px, auto);
+    gap: 16px;
+}</code></pre>
+      <p>
+        هذا التعريف يعمل على أي عرض شاشة:
+      </p>
+      <ul>
+        <li>شاشة كبيرة: 4-5 أعمدة.</li>
+        <li>شاشة متوسطة: 2-3 أعمدة.</li>
+        <li>موبايل: عمود أو عمودان.</li>
+      </ul>
+      <p>
+        في المقابل، التصميم بـ <code dir="ltr">grid-template-columns: repeat(3, 1fr)</code> يحتاج
+        <code dir="ltr">media queries</code> متعددة لتغيير عدد الأعمدة. و<code dir="ltr">auto-fit</code>
+        يفعل ذلك تلقائيًا.
+      </p>
+    </section>
+
+    <section id="our-site">
+      <h2>مثال من موقعنا</h2>
+      <p>
+        هذا النمط مفيد للصفحة الرئيسية، التي يمكن أن تعرض الدروس كبطاقات:
+      </p>
+      <pre><code>.lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}</code></pre>
+    </section>
+
+    <section id="mistakes">
+      <h2>أخطاء يقع فيها المبتدئون</h2>
+      <ul>
+        <li><strong>استخدام auto-fill في كل مكان:</strong> غالبًا auto-fit هو المقصود.</li>
+        <li><strong>نسيان minmax:</strong> auto-fit أو auto-fill وحدها تنتج أعمدة صغيرة جدًا.</li>
+        <li><strong>عدم ضبط <code dir="ltr">grid-auto-rows</code>:</strong> فيصبح ارتفاع كل صف حسب محتواه، والتصميم غير متناسق.</li>
+        <li><strong>الإفراط في <code dir="ltr">dense</code>:</strong> قد يغيّر ترتيب المحتوى، سيئ للإتاحة.</li>
+        <li><strong>توقّع تحكم دقيق في عدد الأعمدة:</strong> auto-fit لا يعطي عددًا محددًا، يعطي «حسب المساحة».</li>
+        <li><strong>الاعتماد الكلي على auto-fit بدل media queries:</strong> مفيد معظم الوقت، لكن في بعض التصاميم تحتاج تحكمًا دقيقًا.</li>
+      </ul>
+    </section>
+
+    <section id="lab">
+      <h2>جرّب بنفسك</h2>
+      <ol>
+        <li>افتح <a href="code-lab.html" target="_blank" rel="noopener noreferrer">معمل الأكواد</a>.</li>
+        <li>
+          ضع:
+          <pre><code>&lt;div class="grid"&gt;
+  &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;
+  &lt;div&gt;7&lt;/div&gt;&lt;div&gt;8&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </li>
+        <li>في CSS: <code dir="ltr">.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; } .grid &gt; div { background: #dbeafe; padding: 24px; text-align: center; }</code>.</li>
+        <li>صغّر النافذة تدريجيًا، وشوف عدد الأعمدة يتغير تلقائيًا.</li>
+        <li>غيّر <code dir="ltr">auto-fit</code> إلى <code dir="ltr">auto-fill</code>، ولاحظ أن الأعمدة الفارغة تبقى في الصفوف الناقصة.</li>
+        <li>جرّب <code dir="ltr">grid-auto-rows: minmax(150px, auto);</code>.</li>
+      </ol>
+    </section>
+
+    <section id="exercise">
+      <h2>تمرين: معرض صور متجاوب</h2>
+      <p>اكتب صفحة فيها:</p>
+      <ol>
+        <li>حاوية <code>div.gallery</code>.</li>
+        <li>ثمانية صناديق بألوان مختلفة.</li>
+        <li><code dir="ltr">grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));</code>.</li>
+        <li><code dir="ltr">grid-auto-rows: minmax(180px, auto);</code>.</li>
+        <li><code dir="ltr">gap: 12px</code>.</li>
+        <li>صغّر النافذة تدريجيًا، وشوف كيف يتكيف المعرض تلقائيًا.</li>
+      </ol>
+
+      <details>
+        <summary>عرض مثال للحل</summary>
+        <pre><code>.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-auto-rows: minmax(180px, auto);
+    gap: 12px;
+}
+
+.gallery > div {
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 700;
+    background: #2563eb;
+}</code></pre>
+      </details>
+    </section>
+
+    <section id="summary">
+      <h2>الخلاصة</h2>
+      <ul>
+        <li><code dir="ltr">auto-fit</code> يمدد العناصر لتملأ العرض، و<code dir="ltr">auto-fill</code> يترك الأعمدة الفارغة.</li>
+        <li><code dir="ltr">minmax(min, max)</code> يحدد النطاق المسموح لعرض العمود.</li>
+        <li><code dir="ltr">grid-auto-rows</code> يحدد ارتفاع الصفوف المضافة تلقائيًا.</li>
+        <li><code dir="ltr">grid-auto-flow: dense</code> يعيد الترتيب لملء الفراغات (بحذر).</li>
+        <li><code dir="ltr">repeat(auto-fit, minmax(200px, 1fr))</code> شبكة متجاوبة تلقائيًا في كل الشاشات.</li>
+        <li>بهذا الدرس تنتهي وحدة «التخطيط».</li>
+      </ul>
+    </section>
+
+    <div class="complete-box">
+      <button id="complete-btn" type="button">أنهيت هذا الدرس</button>
+    </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+      <a class="nav-link" href="css-lesson-37.html">الدرس السابق: Grid: الأعمدة والصفوف والمناطق</a>
+      <a class="nav-link" href="css-track.html">العودة إلى مسار CSS</a>
+      <a class="nav-link next" href="css-lesson-39.html">الدرس التالي: viewport وMedia Queries</a>
+    </nav>
+  </main>
+</body>
+</html>
